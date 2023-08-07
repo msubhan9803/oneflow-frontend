@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>Jobsite Details - One Flow</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/css/vendor.min.css">
+
+  <!-- CSS Front Template -->
+  <link rel="stylesheet" href="./assets/css/theme.min.css?v=1.0">
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+  <script>
+        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css","assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js","node_modules/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.js"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
+        window.hs_config.gulpRGBA = (p1) => {
+  const options = p1.split(',')
+  const hex = options[0].toString()
+  const transparent = options[1].toString()
+
+  var c;
+  if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+    c= hex.substring(1).split('');
+    if(c.length== 3){
+      c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c= '0x'+c.join('');
+    return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+',' + transparent + ')';
+  }
+  throw new Error('Bad Hex');
+}
+        window.hs_config.gulpDarken = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = -parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        window.hs_config.gulpLighten = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        </script>
+</head>
+
+<body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl">
+
+  <!-- ========== HEADER ========== -->
+  <header id="header" class="navbar navbar-expand-lg navbar-fixed navbar-height navbar-container navbar-bordered bg-light">
+    <div class="navbar-nav-wrap">
+      <!-- Logo -->
+
+      <a class="navbar-brand" href="./index.html" aria-label="Front">
+        <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 12rem;">
+
+      </a>
+      <!-- End Logo -->
+
+      <div class="navbar-nav-wrap-content-start">
+        <!-- Navbar Vertical Toggle -->
+        <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+          <i class="bi-arrow-bar-left navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+          <i class="bi-arrow-bar-right navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+        </button>
+
+        <!-- End Navbar Vertical Toggle -->
+
+        <!-- Search Form -->
+
+        <!-- End Search Form -->
+      </div>
+
+      <div class="navbar-nav-wrap-content-end">
+        <!-- Navbar -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <!-- Notification -->
+            <div class="dropdown">
+              <button type="button" class="btn btn-ghost-secondary btn-icon rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 25rem;">
+                <div class="card">
+                  <!-- Header -->
+                  <div class="card-header card-header-content-between">
+                    <h4 class="card-title mb-0 fw-normal">Notifications</h4>
+
+                  </div>
+                  <!-- End Header -->
+
+                  <!-- Body -->
+                  <div>
+                    <!-- Tab Content -->
+                    <ul class="list-group list-group-flush navbar-card-list-group">
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <div class="row">
+
+                          <div class="col ms-n2">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                          </div>
+                          <!-- End Col -->
+
+                          <small class="col-auto text-muted">2hr</small>
+                          <!-- End Col -->
+                        </div>
+                        <!-- End Row -->
+
+                        <a class="stretched-link" href="#"></a>
+                      </li>
+                      <!-- End Item -->
+
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <div class="row">
+
+                          <div class="col ms-n2">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light">Your payment is due in 5 days</p>
+                          </div>
+                          <!-- End Col -->
+
+                          <small class="col-auto text-muted">2hr</small>
+                          <!-- End Col -->
+                        </div>
+                        <!-- End Row -->
+
+                        <a class="stretched-link" href="#"></a>
+                      </li>
+                      <!-- End Item -->
+
+                    </ul>
+                  </div>
+                  <!-- End Body -->
+
+                </div>
+              </div>
+            </div>
+            <!-- End Notification -->
+          </li>
+
+          <li class="nav-item">
+            <!-- Account -->
+            <div class="dropdown">
+              <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <div class="avatar avatar-sm avatar-circle">
+                  <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
+                  <span class="avatar-status avatar-sm-status avatar-status-success"></span>
+                </div>
+              </a>
+
+              <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
+                <div class="dropdown-item-text">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar avatar-sm avatar-circle">
+                      <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5 class="mb-0">Charlie Harrell</h5>
+                      <p class="card-text text-body">PRO</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">My account</a>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">Sign out</a>
+              </div>
+            </div>
+            <!-- End Account -->
+          </li>
+        </ul>
+        <!-- End Navbar -->
+      </div>
+    </div>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main" class="main">
+    <!-- Navbar Vertical -->
+    <aside class="js-navbar-vertical-aside navbar navbar-vertical-aside navbar-vertical navbar-vertical-fixed navbar-expand-xl navbar-bordered bg-light  ">
+      <div class="navbar-vertical-container">
+        <div class="navbar-vertical-footer-offset">
+
+          <a class="navbar-brand" href="./of-welcome.html">
+            <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo">
+
+          </a>
+          <!-- End Logo --->
+
+          <!-- Navbar Vertical Toggle -->
+
+          <!-- End Navbar Vertical Toggle -->
+
+          <!-- Content -->
+          <div class="navbar-vertical-content">
+            <div id="navbarVerticalMenu" class="nav nav-pills nav-vertical card-navbar-nav">
+
+              <div class="nav-item my-5">
+
+                <a href="#" class="btn btn-sm btn-primary of-br fs-4 w-100"><i class="bi bi-check-circle-fill me-2"></i>
+                  Schedule
+                  test</a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./of-jobsites.html">
+
+                  <img class="me-2 opacity-50" src="./assets/img/icons/job-sites.svg" style="width: 2rem;">
+
+                  <span class="nav-link-title fs-4">Job sites</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/requests.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Requests</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#l">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/reports.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Reports</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./documentation/typography.html" data-placement="left">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/settings.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Settings</span>
+                </a>
+              </div>
+
+              <!-- Collapse -->
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Onboarding" role="button" data-bs-toggle="collapse" data-bs-target="#Onboarding" aria-expanded="true" aria-controls="Onboarding">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Onboarding</span>
+                </a>
+
+                <div id="Onboarding" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+                  <a class="nav-link" href="./of-signup.html">Sign up</a>
+                  <a class="nav-link" href="./of-login.html">Login</a>
+                  <a class="nav-link" href="./of-net-terms.html">Net terms Request</a>
+                  <a class="nav-link" href="./of-forgot-password.html">Forgot Passsword</a>
+                  <a class="nav-link" href="./of-reset-password.html">Reset Passsword</a>
+                  <a class="nav-link" href="./of-account-verification.html">Acc. Verification</a>
+                  <a class="nav-link" href="./of-welcome.html">Welcome - Normal</a>
+                  <a class="nav-link" href="./of-welcome-net.html">Welcome - Net</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-expanded="true" aria-controls="Screens">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Screens</span>
+                </a>
+
+                <div id="Screens" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-add-jobsite-ob.html">Add
+                    jobsite (OB)</a>
+                  <a class="nav-link" href="./of-add-jobsite.html">Add
+                    jobsite</a>
+                  <a class="nav-link" href="./of-edit-jobsite.html">Edit
+                    jobsite</a>
+                  <a class="nav-link" href="./of-jobsites.html">All
+                    jobsites</a>
+                  <a class="nav-link" href="./of-jobsite-details.html">
+                    Jobsite details</a>
+                  <a class="nav-link" href="./of-empty-requests.html">
+                    Requests - Empty</a>
+                  <a class="nav-link" href="./of-empty-reports.html">
+                    Reports - Empty</a>
+                  <a class="nav-link" href="./of-schedule-test.html">
+                    Schedule tests</a>
+                  <a class="nav-link" href="./of-schedule-test-net20.html">
+                    Schedule tests - Net20</a>
+                  <a class="nav-link" href="./of-request-confirmation.html">
+                    Request Confirmation</a>
+                  <a class="nav-link" href="./of-check-status.html">
+                    Status Checker</a>
+                  <a class="nav-link" href="./of-requests.html">
+                    All Requests</a>
+                  <a class="nav-link" href="./of-request-details.html">
+                    Request details</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-expanded="true" aria-controls="Admin">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Admin</span>
+                </a>
+
+                <div id="Admin" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-admin-customers.html">
+                    Customers</a>
+                  <a class="nav-link" href="./of-requests-admin.html">
+                    All Requests (A)</a>
+                  <a class="nav-link" href="./of-request-details-admin.html">
+                    Requests details (A)</a>
+                  <a class="nav-link" href="./of-admin-jobsites.html">
+                    Jobsites (A)</a>
+
+                  <a class="nav-link" href="./of-admin-jobsite-details.html">
+                    Jobsites details (A)</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- End Content -->
+
+          <!-- Footer -->
+
+        </div>
+      </div>
+    </aside>
+    <!-- End Navbar Vertical -->
+
+    <!-- Content -->
+    <div class="content container">
+      <div class="row justify-content-center pt-3 d-nones">
+        <div class="col-12 col-lg-11">
+          <div class="mb-5">
+            <a href="./of-jobsites.html" class="btn btn-icon btn-soft-primary rounded-pill fw-bold"><i class="bi bi-chevron-left"></i></a>
+          </div>
+          <!-- HEADER -->
+          <div class="d-flex mb-5 align-items-center justify-content-between">
+
+            <div class="col-10">
+
+              <h1 class="display-3 fw-normal">24 Carrots Catering &
+                Events</h1>
+            </div>
+
+            <div>
+              <a href="#" class="btn btn-soft-primary br-100 d-none d-sm-block" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports"><i class="bi bi-file-check-fill me-2"></i>
+                View
+                reports
+              </a>
+
+              <div>
+                <a href="#" class="btn btn-icon btn-soft-primary rounded-pill d-flex d-sm-none" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports"><i class="bi bi-file-check-fill"></i>
+                </a>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="card mb-8">
+            <div class="row">
+              <div class="col-lg-6 border-right">
+                <div class="card shadow-none border-0 mb-7">
+                  <!-- Header -->
+                  <div class="card-header px-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h3 class="display-5 mb-0 fw-normal">Backflows</h3>
+
+                    </div>
+
+                  </div>
+                  <!-- End Header -->
+
+                  <!-- Table: PENDING -->
+
+                  <div>
+                    <div class="justify-content-between px-4 py-3 align-items-center d-flex gap-2">
+                      <div class="col-12">
+
+                        <input id="searchInput" type="text" class="form-control" placeholder="Search..." aria-label="Search users">
+                      </div>
+
+                      <div class="d-flex col-sm-2 col-6 justify-content-end">
+                        <a href="#" id="resetBtnTable" class="btn btn-icon btn-soft-danger"><i class="bi bi-x-lg"></i></a>
+                        </a>
+
+                      </div>
+                    </div>
+
+                    <div class="table-responsive">
+                      <table class="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                        <thead class="thead-light">
+                          <tr>
+                            <th data-sort="text" data-sort-state="0">Serial no.<i class="bi bi-chevron-expand bi-rotate"></i>
+                            </th>
+
+                            <th data-sort="text" data-sort-state="0">Device info<i class="bi bi-chevron-expand bi-rotate"></i>
+                            </th>
+                            <th data-sort="text" data-sort-state="0">Location<i class="bi bi-chevron-expand bi-rotate"></i>
+                            </th>
+
+                            <th data-sort="text" data-sort-state="0">Last tested <i class="bi bi-chevron-expand bi-rotate"></i>
+                            </th>
+
+                          </tr>
+                        </thead>
+                        <tbody>
+
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">415A1
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>FEBCO - 825Y
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Basement</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Jul 11 2023</p>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">30021D
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>ANCO - 1123Y
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Kitchen</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Jul 22 2023</p>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">30021D
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>ANCO - 1123Y
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Kitchen</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Jul 22 2023</p>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">30021D
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>ANCO - 1123Y
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Kitchen</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Jul 22 2023</p>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">30021D
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>ANCO - 1123Y
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Kitchen</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Jul 22 2023</p>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">12AC00
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>DODR - 4001Y
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Basement</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Aug 15 2023</p>
+                            </td>
+                          </tr>
+
+                          <tr>
+                            <td>
+
+                              <a href="#" class="mb-0 text-dark serial-no" data-bs-toggle="offcanvas" data-bs-target="#backflowReports" aria-controls="backflowReports">AD4152
+                              </a>
+
+                            </td>
+
+                            <td>
+                              <!-- MAKE + MODEL -->
+                              <div class="d-flex flex-column">
+                                <span class="acc-type-text">Make & Model</span>
+
+                                <span>AGTS - 67182
+                                </span>
+                              </div>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Kitchen</p>
+                            </td>
+
+                            <td>
+                              <p class="table-text">Aug 25 2023</p>
+                            </td>
+                          </tr>
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <!-- End Table -->
+
+                  <!-- Footer -->
+                  <div class="card-footer mb-0 pb-0">
+                    <!-- Pagination -->
+
+                    <p id="noResultsMsg" class="text-center" style="display: none;">No data...</p>
+
+                    <div class="d-flex align-items-center justify-content-between pb-3">
+
+                      <span>3 Backflows</span>
+                      <nav id="paginationNav" aria-label="Page navigation">
+                        <ul class="pagination justify-content-end">
+
+                        </ul>
+                      </nav>
+                    </div>
+
+                    <!-- End Pagination -->
+                  </div>
+                  <!-- End Footer -->
+                </div>
+              </div>
+
+              <div class="col-lg-6">
+                <div class="card shadow-none border-0 mb-7">
+                  <!-- Header -->
+                  <div class="card-header px-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h3 class="display-5 mb-0 fw-normal">Notes</h3>
+                    </div>
+
+                  </div>
+                  <!-- End Header -->
+
+                  <div class="card-body pt-2 pb-0 px-0">
+                    <div class="row">
+
+                      <div class="flex-fill w-100">
+                        <div class="note-list px-4 pb-sm-3 pb-4">
+
+                          <div class="note-item">
+                            <div class="alert alert-light">
+                              <p class="mb-0"><i class="bi bi-info-circle"></i> You don't have any notes.</p>
+                            </div>
+                          </div>
+
+                          <div class="note-item border-bottom">
+
+                            <div class="row d-flex justify-content-between">
+
+                              <div class="col-sm-10 col-11">
+                                <div class="note-header d-flex flex-column mb-2">
+                                  <span class="fs-4 fw-normal text-dark">Wed, Aug 8 2023 - 05:39PM</span>
+
+                                </div>
+
+                                <p class="note-text">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                  Perspiciatis
+                                  error, qui reiciendis
+                                  cumque dolor quam?</p>
+                              </div>
+
+                            </div>
+                          </div>
+                          <div class="note-item border-bottom">
+
+                            <div class="row d-flex justify-content-between">
+
+                              <div class="col-sm-10 col-11">
+                                <div class="note-header d-flex flex-column mb-2">
+                                  <span class="fs-4 fw-normal text-dark">Wed, Aug 8 2023 - 05:39PM</span>
+
+                                </div>
+
+                                <p class="note-text">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                                  Perspiciatis
+                                  error, qui reiciendis
+                                  cumque dolor quam?</p>
+                              </div>
+
+                            </div>
+                          </div>
+
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- End Row -->
+
+    </div>
+    <!-- End Content -->
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="row justify-content-between align-items-center">
+        <div class="col">
+          <p class="fs-6 mb-0">&copy; 2023 One Flow Backflow, ltd</p>
+        </div>
+        <!-- End Col -->
+
+        <div class="col-auto">
+          <div class="d-flex justify-content-end">
+
+            <ul class="list-inline list-separator">
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">FAQ</a>
+              </li>
+
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">Contact</a>
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+        <!-- End Col -->
+      </div>
+      <!-- End Row -->
+    </div>
+    <!-- End Footer -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- MODALS & DRAWERS -->
+
+  <!-- OFFCANVAS BACKFLOW DETAILS -->
+  <div class="offcanvas offcanvas-end reports-drawer" datas-bs-backdrop="false" tabindex="-1" id="backflowReports" aria-labelledby="backflowReportsLabel">
+    <div class="offcanvas-header">
+      <div>
+        <h1 id="offcanvasRightLabel" class="fw-normal mb-1">Jobsite reports</h1>
+      </div>
+
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+
+      <div class="row mb-3">
+        <div class="col-12">
+          <!-- <p class="mb-0">Cost breakdown</p> -->
+
+          <div>
+            <div class="table-responsive">
+              <table class="table table-nowrap">
+                <thead>
+                  <tr>
+                    <th>Report no.</th>
+                    <th>Received on</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th><a href="#" class="order-no-text">23145678
+                      </a></th>
+                    <td>Jul 11 2023</td>
+                  </tr>
+                  <tr>
+                    <th><a href="#" class="order-no-text">12459001
+                      </a></th>
+                    <td>Jul 22 2023</td>
+                  </tr>
+                  <tr>
+                    <th><a href="#" class="order-no-text">33459001
+                      </a></th>
+                    <td>Aug 15 2023</td>
+
+                  </tr>
+
+                </tbody>
+              </table>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <!-- END MODALS & DRAWERS -->
+
+  <!-- JS Implementing Plugins -->
+  <script src="./assets/js/vendor.min.js"></script>
+
+  <!-- JS Front -->
+  <script src="./assets/js/theme.min.js"></script>
+
+  <!-- JS Plugins Init. -->
+  <script>
+    (function () {
+
+      // INITIALIZATION OF NAVBAR VERTICAL ASIDE
+      new HSSideNav('.js-navbar-vertical-aside').init();
+
+    })()
+  </script>
+
+</body>
+
+</html>

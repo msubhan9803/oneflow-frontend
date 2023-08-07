@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>Net 20 Form - One Flow Backflow</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/css/vendor.min.css">
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+  <script>
+        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css","assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js","node_modules/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.js"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
+        window.hs_config.gulpRGBA = (p1) => {
+  const options = p1.split(',')
+  const hex = options[0].toString()
+  const transparent = options[1].toString()
+
+  var c;
+  if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+    c= hex.substring(1).split('');
+    if(c.length== 3){
+      c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c= '0x'+c.join('');
+    return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+',' + transparent + ')';
+  }
+  throw new Error('Bad Hex');
+}
+        window.hs_config.gulpDarken = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = -parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        window.hs_config.gulpLighten = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        </script>
+</head>
+
+<body>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main" class="main">
+    <div class="position-absolute top-0 end-0 start-0 bg-img-start" style="height: 20rem; background-position: top center; background-color: #f0f0f0;">
+
+      <div class="shape shape-bottom">
+        <svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" viewBox="0 0 1921 273">
+          <polygon fill="#fff" points="0, 0 " />
+        </svg>
+      </div>
+
+    </div>
+
+    <!-- Content -->
+    <div class="container py-5 py-sm-7">
+      <a class="d-flex justify-content-center mb-8" href="#">
+        <img class="zi-2" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 14rem;">
+      </a>
+
+      <div class="mx-auto" style="max-width: 35rem;">
+        <!-- Card -->
+        <div class="card pt-2 mb-5 of-br zi-2">
+          <div class="card-body">
+            <!-- Form -->
+            <form id="deferPaymentsForm" class="js-validate needs-validation" novalidate>
+              <div class="text-center">
+                <div class="mb-5">
+                  <h1 class="display-4 fw-normal mb-3">Need payment terms?</h1>
+                  <p>Submit the application below to get started. </p>
+                </div>
+              </div>
+
+              <!-- Form -->
+              <!-- FULL NAME -->
+              <div class="form-floating mb-4">
+                <input value="" type="text" name="Full name" class="form-control" id="of_reqNetName" placeholder="Full name" required>
+                <label for="of_reqNetName">Full name</label>
+                <span class="invalid-feedback">Field required</span>
+              </div>
+
+              <!-- Job Title -->
+              <div class="form-floating mb-4">
+                <input value="" type="text" name="Job title" class="form-control" id="of_reqNetRole" placeholder="Job title" required>
+                <label for="of_reqNetRole">Role/Job title</label>
+                <span class="invalid-feedback">Field required</span>
+              </div>
+
+              <!-- PHONE & EMAIL -->
+              <div class="row">
+                <div class="col-sm-6">
+
+                  <div class="form-floating mb-4">
+                    <input type="text" name="Phone" class="form-control js-phone" id="of_phone" placeholder="Phone" required data-hs-mask-options='{
+                          "mask": "(000) 000-0000"
+                        }'>
+                    <label for="of_phone">Phone</label>
+                    <span class="invalid-feedback">Field required</span>
+                  </div>
+
+                </div>
+
+                <div class="col-sm-6">
+
+                  <div class="form-floating mb-4">
+                    <input type="text" name="Email" class="form-control" id="of_email" placeholder="Email Address" required>
+                    <label for="of_email">Email address</label>
+                    <span class="invalid-feedback">Field required</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- PAYMENT TERMS -->
+              <div class="form-floating mb-4">
+                <select class="form-select account-type js-select" id="of_netPeriod" aria-label="Net Period" autocomplete="off" required data-hs-tom-select-options='{
+                  "placeholder": "<div><i class=\"bi-clock-history me-1\"></i> Select term</div>",
+                  "hideSearch": true,
+                  "width": "100%"
+                }'>
+                  <option selected disabled value="">Select term</option>
+                  <option value="NET-20">NET 20</option>
+                  <option value="NET-30">NET 30</option>
+                  <option value="NET-45">NET 45</option>
+
+                </select>
+                <label for="of_netPeriod">Payment terms</label>
+              </div>
+              <!-- End Form -->
+
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg fs-4 br-100">Continue <i class="bi-chevron-right button-icon"></i></button>
+
+              </div>
+
+              <div class="alert alert-light mt-4 of-br mb-0 d-nosne text-gray-700 px-4 text-center" role="alert">
+                Disclaimer: It can take 3 - 5 days to approve your
+                request. If you're in a hurry, <a href="./of-signup.html" class="text-decoration-underline">get
+                  started
+                  here</a>
+              </div>
+            </form>
+            <!-- End Form -->
+          </div>
+        </div>
+        <!-- End Card -->
+
+        <!-- Footer -->
+        <div class="position-relative text-center zi-1 pt-2">
+
+          <a href="#" class="consultation-btn mb-4 mx-auto d-flex justify-content-center align-items-center">
+
+            <i class="bi bi-telephone-forward-fill fs-1 me-4 text-primary"></i>
+
+            <div class="d-block text-start">
+              <span>Need more info?</span><br>
+              <span>(714) 852-1213</span>
+            </div>
+          </a>
+
+          <div class="w-85 mx-auto">
+            <div class="row justify-content-between">
+              <small class="text-uppercase">©2023 One Flow Backflow</small>
+            </div>
+
+            <!-- End Row -->
+          </div>
+        </div>
+        <!-- End Footer -->
+      </div>
+    </div>
+    <!-- End Content -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- JS Implementing Plugins -->
+  <script src="./assets/js/vendor.min.js"></script>
+
+  <!-- JS Front -->
+  <script src="./assets/js/theme.min.js"></script>
+
+  <!-- JS Plugins Init. -->
+  <script>
+    (function () {
+      window.onload = function () {
+        // INITIALIZATION OF BOOTSTRAP VALIDATION
+        HSBsValidation.init('.js-validate', {
+          onSubmit: data => {
+            data.event.preventDefault()
+            // alert('Submited')
+          }
+        });
+
+        // INITIALIZATION OF SELECT
+
+        HSCore.components.HSTomSelect.init('.js-select')
+
+        // INITIALIZATION OF INPUT MASK
+        HSCore.components.HSMask.init('.js-phone');
+
+
+        // FUNCTION TO REDIRECT
+        function redirectToPage(pageURL) {
+          window.location.href = pageURL;
+        }
+
+        // FORM INSTANCE
+        let form = $('#deferPaymentsForm');
+
+        // HANDLE FORM REDIRECTION
+        // form.on("submit", function (event) {
+        //   event.preventDefault();
+
+        //   redirectToPage("./of-account-verification.html");
+
+        // });
+
+      }
+    })()
+  </script>
+</body>
+
+</html>

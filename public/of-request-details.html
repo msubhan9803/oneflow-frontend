@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>Request Details - One Flow</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/css/vendor.min.css">
+
+  <!-- CSS Front Template -->
+  <link rel="stylesheet" href="./assets/css/theme.min.css?v=1.0">
+
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+  <script>
+        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css","assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js","node_modules/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.js"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
+        window.hs_config.gulpRGBA = (p1) => {
+  const options = p1.split(',')
+  const hex = options[0].toString()
+  const transparent = options[1].toString()
+
+  var c;
+  if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+    c= hex.substring(1).split('');
+    if(c.length== 3){
+      c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c= '0x'+c.join('');
+    return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+',' + transparent + ')';
+  }
+  throw new Error('Bad Hex');
+}
+        window.hs_config.gulpDarken = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = -parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        window.hs_config.gulpLighten = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        </script>
+</head>
+
+<body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl">
+
+  <!-- ========== HEADER ========== -->
+  <header id="header" class="navbar navbar-expand-lg navbar-fixed navbar-height navbar-container navbar-bordered bg-light">
+    <div class="navbar-nav-wrap">
+      <!-- Logo -->
+
+      <a class="navbar-brand" href="./index.html" aria-label="Front">
+        <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 12rem;">
+
+      </a>
+      <!-- End Logo -->
+
+      <div class="navbar-nav-wrap-content-start">
+        <!-- Navbar Vertical Toggle -->
+        <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+          <i class="bi-arrow-bar-left navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+          <i class="bi-arrow-bar-right navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+        </button>
+
+        <!-- End Navbar Vertical Toggle -->
+
+        <!-- Search Form -->
+
+        <!-- End Search Form -->
+      </div>
+
+      <div class="navbar-nav-wrap-content-end">
+        <!-- Navbar -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <!-- Notification -->
+            <div class="dropdown">
+              <button type="button" class="btn btn-ghost-secondary btn-icon rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 25rem;">
+                <div class="card">
+                  <!-- Header -->
+                  <div class="card-header card-header-content-between">
+                    <h4 class="card-title mb-0 fw-normal">Notifications</h4>
+
+                  </div>
+                  <!-- End Header -->
+
+                  <!-- Body -->
+                  <div>
+                    <!-- Tab Content -->
+                    <ul class="list-group list-group-flush navbar-card-list-group">
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <div class="row">
+
+                          <div class="col ms-n2">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                          </div>
+                          <!-- End Col -->
+
+                          <small class="col-auto text-muted">2hr</small>
+                          <!-- End Col -->
+                        </div>
+                        <!-- End Row -->
+
+                        <a class="stretched-link" href="#"></a>
+                      </li>
+                      <!-- End Item -->
+
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <div class="row">
+
+                          <div class="col ms-n2">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light">Your payment is due in 5 days</p>
+                          </div>
+                          <!-- End Col -->
+
+                          <small class="col-auto text-muted">2hr</small>
+                          <!-- End Col -->
+                        </div>
+                        <!-- End Row -->
+
+                        <a class="stretched-link" href="#"></a>
+                      </li>
+                      <!-- End Item -->
+
+                    </ul>
+                  </div>
+                  <!-- End Body -->
+
+                </div>
+              </div>
+            </div>
+            <!-- End Notification -->
+          </li>
+
+          <li class="nav-item">
+            <!-- Account -->
+            <div class="dropdown">
+              <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <div class="avatar avatar-sm avatar-circle">
+                  <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
+                  <span class="avatar-status avatar-sm-status avatar-status-success"></span>
+                </div>
+              </a>
+
+              <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
+                <div class="dropdown-item-text">
+                  <div class="d-flex align-items-center">
+                    <div class="avatar avatar-sm avatar-circle">
+                      <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                      <h5 class="mb-0">Charlie Harrell</h5>
+                      <p class="card-text text-body">PRO</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">My account</a>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">Sign out</a>
+              </div>
+            </div>
+            <!-- End Account -->
+          </li>
+        </ul>
+        <!-- End Navbar -->
+      </div>
+    </div>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main" class="main">
+    <!-- Navbar Vertical -->
+    <aside class="js-navbar-vertical-aside navbar navbar-vertical-aside navbar-vertical navbar-vertical-fixed navbar-expand-xl navbar-bordered bg-light  ">
+      <div class="navbar-vertical-container">
+        <div class="navbar-vertical-footer-offset">
+
+          <a class="navbar-brand" href="./of-welcome.html">
+            <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo">
+
+          </a>
+          <!-- End Logo --->
+
+          <!-- Navbar Vertical Toggle -->
+
+          <!-- End Navbar Vertical Toggle -->
+
+          <!-- Content -->
+          <div class="navbar-vertical-content">
+            <div id="navbarVerticalMenu" class="nav nav-pills nav-vertical card-navbar-nav">
+
+              <div class="nav-item my-5">
+
+                <a href="#" class="btn btn-sm btn-primary of-br fs-4 w-100"><i class="bi bi-check-circle-fill me-2"></i>
+                  Schedule
+                  test</a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./of-jobsites.html">
+
+                  <img class="me-2 opacity-50" src="./assets/img/icons/job-sites.svg" style="width: 2rem;">
+
+                  <span class="nav-link-title fs-4">Job sites</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/requests.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Requests</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#l">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/reports.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Reports</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./documentation/typography.html" data-placement="left">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/settings.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Settings</span>
+                </a>
+              </div>
+
+              <!-- Collapse -->
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Onboarding" role="button" data-bs-toggle="collapse" data-bs-target="#Onboarding" aria-expanded="true" aria-controls="Onboarding">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Onboarding</span>
+                </a>
+
+                <div id="Onboarding" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+                  <a class="nav-link" href="./of-signup.html">Sign up</a>
+                  <a class="nav-link" href="./of-login.html">Login</a>
+                  <a class="nav-link" href="./of-net-terms.html">Net terms Request</a>
+                  <a class="nav-link" href="./of-forgot-password.html">Forgot Passsword</a>
+                  <a class="nav-link" href="./of-reset-password.html">Reset Passsword</a>
+                  <a class="nav-link" href="./of-account-verification.html">Acc. Verification</a>
+                  <a class="nav-link" href="./of-welcome.html">Welcome - Normal</a>
+                  <a class="nav-link" href="./of-welcome-net.html">Welcome - Net</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-expanded="true" aria-controls="Screens">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Screens</span>
+                </a>
+
+                <div id="Screens" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-add-jobsite-ob.html">Add
+                    jobsite (OB)</a>
+                  <a class="nav-link" href="./of-add-jobsite.html">Add
+                    jobsite</a>
+                  <a class="nav-link" href="./of-edit-jobsite.html">Edit
+                    jobsite</a>
+                  <a class="nav-link" href="./of-jobsites.html">All
+                    jobsites</a>
+                  <a class="nav-link" href="./of-jobsite-details.html">
+                    Jobsite details</a>
+                  <a class="nav-link" href="./of-empty-requests.html">
+                    Requests - Empty</a>
+                  <a class="nav-link" href="./of-empty-reports.html">
+                    Reports - Empty</a>
+                  <a class="nav-link" href="./of-schedule-test.html">
+                    Schedule tests</a>
+                  <a class="nav-link" href="./of-schedule-test-net20.html">
+                    Schedule tests - Net20</a>
+                  <a class="nav-link" href="./of-request-confirmation.html">
+                    Request Confirmation</a>
+                  <a class="nav-link" href="./of-check-status.html">
+                    Status Checker</a>
+                  <a class="nav-link" href="./of-requests.html">
+                    All Requests</a>
+                  <a class="nav-link" href="./of-request-details.html">
+                    Request details</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-expanded="true" aria-controls="Admin">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Admin</span>
+                </a>
+
+                <div id="Admin" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-admin-customers.html">
+                    Customers</a>
+                  <a class="nav-link" href="./of-requests-admin.html">
+                    All Requests (A)</a>
+                  <a class="nav-link" href="./of-request-details-admin.html">
+                    Requests details (A)</a>
+                  <a class="nav-link" href="./of-admin-jobsites.html">
+                    Jobsites (A)</a>
+
+                  <a class="nav-link" href="./of-admin-jobsite-details.html">
+                    Jobsites details (A)</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- End Content -->
+
+          <!-- Footer -->
+
+        </div>
+      </div>
+    </aside>
+    <!-- End Navbar Vertical -->
+
+    <!-- Content -->
+    <div class="content container">
+      <div class="row justify-content-center">
+
+        <div class="col-lg-10 col-12">
+
+          <!-- HEADER -->
+          <div class="d-flex mb-3 mb-sm-5 align-items-center justify-content-between">
+
+            <a href="./of-requests.html" class="btn btn-icon btn-primary rounded-pill fw-bold"><i class="bi bi-chevron-left"></i></a>
+
+            <a href="./of-check-status.html" class="btn btn-soft-primary br-100"><i class="bi bi-info-circle me-1"></i>
+              Check status</a>
+
+          </div>
+
+          <div class="col-12">
+            <div class="row justify-content-between">
+              <div class="col-sm-4 col-12 mb-4">
+                <span class="text-intro text-uppercase text-dark">Request no.</span>
+                <h1 class="display-3 mb-3 text-dark fw-light">OF#87659876</h1>
+                <span class="badge bg-soft-secondary rounded-pill status-badge text-dark fw-normal">Pending</span>
+              </div>
+
+              <div class="col-lg-3 col-sm-6 col-12 mb-4 text-sm-end text-start">
+                <span class="text-intro text-uppercase text-dark">Service Address</span>
+                <h3 class="display-5 mb-0 text-dark fw-light">3500 E Woodbine Rd, Orange CA 92867</h3>
+              </div>
+            </div>
+          </div>
+
+          <!--  1 CONTACT DETAILS -->
+          <div class="col-12 mb-5">
+            <div class="card of-br">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <div class="d-flex align-items-center">
+                    <span class="rd-number me-3 bg-soft-primary p-0">1</span>
+                    <span class="fs-3 text-dark">Contact details</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Header -->
+              <div class="card-body">
+
+                <!-- CONTACT DETAILS -->
+                <div>
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Primary contact name</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Charlie Harrell</p>
+                    </div>
+
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Email address</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">charlieh@gmail.com</p>
+                    </div>
+
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Phone no.</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">(234) 565-8172</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- End Header -->
+
+            </div>
+          </div>
+
+          <!--  2 SERVICE REQUESTS DETAILS -->
+          <div class="col-12 mb-5">
+            <div class="card of-br">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <div class="d-flex align-items-center">
+                    <span class="rd-number me-3 bg-soft-primary p-0">2</span>
+                    <span class="fs-3 text-dark">Service details</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Header -->
+              <div class="card-body">
+
+                <div>
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">County</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Orange</p>
+                    </div>
+
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Requested date</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Aug 23, 2023</p>
+                    </div>
+
+                  </div>
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Requested time</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">10:00AM</p>
+                    </div>
+
+                  </div>
+
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">No. of backflows</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">3</p>
+                    </div>
+
+                  </div>
+
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Attached report</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value"><a class="text-dark text-decoration-underline" href="#">View</a></p>
+                    </div>
+
+                  </div>
+
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">New installation/replacement?</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Yes</p>
+                    </div>
+
+                  </div>
+                </div>
+
+                <span class="divider-start text-dark h3 fw-light mb-4 py-3">Accessibility details</span>
+
+                <div>
+
+                  <!-- LOCKED BACKFLOWS? -->
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Any locked backflow(s)?</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Yes</p>
+                    </div>
+                  </div>
+
+                  <!-- LOCKED BACKFLOWS? -->
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Any locked backflow(s) inside the building?</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Yes</p>
+                    </div>
+                  </div>
+
+                  <!-- LOCKED BACKFLOWS? -->
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Any locked backflow(s) requiring onsite staff to access?</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">No</p>
+                    </div>
+                  </div>
+
+                </div>
+
+                <span class="divider-start text-dark h3 fw-light mb-4 py-3">If testing fireline</span>
+                <div>
+
+                  <!-- LOCKED BACKFLOWS? -->
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Is there an alarm?</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Yes</p>
+                    </div>
+                  </div>
+
+                  <!-- LOCKED BACKFLOWS? -->
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Do you know how to put it into test mode?</p>
+
+                    </div>
+                    <div class="col-sm-6">
+
+                      <p class="details-value">Yes</p>
+                    </div>
+                  </div>
+
+                </div>
+
+                <span class="divider-start text-dark h3 fw-light mb-4 py-3"></span>
+
+                <div>
+                  <!-- ADDITIONAL INFO -->
+                  <div class="row mb-2">
+                    <div class="col-sm-6">
+                      <p class="details-label mb-0">Additional instructions</p>
+
+                    </div>
+                    <div class="col-sm-5">
+
+                      <p class="details-value">Check in with Kyle at the front desk. he will take you to the backflow
+                        room. If he's not there, call him at 734-562-8811</p>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+              <!-- End Header -->
+
+            </div>
+          </div>
+
+          <!--  3 COST DETAILS -->
+          <div class="col-12 mb-5">
+            <div class="card of-br">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <div class="d-flex align-items-center">
+                    <span class="rd-number me-3 bg-soft-primary p-0">3</span>
+                    <span class="fs-3 text-dark">Cost summary</span>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Header -->
+              <div class="card-body">
+
+                <!-- COST DETAILS -->
+                <div class="row">
+
+                  <!-- COST SUMMARY DETAILS -->
+
+                  <!-- NO. OF BACKFLOWS -->
+                  <div class="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                    <!-- Left: Fee desciption -->
+                    <div>
+                      <p class="details-label mb-0">No. of backflow tests: (x3)</p>
+
+                    </div>
+
+                    <!-- Right: Fees -->
+                    <div>
+                      <span class="fs-3 text-dark fee">$252.00</span>
+                    </div>
+
+                  </div>
+
+                  <!-- RUSH/EMERGENCY FEE -->
+                  <div class="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                    <!-- Left: Fee desciption -->
+                    <div>
+                      <p class="details-label mb-0">Rush/emergency fee</p>
+                      <span class="text-small text-uppercase">The service request date is less than 48 Hours</span>
+                    </div>
+
+                    <!-- Right: Fees -->
+                    <div>
+                      <span class="fs-3 text-dark fee">$0.00</span>
+                    </div>
+
+                  </div>
+
+                  <!-- TAXES -->
+                  <div class="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                    <!-- Left: Fee desciption -->
+                    <div>
+                      <p class="details-label mb-0">Taxes</p>
+
+                    </div>
+
+                    <!-- Right: Fees -->
+                    <div>
+                      <span class="fs-3 text-dark fee">$5.33</span>
+                    </div>
+
+                  </div>
+
+                  <!-- SERVICE FEE -->
+                  <div class="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                    <!-- Left: Fee desciption -->
+                    <div>
+                      <p class="details-label mb-0">Service fee</p>
+                    </div>
+
+                    <!-- Right: Fees -->
+                    <div>
+                      <span class="fs-3 text-dark fee">$2.50</span>
+                    </div>
+
+                  </div>
+
+                  <!-- TOTAL FEES-->
+                  <div class="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                    <!-- Left: Fee desciption -->
+                    <div>
+                      <p class="fw-normal fs-3 text-dark mb-0">Total</p>
+                    </div>
+
+                    <!-- Right: Fees -->
+                    <div>
+                      <p class="fs-3 text-dark fee">$259.83</p>
+                    </div>
+
+                  </div>
+                  <!-- COST SUMMARY DETAILS -->
+
+                </div>
+              </div>
+
+              <!-- End Header -->
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- End Content -->
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="row justify-content-between align-items-center">
+        <div class="col">
+          <p class="fs-6 mb-0">&copy; 2023 One Flow Backflow, ltd</p>
+        </div>
+        <!-- End Col -->
+
+        <div class="col-auto">
+          <div class="d-flex justify-content-end">
+
+            <ul class="list-inline list-separator">
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">FAQ</a>
+              </li>
+
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">Contact</a>
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+        <!-- End Col -->
+      </div>
+      <!-- End Row -->
+    </div>
+    <!-- End Footer -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- DELETE MODAL -->
+  <div id="of_deleteJobsiteModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="of_deleteJobsiteModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 20rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center" id="exampleModalCenterTitle">Delete jobsite?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-normal">Are you sure you want to delete this jobsite? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal -->
+
+  <!-- ========== SECONDARY CONTENTS ========== -->
+  <!-- Keyboard Shortcuts -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasKeyboardShortcuts" aria-labelledby="offcanvasKeyboardShortcutsLabel">
+    <div class="offcanvas-header">
+      <h4 id="offcanvasKeyboardShortcutsLabel" class="mb-0">Keyboard shortcuts</h4>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div class="list-group list-group-sm list-group-flush list-group-no-gutters mb-5">
+        <div class="list-group-item">
+          <h5 class="mb-1">Formatting</h5>
+        </div>
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span class="fw-semibold">Bold</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">b</kbd>
+            </div>
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <em>italic</em>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">i</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <u>Underline</u>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">u</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <s>Strikethrough</s>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Alt</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">s</kbd>
+              <!-- End Col -->
+            </div>
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span class="small">Small text</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">s</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <mark>Highlight</mark>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">e</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+      </div>
+
+      <div class="list-group list-group-sm list-group-flush list-group-no-gutters mb-5">
+        <div class="list-group-item">
+          <h5 class="mb-1">Insert</h5>
+        </div>
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Mention person <a href="#">(@Brian)</a></span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">@</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Link to doc <a href="#">(+Meeting notes)</a></span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">+</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <a href="#">#hashtag</a>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">#hashtag</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Date</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">/date</kbd>
+              <kbd class="d-inline-block mb-1">Space</kbd>
+              <kbd class="d-inline-block mb-1">/datetime</kbd>
+              <kbd class="d-inline-block mb-1">/datetime</kbd>
+              <kbd class="d-inline-block mb-1">Space</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Time</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">/time</kbd>
+              <kbd class="d-inline-block mb-1">Space</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Note box</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">/note</kbd>
+              <kbd class="d-inline-block mb-1">Enter</kbd>
+              <kbd class="d-inline-block mb-1">/note red</kbd>
+              <kbd class="d-inline-block mb-1">/note red</kbd>
+              <kbd class="d-inline-block mb-1">Enter</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+      </div>
+
+      <div class="list-group list-group-sm list-group-flush list-group-no-gutters mb-5">
+        <div class="list-group-item">
+          <h5 class="mb-1">Editing</h5>
+        </div>
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Find and replace</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">r</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Find next</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">n</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Find previous</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">p</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Indent</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Tab</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Un-indent</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Tab</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Move line up</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1"><i class="bi-arrow-up-short"></i></kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Move line down</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1"><i class="bi-arrow-down-short fs-5"></i></kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Add a comment</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Alt</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">m</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Undo</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">z</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Redo</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">y</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+      </div>
+
+      <div class="list-group list-group-sm list-group-flush list-group-no-gutters">
+        <div class="list-group-item">
+          <h5 class="mb-1">Application</h5>
+        </div>
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Create new doc</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Alt</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">n</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Present</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">p</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Share</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">s</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Search docs</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">o</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+        <div class="list-group-item">
+          <div class="row align-items-center">
+            <div class="col-5">
+              <span>Keyboard shortcuts</span>
+            </div>
+            <!-- End Col -->
+
+            <div class="col-7 text-end">
+              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">/</kbd>
+            </div>
+            <!-- End Col -->
+          </div>
+          <!-- End Row -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!-- End Keyboard Shortcuts -->
+
+  <!-- Activity -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasActivityStream" aria-labelledby="offcanvasActivityStreamLabel">
+    <div class="offcanvas-header">
+      <h4 id="offcanvasActivityStreamLabel" class="mb-0">Activity stream</h4>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <!-- Step -->
+      <ul class="step step-icon-sm step-avatar-sm">
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <div class="step-avatar">
+              <img class="step-avatar" src="./assets/img/160x160/img9.jpg" alt="Image Description">
+            </div>
+
+            <div class="step-content">
+              <h5 class="mb-1">Iana Robinson</h5>
+
+              <p class="fs-5 mb-1">Added 2 files to task <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fd-7</a></p>
+
+              <ul class="list-group list-group-sm">
+                <!-- List Item -->
+                <li class="list-group-item list-group-item-light">
+                  <div class="row gx-1">
+                    <div class="col-6">
+                      <!-- Media -->
+                      <div class="d-flex">
+                        <div class="flex-shrink-0">
+                          <img class="avatar avatar-xs" src="./assets/svg/brands/excel-icon.svg" alt="Image Description">
+                        </div>
+                        <div class="flex-grow-1 text-truncate ms-2">
+                          <span class="d-block fs-6 text-dark text-truncate" title="weekly-reports.xls">weekly-reports.xls</span>
+                          <span class="d-block small text-muted">12kb</span>
+                        </div>
+                      </div>
+                      <!-- End Media -->
+                    </div>
+                    <!-- End Col -->
+
+                    <div class="col-6">
+                      <!-- Media -->
+                      <div class="d-flex">
+                        <div class="flex-shrink-0">
+                          <img class="avatar avatar-xs" src="./assets/svg/brands/word-icon.svg" alt="Image Description">
+                        </div>
+                        <div class="flex-grow-1 text-truncate ms-2">
+                          <span class="d-block fs-6 text-dark text-truncate" title="weekly-reports.xls">weekly-reports.xls</span>
+                          <span class="d-block small text-muted">4kb</span>
+                        </div>
+                      </div>
+                      <!-- End Media -->
+                    </div>
+                    <!-- End Col -->
+                  </div>
+                  <!-- End Row -->
+                </li>
+                <!-- End List Item -->
+              </ul>
+
+              <span class="small text-muted text-uppercase">Now</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <span class="step-icon step-icon-soft-dark">B</span>
+
+            <div class="step-content">
+              <h5 class="mb-1">Bob Dean</h5>
+
+              <p class="fs-5 mb-1">Marked <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fr-6</a> as <span class="badge bg-soft-success text-success rounded-pill"><span class="legend-indicator bg-success"></span>"Completed"</span></p>
+
+              <span class="small text-muted text-uppercase">Today</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <div class="step-avatar">
+              <img class="step-avatar-img" src="./assets/img/160x160/img3.jpg" alt="Image Description">
+            </div>
+
+            <div class="step-content">
+              <h5 class="h5 mb-1">Crane</h5>
+
+              <p class="fs-5 mb-1">Added 5 card to <a href="#">Payments</a></p>
+
+              <ul class="list-group list-group-sm">
+                <li class="list-group-item list-group-item-light">
+                  <div class="row gx-1">
+                    <div class="col">
+                      <img class="img-fluid rounded" src="./assets/svg/components/card-1.svg" alt="Image Description">
+                    </div>
+                    <div class="col">
+                      <img class="img-fluid rounded" src="./assets/svg/components/card-2.svg" alt="Image Description">
+                    </div>
+                    <div class="col">
+                      <img class="img-fluid rounded" src="./assets/svg/components/card-3.svg" alt="Image Description">
+                    </div>
+                    <div class="col-auto align-self-center">
+                      <div class="text-center">
+                        <a href="#">+2</a>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              </ul>
+
+              <span class="small text-muted text-uppercase">May 12</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <span class="step-icon step-icon-soft-info">D</span>
+
+            <div class="step-content">
+              <h5 class="mb-1">David Lidell</h5>
+
+              <p class="fs-5 mb-1">Added a new member to Front Dashboard</p>
+
+              <span class="small text-muted text-uppercase">May 15</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <div class="step-avatar">
+              <img class="step-avatar-img" src="./assets/img/160x160/img7.jpg" alt="Image Description">
+            </div>
+
+            <div class="step-content">
+              <h5 class="mb-1">Rachel King</h5>
+
+              <p class="fs-5 mb-1">Marked <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fr-3</a> as <span class="badge bg-soft-success text-success rounded-pill"><span class="legend-indicator bg-success"></span>"Completed"</span></p>
+
+              <span class="small text-muted text-uppercase">Apr 29</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <div class="step-avatar">
+              <img class="step-avatar-img" src="./assets/img/160x160/img5.jpg" alt="Image Description">
+            </div>
+
+            <div class="step-content">
+              <h5 class="mb-1">Finch Hoot</h5>
+
+              <p class="fs-5 mb-1">Earned a "Top endorsed" <i class="bi-patch-check-fill text-primary"></i> badge</p>
+
+              <span class="small text-muted text-uppercase">Apr 06</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+
+        <!-- Step Item -->
+        <li class="step-item">
+          <div class="step-content-wrapper">
+            <span class="step-icon step-icon-soft-primary">
+              <i class="bi-person-fill"></i>
+            </span>
+
+            <div class="step-content">
+              <h5 class="mb-1">Project status updated</h5>
+
+              <p class="fs-5 mb-1">Marked <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fr-3</a> as <span class="badge bg-soft-primary text-primary rounded-pill"><span class="legend-indicator bg-primary"></span>"In progress"</span></p>
+
+              <span class="small text-muted text-uppercase">Feb 10</span>
+            </div>
+          </div>
+        </li>
+        <!-- End Step Item -->
+      </ul>
+      <!-- End Step -->
+
+      <div class="d-grid">
+        <a class="btn btn-white" href="javascript:;">View all <i class="bi-chevron-right"></i></a>
+      </div>
+    </div>
+  </div>
+  <!-- End Activity -->
+
+  <!-- Welcome Message -->
+  <div class="modal fade" id="welcomeMessageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <!-- Header -->
+        <div class="modal-close">
+          <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" data-bs-dismiss="modal" aria-label="Close">
+            <i class="bi-x-lg"></i>
+          </button>
+        </div>
+        <!-- End Header -->
+
+        <!-- Body -->
+        <div class="modal-body p-sm-5">
+          <div class="text-center">
+            <div class="w-75 w-sm-50 mx-auto mb-4">
+              <img class="img-fluid" src="./assets/svg/illustrations/oc-collaboration.svg" alt="Image Description" data-hs-theme-appearance="default">
+              <img class="img-fluid" src="./assets/svg/illustrations-light/oc-collaboration.svg" alt="Image Description" data-hs-theme-appearance="dark">
+            </div>
+
+            <h4 class="h1">Welcome to Front</h4>
+
+            <p>We're happy to see you in our community.</p>
+          </div>
+        </div>
+        <!-- End Body -->
+
+        <!-- Footer -->
+        <div class="modal-footer d-block text-center py-sm-5">
+          <small class="text-cap text-muted">Trusted by the world's best teams</small>
+
+          <div class="w-85 mx-auto">
+            <div class="row justify-content-between">
+              <div class="col">
+                <img class="img-fluid" src="./assets/svg/brands/gitlab-gray.svg" alt="Image Description">
+              </div>
+              <div class="col">
+                <img class="img-fluid" src="./assets/svg/brands/fitbit-gray.svg" alt="Image Description">
+              </div>
+              <div class="col">
+                <img class="img-fluid" src="./assets/svg/brands/flow-xo-gray.svg" alt="Image Description">
+              </div>
+              <div class="col">
+                <img class="img-fluid" src="./assets/svg/brands/layar-gray.svg" alt="Image Description">
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Footer -->
+      </div>
+    </div>
+  </div>
+
+  <!-- End Welcome Message -->
+  <!-- ========== END SECONDARY CONTENTS ========== -->
+
+  <!-- JS Implementing Plugins -->
+  <script src="./assets/js/vendor.min.js"></script>
+
+  <!-- JS Front -->
+  <script src="./assets/js/theme.min.js"></script>
+
+  <!-- JS Plugins Init. -->
+  <script>
+    (function () {
+      // INITIALIZATION OF NAVBAR VERTICAL ASIDE
+      new HSSideNav('.js-navbar-vertical-aside').init();
+
+
+      // INITIALIZATION OF BOOTSTRAP DROPDOWN
+      HSBsDropdown.init();
+
+
+      // INITIALIZATION OF FORM SEARCH
+      new HSFormSearch('.js-form-search');
+
+
+
+    })()
+  </script>
+
+</body>
+
+</html>
