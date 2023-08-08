@@ -1,4 +1,6 @@
 import Head from "next/head";
+import logo from "@/assets/img/main/of_logo.svg";
+import Image from "next/image";
 
 export default function Signup() {
   return (
@@ -30,9 +32,9 @@ export default function Signup() {
         {/* Content */}
         <div className="container py-5 py-sm-7 zi-3">
           <a className="d-flex justify-content-center mb-8 d-block" href="#">
-            <img
+            <Image
               className="zi-2"
-              src="./assets/img/main/of_logo.svg"
+              src={logo}
               alt="One Flow Logo"
               style={{ width: "14rem" }}
             />
@@ -300,7 +302,7 @@ export default function Signup() {
             {/* Footer */}
             <div className="position-relative text-center zi-1">
               <a
-                href="#"
+                href="tel:(714) 852-1213"
                 className="consultation-btn mt-4 mb-4 mx-auto d-flex justify-content-center align-items-center"
               >
                 <i className="bi bi-telephone-forward-fill fs-1 me-4 text-primary" />
