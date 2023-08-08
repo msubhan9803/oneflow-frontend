@@ -1,6 +1,4 @@
 import Head from "next/head";
-import Script from "next/script";
-import { useEffect } from "react";
 
 export default function Signup() {
   return (
@@ -66,6 +64,7 @@ export default function Signup() {
                       id="of_accountType"
                       aria-label="Account type"
                       autoComplete="off"
+                      defaultValue=""
                       of_required
                       data-hs-tom-select-options='{
             "placeholder": "<div><i class=\"bi-person-check me-1\"></i> Select type</div>",
@@ -73,7 +72,7 @@ export default function Signup() {
             "width": "100%"
           }'
                     >
-                      <option selected disabled value>
+                      <option value="" disabled>
                         Select type
                       </option>
                       <option value="COMMERCIAL">Commercial</option>
@@ -325,65 +324,6 @@ export default function Signup() {
         </div>
         {/* End Content */}
       </main>
-      <Script id="signup-script">
-        (function ()
-        {
-          (window.onload = function () {
-            // INITIALIZATION OF BOOTSTRAP VALIDATION
-            HSBsValidation.init(".js-validate", {
-              onSubmit: (data) => {
-                data.event.preventDefault();
-              },
-            });
-
-            // INITIALIZATION OF TOGGLE PASSWORD
-            // =======================================================
-            new HSTogglePassword(".toggle-password");
-
-            // INITIALIZATION OF INPUT MASK
-            // =======================================================
-            HSCore.components.HSMask.init(".phone-mask");
-
-            // INITIALIZATION OF SELECT
-            // =======================================================
-            HSCore.components.HSTomSelect.init(".js-select");
-
-            // SHOW/HIDE COMPANY FIELD
-            $("#of_accountType").on("change", function () {
-              let selectedOption = $("#of_accountType").val();
-              let companyDetails = $(".company-details-field");
-
-              if (selectedOption === "COMMERCIAL") {
-                $(companyDetails).show();
-              } else {
-                $(companyDetails).hide();
-              }
-            });
-
-            // FUNCTION TO REDIRECT
-            function redirectToPage(pageURL) {
-              window.location.href = pageURL;
-            }
-
-            // FORM INSTANCE
-            let form = $("#createAccountForm");
-
-            // HANDLE FORM REDIRECTION
-            form.on("submit", function (event) {
-              event.preventDefault();
-
-              let requireNetCheckbox = document.getElementById("requireNet");
-
-              if (requireNetCheckbox.checked) {
-                redirectToPage("./of-net-terms.html");
-              } else {
-                redirectToPage("./of-account-verification.html");
-              }
-            });
-          })
-        }
-        )()
-      </Script>
     </>
   );
 }
