@@ -1,8 +1,43 @@
 import Head from "next/head";
 import logo from "@/assets/img/main/of_logo.svg";
 import Image from "next/image";
+import Link from "next/link";
+import InputMask from "react-input-mask";
+import { ROUTES } from "@/lib/constants";
+import { useFormik } from "formik";
+import { useState } from "react";
+import { useRouter } from "next/router";
 
 export default function Signup() {
+  const router = useRouter();
+
+  const formik = useFormik({
+    validateOnChange: false,
+    validateOnBlur: false,
+    initialValues: {
+      account_type: "Home Owner/Tenant",
+      first_name: "",
+      last_name: "",
+      company_name: "",
+      require_net_terms: false,
+      phone: "",
+      email_address: "",
+      password: "",
+      confirm_password: "",
+      accept_terms: "false",
+    },
+    onSubmit: (values) => {
+      router.push(
+        values.require_net_terms ? ROUTES.net_terms : ROUTES.account_verfication
+      );
+    },
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const isCommercial = formik.values.account_type === "Commercial";
+
   return (
     <>
       <Head>
@@ -44,45 +79,32 @@ export default function Signup() {
             <div className="card pt-2 of-br mb-5 zi-3">
               <div className="card-body">
                 {/* Form */}
-                <form
-                  id="createAccountForm"
-                  className="js-validatex needs-validationx"
-                  novalidatex
-                >
+                <form onSubmit={formik.handleSubmit}>
                   <div className="text-center">
                     <div className="mb-5">
                       <h1 className="display-4 fw-normal">Create an account</h1>
                       <p>
                         Already have an account?{" "}
-                        <a className="link fw-normal" href="./of-login.html">
+                        <Link className="link fw-normal" href={ROUTES.login}>
                           Log in
-                        </a>
+                        </Link>
                       </p>
                     </div>
                   </div>
                   <div className="form-floating mb-4">
                     <select
                       className="form-select account-type js-select"
-                      id="of_accountType"
+                      id="accountType"
                       aria-label="Account type"
-                      autoComplete="off"
-                      defaultValue=""
-                      of_required
-                      data-hs-tom-select-options='{
-            "placeholder": "<div><i class=\"bi-person-check me-1\"></i> Select type</div>",
-            "hideSearch": true,
-            "width": "100%"
-          }'
+                      {...formik.getFieldProps("account_type")}
                     >
-                      <option value="" disabled>
-                        Select type
-                      </option>
-                      <option value="COMMERCIAL">Commercial</option>
-                      <option value="HOME OWNER/TENANT">
-                        Home Owner/Tenant
-                      </option>
+                      {["Commercial", "Home Owner/Tenant"].map((option) => (
+                        <option key={option} value={option}>
+                          {option}
+                        </option>
+                      ))}
                     </select>
-                    <label htmlFor="of_accountType">Account type</label>
+                    <label htmlFor="accountType">Account type</label>
                   </div>
                   {/* FULL NAME */}
                   <div className="row">
@@ -90,13 +112,13 @@ export default function Signup() {
                       <div className="form-floating mb-4">
                         <input
                           type="text"
-                          name="First name"
                           className="form-control"
-                          id="of_firstName"
+                          id="firstName"
                           placeholder="First name"
-                          of_required
+                          required
+                          {...formik.getFieldProps("first_name")}
                         />
-                        <label htmlFor="of_firstName">First name</label>
+                        <label htmlFor="firstName">First name</label>
                         <span className="invalid-feedback">
                           Field required.
                         </span>
@@ -108,11 +130,12 @@ export default function Signup() {
                           type="text"
                           name="Last name"
                           className="form-control"
-                          id="of_lastName"
+                          id="lastName"
                           placeholder="Last name"
-                          of_required
+                          required
+                          {...formik.getFieldProps("last_name")}
                         />
-                        <label htmlFor="of_lastName">Last name</label>
+                        <label htmlFor="lastName">Last name</label>
                         <span className="invalid-feedback">
                           Field required.
                         </span>
@@ -120,58 +143,70 @@ export default function Signup() {
                     </div>
                   </div>
                   {/* COMPANY DETAILS */}
-                  <div
-                    className="company-details-field"
-                    style={{ display: "none" }}
-                  >
-                    <div className="form-floating mb-4">
-                      <input
-                        type="text"
-                        name="Company name"
-                        className="form-control"
-                        id="of_company"
-                        placeholder="Company name"
-                        of_required
-                      />
-                      <label htmlFor="of_company">Company name</label>
-                      <span className="invalid-feedback">Field required.</span>
+                  {isCommercial && (
+                    <div className="company-details-field">
+                      <div className="form-floating mb-4">
+                        <input
+                          type="text"
+                          name="Company name"
+                          className="form-control"
+                          id="company"
+                          placeholder="Company name"
+                          required
+                          {...formik.getFieldProps("company_name")}
+                        />
+                        <label htmlFor="company">Company name</label>
+                        <span className="invalid-feedback">
+                          Field required.
+                        </span>
+                      </div>
+                      {/* Checkbox */}
+                      <div className="form-check mb-3">
+                        <input
+                          type="checkbox"
+                          id="requireNet"
+                          className="form-check-input"
+                          {...formik.getFieldProps("require_net_terms")}
+                        />
+                        <label
+                          className="form-check-label"
+                          htmlFor="requireNet"
+                        >
+                          I require NET 20 | 30 | 45 terms
+                        </label>
+                        <i
+                          className="bi bi-question-circle-fill"
+                          data-bs-toggle="tooltip"
+                          data-bs-html="true"
+                          title="Fill out a short form. We won't run your credit"
+                          data-bs-placement="bottom"
+                        />
+                      </div>
+                      {/* End Checkbox */}
                     </div>
-                    {/* Checkbox */}
-                    <div className="form-check mb-3">
-                      <input
-                        type="checkbox"
-                        id="requireNet"
-                        className="form-check-input"
-                      />
-                      <label className="form-check-label" htmlFor="requireNet">
-                        I require NET 20 | 30 | 45 terms
-                      </label>
-                      <i
-                        className="bi bi-question-circle-fill"
-                        data-bs-toggle="tooltip"
-                        data-bs-html="true"
-                        title="Fill out a short form. We won't run your credit"
-                        data-bs-placement="bottom"
-                      />
-                    </div>
-                    {/* End Checkbox */}
-                  </div>
+                  )}
                   {/* PHONE & EMAIL */}
                   <div className="row">
                     <div className="col-sm-6">
                       <div className="form-floating mb-4">
-                        <input
-                          type="text"
-                          name="Phone"
-                          className="form-control phone-mask"
-                          id="of_phone"
-                          placeholder="Phone"
-                          of_required
-                          data-hs-mask-options='{
-                "mask": "(000) 000-0000"
-              }'
-                        />
-                        <label htmlFor="of_phone">Phone</label>
+                        <InputMask
+                          mask={"(999) 999-9999"}
+                          maskChar=" "
+                          {...formik.getFieldProps("phone")}
+                        >
+                          {(inputProps) => (
+                            <input
+                              type="tel"
+                              name="Phone"
+                              className="form-control phone-mask"
+                              id="phone"
+                              placeholder="Phone"
+                              required
+                              {...inputProps}
+                            />
+                          )}
+                        </InputMask>
+                        <label htmlFor="phone">Phone</label>
                         <span className="invalid-feedback">
                           Field required.
                         </span>
@@ -183,11 +218,12 @@ export default function Signup() {
                           type="text"
                           name="Email"
                           className="form-control"
-                          id="of_email"
+                          id="email"
                           placeholder="Email Address"
-                          of_required
+                          required
+                          {...formik.getFieldProps("email")}
                         />
-                        <label htmlFor="of_email">Email address</label>
+                        <label htmlFor="email">Email address</label>
                         <span className="invalid-feedback">
                           Field required.
                         </span>
@@ -207,27 +243,29 @@ export default function Signup() {
                       >
                         <div className="form-floating">
                           <input
-                            type="password"
+                            type={showPassword ? "text" : "password"}
                             placeholder="Password"
                             className="toggle-password form-control form-control-lg"
                             name="password"
                             id="signupPassword"
-                            aria-label="8+ characters of_required"
-                            of_required
+                            aria-label="8+ characters required"
+                            required
                             minLength={8}
-                            data-hs-toggle-password-options='{
-                         "target": [".password-target", ".confirm-password-target"],
-                         "defaultClass": "bi-eye-slash",
-                         "showClass": "bi-eye",
-                         "classChangeTarget": ".password-show-icon"
-                       }'
+                            {...formik.getFieldProps("password")}
                           />
                           <label htmlFor="signupPassword">Password</label>
                           <a
                             className="password-target input-group-append input-group-text"
-                            href="javascript:;"
+                            onClick={() => {
+                              setShowPassword((show) => !show);
+                            }}
+                            href="javascript:void(0)"
                           >
-                            <i className="password-show-icon bi-eye" />
+                            <i
+                              className={`password-show-icon ${
+                                showPassword ? "bi-eye" : "bi-eye-slash"
+                              }`}
+                            />
                           </a>
                         </div>
                       </div>
@@ -240,29 +278,31 @@ export default function Signup() {
                       >
                         <div className="form-floating">
                           <input
-                            type="password"
+                            type={showConfirmPassword ? "text" : "password"}
                             placeholder="Confirm password"
                             className="toggle-password form-control form-control-lg"
                             name="Confirm password"
                             id="signupConfirmPassword"
-                            aria-label="8+ characters of_required"
-                            of_required
+                            aria-label="8+ characters required"
+                            required
                             minLength={8}
-                            data-hs-toggle-password-options='{
-                         "target": [".password-target", ".confirm-password-target"],
-                         "defaultClass": "bi-eye-slash",
-                         "showClass": "bi-eye",
-                         "classChangeTarget": ".confirm-password-show-icon"
-                       }'
+                            {...formik.getFieldProps("confirm_password")}
                           />
                           <label htmlFor="signupConfirmPassword">
                             Confirm password
                           </label>
                           <a
-                            className="confirm-password-target input-group-append input-group-text"
-                            href="javascript:;"
+                            className="password-target input-group-append input-group-text"
+                            onClick={() => {
+                              setShowConfirmPassword((show) => !show);
+                            }}
+                            href="javascript:void(0)"
                           >
-                            <i className="confirm-password-show-icon bi-eye" />
+                            <i
+                              className={`password-show-icon ${
+                                showConfirmPassword ? "bi-eye" : "bi-eye-slash"
+                              }`}
+                            />
                           </a>
                         </div>
                       </div>
@@ -275,7 +315,8 @@ export default function Signup() {
                       type="checkbox"
                       defaultValue
                       id="termsCheckbox"
-                      of_required
+                      required
+                      {...formik.getFieldProps("accept_terms")}
                     />
                     <label className="form-check-label" htmlFor="termsCheckbox">
                       I accept the <a href="#">Terms and Conditions</a>
