@@ -7,9 +7,13 @@ import { ROUTES } from "@/lib/constants";
 import { useFormik } from "formik";
 import { useState } from "react";
 import { useRouter } from "next/router";
+import * as Yup from "yup";
+import clsx from "clsx";
 
 export default function Signup() {
   const router = useRouter();
+
+  const fieldRequiredMessage = "Field required.";
 
   const formik = useFormik({
     validateOnChange: false,
@@ -25,6 +29,33 @@ export default function Signup() {
       password: "",
       confirm_password: "",
       accept_terms: "false",
+    },
+    validationSchema: Yup.object().shape({
+      first_name: Yup.string().required(fieldRequiredMessage),
+      last_name: Yup.string().required(fieldRequiredMessage),
+      phone: Yup.string().matches(
+        /\(\d{3}\) \d{3}-\d{4}/,
+        "Phone Number is incorrect."
+      ),
+      email_address: Yup.string()
+        .email("Invalid email.")
+        .required(fieldRequiredMessage),
+      password: Yup.string()
+        .min(8, "8+ characters required")
+        .required(fieldRequiredMessage),
+      confirm_password: Yup.string()
+        .oneOf([Yup.ref("password"), null], "Passwords must match")
+        .required(fieldRequiredMessage),
+      accept_terms: Yup.bool().required(
+        "Please accept our Terms and Conditions."
+      ),
+    }),
+    validate: (values) => {
+      const errors = {};
+      if (values.account_type === "Commercial") {
+        errors.company_name = !!values.company_name || fieldRequiredMessage;
+      }
+      return errors;
     },
     onSubmit: (values) => {
       router.push(
@@ -109,18 +140,20 @@ export default function Signup() {
                   {/* FULL NAME */}
                   <div className="row">
                     <div className="col-sm-6">
-                      <div className="form-floating mb-4">
+                      <div className="form-floating mb-4 has-validation">
                         <input
                           type="text"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.first_name && "is-invalid"
+                          )}
                           id="firstName"
                           placeholder="First name"
-                          required
                           {...formik.getFieldProps("first_name")}
                         />
                         <label htmlFor="firstName">First name</label>
                         <span className="invalid-feedback">
-                          Field required.
+                          {formik.errors.first_name}
                         </span>
                       </div>
                     </div>
@@ -129,15 +162,17 @@ export default function Signup() {
                         <input
                           type="text"
                           name="Last name"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.last_name && "is-invalid"
+                          )}
                           id="lastName"
                           placeholder="Last name"
-                          required
                           {...formik.getFieldProps("last_name")}
                         />
                         <label htmlFor="lastName">Last name</label>
                         <span className="invalid-feedback">
-                          Field required.
+                          {formik.errors.last_name}
                         </span>
                       </div>
                     </div>
@@ -149,15 +184,17 @@ export default function Signup() {
                         <input
                           type="text"
                           name="Company name"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.company_name && "is-invalid"
+                          )}
                           id="company"
                           placeholder="Company name"
-                          required
                           {...formik.getFieldProps("company_name")}
                         />
                         <label htmlFor="company">Company name</label>
                         <span className="invalid-feedback">
-                          Field required.
+                          {formik.errors.company_name}
                         </span>
                       </div>
                       {/* Checkbox */}
@@ -198,17 +235,19 @@ export default function Signup() {
                             <input
                               type="tel"
                               name="Phone"
-                              className="form-control phone-mask"
+                              className={clsx(
+                                "form-control phone-mask",
+                                formik.errors.phone && "is-invalid"
+                              )}
                               id="phone"
                               placeholder="Phone"
-                              required
                               {...inputProps}
                             />
                           )}
                         </InputMask>
                         <label htmlFor="phone">Phone</label>
                         <span className="invalid-feedback">
-                          Field required.
+                          {formik.errors.phone}
                         </span>
                       </div>
                     </div>
@@ -217,15 +256,17 @@ export default function Signup() {
                         <input
                           type="text"
                           name="Email"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.email_address && "is-invalid"
+                          )}
                           id="email"
                           placeholder="Email Address"
-                          required
                           {...formik.getFieldProps("email")}
                         />
                         <label htmlFor="email">Email address</label>
                         <span className="invalid-feedback">
-                          Field required.
+                          {formik.errors.email_address}
                         </span>
                       </div>
                     </div>
@@ -237,92 +278,117 @@ export default function Signup() {
                   <div className="row mb-4">
                     {/* PASSWORD */}
                     <div className="col-sm-6 mb-4 mb-sm-0">
-                      <div
-                        className="input-group input-group-merge"
-                        data-hs-validation-validate-class
-                      >
-                        <div className="form-floating">
-                          <input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Password"
-                            className="toggle-password form-control form-control-lg"
-                            name="password"
-                            id="signupPassword"
-                            aria-label="8+ characters required"
-                            required
-                            minLength={8}
-                            {...formik.getFieldProps("password")}
-                          />
-                          <label htmlFor="signupPassword">Password</label>
-                          <a
-                            className="password-target input-group-append input-group-text"
-                            onClick={() => {
-                              setShowPassword((show) => !show);
-                            }}
-                            href="javascript:void(0)"
-                          >
-                            <i
-                              className={`password-show-icon ${
-                                showPassword ? "bi-eye" : "bi-eye-slash"
-                              }`}
+                      <div>
+                        <div className="input-group input-group-merge">
+                          <div className="form-floating">
+                            <input
+                              type={showPassword ? "text" : "password"}
+                              placeholder="Password"
+                              name="password"
+                              className={clsx(
+                                "toggle-password form-control form-control-lg",
+                                formik.errors.password && "is-invalid"
+                              )}
+                              id="signupPassword"
+                              aria-label="8+ characters required"
+                              minLength={8}
+                              {...formik.getFieldProps("password")}
                             />
-                          </a>
+                            <label htmlFor="signupPassword">Password</label>
+                            <a
+                              className="password-target input-group-append input-group-text"
+                              onClick={() => {
+                                setShowPassword((show) => !show);
+                              }}
+                              href="javascript:void(0)"
+                            >
+                              <i
+                                className={`password-show-icon ${
+                                  showPassword ? "bi-eye" : "bi-eye-slash"
+                                }`}
+                              />
+                            </a>
+                          </div>
                         </div>
+                        {formik.errors.password && (
+                          <div
+                            className="invalid-feedback d-block"
+                            aria-describedby="signupPassword"
+                          >
+                            {formik.errors.password}
+                          </div>
+                        )}
                       </div>
                     </div>
                     {/* CONFIRM PASSWORD */}
                     <div className="col-sm-6">
-                      <div
-                        className="input-group input-group-merge"
-                        data-hs-validation-validate-class
-                      >
-                        <div className="form-floating">
-                          <input
-                            type={showConfirmPassword ? "text" : "password"}
-                            placeholder="Confirm password"
-                            className="toggle-password form-control form-control-lg"
-                            name="Confirm password"
-                            id="signupConfirmPassword"
-                            aria-label="8+ characters required"
-                            required
-                            minLength={8}
-                            {...formik.getFieldProps("confirm_password")}
-                          />
-                          <label htmlFor="signupConfirmPassword">
-                            Confirm password
-                          </label>
-                          <a
-                            className="password-target input-group-append input-group-text"
-                            onClick={() => {
-                              setShowConfirmPassword((show) => !show);
-                            }}
-                            href="javascript:void(0)"
-                          >
-                            <i
-                              className={`password-show-icon ${
-                                showConfirmPassword ? "bi-eye" : "bi-eye-slash"
-                              }`}
+                      <div>
+                        <div
+                          className="input-group input-group-merge"
+                          data-hs-validation-validate-class
+                        >
+                          <div className="form-floating">
+                            <input
+                              type={showConfirmPassword ? "text" : "password"}
+                              placeholder="Confirm password"
+                              className={clsx(
+                                "toggle-password form-control form-control-lg",
+                                formik.errors.confirm_password && "is-invalid"
+                              )}
+                              name="Confirm password"
+                              id="signupConfirmPassword"
+                              aria-label="8+ characters required"
+                              minLength={8}
+                              {...formik.getFieldProps("confirm_password")}
                             />
-                          </a>
+                            <label htmlFor="signupConfirmPassword">
+                              Confirm password
+                            </label>
+                            <a
+                              className="password-target input-group-append input-group-text"
+                              onClick={() => {
+                                setShowConfirmPassword((show) => !show);
+                              }}
+                              href="javascript:void(0)"
+                            >
+                              <i
+                                className={`password-show-icon ${
+                                  showConfirmPassword
+                                    ? "bi-eye"
+                                    : "bi-eye-slash"
+                                }`}
+                              />
+                            </a>
+                          </div>
                         </div>
+                        {formik.errors.confirm_password && (
+                          <div
+                            className="invalid-feedback d-block"
+                            aria-describedby="signupPassword"
+                          >
+                            {formik.errors.confirm_password}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
                   {/* TERMS & CONDITIONS */}
                   <div className="form-check mb-4">
                     <input
-                      className="form-check-input"
+                      className={clsx(
+                        "form-check-input",
+                        formik.errors.accept_terms && "is-invalid"
+                      )}
                       type="checkbox"
                       defaultValue
                       id="termsCheckbox"
-                      required
                       {...formik.getFieldProps("accept_terms")}
                     />
                     <label className="form-check-label" htmlFor="termsCheckbox">
                       I accept the <a href="#">Terms and Conditions</a>
                     </label>
                     <span className="invalid-feedback">
-                      Please accept our Terms and Conditions.
+                      {formik.errors.accept_terms}
                     </span>
                   </div>
                   {/* TERMS & CONDITIONS */}
