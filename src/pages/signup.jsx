@@ -17,7 +17,6 @@ export default function Signup() {
 
   const formik = useFormik({
     validateOnChange: false,
-    validateOnBlur: false,
     initialValues: {
       account_type: "Home Owner/Tenant",
       first_name: "",
@@ -52,9 +51,11 @@ export default function Signup() {
     }),
     validate: (values) => {
       const errors = {};
-      if (values.account_type === "Commercial") {
-        errors.company_name = !!values.company_name || fieldRequiredMessage;
+
+      if (values.account_type === "Commercial" && !values.company_name) {
+        errors.company_name = fieldRequiredMessage;
       }
+
       return errors;
     },
     onSubmit: (values) => {
@@ -183,7 +184,6 @@ export default function Signup() {
                       <div className="form-floating mb-4">
                         <input
                           type="text"
-                          name="Company name"
                           className={clsx(
                             "form-control",
                             formik.errors.company_name && "is-invalid"
@@ -262,7 +262,7 @@ export default function Signup() {
                           )}
                           id="email"
                           placeholder="Email Address"
-                          {...formik.getFieldProps("email")}
+                          {...formik.getFieldProps("email_address")}
                         />
                         <label htmlFor="email">Email address</label>
                         <span className="invalid-feedback">
