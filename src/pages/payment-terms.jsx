@@ -1,6 +1,44 @@
+import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
+import clsx from "clsx";
+import { useFormik } from "formik";
 import Head from "next/head";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import ReactInputMask from "react-input-mask";
+import * as Yup from "yup";
 
 export default function NetTerms() {
+  const router = useRouter();
+
+  const formik = useFormik({
+    validateOnChange: false,
+    initialValues: {
+      full_name: "",
+      role: "",
+      phone: "",
+      email_address: "",
+      password: "",
+      payment_terms: "",
+      accept_terms: "false",
+    },
+    validationSchema: Yup.object().shape({
+      full_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+      role: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+      phone: Yup.string()
+        .matches(/\(\d{3}\) \d{3}-\d{4}/, "Phone Number is incorrect.")
+        .required(FIELD_REQUIRED_MESSAGE),
+      email_address: Yup.string()
+        .email("Invalid email.")
+        .required(FIELD_REQUIRED_MESSAGE),
+      payment_terms: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+    }),
+    onSubmit: (values) => {
+      router.push(
+        values.require_net_terms ? ROUTES.net_terms : ROUTES.account_verfication
+      );
+    },
+  });
+
   return (
     <>
       <Head>
@@ -42,11 +80,7 @@ export default function NetTerms() {
             <div className="card pt-2 mb-5 of-br zi-2">
               <div className="card-body">
                 {/* Form */}
-                <form
-                  id="deferPaymentsForm"
-                  className="js-validate needs-validation"
-                  noValidate
-                >
+                <form id="deferPaymentsForm" onSubmit={formik.handleSubmit}>
                   <div className="text-center">
                     <div className="mb-5">
                       <h1 className="display-4 fw-normal mb-3">
@@ -59,48 +93,66 @@ export default function NetTerms() {
                   {/* FULL NAME */}
                   <div className="form-floating mb-4">
                     <input
-                      defaultValue
                       type="text"
                       name="Full name"
-                      className="form-control"
+                      className={clsx(
+                        "form-control",
+                        formik.errors.full_name && "is-invalid"
+                      )}
                       id="of_reqNetName"
                       placeholder="Full name"
-                      required
+                      {...formik.getFieldProps("full_name")}
                     />
                     <label htmlFor="of_reqNetName">Full name</label>
-                    <span className="invalid-feedback">Field required</span>
+                    <span className="invalid-feedback">
+                      {formik.errors.full_name}
+                    </span>
                   </div>
                   {/* Job Title */}
                   <div className="form-floating mb-4">
                     <input
-                      defaultValue
                       type="text"
                       name="Job title"
-                      className="form-control"
+                      className={clsx(
+                        "form-control",
+                        formik.errors.role && "is-invalid"
+                      )}
                       id="of_reqNetRole"
                       placeholder="Job title"
-                      required
+                      {...formik.getFieldProps("role")}
                     />
                     <label htmlFor="of_reqNetRole">Role/Job title</label>
-                    <span className="invalid-feedback">Field required</span>
+                    <span className="invalid-feedback">
+                      {formik.errors.role}
+                    </span>
                   </div>
                   {/* PHONE & EMAIL */}
                   <div className="row">
                     <div className="col-sm-6">
                       <div className="form-floating mb-4">
-                        <input
-                          type="text"
-                          name="Phone"
-                          className="form-control js-phone"
-                          id="of_phone"
-                          placeholder="Phone"
-                          required
-                          data-hs-mask-options='{
-                    "mask": "(000) 000-0000"
-                  }'
-                        />
-                        <label htmlFor="of_phone">Phone</label>
-                        <span className="invalid-feedback">Field required</span>
+                        <ReactInputMask
+                          mask={"(999) 999-9999"}
+                          maskChar=" "
+                          {...formik.getFieldProps("phone")}
+                        >
+                          {(inputProps) => (
+                            <input
+                              type="tel"
+                              name="Phone"
+                              className={clsx(
+                                "form-control phone-mask",
+                                formik.errors.phone && "is-invalid"
+                              )}
+                              id="phone"
+                              placeholder="Phone"
+                              {...inputProps}
+                            />
+                          )}
+                        </ReactInputMask>
+                        <label htmlFor="phone">Phone</label>
+                        <span className="invalid-feedback">
+                          {formik.errors.phone}
+                        </span>
                       </div>
                     </div>
                     <div className="col-sm-6">
@@ -108,38 +160,46 @@ export default function NetTerms() {
                         <input
                           type="text"
                           name="Email"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.email_address && "is-invalid"
+                          )}
                           id="of_email"
                           placeholder="Email Address"
-                          required
+                          {...formik.getFieldProps("email_address")}
                         />
                         <label htmlFor="of_email">Email address</label>
-                        <span className="invalid-feedback">Field required</span>
+                        <span className="invalid-feedback">
+                          {formik.errors.email_address}
+                        </span>
                       </div>
                     </div>
                   </div>
                   {/* PAYMENT TERMS */}
                   <div className="form-floating mb-4">
                     <select
-                      className="form-select account-type js-select"
+                      className={clsx(
+                        "form-select account-type js-select",
+                        formik.errors.payment_terms && "is-invalid"
+                      )}
                       id="of_netPeriod"
                       aria-label="Net Period"
                       autoComplete="off"
-                      required
-                      data-hs-tom-select-options='{
-            "placeholder": "<div><i class=\"bi-clock-history me-1\"></i> Select term</div>",
-            "hideSearch": true,
-            "width": "100%"
-          }'
+                      {...formik.getFieldProps("payment_terms")}
                     >
                       <option selected disabled value>
                         Select term
                       </option>
-                      <option value="NET-20">NET 20</option>
-                      <option value="NET-30">NET 30</option>
-                      <option value="NET-45">NET 45</option>
+                      {["NET 20", "NET 30", "NET 45"].map((term) => (
+                        <option key={term} value={term.replaceAll(" ", "-")}>
+                          {term}
+                        </option>
+                      ))}
                     </select>
                     <label htmlFor="of_netPeriod">Payment terms</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.payment_terms}
+                    </span>
                   </div>
                   {/* End Form */}
                   <div className="d-grid gap-2">
@@ -156,12 +216,12 @@ export default function NetTerms() {
                   >
                     {`Disclaimer: It can take 3 - 5 days to approve your request.
                     If you're in a hurry, `}
-                    <a
-                      href="./of-signup.html"
+                    <Link
+                      href={ROUTES.signup}
                       className="text-decoration-underline"
                     >
                       get started here
-                    </a>
+                    </Link>
                   </div>
                 </form>
                 {/* End Form */}
@@ -171,7 +231,7 @@ export default function NetTerms() {
             {/* Footer */}
             <div className="position-relative text-center zi-1 pt-2">
               <a
-                href="#"
+                href="tel:+17148521213"
                 className="consultation-btn mb-4 mx-auto d-flex justify-content-center align-items-center"
               >
                 <i className="bi bi-telephone-forward-fill fs-1 me-4 text-primary" />

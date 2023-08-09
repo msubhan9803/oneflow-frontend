@@ -3,22 +3,22 @@ import logo from "@/assets/img/main/of_logo.svg";
 import Image from "next/image";
 import Link from "next/link";
 import InputMask from "react-input-mask";
-import { ROUTES } from "@/lib/constants";
+import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import { useFormik } from "formik";
 import { useState } from "react";
 import { useRouter } from "next/router";
 import * as Yup from "yup";
 import clsx from "clsx";
 
+const accountTypes = ["Home Owner/Tenant", "Commercial"];
+
 export default function Signup() {
   const router = useRouter();
-
-  const fieldRequiredMessage = "Field required.";
 
   const formik = useFormik({
     validateOnChange: false,
     initialValues: {
-      account_type: "Home Owner/Tenant",
+      account_type: accountTypes[0],
       first_name: "",
       last_name: "",
       company_name: "",
@@ -30,21 +30,20 @@ export default function Signup() {
       accept_terms: "false",
     },
     validationSchema: Yup.object().shape({
-      first_name: Yup.string().required(fieldRequiredMessage),
-      last_name: Yup.string().required(fieldRequiredMessage),
-      phone: Yup.string().matches(
-        /\(\d{3}\) \d{3}-\d{4}/,
-        "Phone Number is incorrect."
-      ),
+      first_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+      last_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+      phone: Yup.string()
+        .matches(/\(\d{3}\) \d{3}-\d{4}/, "Phone Number is incorrect.")
+        .required(FIELD_REQUIRED_MESSAGE),
       email_address: Yup.string()
         .email("Invalid email.")
-        .required(fieldRequiredMessage),
+        .required(FIELD_REQUIRED_MESSAGE),
       password: Yup.string()
         .min(8, "8+ characters required")
-        .required(fieldRequiredMessage),
+        .required(FIELD_REQUIRED_MESSAGE),
       confirm_password: Yup.string()
         .oneOf([Yup.ref("password"), null], "Passwords must match")
-        .required(fieldRequiredMessage),
+        .required(FIELD_REQUIRED_MESSAGE),
       accept_terms: Yup.bool().required(
         "Please accept our Terms and Conditions."
       ),
@@ -52,8 +51,8 @@ export default function Signup() {
     validate: (values) => {
       const errors = {};
 
-      if (values.account_type === "Commercial" && !values.company_name) {
-        errors.company_name = fieldRequiredMessage;
+      if (values.account_type === accountTypes[1] && !values.company_name) {
+        errors.company_name = FIELD_REQUIRED_MESSAGE;
       }
 
       return errors;
@@ -130,7 +129,7 @@ export default function Signup() {
                       aria-label="Account type"
                       {...formik.getFieldProps("account_type")}
                     >
-                      {["Commercial", "Home Owner/Tenant"].map((option) => (
+                      {accountTypes.map((option) => (
                         <option key={option} value={option}>
                           {option}
                         </option>
