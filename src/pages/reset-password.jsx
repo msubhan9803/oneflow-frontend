@@ -1,7 +1,8 @@
-import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import Head from "next/head";
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import * as Yup from "yup";
@@ -208,9 +209,9 @@ export default function ResetPassword() {
                   </div>
                 </form>
                 <div className="text-center mt-3">
-                  <a className="fw-bold" href="./of-login.html">
+                  <Link className="fw-bold" href={ROUTES.login}>
                     <i className="bi-chevron-left" /> Log in
-                  </a>
+                  </Link>
                 </div>
                 {/* End Form */}
               </div>
