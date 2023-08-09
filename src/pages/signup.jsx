@@ -9,6 +9,7 @@ import { useState } from "react";
 import { useRouter } from "next/router";
 import * as Yup from "yup";
 import clsx from "clsx";
+import Logo from "@/components/shared/Logo";
 
 const accountTypes = ["Home Owner/Tenant", "Commercial"];
 
@@ -97,14 +98,7 @@ export default function Signup() {
         </div>
         {/* Content */}
         <div className="container py-5 py-sm-7 zi-3">
-          <a className="d-flex justify-content-center mb-8 d-block" href="#">
-            <Image
-              className="zi-2"
-              src={logo}
-              alt="One Flow Logo"
-              style={{ width: "14rem" }}
-            />
-          </a>
+          <Logo />
           <div className="mx-auto" style={{ maxWidth: "35rem" }}>
             {/* Card */}
             <div className="card pt-2 of-br mb-5 zi-3">

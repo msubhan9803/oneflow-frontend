@@ -1,3 +1,4 @@
+import Logo from "@/components/shared/Logo";
 import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import clsx from "clsx";
 import { useFormik } from "formik";
@@ -67,14 +68,7 @@ export default function NetTerms() {
         </div>
         {/* Content */}
         <div className="container py-5 py-sm-7">
-          <a className="d-flex justify-content-center mb-8" href="#">
-            <img
-              className="zi-2"
-              src="./assets/img/main/of_logo.svg"
-              alt="One Flow Logo"
-              style={{ width: "14rem" }}
-            />
-          </a>
+          <Logo />
           <div className="mx-auto" style={{ maxWidth: "35rem" }}>
             {/* Card */}
             <div className="card pt-2 mb-5 of-br zi-2">
