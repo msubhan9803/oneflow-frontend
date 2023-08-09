@@ -2,7 +2,6 @@ import { AUTH_STATUS, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import "@/styles/globals.css";
 import { useRouter } from "next/router";
-import Script from "next/script";
 import { useEffect } from "react";
 
 export default function App({ Component, pageProps }) {
@@ -10,12 +9,16 @@ export default function App({ Component, pageProps }) {
   const { status } = useAuth();
 
   useEffect(() => {
-    if (status === AUTH_STATUS.unauthenticated) {
+    if (status === AUTH_STATUS.unauthenticated && Component.auth) {
       router.push(ROUTES.login);
     }
-  }, [status, router]);
 
-  if (status === AUTH_STATUS.loading) return "...Loading";
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status]);
+
+  if (status === AUTH_STATUS.loading && Component.auth) return "...Loading";
+  if (status === AUTH_STATUS.unauthenticated && Component.auth)
+    return "Redirecting to login page...";
 
   return (
     <>
