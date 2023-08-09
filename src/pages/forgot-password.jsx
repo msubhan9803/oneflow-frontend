@@ -9,7 +9,7 @@ import { useState } from "react";
 import * as Yup from "yup";
 
 export default function ForgotPassword() {
-  const router = useRouter();
+  // const router = useRouter();
   const [submitted, setSubmitted] = useState(false);
 
   const formik = useFormik({

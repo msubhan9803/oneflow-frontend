@@ -5,7 +5,7 @@ export const ROUTES = {
   net_terms: "/payment-terms",
   account_verfication: "/account-verification",
   forgot_password: "/forgot-password",
-  reset_password: "/of-reset-password.html",
+  reset_password: "/reset-password",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
