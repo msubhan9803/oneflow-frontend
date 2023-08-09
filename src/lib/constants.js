@@ -9,3 +9,11 @@ export const ROUTES = {
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
+
+export const BACKEND_URL = "http://localhost:4000";
+
+export const AUTH_STATUS = {
+  unauthenticated: "unauthenticated",
+  authenticated: "authenticated",
+  loading: "loading",
+};

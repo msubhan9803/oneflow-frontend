@@ -1,5 +1,7 @@
 import Logo from "@/components/shared/Logo";
+import login from "@/lib/auth/login";
 import { ROUTES } from "@/lib/constants";
+import useUserStore from "@/lib/store/useUserStore";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import Head from "next/head";
@@ -9,16 +11,22 @@ import { useState } from "react";
 import * as Yup from "yup";
 
 export default function Login() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState();
+  const [isLoading, setIsLoading] = useState(false);
+
+  const userStore = useUserStore();
+
   const router = useRouter();
 
   const formik = useFormik({
     validateOnChange: false,
     initialValues: {
-      email_address: "",
+      email: "",
       password: "",
     },
     validationSchema: Yup.object().shape({
-      email_address: Yup.string()
+      email: Yup.string()
         .email("Invalid email.")
         .required("Email cannot be empty"),
       password: Yup.string()
@@ -26,11 +34,14 @@ export default function Login() {
         .required("Password cannot be empty"),
     }),
     onSubmit: (values) => {
-      router.push(ROUTES.home);
+      setIsLoading(true);
+      setError(undefined);
+      login(userStore, values)
+        .then(() => router.push(ROUTES.home))
+        .catch(setError)
+        .finally(() => setIsLoading(false));
     },
   });
-
-  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <>
@@ -82,19 +93,18 @@ export default function Login() {
                   {/* EMAIL ADDRESS */}
                   <div className="form-floating mb-4 company-name-field">
                     <input
-                      defaultValue="service@oneflowbackflow.com"
                       type="email"
                       className={clsx(
                         "form-control",
-                        formik.errors.email_address && "is-invalid"
+                        formik.errors.email && "is-invalid"
                       )}
                       id="of_loginEmail"
                       placeholder="Email Address"
-                      {...formik.getFieldProps("email_address")}
+                      {...formik.getFieldProps("email")}
                     />
                     <label htmlFor="of_loginEmail">Email address</label>
                     <span className="invalid-feedback">
-                      {formik.errors.email_address}
+                      {formik.errors.email}
                     </span>
                   </div>
                   {/* PASSWORD */}
@@ -151,13 +161,18 @@ export default function Login() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
+                      disabled={isLoading}
                     >
-                      Log in <i className="bi-chevron-right button-icon" />
+                      {isLoading ? "Loading..." : "Log in"}{" "}
+                      <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
                   {/* INVALID ACCOUND DETAILS MESSAGE */}
                   <div
-                    className="alert alert-light mt-4 br-100 mb-0 d-snone text-gray-700 text-center d-none"
+                    className={clsx(
+                      "alert alert-light mt-4 br-100 mb-0 d-snone text-gray-700 text-center",
+                      !error && "d-none"
+                    )}
                     role="alert"
                   >
                     <i className="bi bi-exclamation-circle-fill me-1" /> Invalid

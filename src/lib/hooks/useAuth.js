@@ -1,0 +1,30 @@
+import { useEffect, useState } from "react";
+import useUserStore from "../store/useUserStore";
+import { AUTH_STATUS, ROUTES } from "../constants";
+import { useRouter } from "next/router";
+
+export default function useAuth() {
+  const { user, status, token, setStatus } = useUserStore();
+  const [isFirstRender, setIsFirstRender] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isFirstRender) setIsFirstRender(false);
+
+    if (token) {
+      const expiryDate = new Date(token.expires);
+      if (expiryDate.getTime() > Date.now()) {
+        setStatus(AUTH_STATUS.authenticated);
+      } else {
+        setStatus(AUTH_STATUS.unauthenticated);
+        router.push(ROUTES.login);
+      }
+    } else {
+      setStatus(AUTH_STATUS.unauthenticated);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [token, isFirstRender]);
+
+  return { user, status: status || AUTH_STATUS.loading, token };
+}
