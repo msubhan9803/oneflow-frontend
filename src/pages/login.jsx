@@ -1,0 +1,200 @@
+import Logo from "@/components/shared/Logo";
+import { ROUTES } from "@/lib/constants";
+import clsx from "clsx";
+import { useFormik } from "formik";
+import Head from "next/head";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useState } from "react";
+import * as Yup from "yup";
+
+export default function Login() {
+  const router = useRouter();
+
+  const formik = useFormik({
+    validateOnChange: false,
+    initialValues: {
+      email_address: "",
+      password: "",
+    },
+    validationSchema: Yup.object().shape({
+      email_address: Yup.string()
+        .email("Invalid email.")
+        .required("Email cannot be empty"),
+      password: Yup.string()
+        .min(8, "8+ characters required")
+        .required("Password cannot be empty"),
+    }),
+    onSubmit: (values) => {
+      router.push(ROUTES.home);
+    },
+  });
+
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <>
+      <Head>
+        <title>Log In - One Flow Backflow</title>
+      </Head>
+      {/* ========== MAIN CONTENT ========== */}
+      <main id="content" role="main" className="main">
+        <div
+          className="position-absolute top-0 end-0 start-0 bg-img-start"
+          style={{
+            height: "20rem",
+            backgroundPosition: "top center",
+            backgroundColor: "#f0f0f0",
+          }}
+        >
+          <div className="shape shape-bottom zi-1">
+            <svg
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+              x="0px"
+              y="0px"
+              viewBox="0 0 1921 273"
+            >
+              <polygon fill="#fff" points="0, 0 " />
+            </svg>
+          </div>
+        </div>
+        {/* Content */}
+        <div className="container py-5 py-sm-7">
+          <Logo />
+          <div className="mx-auto" style={{ maxWidth: "35rem" }}>
+            {/* Card */}
+            <div className="card pt-2 mb-5 of-br zi-3">
+              <div className="card-body">
+                {/* Form */}
+                <form id="loginForm" onSubmit={formik.handleSubmit}>
+                  <div className="text-center">
+                    <div className="mb-5">
+                      <h1 className="display-4 fw-normal">Welcome back</h1>
+                      <p>
+                        {"Don't"} have an account?{" "}
+                        <Link className="link fw-normal" href={ROUTES.signup}>
+                          Sign up
+                        </Link>
+                      </p>
+                    </div>
+                  </div>
+                  {/* EMAIL ADDRESS */}
+                  <div className="form-floating mb-4 company-name-field">
+                    <input
+                      defaultValue="service@oneflowbackflow.com"
+                      type="email"
+                      className={clsx(
+                        "form-control",
+                        formik.errors.email_address && "is-invalid"
+                      )}
+                      id="of_loginEmail"
+                      placeholder="Email Address"
+                      {...formik.getFieldProps("email_address")}
+                    />
+                    <label htmlFor="of_loginEmail">Email address</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.email_address}
+                    </span>
+                  </div>
+                  {/* PASSWORD */}
+                  <div>
+                    <div className="input-group input-group-merge">
+                      <div className="form-floating">
+                        <input
+                          type={showPassword ? "text" : "password"}
+                          placeholder="Password"
+                          name="password"
+                          className={clsx(
+                            "toggle-password form-control form-control-lg",
+                            formik.errors.password && "is-invalid"
+                          )}
+                          id="signupPassword"
+                          aria-label="8+ characters required"
+                          {...formik.getFieldProps("password")}
+                        />
+                        <label htmlFor="signupPassword">Password</label>
+                        <a
+                          className="password-target input-group-append input-group-text"
+                          onClick={() => {
+                            setShowPassword((show) => !show);
+                          }}
+                          href="javascript:void(0)"
+                        >
+                          <i
+                            className={`password-show-icon ${
+                              showPassword ? "bi-eye" : "bi-eye-slash"
+                            }`}
+                          />
+                        </a>
+                      </div>
+                    </div>
+                    {formik.errors.password && (
+                      <div
+                        className="invalid-feedback d-block"
+                        aria-describedby="signupPassword"
+                      >
+                        {formik.errors.password}
+                      </div>
+                    )}
+                  </div>
+                  <span className="invalid-feedback">
+                    {formik.errors.password}
+                  </span>
+                  <div className="mb-3 mt-4">
+                    <Link className="fs-6" href={ROUTES.forgot_password}>
+                      <i className="bi bi-question-circle-fill me-1" /> Forgot
+                      password?
+                    </Link>
+                  </div>
+                  <div className="d-grid gap-2">
+                    <button
+                      type="submit"
+                      className="btn btn-primary btn-lg fs-4 br-100"
+                    >
+                      Log in <i className="bi-chevron-right button-icon" />
+                    </button>
+                  </div>
+                  {/* INVALID ACCOUND DETAILS MESSAGE */}
+                  <div
+                    className="alert alert-light mt-4 br-100 mb-0 d-snone text-gray-700 text-center d-none"
+                    role="alert"
+                  >
+                    <i className="bi bi-exclamation-circle-fill me-1" /> Invalid
+                    account details. Try again.
+                  </div>
+                </form>
+                {/* End Form */}
+              </div>
+            </div>
+            {/* End Card */}
+            {/* Footer */}
+            <div className="position-relative text-center zi-1">
+              <a
+                href="tel:+17148521213"
+                className="consultation-btn mt-4 mb-4 mx-auto d-flex justify-content-center align-items-center"
+              >
+                <i className="bi bi-telephone-forward-fill fs-1 me-4 text-primary" />
+                <div className="d-block text-start">
+                  <span>Free Consultation</span>
+                  <br />
+                  <span>(714) 852-1213</span>
+                </div>
+              </a>
+              <div className="w-85 mx-auto">
+                <div className="row justify-content-between">
+                  <small className="text-uppercase">
+                    ©2023 One Flow Backflow
+                  </small>
+                </div>
+                {/* End Row */}
+              </div>
+            </div>
+            {/* End Footer */}
+          </div>
+        </div>
+        {/* End Content */}
+      </main>
+    </>
+  );
+}
