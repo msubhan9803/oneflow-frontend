@@ -33,9 +33,7 @@ export default function AccountVerfication() {
         </div>
         {/* Content */}
         <div className="container py-5 py-sm-7">
-          <a className="d-flex justify-content-center mb-8" href="#">
-            <Logo />
-          </a>
+          <Logo />
           <div className="mx-auto" style={{ maxWidth: "35rem" }}>
             {/* Card */}
             <div className="card pt-2 mb-4 of-br shadow-none border-0s bg-sosft-primary">

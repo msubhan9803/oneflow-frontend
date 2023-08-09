@@ -3,8 +3,9 @@ export const ROUTES = {
   signup: "/signup",
   login: "/login",
   net_terms: "/payment-terms",
-  account_verfication: "/of-account-verification.html",
-  forgot_password: "/of-forgot-password.html",
+  account_verfication: "/account-verification",
+  forgot_password: "/forgot-password",
+  reset_password: "/of-reset-password.html",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
