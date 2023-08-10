@@ -1,9 +1,20 @@
 import Logo from "@/components/shared/Logo";
+import verifyEmail from "@/lib/auth/verify-email";
 import { ROUTES } from "@/lib/constants";
 import Head from "next/head";
 import Link from "next/link";
+import { useRouter } from "next/router";
+import { useEffect } from "react";
 
 export default function AccountVerfication() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const { token } = router.query;
+
+    token && verifyEmail(token);
+  }, [router.query]);
+
   return (
     <>
       <Head>

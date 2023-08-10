@@ -15,7 +15,7 @@ export default function NetTerms() {
   const router = useRouter();
 
   const userStore = useUserStore();
-  const { error, loading, executePromise } = usePromiseHandler();
+  const { loading, executePromise } = usePromiseHandler();
 
   const formik = useFormik({
     validateOnChange: false,
@@ -220,6 +220,7 @@ export default function NetTerms() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
+                      disabled={loading}
                     >
                       Continue <i className="bi-chevron-right button-icon" />
                     </button>

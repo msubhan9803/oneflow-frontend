@@ -19,7 +19,7 @@ const accountTypes = [
 
 export default function Signup() {
   const userStore = useUserStore();
-  const { loading, error, result, executePromise } = usePromiseHandler();
+  const { loading, executePromise } = usePromiseHandler();
 
   const router = useRouter();
 
@@ -82,8 +82,13 @@ export default function Signup() {
         });
 
         router.push(ROUTES.net_terms);
+        return;
       }
 
+      userStore.setSignupData({
+        email: values.email_address,
+        password: values.password,
+      });
       executePromise(
         signup(userStore, {
           accountType: values.account_type,
@@ -425,6 +430,7 @@ export default function Signup() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
+                      disabled={loading}
                     >
                       Create an account{" "}
                       <i className="bi-chevron-right button-icon" />
