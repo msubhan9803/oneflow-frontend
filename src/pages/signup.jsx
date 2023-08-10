@@ -1,6 +1,4 @@
 import Head from "next/head";
-import logo from "@/assets/img/main/of_logo.svg";
-import Image from "next/image";
 import Link from "next/link";
 import InputMask from "react-input-mask";
 import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
@@ -10,16 +8,25 @@ import { useRouter } from "next/router";
 import * as Yup from "yup";
 import clsx from "clsx";
 import Logo from "@/components/shared/Logo";
+import useUserStore from "@/lib/store/useUserStore";
+import signup from "@/lib/auth/signup";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
 
-const accountTypes = ["Home Owner/Tenant", "Commercial"];
+const accountTypes = [
+  { label: "Home Owner/Tenant", value: "homeOwnerOrTenant" },
+  { label: "Commercial", value: "commercial" },
+];
 
 export default function Signup() {
+  const userStore = useUserStore();
+  const { loading, error, result, executePromise } = usePromiseHandler();
+
   const router = useRouter();
 
   const formik = useFormik({
     validateOnChange: false,
     initialValues: {
-      account_type: accountTypes[0],
+      account_type: accountTypes[0].value,
       first_name: "",
       last_name: "",
       company_name: "",
@@ -52,23 +59,52 @@ export default function Signup() {
     validate: (values) => {
       const errors = {};
 
-      if (values.account_type === accountTypes[1] && !values.company_name) {
+      if (
+        values.account_type === accountTypes[1].value &&
+        !values.company_name
+      ) {
         errors.company_name = FIELD_REQUIRED_MESSAGE;
       }
 
       return errors;
     },
     onSubmit: (values) => {
-      router.push(
-        values.require_net_terms ? ROUTES.net_terms : ROUTES.account_verfication
-      );
+      if (values.require_net_terms) {
+        userStore.setSignupData({
+          accountType: values.account_type,
+          firstName: values.first_name,
+          lastName: values.last_name,
+          email: values.email_address,
+          phoneNumber: values.phone,
+          companyName: values.company_name,
+          password: values.password,
+          isNetPaymentTermRequired: values.require_net_terms,
+        });
+
+        router.push(ROUTES.net_terms);
+      }
+
+      executePromise(
+        signup(userStore, {
+          accountType: values.account_type,
+          companyName: values.company_name,
+          email: values.email,
+          firstName: values.first_name,
+          lastName: values.last_name,
+          password: values.password,
+          phoneNumber: values.phone,
+        })
+      ).then(() => {
+        formik.resetForm();
+        router.push(ROUTES.account_verfication);
+      });
     },
   });
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const isCommercial = formik.values.account_type === "Commercial";
+  const isCommercial = formik.values.account_type === accountTypes[1].value;
 
   return (
     <>
@@ -123,9 +159,9 @@ export default function Signup() {
                       aria-label="Account type"
                       {...formik.getFieldProps("account_type")}
                     >
-                      {accountTypes.map((option) => (
-                        <option key={option} value={option}>
-                          {option}
+                      {accountTypes.map(({ label, value }) => (
+                        <option key={value} value={value}>
+                          {label}
                         </option>
                       ))}
                     </select>

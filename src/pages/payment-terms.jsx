@@ -1,5 +1,8 @@
 import Logo from "@/components/shared/Logo";
+import signup from "@/lib/auth/signup";
 import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
+import useUserStore from "@/lib/store/useUserStore";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import Head from "next/head";
@@ -11,6 +14,9 @@ import * as Yup from "yup";
 export default function NetTerms() {
   const router = useRouter();
 
+  const userStore = useUserStore();
+  const { error, loading, executePromise } = usePromiseHandler();
+
   const formik = useFormik({
     validateOnChange: false,
     initialValues: {
@@ -20,7 +26,6 @@ export default function NetTerms() {
       email_address: "",
       password: "",
       payment_terms: "",
-      accept_terms: "false",
     },
     validationSchema: Yup.object().shape({
       full_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
@@ -34,9 +39,21 @@ export default function NetTerms() {
       payment_terms: Yup.string().required(FIELD_REQUIRED_MESSAGE),
     }),
     onSubmit: (values) => {
-      router.push(
-        values.require_net_terms ? ROUTES.net_terms : ROUTES.account_verfication
-      );
+      executePromise(
+        signup(userStore, {
+          ...userStore.signupData,
+          netPaymentTerm: {
+            email: values.email_address,
+            fullName: values.full_name,
+            paymentTerms: values.payment_terms,
+            phoneNumber: values.phone,
+            roleOrJobTitle: values.role,
+          },
+        })
+      ).then(() => {
+        formik.resetForm();
+        router.push(ROUTES.account_verfication);
+      });
     },
   });
 
@@ -181,11 +198,14 @@ export default function NetTerms() {
                       autoComplete="off"
                       {...formik.getFieldProps("payment_terms")}
                     >
-                      <option selected disabled value>
+                      <option selected disabled value="">
                         Select term
                       </option>
                       {["NET 20", "NET 30", "NET 45"].map((term) => (
-                        <option key={term} value={term.replaceAll(" ", "-")}>
+                        <option
+                          key={term}
+                          value={term.replaceAll(" ", "").toLowerCase()}
+                        >
                           {term}
                         </option>
                       ))}
@@ -205,7 +225,7 @@ export default function NetTerms() {
                     </button>
                   </div>
                   <div
-                    className="alert alert-light mt-4 of-br mb-0 d-nosne text-gray-700 px-4 text-center"
+                    className="alert alert-light mt-4 of-br mb-0 text-gray-700 px-4 text-center"
                     role="alert"
                   >
                     {`Disclaimer: It can take 3 - 5 days to approve your request.
