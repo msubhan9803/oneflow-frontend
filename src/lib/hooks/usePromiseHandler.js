@@ -2,28 +2,30 @@ import { useState } from "react";
 
 export default function usePromiseHandler() {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [result, setResult] = useState(null);
+  const [error, setError] = useState(false);
+  const [result, setResult] = useState(false);
+  const [success, setSuccess] = useState(false);
 
-  const executePromise = async (promiseFunction) => {
+  const executePromise = async (promise) => {
     setLoading(true);
-    setError(null);
-    setResult(null);
+    setError(false);
+    setResult(false);
+    setSuccess(false);
 
-    try {
-      const response = await promiseFunction();
-      setResult(response);
-    } catch (err) {
-      setError(err);
-    } finally {
-      setLoading(false);
-    }
+    promise
+      .then((response) => {
+        setResult(response);
+        setSuccess(true);
+      })
+      .catch(setError)
+      .finally(() => setLoading(false));
   };
 
   return {
     loading,
     error,
     result,
+    success,
     executePromise,
   };
 }

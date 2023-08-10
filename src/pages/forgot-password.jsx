@@ -1,16 +1,15 @@
 import Logo from "@/components/shared/Logo";
+import forgotPassword from "@/lib/auth/forgotPassword";
 import { ROUTES } from "@/lib/constants";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import Head from "next/head";
 import Link from "next/link";
-import { useRouter } from "next/router";
-import { useState } from "react";
 import * as Yup from "yup";
 
 export default function ForgotPassword() {
-  // const router = useRouter();
-  const [submitted, setSubmitted] = useState(false);
+  const { loading, success, error, executePromise } = usePromiseHandler();
 
   const formik = useFormik({
     initialValues: {
@@ -22,10 +21,7 @@ export default function ForgotPassword() {
         .required("Please enter a valid email address."),
     }),
     onSubmit: (values) => {
-      setSubmitted(true);
-      // setTimeout(() => {
-      //   router.push(ROUTES.login);
-      // }, 2000);
+      executePromise(forgotPassword(values.email));
     },
   });
 
@@ -99,12 +95,16 @@ export default function ForgotPassword() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
+                      disabled={loading}
                     >
                       Send <i className="bi-chevron-right button-icon" />
                     </button>
                     {/* INVALID ACCOUND DETAILS MESSAGE */}
                     <div
-                      className="alert alert-light br-100 mb-0 text-gray-700 text-center d-none"
+                      className={clsx(
+                        "alert alert-light br-100 mb-0 text-gray-700 text-center",
+                        !error && "d-none"
+                      )}
                       role="alert"
                     >
                       <i className="bi bi-exclamation-circle-fill me-1" /> An
@@ -114,7 +114,7 @@ export default function ForgotPassword() {
                     <div
                       className={clsx(
                         "alert alert-soft-success br-100 mb-0 text-center",
-                        !submitted && "d-none"
+                        !success && "d-none"
                       )}
                       role="alert"
                     >

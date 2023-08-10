@@ -1,4 +1,6 @@
+import resetPassword from "@/lib/auth/resetPassword";
 import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import Head from "next/head";
@@ -8,8 +10,8 @@ import { useState } from "react";
 import * as Yup from "yup";
 
 export default function ResetPassword() {
-  // const router = useRouter();
-  const [submitted, setSubmitted] = useState(false);
+  const router = useRouter();
+  const { success, loading, executePromise } = usePromiseHandler();
 
   const formik = useFormik({
     initialValues: {
@@ -25,10 +27,13 @@ export default function ResetPassword() {
         .required(FIELD_REQUIRED_MESSAGE),
     }),
     onSubmit: (values) => {
-      setSubmitted(true);
-      // setTimeout(() => {
-      //   router.push(ROUTES.login);
-      // }, 2000);
+      executePromise(resetPassword(values.password, router.query.token)).then(
+        () => {
+          setTimeout(() => {
+            router.push(ROUTES.login);
+          }, 2000);
+        }
+      );
     },
   });
 
@@ -191,6 +196,7 @@ export default function ResetPassword() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
+                      disabled={loading}
                     >
                       Reset password{" "}
                       <i className="bi-chevron-right button-icon" />
@@ -199,7 +205,7 @@ export default function ResetPassword() {
                     <div
                       className={clsx(
                         "alert alert-soft-success br-100 mb-0 text-center",
-                        !submitted && "d-none"
+                        !success && "d-none"
                       )}
                       role="alert"
                     >

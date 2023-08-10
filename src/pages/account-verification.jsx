@@ -1,5 +1,5 @@
 import Logo from "@/components/shared/Logo";
-import verifyEmail from "@/lib/auth/verify-email";
+import verifyEmail from "@/lib/auth/verifyEmail";
 import { ROUTES } from "@/lib/constants";
 import Head from "next/head";
 import Link from "next/link";
