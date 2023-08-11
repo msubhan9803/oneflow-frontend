@@ -32,10 +32,10 @@ export default function Signup() {
       company_name: "",
       require_net_terms: false,
       phone: "",
-      email_address: "",
+      email: "",
       password: "",
       confirm_password: "",
-      accept_terms: "false",
+      accept_terms: false,
     },
     validationSchema: Yup.object().shape({
       first_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
@@ -43,7 +43,7 @@ export default function Signup() {
       phone: Yup.string()
         .matches(/\(\d{3}\) \d{3}-\d{4}/, "Phone Number is incorrect.")
         .required(FIELD_REQUIRED_MESSAGE),
-      email_address: Yup.string()
+      email: Yup.string()
         .email("Invalid email.")
         .required(FIELD_REQUIRED_MESSAGE),
       password: Yup.string()
@@ -74,7 +74,7 @@ export default function Signup() {
           accountType: values.account_type,
           firstName: values.first_name,
           lastName: values.last_name,
-          email: values.email_address,
+          email: values.email,
           phoneNumber: values.phone,
           companyName: values.company_name,
           password: values.password,
@@ -86,7 +86,7 @@ export default function Signup() {
       }
 
       userStore.setSignupData({
-        email: values.email_address,
+        email: values.email,
         password: values.password,
       });
       executePromise(
@@ -292,15 +292,15 @@ export default function Signup() {
                           name="Email"
                           className={clsx(
                             "form-control",
-                            formik.errors.email_address && "is-invalid"
+                            formik.errors.email && "is-invalid"
                           )}
                           id="email"
                           placeholder="Email Address"
-                          {...formik.getFieldProps("email_address")}
+                          {...formik.getFieldProps("email")}
                         />
                         <label htmlFor="email">Email address</label>
                         <span className="invalid-feedback">
-                          {formik.errors.email_address}
+                          {formik.errors.email}
                         </span>
                       </div>
                     </div>
@@ -414,7 +414,6 @@ export default function Signup() {
                         formik.errors.accept_terms && "is-invalid"
                       )}
                       type="checkbox"
-                      defaultValue
                       id="termsCheckbox"
                       {...formik.getFieldProps("accept_terms")}
                     />

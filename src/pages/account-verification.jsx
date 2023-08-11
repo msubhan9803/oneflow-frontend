@@ -1,6 +1,8 @@
 import Logo from "@/components/shared/Logo";
 import verifyEmail from "@/lib/auth/verifyEmail";
 import { ROUTES } from "@/lib/constants";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
+import useUserStore from "@/lib/store/useUserStore";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -9,10 +11,15 @@ import { useEffect } from "react";
 export default function AccountVerfication() {
   const router = useRouter();
 
+  const { loading, result, executePromise } = usePromiseHandler();
+
   useEffect(() => {
     const { token } = router.query;
 
-    token && verifyEmail(token);
+    if (!token) return;
+
+    token && executePromise(verifyEmail(token));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.query]);
 
   return (
@@ -28,6 +35,7 @@ export default function AccountVerfication() {
             height: "20rem",
             backgroundPosition: "top center",
             backgroundColor: "#f0f0f0",
+            pointerEvents: "none",
           }}
         >
           <div className="shape shape-bottom zi-1">
@@ -55,8 +63,21 @@ export default function AccountVerfication() {
                       Account verification
                     </h1>
                     <p>
-                      Verify your account by clicking the <br /> link in the
-                      verification email.
+                      {!loading ? (
+                        result || (
+                          <>
+                            Verify your account by clicking the <br /> link in
+                            the verification email.
+                          </>
+                        )
+                      ) : (
+                        <div
+                          class="spinner-border text-secondary"
+                          role="status"
+                        >
+                          <span class="visually-hidden">Loading...</span>
+                        </div>
+                      )}
                     </p>
                   </div>
                   <div className="pt-5">

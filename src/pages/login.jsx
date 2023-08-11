@@ -163,8 +163,7 @@ export default function Login() {
                       className="btn btn-primary btn-lg fs-4 br-100"
                       disabled={isLoading}
                     >
-                      {isLoading ? "Loading..." : "Log in"}{" "}
-                      <i className="bi-chevron-right button-icon" />
+                      Log in <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
                   {/* INVALID ACCOUND DETAILS MESSAGE */}
