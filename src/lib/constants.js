@@ -10,7 +10,7 @@ export const ROUTES = {
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
-export const BACKEND_URL = "https://my-one-flow-api.vercel.app";
+export const BACKEND_URL = "https://one-flow-api.vercel.app";
 
 export const AUTH_STATUS = {
   unauthenticated: "unauthenticated",
