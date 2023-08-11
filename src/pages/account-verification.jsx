@@ -89,8 +89,8 @@ export default function AccountVerfication() {
                   </div>
                 </div>
                 <div className="text-center mt-5">
-                  <Link className="fw-bold" href={ROUTES.home}>
-                    <i className="bi-chevron-left" /> Go Home
+                  <Link className="fw-bold" href={ROUTES.login}>
+                    <i className="bi-chevron-left" /> Login
                   </Link>
                 </div>
               </div>
