@@ -19,9 +19,8 @@ export default function login(store, body) {
 
       resolve("OK");
     } catch (error) {
-      console.dir(error);
       store.setStatus(AUTH_STATUS.unauthenticated);
-      reject("something went wrong");
+      reject(error.response.data.error);
     }
   });
 }

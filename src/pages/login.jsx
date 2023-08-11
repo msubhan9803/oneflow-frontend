@@ -1,6 +1,7 @@
 import Logo from "@/components/shared/Logo";
 import login from "@/lib/auth/login";
 import { ROUTES } from "@/lib/constants";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
 import useUserStore from "@/lib/store/useUserStore";
 import clsx from "clsx";
 import { useFormik } from "formik";
@@ -12,8 +13,7 @@ import * as Yup from "yup";
 
 export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState();
-  const [isLoading, setIsLoading] = useState(false);
+  const { error, failure, executePromise, loading } = usePromiseHandler();
 
   const userStore = useUserStore();
 
@@ -34,12 +34,9 @@ export default function Login() {
         .required("Password cannot be empty"),
     }),
     onSubmit: (values) => {
-      setIsLoading(true);
-      setError(undefined);
-      login(userStore, values)
+      executePromise(login(userStore, values))
         .then(() => router.push(ROUTES.home))
-        .catch(setError)
-        .finally(() => setIsLoading(false));
+        .catch(() => {});
     },
   });
 
@@ -161,7 +158,7 @@ export default function Login() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
-                      disabled={isLoading}
+                      disabled={loading}
                     >
                       Log in <i className="bi-chevron-right button-icon" />
                     </button>
@@ -169,13 +166,13 @@ export default function Login() {
                   {/* INVALID ACCOUND DETAILS MESSAGE */}
                   <div
                     className={clsx(
-                      "alert alert-light mt-4 br-100 mb-0 d-snone text-gray-700 text-center",
-                      !error && "d-none"
+                      "alert alert-danger mt-4 br-100 mb-0 d-snone text-center",
+                      !failure && "d-none"
                     )}
                     role="alert"
                   >
-                    <i className="bi bi-exclamation-circle-fill me-1" /> Invalid
-                    account details. Try again.
+                    <i className="bi bi-exclamation-circle-fill me-1" />{" "}
+                    {error || "Invalid account details. Try again."}
                   </div>
                 </form>
                 {/* End Form */}

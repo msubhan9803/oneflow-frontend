@@ -5,19 +5,25 @@ export default function usePromiseHandler() {
   const [error, setError] = useState(false);
   const [result, setResult] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [failure, setFailure] = useState(false);
 
   const executePromise = async (promise) => {
     setLoading(true);
     setError(false);
     setResult(false);
     setSuccess(false);
+    setFailure(false);
 
-    promise
+    return promise
       .then((response) => {
         setResult(response);
         setSuccess(true);
       })
-      .catch(setError)
+      .catch((error) => {
+        setError(error);
+        setFailure(true);
+        throw error;
+      })
       .finally(() => setLoading(false));
   };
 
@@ -26,6 +32,7 @@ export default function usePromiseHandler() {
     error,
     result,
     success,
+    failure,
     executePromise,
   };
 }
