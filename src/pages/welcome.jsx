@@ -7,7 +7,7 @@ export default function Welcome() {
   const isTermUser = user?.isNetPaymentTermRequired;
 
   return (
-    <DashboardLayout title="Welcome - One Flow">
+    <DashboardLayout title="Welcome - One Flow" disableSidebar>
       <div className="content container">
         <div className="row justify-content-center pt-3">
           <div className="col-12">

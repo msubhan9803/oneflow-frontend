@@ -6,7 +6,7 @@ import Footer from "./Footer";
 
 import styles from "./index.module.scss";
 
-export default function DashboardLayout({ title, children }) {
+export default function DashboardLayout({ title, children, disableSidebar }) {
   return (
     <>
       <Head>
@@ -15,7 +15,7 @@ export default function DashboardLayout({ title, children }) {
       <Header />
       <main id="content" role="main" className="main">
         <div className={styles.wrapper}>
-          <Sidebar />
+          <Sidebar disable />
           {children}
         </div>
         <Footer />

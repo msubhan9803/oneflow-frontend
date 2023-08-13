@@ -3,7 +3,7 @@ import styles from "./index.module.scss";
 import { useState } from "react";
 import useWindowWidth from "@/lib/hooks/useWindowWidth";
 
-export default function Sidebar() {
+export default function Sidebar({ disable }) {
   const [isOpen, setIsOpen] = useState(false);
   const windowWidth = useWindowWidth();
 
@@ -97,7 +97,10 @@ export default function Sidebar() {
               {/* Collapse */}
               <div className="nav-item">
                 <a
-                  className="nav-link dropdown-toggle"
+                  className={clsx(
+                    "nav-link dropdown-toggle",
+                    disable && "disabled"
+                  )}
                   href="#Onboarding"
                   role="button"
                   data-bs-toggle="collapse"
@@ -141,7 +144,10 @@ export default function Sidebar() {
               </div>
               <div className="nav-item">
                 <a
-                  className="nav-link dropdown-toggle"
+                  className={clsx(
+                    "nav-link dropdown-toggle",
+                    disable && "disabled"
+                  )}
                   href="#Screens"
                   role="button"
                   data-bs-toggle="collapse"
@@ -200,7 +206,10 @@ export default function Sidebar() {
               </div>
               <div className="nav-item">
                 <a
-                  className="nav-link dropdown-toggle"
+                  className={clsx(
+                    "nav-link dropdown-toggle",
+                    disable && "disabled"
+                  )}
                   href="#Admin"
                   role="button"
                   data-bs-toggle="collapse"
