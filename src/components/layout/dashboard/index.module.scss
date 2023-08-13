@@ -1,0 +1,10 @@
+.main {
+  .wrapper {
+    display: flex;
+
+    .sidebar {
+      display: flex;
+      transform: transalte(0);
+    }
+  }
+}

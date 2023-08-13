@@ -9,7 +9,9 @@ export default function useAuth() {
   const router = useRouter();
 
   useEffect(() => {
-    if (isFirstRender) setIsFirstRender(false);
+    if (isFirstRender) {
+      setIsFirstRender(false);
+    }
 
     if (token) {
       const expiryDate = new Date(token.expires);
@@ -24,7 +26,15 @@ export default function useAuth() {
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token, isFirstRender]);
+  }, [token]);
+
+  if (isFirstRender) {
+    return {
+      user: "",
+      status: AUTH_STATUS.loading,
+      token: undefined,
+    };
+  }
 
   return { user, status: status || AUTH_STATUS.loading, token };
 }

@@ -1,5 +1,6 @@
 export const ROUTES = {
-  home: "/of-welcome.html",
+  home: "/welcome",
+  welcome: "/welcome",
   signup: "/signup",
   login: "/login",
   net_terms: "/payment-terms",
