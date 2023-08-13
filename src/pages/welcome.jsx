@@ -1,5 +1,7 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import Link from "next/link";
 
 export default function Welcome() {
   const { user } = useAuth();
@@ -40,13 +42,13 @@ export default function Welcome() {
                       : `You're now minutes away from scheduling your first
                       backflow. Let's begin!`}
                   </p>
-                  <a
-                    href="./of-add-jobsite-ob.html"
+                  <Link
+                    href={ROUTES.add_jobsite}
                     className="btn btn-sm btn-soft-primary of-br fs-4"
                   >
                     <i className="bi bi-plus-circle-fill me-2" />
                     Add a jobsite
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

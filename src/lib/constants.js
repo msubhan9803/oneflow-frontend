@@ -7,6 +7,7 @@ export const ROUTES = {
   account_verfication: "/account-verification",
   forgot_password: "/forgot-password",
   reset_password: "/reset-password",
+  add_jobsite: "/of-add-jobsite-ob.html",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
