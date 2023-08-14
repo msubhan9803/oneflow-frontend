@@ -52,9 +52,9 @@ export default function Signup() {
       confirm_password: Yup.string()
         .oneOf([Yup.ref("password"), null], "Passwords must match")
         .required(FIELD_REQUIRED_MESSAGE),
-      accept_terms: Yup.bool().required(
-        "Please accept our Terms and Conditions."
-      ),
+      accept_terms: Yup.bool()
+        .oneOf([true], "Please accept our Terms and Conditions.")
+        .required("Please accept our Terms and Conditions."),
     }),
     validate: (values) => {
       const errors = {};
