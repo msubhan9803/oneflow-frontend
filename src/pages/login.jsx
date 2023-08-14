@@ -166,7 +166,7 @@ export default function Login() {
                   {/* INVALID ACCOUND DETAILS MESSAGE */}
                   <div
                     className={clsx(
-                      "alert alert-danger mt-4 br-100 mb-0 d-snone text-center",
+                      "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
                       !failure && "d-none"
                     )}
                     role="alert"
