@@ -33,7 +33,7 @@ export default function signup(store, body) {
       resolve(res.data.message);
     } catch (error) {
       console.dir(error);
-      reject("something went wrong");
+      reject(error.response.data.error);
     }
   });
 }

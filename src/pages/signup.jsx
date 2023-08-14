@@ -19,7 +19,7 @@ const accountTypes = [
 
 export default function Signup() {
   const userStore = useUserStore();
-  const { loading, executePromise } = usePromiseHandler();
+  const { loading, error, executePromise } = usePromiseHandler();
 
   const router = useRouter();
 
@@ -182,7 +182,9 @@ export default function Signup() {
                           type="text"
                           className={clsx(
                             "form-control",
-                            formik.errors.first_name && "is-invalid"
+                            formik.errors.first_name &&
+                              formik.touched.first_name &&
+                              "is-invalid"
                           )}
                           id="firstName"
                           placeholder="First name"
@@ -201,7 +203,9 @@ export default function Signup() {
                           name="Last name"
                           className={clsx(
                             "form-control",
-                            formik.errors.last_name && "is-invalid"
+                            formik.errors.last_name &&
+                              formik.touched.last_name &&
+                              "is-invalid"
                           )}
                           id="lastName"
                           placeholder="Last name"
@@ -222,7 +226,9 @@ export default function Signup() {
                           type="text"
                           className={clsx(
                             "form-control",
-                            formik.errors.company_name && "is-invalid"
+                            formik.errors.company_name &&
+                              formik.touched.company_name &&
+                              "is-invalid"
                           )}
                           id="company"
                           placeholder="Company name"
@@ -273,7 +279,9 @@ export default function Signup() {
                               name="Phone"
                               className={clsx(
                                 "form-control phone-mask",
-                                formik.errors.phone && "is-invalid"
+                                formik.errors.phone &&
+                                  formik.touched.phone &&
+                                  "is-invalid"
                               )}
                               id="phone"
                               placeholder="Phone"
@@ -294,7 +302,9 @@ export default function Signup() {
                           name="Email"
                           className={clsx(
                             "form-control",
-                            formik.errors.email && "is-invalid"
+                            formik.errors.email &&
+                              formik.touched.email &&
+                              "is-invalid"
                           )}
                           id="email"
                           placeholder="Email Address"
@@ -323,7 +333,9 @@ export default function Signup() {
                               name="password"
                               className={clsx(
                                 "toggle-password form-control form-control-lg",
-                                formik.errors.password && "is-invalid"
+                                formik.errors.password &&
+                                  formik.touched.password &&
+                                  "is-invalid"
                               )}
                               id="signupPassword"
                               aria-label="8+ characters required"
@@ -369,7 +381,9 @@ export default function Signup() {
                               placeholder="Confirm password"
                               className={clsx(
                                 "toggle-password form-control form-control-lg",
-                                formik.errors.confirm_password && "is-invalid"
+                                formik.errors.confirm_password &&
+                                  formik.touched.confirm_password &&
+                                  "is-invalid"
                               )}
                               name="Confirm password"
                               id="signupConfirmPassword"
@@ -413,7 +427,9 @@ export default function Signup() {
                     <input
                       className={clsx(
                         "form-check-input",
-                        formik.errors.accept_terms && "is-invalid"
+                        formik.errors.accept_terms &&
+                          formik.touched.accept_terms &&
+                          "is-invalid"
                       )}
                       type="checkbox"
                       id="termsCheckbox"
@@ -437,6 +453,15 @@ export default function Signup() {
                       <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
+                  {error && (
+                    <div
+                      className="alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center"
+                      role="alert"
+                    >
+                      <i className="bi bi-check2-circle" />
+                      <span className="fw-light">{error}</span>
+                    </div>
+                  )}
                 </form>
                 {/* End Form */}
               </div>
