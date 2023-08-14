@@ -79,6 +79,7 @@ export default function Signup() {
           companyName: values.company_name,
           password: values.password,
           isNetPaymentTermRequired: values.require_net_terms,
+          isTermsAndConditionsAccepted: values.accept_terms,
         });
 
         router.push(ROUTES.net_terms);
@@ -98,6 +99,7 @@ export default function Signup() {
           lastName: values.last_name,
           password: values.password,
           phoneNumber: values.phone,
+          isTermsAndConditionsAccepted: values.accept_terms,
         })
       ).then(() => {
         formik.resetForm();
