@@ -1,5 +1,7 @@
 import Head from "next/head";
 import { Inter } from "next/font/google";
+import { useEffect } from "react";
+import { ROUTES } from "@/lib/constants";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -16,3 +18,12 @@ export default function Home() {
     </>
   );
 }
+
+export const getServerSideProps = async () => {
+  return {
+    redirect: {
+      destination: ROUTES.welcome, // The destination page to redirect to
+      permanent: false, // Set to true for a permanent redirect, false for temporary
+    },
+  };
+};

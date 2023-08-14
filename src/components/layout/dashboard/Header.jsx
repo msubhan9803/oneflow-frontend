@@ -1,3 +1,6 @@
+import { ROUTES } from "@/lib/constants";
+import Link from "next/link";
+
 export default function Header() {
   return (
     <header
@@ -6,14 +9,14 @@ export default function Header() {
     >
       <div className="navbar-nav-wrap">
         {/* Logo */}
-        <a className="navbar-brand" href="./index.html" aria-label="Front">
+        <Link className="navbar-brand" href={ROUTES.home} aria-label="Front">
           <img
             className="navbar-brand-logo"
-            src="./assets/img/main/of_logo.svg"
+            src="/assets/img/main/of_logo.svg"
             alt="One Flow Logo"
             style={{ width: "12rem" }}
           />
-        </a>
+        </Link>
         {/* End Logo */}
         <div className="navbar-nav-wrap-content-start">
           {/* Navbar Vertical Toggle */}
@@ -134,7 +137,7 @@ export default function Header() {
                   <div className="avatar avatar-sm avatar-circle">
                     <img
                       className="avatar-img"
-                      src="./assets/img/160x160/img6.jpg"
+                      src="/assets/img/160x160/img6.jpg"
                       alt="Image Description"
                     />
                     <span className="avatar-status avatar-sm-status avatar-status-success" />
@@ -150,7 +153,7 @@ export default function Header() {
                       <div className="avatar avatar-sm avatar-circle">
                         <img
                           className="avatar-img"
-                          src="./assets/img/160x160/img6.jpg"
+                          src="/assets/img/160x160/img6.jpg"
                           alt="Image Description"
                         />
                       </div>

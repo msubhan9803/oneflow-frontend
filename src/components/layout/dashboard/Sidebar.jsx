@@ -1,12 +1,7 @@
 import clsx from "clsx";
 import styles from "./index.module.scss";
-import { useState } from "react";
-import useWindowWidth from "@/lib/hooks/useWindowWidth";
 
-export default function Sidebar({ disable }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const windowWidth = useWindowWidth();
-
+export default function Sidebar({ disable, isOpen }) {
   return (
     <aside
       className={clsx(
@@ -14,15 +9,15 @@ export default function Sidebar({ disable }) {
         styles.sidebar
       )}
       style={{
-        marginLeft: (windowWidth >= 1024 || isOpen) && 0,
+        marginLeft: isOpen && 0,
       }}
     >
       <div className="navbar-vertical-container">
         <div className="navbar-vertical-footer-offset">
-          <a className="navbar-brand" href="./of-welcome.html">
+          <a className="navbar-brand" href="/of-welcome.html">
             <img
               className="navbar-brand-logo"
-              src="./assets/img/main/of_logo.svg"
+              src="/assets/img/main/of_logo.svg"
               alt="One Flow Logo"
             />
           </a>
@@ -46,11 +41,11 @@ export default function Sidebar({ disable }) {
               <div className="nav-item">
                 <a
                   className="nav-link  align-items-center disabled"
-                  href="./of-jobsites.html"
+                  href="/of-jobsites.html"
                 >
                   <img
                     className="me-2 opacity-50"
-                    src="./assets/img/icons/job-sites.svg"
+                    src="/assets/img/icons/job-sites.svg"
                     style={{ width: "2rem" }}
                     alt=""
                   />
@@ -61,7 +56,7 @@ export default function Sidebar({ disable }) {
                 <a className="nav-link  align-items-center disabled" href="#">
                   <img
                     className="me-2 opacity-50"
-                    src="./assets/img/icons/requests.svg"
+                    src="/assets/img/icons/requests.svg"
                     style={{ width: "2rem" }}
                     alt=""
                   />
@@ -72,7 +67,7 @@ export default function Sidebar({ disable }) {
                 <a className="nav-link  align-items-center disabled" href="#l">
                   <img
                     className="me-2 opacity-50"
-                    src="./assets/img/icons/reports.svg"
+                    src="/assets/img/icons/reports.svg"
                     style={{ width: "2rem" }}
                     alt=""
                   />
@@ -82,12 +77,12 @@ export default function Sidebar({ disable }) {
               <div className="nav-item">
                 <a
                   className="nav-link  align-items-center disabled"
-                  href="./documentation/typography.html"
+                  href="/documentation/typography.html"
                   data-placement="left"
                 >
                   <img
                     className="me-2 opacity-50"
-                    src="./assets/img/icons/settings.svg"
+                    src="/assets/img/icons/settings.svg"
                     style={{ width: "2rem" }}
                     alt=""
                   />
@@ -116,28 +111,28 @@ export default function Sidebar({ disable }) {
                   className="nav-collapse collapse"
                   data-bs-parent="#navbarVerticalMenu"
                 >
-                  <a className="nav-link" href="./of-signup.html">
+                  <a className="nav-link" href="/of-signup.html">
                     Sign up
                   </a>
-                  <a className="nav-link" href="./of-login.html">
+                  <a className="nav-link" href="/of-login.html">
                     Login
                   </a>
-                  <a className="nav-link" href="./of-net-terms.html">
+                  <a className="nav-link" href="/of-net-terms.html">
                     Net terms Request
                   </a>
-                  <a className="nav-link" href="./of-forgot-password.html">
+                  <a className="nav-link" href="/of-forgot-password.html">
                     Forgot Passsword
                   </a>
-                  <a className="nav-link" href="./of-reset-password.html">
+                  <a className="nav-link" href="/of-reset-password.html">
                     Reset Passsword
                   </a>
-                  <a className="nav-link" href="./of-account-verification.html">
+                  <a className="nav-link" href="/of-account-verification.html">
                     Acc. Verification
                   </a>
-                  <a className="nav-link" href="./of-welcome.html">
+                  <a className="nav-link" href="/of-welcome.html">
                     Welcome - Normal
                   </a>
-                  <a className="nav-link" href="./of-welcome-net.html">
+                  <a className="nav-link" href="/of-welcome-net.html">
                     Welcome - Net
                   </a>
                 </div>
@@ -163,43 +158,43 @@ export default function Sidebar({ disable }) {
                   className="nav-collapse collapse"
                   data-bs-parent="#navbarVerticalMenu"
                 >
-                  <a className="nav-link" href="./of-add-jobsite-ob.html">
+                  <a className="nav-link" href="/of-add-jobsite-ob.html">
                     Add jobsite (OB)
                   </a>
-                  <a className="nav-link" href="./of-add-jobsite.html">
+                  <a className="nav-link" href="/of-add-jobsite.html">
                     Add jobsite
                   </a>
-                  <a className="nav-link" href="./of-edit-jobsite.html">
+                  <a className="nav-link" href="/of-edit-jobsite.html">
                     Edit jobsite
                   </a>
-                  <a className="nav-link" href="./of-jobsites.html">
+                  <a className="nav-link" href="/of-jobsites.html">
                     All jobsites
                   </a>
-                  <a className="nav-link" href="./of-jobsite-details.html">
+                  <a className="nav-link" href="/of-jobsite-details.html">
                     Jobsite details
                   </a>
-                  <a className="nav-link" href="./of-empty-requests.html">
+                  <a className="nav-link" href="/of-empty-requests.html">
                     Requests - Empty
                   </a>
-                  <a className="nav-link" href="./of-empty-reports.html">
+                  <a className="nav-link" href="/of-empty-reports.html">
                     Reports - Empty
                   </a>
-                  <a className="nav-link" href="./of-schedule-test.html">
+                  <a className="nav-link" href="/of-schedule-test.html">
                     Schedule tests
                   </a>
-                  <a className="nav-link" href="./of-schedule-test-net20.html">
+                  <a className="nav-link" href="/of-schedule-test-net20.html">
                     Schedule tests - Net20
                   </a>
-                  <a className="nav-link" href="./of-request-confirmation.html">
+                  <a className="nav-link" href="/of-request-confirmation.html">
                     Request Confirmation
                   </a>
-                  <a className="nav-link" href="./of-check-status.html">
+                  <a className="nav-link" href="/of-check-status.html">
                     Status Checker
                   </a>
-                  <a className="nav-link" href="./of-requests.html">
+                  <a className="nav-link" href="/of-requests.html">
                     All Requests
                   </a>
-                  <a className="nav-link" href="./of-request-details.html">
+                  <a className="nav-link" href="/of-request-details.html">
                     Request details
                   </a>
                 </div>
@@ -225,25 +220,19 @@ export default function Sidebar({ disable }) {
                   className="nav-collapse collapse"
                   data-bs-parent="#navbarVerticalMenu"
                 >
-                  <a className="nav-link" href="./of-admin-customers.html">
+                  <a className="nav-link" href="/of-admin-customers.html">
                     Customers
                   </a>
-                  <a className="nav-link" href="./of-requests-admin.html">
+                  <a className="nav-link" href="/of-requests-admin.html">
                     All Requests (A)
                   </a>
-                  <a
-                    className="nav-link"
-                    href="./of-request-details-admin.html"
-                  >
+                  <a className="nav-link" href="/of-request-details-admin.html">
                     Requests details (A)
                   </a>
-                  <a className="nav-link" href="./of-admin-jobsites.html">
+                  <a className="nav-link" href="/of-admin-jobsites.html">
                     Jobsites (A)
                   </a>
-                  <a
-                    className="nav-link"
-                    href="./of-admin-jobsite-details.html"
-                  >
+                  <a className="nav-link" href="/of-admin-jobsite-details.html">
                     Jobsites details (A)
                   </a>
                 </div>
@@ -388,7 +377,7 @@ export default function Sidebar({ disable }) {
                   >
                     <img
                       className="avatar avatar-xss avatar-circle"
-                      src="./assets/vendor/flag-icon-css/flags/1x1/us.svg"
+                      src="/assets/vendor/flag-icon-css/flags/1x1/us.svg"
                       alt="United States Flag"
                     />
                   </button>
@@ -400,7 +389,7 @@ export default function Sidebar({ disable }) {
                     <a className="dropdown-item" href="#">
                       <img
                         className="avatar avatar-xss avatar-circle me-2"
-                        src="./assets/vendor/flag-icon-css/flags/1x1/us.svg"
+                        src="/assets/vendor/flag-icon-css/flags/1x1/us.svg"
                         alt="Flag"
                       />
                       <span className="text-truncate" title="English">
@@ -410,7 +399,7 @@ export default function Sidebar({ disable }) {
                     <a className="dropdown-item" href="#">
                       <img
                         className="avatar avatar-xss avatar-circle me-2"
-                        src="./assets/vendor/flag-icon-css/flags/1x1/gb.svg"
+                        src="/assets/vendor/flag-icon-css/flags/1x1/gb.svg"
                         alt="Flag"
                       />
                       <span className="text-truncate" title="English">
@@ -420,7 +409,7 @@ export default function Sidebar({ disable }) {
                     <a className="dropdown-item" href="#">
                       <img
                         className="avatar avatar-xss avatar-circle me-2"
-                        src="./assets/vendor/flag-icon-css/flags/1x1/de.svg"
+                        src="/assets/vendor/flag-icon-css/flags/1x1/de.svg"
                         alt="Flag"
                       />
                       <span className="text-truncate" title="Deutsch">
@@ -430,7 +419,7 @@ export default function Sidebar({ disable }) {
                     <a className="dropdown-item" href="#">
                       <img
                         className="avatar avatar-xss avatar-circle me-2"
-                        src="./assets/vendor/flag-icon-css/flags/1x1/dk.svg"
+                        src="/assets/vendor/flag-icon-css/flags/1x1/dk.svg"
                         alt="Flag"
                       />
                       <span className="text-truncate" title="Dansk">
@@ -440,7 +429,7 @@ export default function Sidebar({ disable }) {
                     <a className="dropdown-item" href="#">
                       <img
                         className="avatar avatar-xss avatar-circle me-2"
-                        src="./assets/vendor/flag-icon-css/flags/1x1/it.svg"
+                        src="/assets/vendor/flag-icon-css/flags/1x1/it.svg"
                         alt="Flag"
                       />
                       <span className="text-truncate" title="Italiano">
@@ -450,7 +439,7 @@ export default function Sidebar({ disable }) {
                     <a className="dropdown-item" href="#">
                       <img
                         className="avatar avatar-xss avatar-circle me-2"
-                        src="./assets/vendor/flag-icon-css/flags/1x1/cn.svg"
+                        src="/assets/vendor/flag-icon-css/flags/1x1/cn.svg"
                         alt="Flag"
                       />
                       <span className="text-truncate" title="中文 (繁體)">

@@ -3,10 +3,13 @@ import Header from "./Header";
 import KeyboardShortcuts from "./keyboardShortcuts";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
-
-import styles from "./index.module.scss";
+import { useState } from "react";
+import useWindowWidth from "@/lib/hooks/useWindowWidth";
 
 export default function DashboardLayout({ title, children, disableSidebar }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const windowWidth = useWindowWidth();
+
   return (
     <>
       <Head>
@@ -14,8 +17,15 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
       </Head>
       <Header />
       <main id="content" role="main" className="main">
-        <div className={styles.wrapper}>
-          <Sidebar disable />
+        <Sidebar
+          disable={disableSidebar}
+          isOpen={windowWidth >= 1024 || isOpen}
+        />
+        <div
+          style={{
+            paddingLeft: (windowWidth >= 1024 || isOpen) && "16.25rem",
+          }}
+        >
           {children}
         </div>
         <Footer />
@@ -48,7 +58,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                 <div className="step-avatar">
                   <img
                     className="step-avatar"
-                    src="./assets/img/160x160/img9.jpg"
+                    src="/assets/img/160x160/img9.jpg"
                     alt="Image Description"
                   />
                 </div>
@@ -70,7 +80,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                             <div className="flex-shrink-0">
                               <img
                                 className="avatar avatar-xs"
-                                src="./assets/svg/brands/excel-icon.svg"
+                                src="/assets/svg/brands/excel-icon.svg"
                                 alt="Image Description"
                               />
                             </div>
@@ -95,7 +105,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                             <div className="flex-shrink-0">
                               <img
                                 className="avatar avatar-xs"
-                                src="./assets/svg/brands/word-icon.svg"
+                                src="/assets/svg/brands/word-icon.svg"
                                 alt="Image Description"
                               />
                             </div>
@@ -152,7 +162,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                 <div className="step-avatar">
                   <img
                     className="step-avatar-img"
-                    src="./assets/img/160x160/img3.jpg"
+                    src="/assets/img/160x160/img3.jpg"
                     alt="Image Description"
                   />
                 </div>
@@ -167,21 +177,21 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                         <div className="col">
                           <img
                             className="img-fluid rounded"
-                            src="./assets/svg/components/card-1.svg"
+                            src="/assets/svg/components/card-1.svg"
                             alt="Image Description"
                           />
                         </div>
                         <div className="col">
                           <img
                             className="img-fluid rounded"
-                            src="./assets/svg/components/card-2.svg"
+                            src="/assets/svg/components/card-2.svg"
                             alt="Image Description"
                           />
                         </div>
                         <div className="col">
                           <img
                             className="img-fluid rounded"
-                            src="./assets/svg/components/card-3.svg"
+                            src="/assets/svg/components/card-3.svg"
                             alt="Image Description"
                           />
                         </div>
@@ -222,7 +232,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                 <div className="step-avatar">
                   <img
                     className="step-avatar-img"
-                    src="./assets/img/160x160/img7.jpg"
+                    src="/assets/img/160x160/img7.jpg"
                     alt="Image Description"
                   />
                 </div>
@@ -252,7 +262,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                 <div className="step-avatar">
                   <img
                     className="step-avatar-img"
-                    src="./assets/img/160x160/img5.jpg"
+                    src="/assets/img/160x160/img5.jpg"
                     alt="Image Description"
                   />
                 </div>
@@ -332,13 +342,13 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                 <div className="w-75 w-sm-50 mx-auto mb-4">
                   <img
                     className="img-fluid"
-                    src="./assets/svg/illustrations/oc-collaboration.svg"
+                    src="/assets/svg/illustrations/oc-collaboration.svg"
                     alt="Image Description"
                     data-hs-theme-appearance="default"
                   />
                   <img
                     className="img-fluid"
-                    src="./assets/svg/illustrations-light/oc-collaboration.svg"
+                    src="/assets/svg/illustrations-light/oc-collaboration.svg"
                     alt="Image Description"
                     data-hs-theme-appearance="dark"
                   />
@@ -358,28 +368,28 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
                   <div className="col">
                     <img
                       className="img-fluid"
-                      src="./assets/svg/brands/gitlab-gray.svg"
+                      src="/assets/svg/brands/gitlab-gray.svg"
                       alt="Image Description"
                     />
                   </div>
                   <div className="col">
                     <img
                       className="img-fluid"
-                      src="./assets/svg/brands/fitbit-gray.svg"
+                      src="/assets/svg/brands/fitbit-gray.svg"
                       alt="Image Description"
                     />
                   </div>
                   <div className="col">
                     <img
                       className="img-fluid"
-                      src="./assets/svg/brands/flow-xo-gray.svg"
+                      src="/assets/svg/brands/flow-xo-gray.svg"
                       alt="Image Description"
                     />
                   </div>
                   <div className="col">
                     <img
                       className="img-fluid"
-                      src="./assets/svg/brands/layar-gray.svg"
+                      src="/assets/svg/brands/layar-gray.svg"
                       alt="Image Description"
                     />
                   </div>
