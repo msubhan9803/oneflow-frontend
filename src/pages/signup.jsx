@@ -358,7 +358,7 @@ export default function Signup() {
                             </a>
                           </div>
                         </div>
-                        {formik.errors.password && (
+                        {formik.errors.password && formik.touched.password && (
                           <div
                             className="invalid-feedback d-block"
                             aria-describedby="signupPassword"
@@ -411,14 +411,15 @@ export default function Signup() {
                             </a>
                           </div>
                         </div>
-                        {formik.errors.confirm_password && (
-                          <div
-                            className="invalid-feedback d-block"
-                            aria-describedby="signupPassword"
-                          >
-                            {formik.errors.confirm_password}
-                          </div>
-                        )}
+                        {formik.errors.confirm_password &&
+                          formik.touched.confirm_password && (
+                            <div
+                              className="invalid-feedback d-block"
+                              aria-describedby="signupPassword"
+                            >
+                              {formik.errors.confirm_password}
+                            </div>
+                          )}
                       </div>
                     </div>
                   </div>
