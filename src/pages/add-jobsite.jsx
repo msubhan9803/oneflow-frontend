@@ -1,5 +1,9 @@
 import DashboardLayout from "@/components/layout/dashboard";
-import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
+import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
+import useFetchResource from "@/lib/hooks/useFetchResource";
+import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
+import createJobsite from "@/lib/jobsite/createJobsite";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { useRouter } from "next/router";
@@ -8,6 +12,10 @@ import * as Yup from "yup";
 export default function AddJobsitePage() {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
   const router = useRouter();
+  const authHeaders = useAuthHeaders();
+  const { data: counties } = useFetchResource(
+    `${BACKEND_URL}/v1/counties/getAllCounties`
+  );
 
   const formik = useFormik({
     initialValues: {
@@ -23,12 +31,26 @@ export default function AddJobsitePage() {
       jobsite_name: requiredStringSchema,
       county: requiredStringSchema,
       street_address: requiredStringSchema,
+      lat: Yup.number(),
+      long: Yup.number(),
       billing_address: requiredStringSchema,
       auto_test: Yup.bool(),
     }),
     onSubmit: (values) => {
-      console.log(values);
-      router.push(ROUTES.jobsites);
+      createJobsite(
+        {
+          name: values.jobsite_name,
+          county: values.county,
+          streetAddress: values.street_address,
+          latitude: values.lat,
+          longitude: values.long,
+          billingAddress: values.billing_address,
+          autoTestAnnually: values.auto_test,
+        },
+        authHeaders
+      )
+        .then(() => router.push(ROUTES.jobsites))
+        .catch(() => {});
     },
   });
 
@@ -96,12 +118,11 @@ export default function AddJobsitePage() {
                         <option disabled value="">
                           Select a county
                         </option>
-                        <option value="Los Angeles">Los Angeles</option>
-                        <option value="Orange">Orange</option>
-                        <option value="Riverside">Riverside</option>
-                        <option value="San Bernardino">San Bernardino</option>
-                        <option value="San Diego">San Diego</option>
-                        <option value="Ventura">Ventura</option>
+                        {counties?.map((county) => (
+                          <option value={county.id} key={county.id}>
+                            {county.name}
+                          </option>
+                        ))}
                       </select>
                       <label htmlFor="nj_county">County</label>
                       <span className="invalid-feedback">Field required</span>
@@ -135,12 +156,20 @@ export default function AddJobsitePage() {
                         <input
                           type="text"
                           name="Latitude"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.lat &&
+                              formik.touched.lat &&
+                              "is-invalid"
+                          )}
                           id="nj_Latitude"
                           placeholder="Latitude"
                           {...formik.getFieldProps("lat")}
                         />
                         <label htmlFor="nj_Latitude">Latitude</label>
+                        <span className="invalid-feedback">
+                          {formik.errors.lat}
+                        </span>
                       </div>
                     </div>
                     <div className="col-sm-6">
@@ -148,12 +177,20 @@ export default function AddJobsitePage() {
                         <input
                           type="text"
                           name="Longitude"
-                          className="form-control"
+                          className={clsx(
+                            "form-control",
+                            formik.errors.long &&
+                              formik.touched.long &&
+                              "is-invalid"
+                          )}
                           id="nj_Longitude"
                           placeholder="Longitude"
                           {...formik.getFieldProps("long")}
                         />
                         <label htmlFor="nj_Longitude">Longitude</label>
+                        <span className="invalid-feedback">
+                          {formik.errors.long}
+                        </span>
                       </div>
                     </div>
                   </div>
