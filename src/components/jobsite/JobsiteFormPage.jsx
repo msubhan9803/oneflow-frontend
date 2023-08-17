@@ -3,12 +3,14 @@ import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useFetchResource from "@/lib/hooks/useFetchResource";
 import createJobsite from "@/lib/jobsite/createJobsite";
+import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { useRouter } from "next/router";
+import { useQuery } from "react-query";
 import * as Yup from "yup";
 
-export default function JobsiteFormPage({ initialData }) {
+export default function JobsiteFormPage({ isEditMode }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
   const router = useRouter();
   const authHeaders = useAuthHeaders();
@@ -17,7 +19,7 @@ export default function JobsiteFormPage({ initialData }) {
   );
 
   const formik = useFormik({
-    initialValues: initialData || {
+    initialValues: {
       jobsite_name: "",
       county: "",
       street_address: "",
@@ -38,6 +40,7 @@ export default function JobsiteFormPage({ initialData }) {
     onSubmit: (values) => {
       createJobsite(
         {
+          ...initialData,
           name: values.jobsite_name,
           county: values.county,
           streetAddress: values.street_address,
@@ -46,22 +49,50 @@ export default function JobsiteFormPage({ initialData }) {
           billingAddress: values.billing_address,
           autoTestAnnually: values.auto_test,
         },
-        authHeaders
+        authHeaders,
+        isEditMode
       )
         .then(() => router.push(ROUTES.jobsites))
         .catch(() => {});
     },
   });
 
+  const { data: initialData } = useQuery(
+    ["jobsite-edit-details", router.query?.id],
+    () =>
+      axios
+        .get(`${BACKEND_URL}/v1/jobsites/getJobsiteById/${router.query.id}`, {
+          headers: authHeaders,
+        })
+        .then((res) => res.data),
+    {
+      enabled: isEditMode && !!router.query.id,
+      onSuccess: (jobsite) =>
+        Object.entries({
+          jobsite_name: jobsite.name,
+          county: jobsite.county.id,
+          street_address: jobsite.streetAddress,
+          lat: jobsite.latitude,
+          long: jobsite.longitude,
+          billing_address: jobsite.billingAddress,
+          auto_test: jobsite.autoTestAnnually,
+        }).forEach(([key, value]) => formik.setFieldValue(key, value)),
+    }
+  );
+
   return (
-    <DashboardLayout title="Add Jobsite - One Flow">
+    <DashboardLayout
+      title={isEditMode ? "Edit Jobsite - One Flow" : "Add Jobsite - One Flow"}
+    >
       <div className="content container mb-10">
         <div className="row justify-content-center pt-3">
           <div className="col-lg-6 col-12">
             {/* HEADER */}
             <div className="mb-4 text-left">
               <div>
-                <h1 className="display-3 fw-normal">Add a jobsite</h1>
+                <h1 className="display-3 fw-normal">
+                  {isEditMode ? "Update jobsite" : "Add a jobsite"}
+                </h1>
               </div>
             </div>
             {/* WELCOME BANNER: EMPTY STATE */}
@@ -235,7 +266,7 @@ export default function JobsiteFormPage({ initialData }) {
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 of-br"
                     >
-                      Create jobsite{" "}
+                      {isEditMode ? "Update" : "Create"} jobsite{" "}
                       <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
