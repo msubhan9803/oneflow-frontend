@@ -219,7 +219,7 @@ export default function Jobsites() {
                             ) : (
                               <div className="d-flex align-items-center">
                                 <a
-                                  href="./of-edit-jobsite.html"
+                                  href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
                                   className="fs-6 text-uppercase me-1 text-gray-700"
                                 >
                                   Edit

@@ -8,6 +8,7 @@ export const ROUTES = {
   forgot_password: "/forgot-password",
   reset_password: "/reset-password",
   add_jobsite: "/add-jobsite",
+  edit_jobsite: "/edit-jobsite",
   jobsites: "/jobsites",
   upgrade_plan: "#",
   jobsite: "/jobsite",
