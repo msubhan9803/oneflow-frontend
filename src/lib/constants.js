@@ -22,3 +22,8 @@ export const AUTH_STATUS = {
   authenticated: "authenticated",
   loading: "loading",
 };
+
+export const JOBSITE_STATUS_TYPES = {
+  in_use: "inUse",
+  unassigned: "unassigned",
+};

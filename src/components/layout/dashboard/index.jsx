@@ -403,5 +403,3 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
     </>
   );
 }
-
-DashboardLayout.auth = true;

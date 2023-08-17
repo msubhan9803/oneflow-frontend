@@ -4,7 +4,7 @@ import { AUTH_STATUS, ROUTES } from "../constants";
 import { useRouter } from "next/router";
 
 export default function useAuth() {
-  const { user, status, token, setStatus } = useUserStore();
+  const { user, status, token, setStatus, clearAll } = useUserStore();
   const [isFirstRender, setIsFirstRender] = useState(true);
   const router = useRouter();
 
@@ -33,6 +33,7 @@ export default function useAuth() {
       user: "",
       status: AUTH_STATUS.loading,
       token: undefined,
+      signout: clearAll,
     };
   }
 

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { AUTH_STATUS } from "../constants";
 
 const useUserStore = create(
   persist(
@@ -12,6 +13,7 @@ const useUserStore = create(
       setStatus: (status) => set({ status }),
       setToken: (token) => set({ token }),
       setSignupData: (signupData) => set({ signupData }),
+      clearAll: () => set({}, true),
     }),
     {
       name: "user",

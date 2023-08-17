@@ -250,3 +250,5 @@ export default function AddJobsitePage() {
     </DashboardLayout>
   );
 }
+
+AddJobsite.auth = true;

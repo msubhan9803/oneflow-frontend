@@ -1,7 +1,10 @@
 import { ROUTES } from "@/lib/constants";
+import useAuth from "@/lib/hooks/useAuth";
 import Link from "next/link";
 
 export default function Header() {
+  const { signout } = useAuth();
+
   return (
     <header
       id="header"
@@ -168,9 +171,9 @@ export default function Header() {
                     My account
                   </a>
                   <div className="dropdown-divider" />
-                  <a className="dropdown-item" href="#">
+                  <button className="dropdown-item" onClick={signout}>
                     Sign out
-                  </a>
+                  </button>
                 </div>
               </div>
               {/* End Account */}

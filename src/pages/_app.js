@@ -4,6 +4,9 @@ import "@/styles/globals.css";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { useEffect } from "react";
+import { QueryClient, QueryClientProvider } from "react-query";
+
+const queryClient = new QueryClient();
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
@@ -11,7 +14,11 @@ export default function App({ Component, pageProps }) {
 
   useEffect(() => {
     if (status === AUTH_STATUS.unauthenticated && Component.auth) {
-      router.push(ROUTES.login);
+      router.push(ROUTES.login, {
+        query: {
+          redirect: router.pathname,
+        },
+      });
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -22,12 +29,12 @@ export default function App({ Component, pageProps }) {
     return "Redirecting to login page...";
 
   return (
-    <>
+    <QueryClientProvider client={queryClient}>
       <Component {...pageProps} />
       {/* <Script src="/assets/js/bootstrap.bundle.min.js" />
       <Script src="/assets/js/vendor.min.js" />
       <Script src="/assets/js/theme.min.js" /> */}
       <Script src="/js/bootstrap.bundle.min.js" />
-    </>
+    </QueryClientProvider>
   );
 }

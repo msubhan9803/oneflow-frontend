@@ -34,8 +34,9 @@ export default function Login() {
         .required("Password cannot be empty"),
     }),
     onSubmit: (values) => {
+      const searchParams = new URLSearchParams(window.location.search);
       executePromise(login(userStore, values))
-        .then(() => router.push(ROUTES.home))
+        .then(() => router.push(searchParams.get("redirect") || ROUTES.home))
         .catch(() => {});
     },
   });

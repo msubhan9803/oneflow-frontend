@@ -1,8 +1,66 @@
 import DashboardLayout from "@/components/layout/dashboard";
-import { ROUTES } from "@/lib/constants";
+import { BACKEND_URL, JOBSITE_STATUS_TYPES, ROUTES } from "@/lib/constants";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
+import useDebounce from "@/lib/hooks/useDebounce";
+import useJobsites from "@/lib/jobsite/useJobsites";
+import { formatDate } from "@/lib/utils";
+import axios from "axios";
+import clsx from "clsx";
 import Link from "next/link";
+import { useState } from "react";
+import { useMutation, useQuery } from "react-query";
 
 export default function Jobsites() {
+  const authHeaders = useAuthHeaders();
+  const { data: counties } = useQuery(["counties"], () =>
+    axios
+      .get(`${BACKEND_URL}/v1/counties/getAllCounties`)
+      .then((res) => res.data)
+  );
+  const [sortBy, setSortBy] = useState({
+    name: "",
+    streetAddress: "",
+    billingAddress: "",
+    county: "",
+  });
+  const [filters, setFilters] = useState({
+    autoTestAnnually: "",
+    county: "",
+    status: "",
+  });
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+  const [pageIndex, setPageIndex] = useState(1);
+  const { data, isFetching, refetch } = useJobsites({
+    sortBy,
+    searchTerm: debouncedSearchTerm,
+    filters,
+    pageIndex,
+  });
+  const [deleteId, setDeleteId] = useState();
+  const { mutate, isLoading: isDeleting } = useMutation(
+    () =>
+      axios.delete(`${BACKEND_URL}/v1/jobsites/deleteJobsite/${deleteId}`, {
+        headers: authHeaders,
+      }),
+    {
+      onSuccess: () => {
+        refetch();
+        setDeleteId(undefined);
+        document.querySelector(`[data-bs-dismiss="modal"]`).click();
+      },
+    }
+  );
+
+  const handleSortClick = (field) => {
+    let sortField = sortBy[field]
+      ? sortBy[field] === "asc"
+        ? "desc"
+        : ""
+      : "asc";
+    setSortBy((sort) => ({ ...sort, [field]: sortField }));
+  };
+
   return (
     <DashboardLayout title="Jobsites - One Flow">
       <div className="content container">
@@ -52,16 +110,31 @@ export default function Jobsites() {
                       className="form-control"
                       placeholder="Search..."
                       aria-label="Search users"
+                      value={searchTerm}
+                      onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
                   <div className="d-flex col-sm-2 col-6 justify-content-end">
-                    <a
-                      href="#"
-                      id="resetBtnTable"
+                    <button
                       className="btn btn-icon btn-soft-danger br-100 me-3"
+                      onClick={() => {
+                        setSearchTerm("");
+                        setFilters({
+                          autoTestAnnually: "",
+                          county: "",
+                          status: "",
+                        });
+                        setSortBy({
+                          billingAddress: "",
+                          county: "",
+                          name: "",
+                          streetAddress: "",
+                        });
+                        setPageIndex(1);
+                      }}
                     >
                       <i className="bi bi-x-lg" />
-                    </a>
+                    </button>
                     <a
                       href="#"
                       className="btn btn-soft-primary btn-icon btn-sm rounded-pill d-flex"
@@ -81,22 +154,19 @@ export default function Jobsites() {
                   <table className="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
-                        <th data-sort="text" data-sort-state={0}>
-                          Jobsite name{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          Street address{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          Billing Address{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          County{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
+                        {Object.keys(sortBy).map((key, index) => (
+                          <th key={key} onClick={() => handleSortClick(key)}>
+                            {
+                              [
+                                "Jobsite name",
+                                "Street address",
+                                "Billing Address",
+                                "County",
+                              ][index]
+                            }{" "}
+                            <i className="bi bi-chevron-expand bi-rotate" />
+                          </th>
+                        ))}
                         <th data-sort="text" data-sort-state={0}>
                           Status{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
@@ -104,256 +174,69 @@ export default function Jobsites() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <a
-                            href={ROUTES.jobsite + "/" + "test"}
-                            className="fs-4 mb-0 text-dark"
-                          >
-                            24 Carrots Catering &amp; Events
-                          </a>
-                          <span className="text-small text-uppercase">
-                            last test: Aug 5, 2023
-                          </span>
-                          <span className="text-small text-uppercase">
-                            Auto-test: Active
-                          </span>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            150 Baker St. E. Costa Mesa, CA 92626
-                          </p>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            150 Baker St. E. Costa Mesa, CA 92626
-                          </p>
-                        </td>
-                        <td>Orange</td>
-                        <td>
-                          <span
-                            className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
-                            style={{ width: "4rem" }}
-                          >
-                            IN USE
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <a
-                            href={ROUTES.jobsite + "/" + "test"}
-                            className="fs-4 mb-0 text-dark"
-                          >
-                            City Hall
-                          </a>
-                          <span className="text-small text-uppercase">
-                            last test: N/A
-                          </span>
-                          <span className="text-small text-uppercase">
-                            Auto-test: off
-                          </span>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            1234 Main St Sacramento CA, 95814
-                          </p>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2312 Warner St Sacramento CA, 95814
-                          </p>
-                        </td>
-                        <td>Los Angeles</td>
-                        <td>
-                          <a
-                            href="./of-edit-jobsite.html"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#of_deleteJobsiteModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <a
-                            href={ROUTES.jobsite + "/" + "test"}
-                            className="fs-4 mb-0 text-dark"
-                          >
-                            Ronald Autoparts
-                          </a>
-                          <span className="text-small text-uppercase">
-                            last test: N/A
-                          </span>
-                          <span className="text-small text-uppercase">
-                            Auto-test: Active
-                          </span>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>San Diego</td>
-                        <td>
-                          <a
-                            href="./of-edit-jobsite.html"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#of_deleteJobsiteModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <a
-                            href={ROUTES.jobsite + "/" + "test"}
-                            className="fs-4 mb-0 text-dark"
-                          >
-                            Veggie Guys
-                          </a>
-                          <span className="text-small text-uppercase">
-                            last test: N/A
-                          </span>
-                          <span className="text-small text-uppercase">
-                            Auto-test: Off
-                          </span>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>San Bernardino</td>
-                        <td>
-                          <a
-                            href="./of-edit-jobsite.html"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#of_deleteJobsiteModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <a
-                            href={ROUTES.jobsite + "/" + "test"}
-                            className="fs-4 mb-0 text-dark"
-                          >
-                            Tasty Donuts
-                          </a>
-                          <span className="text-small text-uppercase">
-                            last test: N/A
-                          </span>
-                          <span className="text-small text-uppercase">
-                            Auto-test: Off
-                          </span>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>Riverside</td>
-                        <td>
-                          <a
-                            href="./of-edit-jobsite.html"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#of_deleteJobsiteModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <a
-                            href={ROUTES.jobsite + "/" + "test"}
-                            className="fs-4 mb-0 text-dark"
-                          >
-                            Tasty Donuts
-                          </a>
-                          <span className="text-small text-uppercase">
-                            last test: N/A
-                          </span>
-                          <span className="text-small text-uppercase">
-                            Auto-test: Active
-                          </span>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            2468 Pine Ln Fresno, CA 93702
-                          </p>
-                        </td>
-                        <td>Riverside</td>
-                        <td>
-                          <a
-                            href="./of-edit-jobsite.html"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#of_deleteJobsiteModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
+                      {data.results.map((jobsite) => (
+                        <tr key={jobsite.id}>
+                          <td className="d-flex flex-column">
+                            <a
+                              href={ROUTES.jobsite + "/" + "test"}
+                              className="fs-4 mb-0 text-dark"
+                            >
+                              {jobsite.name}
+                            </a>
+                            <span className="text-small text-uppercase">
+                              last test: {formatDate(jobsite.updatedAt)}
+                            </span>
+                            <span className="text-small text-uppercase">
+                              Auto-test:{" "}
+                              {jobsite.autoTestAnnually ? "Active" : "OFF"}
+                            </span>
+                          </td>
+                          <td>
+                            <p className="table-text">
+                              {jobsite.streetAddress}
+                            </p>
+                          </td>
+                          <td>
+                            <p className="table-text">
+                              {jobsite.billingAddress}
+                            </p>
+                          </td>
+                          <td>
+                            {
+                              counties?.find(
+                                (county) => county.id === jobsite.county
+                              ).name
+                            }
+                          </td>
+                          <td>
+                            {jobsite.status === JOBSITE_STATUS_TYPES.in_use ? (
+                              <span
+                                className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
+                                style={{ width: "4rem" }}
+                              >
+                                IN USE
+                              </span>
+                            ) : (
+                              <div className="d-flex align-items-center">
+                                <a
+                                  href="./of-edit-jobsite.html"
+                                  className="fs-6 text-uppercase me-1 text-gray-700"
+                                >
+                                  Edit
+                                </a>
+                                <a
+                                  className="fs-6 text-uppercase text-dark px-1"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#of_deleteJobsiteModal"
+                                  onClick={() => setDeleteId(jobsite.id)}
+                                >
+                                  <i className="bi bi-x-circle-fill" />
+                                </a>
+                              </div>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
@@ -362,19 +245,41 @@ export default function Jobsites() {
               {/* Footer */}
               <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
-                <p
-                  id="noResultsMsg"
-                  className="text-center"
-                  style={{ display: "none" }}
-                >
-                  No results found
-                </p>
-                <div className="d-flex align-items-center justify-content-between pb-3">
-                  <span>7 jobsites</span>
-                  <nav id="paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end"></ul>
-                  </nav>
-                </div>
+                {!data.totalResults ? (
+                  <p id="noResultsMsg" className="text-center">
+                    {isFetching ? "Loading..." : "No results found"}
+                  </p>
+                ) : (
+                  <div className="d-flex align-items-center justify-content-between pb-3">
+                    <span>
+                      {data.totalResults}{" "}
+                      {data.totalResults !== 1 ? "jobsites" : "jobsite"}
+                    </span>
+                    <nav id="paginationNav" aria-label="Page navigation">
+                      <ul className="pagination justify-content-end">
+                        {Array.from({ length: data?.totalPages }).map(
+                          (_, i) => (
+                            <li
+                              className={clsx(
+                                "page-item br-100",
+                                i === pageIndex - 1 && "active"
+                              )}
+                              key={`pagination${i}`}
+                            >
+                              <button
+                                className="page-link br-100"
+                                onClick={() => setPageIndex(i + 1)}
+                              >
+                                {i + 1}
+                              </button>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </nav>
+                  </div>
+                )}
+
                 {/* End Pagination */}
               </div>
               {/* End Footer */}
@@ -392,7 +297,8 @@ export default function Jobsites() {
           tabIndex={-1}
           role="dialog"
           aria-labelledby="of_deleteJobsiteModal"
-          aria-hidden="true"
+          aria-hidden={!!deleteId}
+          // style={{ display: deleteId ? "block" : "none" }}
         >
           <div
             className="modal-dialog modal-dialog-centered modal-sm mx-auto"
@@ -421,7 +327,7 @@ export default function Jobsites() {
               </div>
               <div className="modal-body">
                 <img
-                  src="./assets/img/icons/alert.svg"
+                  src="/assets/img/icons/alert.svg"
                   className="mb-4 w-25"
                   alt="alert"
                 />
@@ -438,7 +344,12 @@ export default function Jobsites() {
                 >
                   No, cancel
                 </button>
-                <button type="button" className="btn btn-primary btn-sm of-br">
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm of-br"
+                  onClick={mutate}
+                  disabled={isDeleting}
+                >
                   Yes, delete
                 </button>
               </div>
@@ -471,10 +382,20 @@ export default function Jobsites() {
               <label htmlFor="autotestFilter" className="form-label">
                 Auto-test Status
               </label>
-              <select id="autotestFilter" className="form-select">
-                <option value>All</option>
-                <option value="Active">Active</option>
-                <option value="Off">Off</option>
+              <select
+                id="autotestFilter"
+                className="form-select"
+                value={filters.autoTestAnnually}
+                onChange={(event) =>
+                  setFilters((f) => ({
+                    ...f,
+                    autoTestAnnually: event.target.value,
+                  }))
+                }
+              >
+                <option value="">All</option>
+                <option value="true">Active</option>
+                <option value="false">Off</option>
               </select>
             </div>
             {/*  COUNTY FILTER */}
@@ -482,13 +403,20 @@ export default function Jobsites() {
               <label htmlFor="countyFilter" className="form-label">
                 County
               </label>
-              <select id="countyFilter" className="form-select">
-                <option value>All</option>
-                <option value="Los Angeles">Los Angeles</option>
-                <option value="Orange">Orange</option>
-                <option value="Riverside">Riverside</option>
-                <option value="San Bernardino">San Bernardino</option>
-                <option value="San Diego">San Diego</option>
+              <select
+                id="countyFilter"
+                className="form-select"
+                value={filters.county}
+                onChange={(event) =>
+                  setFilters((f) => ({ ...f, county: event.target.value }))
+                }
+              >
+                <option value="">All</option>
+                {counties?.map((county) => (
+                  <option key={county.id} value={county.id}>
+                    {county.name}
+                  </option>
+                ))}
               </select>
             </div>
             {/*  STATUS FILTER */}
@@ -496,20 +424,33 @@ export default function Jobsites() {
               <label htmlFor="statusFilter" className="form-label">
                 Status
               </label>
-              <select id="statusFilter" className="form-select">
-                <option value>All</option>
-                <option value="in use">In Use</option>
+              <select
+                id="statusFilter"
+                className="form-select"
+                value={filters.status}
+                onChange={(event) =>
+                  setFilters((f) => ({ ...f, status: event.target.value }))
+                }
+              >
+                <option value="">All</option>
+                <option value={JOBSITE_STATUS_TYPES.in_use}>In Use</option>
               </select>
             </div>
             <div>
-              <a
-                href="#"
+              <button
                 id="resetFiltersBtn"
                 className="btn btn-soft-primary br-100"
+                onClick={() =>
+                  setFilters({
+                    autoTestAnnually: "",
+                    county: "",
+                    status: "",
+                  })
+                }
               >
                 <i className="bi bi-x-circle-fill me-2" />
                 Reset filters
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -517,3 +458,5 @@ export default function Jobsites() {
     </DashboardLayout>
   );
 }
+
+Jobsites.auth = true;
