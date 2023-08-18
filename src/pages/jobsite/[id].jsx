@@ -1,5 +1,8 @@
+import CreateNote from "@/components/jobsite/CreateNote";
+import DeleteNote from "@/components/jobsite/DeleteNote";
 import DashboardLayout from "@/components/layout/dashboard";
 import { ROUTES } from "@/lib/constants";
+import useAuth from "@/lib/hooks/useAuth";
 import useJobsite from "@/lib/jobsite/useJobsite";
 import useNotes from "@/lib/jobsite/useNotes";
 import { formatDateWithTime } from "@/lib/utils";
@@ -7,7 +10,9 @@ import Link from "next/link";
 
 export default function JobsiteDetails({ id }) {
   const { data: jobsite, isLoading } = useJobsite(id);
-  const { data: notes } = useNotes(id);
+  const { data: notes, refetch: refetchNotes } = useNotes(id);
+
+  const { user } = useAuth();
 
   if (isLoading) {
     return (
@@ -344,9 +349,19 @@ export default function JobsiteDetails({ id }) {
                 <div className="col-lg-6">
                   <div className="card shadow-none border-0 mb-7">
                     {/* Header */}
-                    <div className="card-header px-4">
-                      <div className="d-flex justify-content-between align-items-center">
-                        <h3 className="display-5 mb-0 fw-normal">Notes</h3>
+                    <div class="card-header px-4">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="display-5 mb-0 fw-normal">Notes</h3>
+                        {user?.role === "admin" && (
+                          <a
+                            href="#"
+                            data-bs-toggle="modal"
+                            data-bs-target="#of_addNoteModal"
+                            class="btn btn-icon btn-sm btn-soft-primary rounded-pill"
+                          >
+                            <i class="bi bi-plus-lg"></i>
+                          </a>
+                        )}
                       </div>
                     </div>
                     {/* End Header */}
@@ -378,6 +393,17 @@ export default function JobsiteDetails({ id }) {
                                     </div>
                                     <p className="note-text">{note.noteText}</p>
                                   </div>
+                                  {user?.role === "admin" && (
+                                    <div className="col-auto col-1">
+                                      <a
+                                        href="#"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#of_deleteNoteModal"
+                                      >
+                                        <i className="bi bi-x-lg text-secondary " />
+                                      </a>
+                                    </div>
+                                  )}
                                 </div>
                               </div>
                             ))}
@@ -459,6 +485,12 @@ export default function JobsiteDetails({ id }) {
             </div>
           </div>
         </div>
+      </div>
+
+      <div>
+        <CreateNote id={id} onSuccess={refetchNotes} />
+        {/* DELETE NOTE MODAL */}
+        <DeleteNote id={id} onSuccess={refetchNotes} />
       </div>
     </DashboardLayout>
   );

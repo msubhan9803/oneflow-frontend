@@ -29,6 +29,8 @@ import useAuth from "../hooks/useAuth";
  * @property {number} limit
  * @property {number} totalPages
  * @property {number} totalResults
+ * @property {number} userJobsitesCount
+ * @property {number} userPlanMaxJobsites
  */
 
 /**

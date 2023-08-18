@@ -278,18 +278,15 @@ export default function Jobsites() {
                 ) : (
                   <div className="d-flex align-items-center justify-content-between pb-3">
                     <div>
-                      <p className="mb-0 text-uppercase fs-6">
-                        Jobsites in use:{" "}
-                        <span className="text-dark fs-5">
-                          {
-                            data?.results.filter(
-                              (jobsite) =>
-                                jobsite.status === JOBSITE_STATUS_TYPES.in_use
-                            ).length
-                          }
-                          /{data?.results.length}
-                        </span>{" "}
-                      </p>
+                      {user?.role !== "admin" && (
+                        <p className="mb-0 text-uppercase fs-6">
+                          Jobsites in use:{" "}
+                          <span className="text-dark fs-5">
+                            {data?.userJobsitesCount}/
+                            {data?.userPlanMaxJobsites}
+                          </span>{" "}
+                        </p>
+                      )}
                       <p className="mb-0 text-uppercase fs-6">
                         Total Jobsites:{" "}
                         <span className="text-dark fs-5">
