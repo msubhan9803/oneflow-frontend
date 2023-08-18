@@ -19,7 +19,7 @@ export default function Sidebar({ disable, isOpen }) {
           <Link className="navbar-brand" href={ROUTES.home}>
             <img
               className="navbar-brand-logos"
-              src="./assets/img/main/of_logo.svg"
+              src="/assets/img/main/of_logo.svg"
               alt="One Flow Logo"
               style={{ width: "9rem" }}
             />

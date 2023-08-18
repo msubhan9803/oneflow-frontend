@@ -1,8 +1,19 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import { ROUTES } from "@/lib/constants";
+import useJobsite from "@/lib/jobsite/useJobsite";
 import Link from "next/link";
 
-export default function JobsiteDetails() {
+export default function JobsiteDetails({ id }) {
+  const { data: jobsite, isLoading } = useJobsite(id);
+
+  if (isLoading) {
+    return (
+      <DashboardLayout title="Jobsite Details - One Flow">
+        Loading...
+      </DashboardLayout>
+    );
+  }
+
   return (
     <DashboardLayout title="Jobsite Details - One Flow">
       <div className="content container">
@@ -19,9 +30,7 @@ export default function JobsiteDetails() {
             {/* HEADER */}
             <div className="d-flex mb-5 align-items-center justify-content-between">
               <div className="col-10">
-                <h1 className="display-3 fw-normal">
-                  24 Carrots Catering &amp; Events
-                </h1>
+                <h1 className="display-3 fw-normal">{jobsite?.name}</h1>
               </div>
               <div>
                 <a
@@ -390,6 +399,77 @@ export default function JobsiteDetails() {
         </div>
         {/* End Row */}
       </div>
+
+      <div
+        className="offcanvas offcanvas-end reports-drawer"
+        datas-bs-backdrop="false"
+        tabIndex={-1}
+        id="backflowReports"
+        aria-labelledby="backflowReportsLabel"
+      >
+        <div className="offcanvas-header">
+          <div>
+            <h1 id="offcanvasRightLabel" className="fw-normal mb-1">
+              Jobsite reports
+            </h1>
+          </div>
+          <button
+            type="button"
+            className="btn-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          />
+        </div>
+        <div className="offcanvas-body">
+          <div className="row mb-3">
+            <div className="col-12">
+              {/* <p class="mb-0">Cost breakdown</p> */}
+              <div>
+                <div className="table-responsive">
+                  <table className="table table-nowrap">
+                    <thead>
+                      <tr>
+                        <th>Report no.</th>
+                        <th>Received on</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th>
+                          <a href="#" className="order-no-text">
+                            23145678
+                          </a>
+                        </th>
+                        <td>Jul 11 2023</td>
+                      </tr>
+                      <tr>
+                        <th>
+                          <a href="#" className="order-no-text">
+                            12459001
+                          </a>
+                        </th>
+                        <td>Jul 22 2023</td>
+                      </tr>
+                      <tr>
+                        <th>
+                          <a href="#" className="order-no-text">
+                            33459001
+                          </a>
+                        </th>
+                        <td>Aug 15 2023</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </DashboardLayout>
   );
 }
+
+export const getServerSideProps = (ctx) => ({ props: { id: ctx.params.id } });
+
+JobsiteDetails.auth = true;
