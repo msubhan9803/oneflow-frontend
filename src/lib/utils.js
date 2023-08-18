@@ -3,3 +3,44 @@ export function formatDate(isoDateString) {
   const date = new Date(isoDateString);
   return date.toLocaleDateString("en-US", options);
 }
+
+/**
+ * Converts an ISO date string to the format "Wed, Aug 8 2023 - 05:39PM".
+ * @param {string} isoDate - The ISO date string to be formatted.
+ * @returns {string} The formatted date string.
+ */
+export function formatDateWithTime(isoDate) {
+  const months = [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec",
+  ];
+
+  const date = new Date(isoDate);
+
+  const dayOfWeek = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][
+    date.getDay()
+  ];
+
+  const month = months[date.getMonth()];
+  const day = date.getDate();
+  const year = date.getFullYear();
+
+  let hours = date.getHours();
+  const ampm = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  hours = hours ? hours : 12;
+
+  const minutes = date.getMinutes().toString().padStart(2, "0");
+
+  return `${dayOfWeek}, ${month} ${day} ${year} - ${hours}:${minutes}${ampm}`;
+}

@@ -37,5 +37,10 @@ export default function useAuth() {
     };
   }
 
-  return { user, status: status || AUTH_STATUS.loading, token };
+  return {
+    user,
+    status: status || AUTH_STATUS.loading,
+    token,
+    role: user?.role,
+  };
 }

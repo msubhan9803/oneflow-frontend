@@ -1,21 +1,48 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
-import useFetchResource from "@/lib/hooks/useFetchResource";
 import createJobsite from "@/lib/jobsite/createJobsite";
 import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { useRouter } from "next/router";
-import { useQuery } from "react-query";
+import { useMutation, useQuery } from "react-query";
 import * as Yup from "yup";
 
 export default function JobsiteFormPage({ isEditMode }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
   const router = useRouter();
   const authHeaders = useAuthHeaders();
-  const { data: counties } = useFetchResource(
-    `${BACKEND_URL}/v1/counties/getAllCounties`
+  const { data: counties } = useQuery(
+    ["counties"],
+    () =>
+      axios
+        .get(`${BACKEND_URL}/v1/counties/getAllCounties`)
+        .then((res) => res.data),
+    {
+      initialData: [],
+    }
+  );
+  const { mutate, isLoading, error } = useMutation(
+    (values) =>
+      createJobsite(
+        {
+          ...initialData,
+          name: values.jobsite_name,
+          county: values.county,
+          streetAddress: values.street_address,
+          latitude: values.lat,
+          longitude: values.long,
+          billingAddress: values.billing_address,
+          autoTestAnnually: values.auto_test,
+        },
+        authHeaders,
+        isEditMode
+      ),
+    {
+      onSuccess: () => router.push(ROUTES.jobsites),
+      onError: console.log,
+    }
   );
 
   const formik = useFormik({
@@ -37,24 +64,7 @@ export default function JobsiteFormPage({ isEditMode }) {
       billing_address: requiredStringSchema,
       auto_test: Yup.bool(),
     }),
-    onSubmit: (values) => {
-      createJobsite(
-        {
-          ...initialData,
-          name: values.jobsite_name,
-          county: values.county,
-          streetAddress: values.street_address,
-          latitude: values.lat,
-          longitude: values.long,
-          billingAddress: values.billing_address,
-          autoTestAnnually: values.auto_test,
-        },
-        authHeaders,
-        isEditMode
-      )
-        .then(() => router.push(ROUTES.jobsites))
-        .catch(() => {});
-    },
+    onSubmit: mutate,
   });
 
   const { data: initialData } = useQuery(
@@ -265,11 +275,21 @@ export default function JobsiteFormPage({ isEditMode }) {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 of-br"
+                      disabled={isLoading}
                     >
                       {isEditMode ? "Update" : "Create"} jobsite{" "}
                       <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
+                  {error?.response?.data.error && (
+                    <div
+                      className="alert alert-light br-100 mb-0 mt-4 text-gray-700 text-center"
+                      role="alert"
+                    >
+                      <i className="bi bi-exclamation-circle-fill me-1" />{" "}
+                      {error?.response?.data.error}
+                    </div>
+                  )}
                 </form>
               </div>
             </div>

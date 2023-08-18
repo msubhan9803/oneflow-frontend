@@ -3,7 +3,7 @@ import useAuth from "@/lib/hooks/useAuth";
 import Link from "next/link";
 
 export default function Header() {
-  const { signout } = useAuth();
+  const { signout, user } = useAuth();
 
   return (
     <header
@@ -201,7 +201,13 @@ export default function Header() {
                     <div className="d-flex align-items-center">
                       <div className="flex-grow-1">
                         <h5 className="mb-0">Charlie Harrell</h5>
-                        <p className="card-text text-body">PRO</p>
+                        {user && (
+                          <p className="card-text text-body text-uppercase">
+                            {user.role === "admin"
+                              ? "Admin"
+                              : user?.currentSubscriptionPlan?.name}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>

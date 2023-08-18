@@ -7,7 +7,12 @@ export default async function createJobsite(body, headers, isEditMode) {
       .put(`${BACKEND_URL}/v1/jobsites/updateJobsite`, body, {
         headers,
       })
-      .then((res) => res.data);
+      .then((res) => res.data)
+      .catch((error) => {
+        if (error.response) {
+          throw new Error(error.response.data.error);
+        } else throw new Error(error.message);
+      });
   }
 
   return axios
@@ -15,4 +20,9 @@ export default async function createJobsite(body, headers, isEditMode) {
       headers,
     })
     .then((res) => res.data);
+  // .catch((error) => {
+  //   if (error.response) {
+  //     throw new Error(error.response.data.error);
+  //   } else throw new Error(error.message);
+  // });
 }

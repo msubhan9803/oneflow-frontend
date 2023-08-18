@@ -1,15 +1,22 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import { ROUTES } from "@/lib/constants";
 import useJobsite from "@/lib/jobsite/useJobsite";
+import useNotes from "@/lib/jobsite/useNotes";
+import { formatDateWithTime } from "@/lib/utils";
 import Link from "next/link";
 
 export default function JobsiteDetails({ id }) {
   const { data: jobsite, isLoading } = useJobsite(id);
+  const { data: notes } = useNotes(id);
 
   if (isLoading) {
     return (
       <DashboardLayout title="Jobsite Details - One Flow">
-        Loading...
+        <div class="d-flex vh-100 justify-content-center align-items-center">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+        </div>
       </DashboardLayout>
     );
   }
@@ -347,46 +354,33 @@ export default function JobsiteDetails({ id }) {
                       <div className="row">
                         <div className="flex-fill w-100">
                           <div className="note-list px-4 pb-sm-3 pb-4">
-                            <div className="note-item">
-                              <div className="alert alert-light">
-                                <p className="mb-0">
-                                  <i className="bi bi-info-circle" />
-                                  {"You don't have any notes."}
-                                </p>
-                              </div>
-                            </div>
-                            <div className="note-item border-bottom">
-                              <div className="row d-flex justify-content-between">
-                                <div className="col-sm-10 col-11">
-                                  <div className="note-header d-flex flex-column mb-2">
-                                    <span className="fs-4 fw-normal text-dark">
-                                      Wed, Aug 8 2023 - 05:39PM
-                                    </span>
-                                  </div>
-                                  <p className="note-text">
-                                    Lorem ipsum dolor sit amet consectetur
-                                    adipisicing elit. Perspiciatis error, qui
-                                    reiciendis cumque dolor quam?
+                            {notes?.length === 0 && !isLoading && (
+                              <div className="note-item">
+                                <div className="alert alert-light">
+                                  <p className="mb-0">
+                                    <i className="bi bi-info-circle" />
+                                    {"You don't have any notes."}
                                   </p>
                                 </div>
                               </div>
-                            </div>
-                            <div className="note-item border-bottom">
-                              <div className="row d-flex justify-content-between">
-                                <div className="col-sm-10 col-11">
-                                  <div className="note-header d-flex flex-column mb-2">
-                                    <span className="fs-4 fw-normal text-dark">
-                                      Wed, Aug 8 2023 - 05:39PM
-                                    </span>
+                            )}
+                            {notes?.map((note) => (
+                              <div
+                                className="note-item border-bottom"
+                                key={note.id}
+                              >
+                                <div className="row d-flex justify-content-between">
+                                  <div className="col-sm-10 col-11">
+                                    <div className="note-header d-flex flex-column mb-2">
+                                      <span className="fs-4 fw-normal text-dark">
+                                        {formatDateWithTime(note.createdAt)}
+                                      </span>
+                                    </div>
+                                    <p className="note-text">{note.noteText}</p>
                                   </div>
-                                  <p className="note-text">
-                                    Lorem ipsum dolor sit amet consectetur
-                                    adipisicing elit. Perspiciatis error, qui
-                                    reiciendis cumque dolor quam?
-                                  </p>
                                 </div>
                               </div>
-                            </div>
+                            ))}
                           </div>
                         </div>
                       </div>
