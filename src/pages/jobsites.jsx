@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import { BACKEND_URL, JOBSITE_STATUS_TYPES, ROUTES } from "@/lib/constants";
+import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useJobsites from "@/lib/jobsite/useJobsites";
@@ -12,6 +13,7 @@ import { useMutation, useQuery } from "react-query";
 
 export default function Jobsites() {
   const authHeaders = useAuthHeaders();
+  const { user } = useAuth();
   const { data: counties } = useQuery(["counties"], () =>
     axios
       .get(`${BACKEND_URL}/v1/counties/getAllCounties`)
@@ -115,26 +117,16 @@ export default function Jobsites() {
                     />
                   </div>
                   <div className="d-flex col-sm-2 col-6 justify-content-end">
-                    <button
-                      className="btn btn-icon btn-soft-danger br-100 me-3"
-                      onClick={() => {
-                        setSearchTerm("");
-                        setFilters({
-                          autoTestAnnually: "",
-                          county: "",
-                          status: "",
-                        });
-                        setSortBy({
-                          billingAddress: "",
-                          county: "",
-                          name: "",
-                          streetAddress: "",
-                        });
-                        setPageIndex(1);
-                      }}
-                    >
-                      <i className="bi bi-x-lg" />
-                    </button>
+                    {searchTerm && (
+                      <button
+                        className="btn btn-icon btn-soft-danger br-100 me-3"
+                        onClick={() => {
+                          setSearchTerm("");
+                        }}
+                      >
+                        <i className="bi bi-x-lg" />
+                      </button>
+                    )}
                     <a
                       href="#"
                       className="btn btn-soft-primary btn-icon btn-sm rounded-pill d-flex"
@@ -151,7 +143,7 @@ export default function Jobsites() {
               {/* Table: PENDING */}
               <div>
                 <div className="table-responsive">
-                  <table className="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                  <table className="js-table-u table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
                         {Object.keys(sortBy).map((key, index) => (
@@ -178,7 +170,7 @@ export default function Jobsites() {
                         <tr key={jobsite.id}>
                           <td className="d-flex flex-column">
                             <a
-                              href={ROUTES.jobsite + "/" + "test"}
+                              href={ROUTES.jobsite + "/" + jobsite.id}
                               className="fs-4 mb-0 text-dark"
                             >
                               {jobsite.name}
@@ -193,12 +185,12 @@ export default function Jobsites() {
                           </td>
                           <td>
                             <p className="table-text">
-                              {jobsite.streetAddress}
+                              {jobsite.streetAddress.slice(0, 37)}
                             </p>
                           </td>
                           <td>
                             <p className="table-text">
-                              {jobsite.billingAddress}
+                              {jobsite.billingAddress.slice(0, 37)}
                             </p>
                           </td>
                           <td>
@@ -209,7 +201,40 @@ export default function Jobsites() {
                             }
                           </td>
                           <td>
-                            {jobsite.status === JOBSITE_STATUS_TYPES.in_use ? (
+                            {user?.role === "admin" ? (
+                              <div className="d-flex justify-content-between">
+                                <span
+                                  className={clsx(
+                                    "badge fw-normal text-uppercase of-br",
+                                    jobsite.status ===
+                                      JOBSITE_STATUS_TYPES.in_use
+                                      ? "bg-soft-primary text-primary"
+                                      : "bg-soft-secondary text-dark"
+                                  )}
+                                  style={{ width: "4rSem" }}
+                                >
+                                  {jobsite.status}
+                                </span>
+                                <div>
+                                  <Link
+                                    href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                    className="fs-6 text-uppercase text-dark me-2"
+                                  >
+                                    <i className="bi bi-pencil-square" />
+                                  </Link>
+                                  <a
+                                    href="#"
+                                    className="fs-6 text-uppercase text-dark"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#of_deleteJobsiteModal"
+                                    onClick={() => setDeleteId(jobsite.id)}
+                                  >
+                                    <i className="bi bi-x-circle-fill" />
+                                  </a>
+                                </div>
+                              </div>
+                            ) : jobsite.status ===
+                              JOBSITE_STATUS_TYPES.in_use ? (
                               <span
                                 className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
                                 style={{ width: "4rem" }}
@@ -217,7 +242,7 @@ export default function Jobsites() {
                                 IN USE
                               </span>
                             ) : (
-                              <div className="d-flex align-items-center">
+                              <>
                                 <a
                                   href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
                                   className="fs-6 text-uppercase me-1 text-gray-700"
@@ -225,14 +250,15 @@ export default function Jobsites() {
                                   Edit
                                 </a>
                                 <a
-                                  className="fs-6 text-uppercase text-dark px-1"
+                                  href="#"
+                                  className="fs-6 text-uppercase text-dark"
                                   data-bs-toggle="modal"
                                   data-bs-target="#of_deleteJobsiteModal"
                                   onClick={() => setDeleteId(jobsite.id)}
                                 >
                                   <i className="bi bi-x-circle-fill" />
                                 </a>
-                              </div>
+                              </>
                             )}
                           </td>
                         </tr>
@@ -251,10 +277,26 @@ export default function Jobsites() {
                   </p>
                 ) : (
                   <div className="d-flex align-items-center justify-content-between pb-3">
-                    <span>
-                      {data.totalResults}{" "}
-                      {data.totalResults !== 1 ? "jobsites" : "jobsite"}
-                    </span>
+                    <div>
+                      <p className="mb-0 text-uppercase fs-6">
+                        Jobsites in use:{" "}
+                        <span className="text-dark fs-5">
+                          {
+                            data?.results.filter(
+                              (jobsite) =>
+                                jobsite.status === JOBSITE_STATUS_TYPES.in_use
+                            ).length
+                          }
+                          /{data?.results.length}
+                        </span>{" "}
+                      </p>
+                      <p className="mb-0 text-uppercase fs-6">
+                        Total Jobsites:{" "}
+                        <span className="text-dark fs-5">
+                          {data?.totalResults}
+                        </span>{" "}
+                      </p>
+                    </div>
                     <nav id="paginationNav" aria-label="Page navigation">
                       <ul className="pagination justify-content-end">
                         {Array.from({ length: data?.totalPages }).map(

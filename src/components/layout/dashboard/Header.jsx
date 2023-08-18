@@ -14,47 +14,23 @@ export default function Header() {
         {/* Logo */}
         <Link className="navbar-brand" href={ROUTES.home} aria-label="Front">
           <img
-            className="navbar-brand-logo"
+            className="navbar-brand-logos"
             src="/assets/img/main/of_logo.svg"
             alt="One Flow Logo"
-            style={{ width: "12rem" }}
+            style={{ width: "9rem" }}
           />
         </Link>
         {/* End Logo */}
-        <div className="navbar-nav-wrap-content-start">
-          {/* Navbar Vertical Toggle */}
-          <button
-            type="button"
-            className="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler"
-          >
-            <i
-              className="bi-arrow-bar-left navbar-toggler-short-align"
-              data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
-              data-bs-toggle="tooltip"
-              data-bs-placement="right"
-              title="Collapse"
-            />
-            <i
-              className="bi-arrow-bar-right navbar-toggler-full-align"
-              data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
-              data-bs-toggle="tooltip"
-              data-bs-placement="right"
-              title="Expand"
-            />
-          </button>
-          {/* End Navbar Vertical Toggle */}
-          {/* Search Form */}
-          {/* End Search Form */}
-        </div>
+
         <div className="navbar-nav-wrap-content-end">
           {/* Navbar */}
           <ul className="navbar-nav">
             <li className="nav-item">
               {/* Notification */}
-              <div className="dropdown">
+              <div className="dropdown d-none d-sm-block">
                 <button
                   type="button"
-                  className="btn btn-ghost-secondary btn-icon rounded-circle"
+                  className="btn btn-ghost-secondary btn-icon btn-sm rounded-circle"
                   id="navbarNotificationsDropdown"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"
@@ -67,7 +43,7 @@ export default function Header() {
                 <div
                   className="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless"
                   aria-labelledby="navbarNotificationsDropdown"
-                  style={{ width: "25rem" }}
+                  style={{ width: "18rem" }}
                 >
                   <div className="card">
                     {/* Header */}
@@ -83,43 +59,118 @@ export default function Header() {
                       <ul className="list-group list-group-flush navbar-card-list-group">
                         {/* Item */}
                         <li className="list-group-item">
-                          <div className="row">
-                            <div className="col ms-n2">
-                              <h5 className="mb-1 fw-normal">Reminder</h5>
-                              <p className="text-body fw-light">
-                                {
-                                  "Test 'Tasty Donuts' backflows by Aug 23, 2024"
-                                }
-                              </p>
+                          <a href="#">
+                            <div className="row">
+                              <div className="col ms-n2">
+                                <h5 className="mb-1 fw-normal">Reminder</h5>
+                                <p className="text-body fw-light mb-0">
+                                  {
+                                    "Test 'Tasty Donuts' backflows by Aug 23, 2024"
+                                  }
+                                </p>
+                                <small className="col-auto text-muted">
+                                  2hr
+                                </small>
+                              </div>
                             </div>
-                            {/* End Col */}
-                            <small className="col-auto text-muted">2hr</small>
-                            {/* End Col */}
-                          </div>
-                          {/* End Row */}
-                          <a className="stretched-link" href="#" />
+                          </a>
                         </li>
                         {/* End Item */}
                         {/* Item */}
                         <li className="list-group-item">
-                          <div className="row">
-                            <div className="col ms-n2">
-                              <h5 className="mb-1 fw-normal">Payment</h5>
-                              <p className="text-body fw-light">
-                                Your payment is due in 5 days
-                              </p>
+                          <a href="#">
+                            <div className="row">
+                              <div className="col ms-n2">
+                                <h5 className="mb-1 fw-normal">Payment</h5>
+                                <p className="text-body fw-light mb-0">
+                                  Your payment is due in 5 days
+                                </p>
+                                <small className="col-auto text-muted">
+                                  2hr
+                                </small>
+                              </div>
                             </div>
-                            {/* End Col */}
-                            <small className="col-auto text-muted">2hr</small>
-                            {/* End Col */}
-                          </div>
-                          {/* End Row */}
-                          <a className="stretched-link" href="#" />
+                          </a>
                         </li>
                         {/* End Item */}
                       </ul>
                     </div>
                     {/* End Body */}
+                  </div>
+                </div>
+              </div>
+              {/* Mobile Drawer */}
+              <div className="d-block d-sm-none">
+                <button
+                  type="button"
+                  className="btn btn-ghost-secondary btn-icon btn-sm rounded-circle"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#notificationsDrawer"
+                >
+                  <i className="bi-bell" />
+                  <span className="btn-status btn-sm-status btn-status-danger" />
+                </button>
+              </div>
+              {/* OFFCANVAS: FILTER BAR */}
+              <div
+                className="offcanvas offcanvas-end d-block d-sm-none"
+                datas-bs-backdrop="false"
+                tabIndex={-1}
+                id="notificationsDrawer"
+                aria-labelledby="offcanvasRightLabel"
+              >
+                <div className="offcanvas-header">
+                  <h1 id="offcanvasRightLabel" className="fw-normal">
+                    Notifications
+                  </h1>
+                  <button
+                    type="button"
+                    className="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close"
+                  />
+                </div>
+                <div className="offcanvas-bodys">
+                  <div>
+                    {/* Tab Content */}
+                    <ul className="list-group list-group-flush navbar-card-list-group">
+                      {/* Item */}
+                      <li className="list-group-item">
+                        <a href="#">
+                          <div className="row">
+                            <div className="col">
+                              <h5 className="mb-1 fw-normal">Reminder</h5>
+                              <p className="text-body fw-light mb-0">
+                                {
+                                  "Test 'Tasty Donuts' backflows by Aug 23, 2024"
+                                }
+                              </p>
+                              <small className="col-auto text-muted">
+                                2hr ago
+                              </small>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                      {/* End Item */}
+                      {/* Item */}
+                      <li className="list-group-item">
+                        <a href="#">
+                          <div className="row">
+                            <div className="col">
+                              <h5 className="mb-1 fw-normal">Payment</h5>
+                              <p className="text-body fw-light mb-0">
+                                Your payment is due in 5 days
+                              </p>
+                              <small className="col-auto text-muted">
+                                2hr ago
+                              </small>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                      {/* End Item */}
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -137,14 +188,9 @@ export default function Header() {
                   data-bs-auto-close="outside"
                   data-bs-dropdown-animation
                 >
-                  <div className="avatar avatar-sm avatar-circle">
-                    <img
-                      className="avatar-img"
-                      src="/assets/img/160x160/img6.jpg"
-                      alt="Image Description"
-                    />
-                    <span className="avatar-status avatar-sm-status avatar-status-success" />
-                  </div>
+                  <span className="avatar avatar-sm avatar-soft-primary avatar-circle">
+                    <span className="avatar-initials">CH</span>
+                  </span>
                 </a>
                 <div
                   className="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account"
@@ -153,14 +199,7 @@ export default function Header() {
                 >
                   <div className="dropdown-item-text">
                     <div className="d-flex align-items-center">
-                      <div className="avatar avatar-sm avatar-circle">
-                        <img
-                          className="avatar-img"
-                          src="/assets/img/160x160/img6.jpg"
-                          alt="Image Description"
-                        />
-                      </div>
-                      <div className="flex-grow-1 ms-3">
+                      <div className="flex-grow-1">
                         <h5 className="mb-0">Charlie Harrell</h5>
                         <p className="card-text text-body">PRO</p>
                       </div>
@@ -171,12 +210,37 @@ export default function Header() {
                     My account
                   </a>
                   <div className="dropdown-divider" />
-                  <button className="dropdown-item" onClick={signout}>
+                  <a className="dropdown-item" href="#">
                     Sign out
-                  </button>
+                  </a>
                 </div>
               </div>
               {/* End Account */}
+            </li>
+            <li className="nav-item">
+              {/* <div class="navbar-nasv-wrap-content-start"> */}
+              {/* Navbar Vertical Toggle */}
+              <button
+                type="button"
+                className="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler"
+              >
+                <i
+                  className="bi bi-x-lg navbar-toggler-short-align"
+                  data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="right"
+                  title="Collapse"
+                />
+                <i
+                  className="bi bi-list navbar-toggler-full-align"
+                  data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="right"
+                  title="Expand"
+                />
+              </button>
+              {/* End Navbar Vertical Toggle */}
+              {/* </div> */}
             </li>
           </ul>
           {/* End Navbar */}

@@ -115,37 +115,23 @@
       <!-- Logo -->
 
       <a class="navbar-brand" href="./index.html" aria-label="Front">
-        <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 12rem;">
+        <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
 
       </a>
       <!-- End Logo -->
-
-      <div class="navbar-nav-wrap-content-start">
-        <!-- Navbar Vertical Toggle -->
-        <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
-          <i class="bi-arrow-bar-left navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
-          <i class="bi-arrow-bar-right navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
-        </button>
-
-        <!-- End Navbar Vertical Toggle -->
-
-        <!-- Search Form -->
-
-        <!-- End Search Form -->
-      </div>
 
       <div class="navbar-nav-wrap-content-end">
         <!-- Navbar -->
         <ul class="navbar-nav">
           <li class="nav-item">
             <!-- Notification -->
-            <div class="dropdown">
-              <button type="button" class="btn btn-ghost-secondary btn-icon rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+            <div class="dropdown d-none d-sm-block">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
                 <i class="bi-bell"></i>
                 <span class="btn-status btn-sm-status btn-status-danger"></span>
               </button>
 
-              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 25rem;">
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 18rem;">
                 <div class="card">
                   <!-- Header -->
                   <div class="card-header card-header-content-between">
@@ -160,39 +146,33 @@
                     <ul class="list-group list-group-flush navbar-card-list-group">
                       <!-- Item -->
                       <li class="list-group-item">
-                        <div class="row">
-
-                          <div class="col ms-n2">
-                            <h5 class="mb-1 fw-normal">Reminder</h5>
-                            <p class="text-body fw-light">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                        <a href="#">
+                          <div class="row">
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Reminder</h5>
+                              <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
                           </div>
-                          <!-- End Col -->
 
-                          <small class="col-auto text-muted">2hr</small>
-                          <!-- End Col -->
-                        </div>
-                        <!-- End Row -->
-
-                        <a class="stretched-link" href="#"></a>
+                        </a>
                       </li>
                       <!-- End Item -->
 
                       <!-- Item -->
                       <li class="list-group-item">
-                        <div class="row">
 
-                          <div class="col ms-n2">
-                            <h5 class="mb-1 fw-normal">Payment</h5>
-                            <p class="text-body fw-light">Your payment is due in 5 days</p>
+                        <a href="#">
+                          <div class="row">
+
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Payment</h5>
+                              <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+
                           </div>
-                          <!-- End Col -->
-
-                          <small class="col-auto text-muted">2hr</small>
-                          <!-- End Col -->
-                        </div>
-                        <!-- End Row -->
-
-                        <a class="stretched-link" href="#"></a>
+                        </a>
                       </li>
                       <!-- End Item -->
 
@@ -203,6 +183,63 @@
                 </div>
               </div>
             </div>
+
+            <!-- Mobile Drawer -->
+            <div class="d-block d-sm-none">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" data-bs-toggle="offcanvas" data-bs-target="#notificationsDrawer">
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+            </div>
+
+            <!-- OFFCANVAS: FILTER BAR -->
+            <div class="offcanvas offcanvas-end d-block d-sm-none" datas-bs-backdrop="false" tabindex="-1" id="notificationsDrawer" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header">
+                <h1 id="offcanvasRightLabel" class="fw-normal">Notifications</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-bodys">
+
+                <div>
+                  <!-- Tab Content -->
+                  <ul class="list-group list-group-flush navbar-card-list-group">
+                    <!-- Item -->
+                    <li class="list-group-item">
+                      <a href="#">
+                        <div class="row">
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+                        </div>
+
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                    <!-- Item -->
+                    <li class="list-group-item">
+
+                      <a href="#">
+                        <div class="row">
+
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+
+                        </div>
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
             <!-- End Notification -->
           </li>
 
@@ -210,19 +247,15 @@
             <!-- Account -->
             <div class="dropdown">
               <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
-                <div class="avatar avatar-sm avatar-circle">
-                  <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
-                  <span class="avatar-status avatar-sm-status avatar-status-success"></span>
-                </div>
+                <span class="avatar avatar-sm avatar-soft-primary avatar-circle">
+                  <span class="avatar-initials">CH</span>
+                </span>
               </a>
 
               <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
                 <div class="dropdown-item-text">
                   <div class="d-flex align-items-center">
-                    <div class="avatar avatar-sm avatar-circle">
-                      <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
-                    </div>
-                    <div class="flex-grow-1 ms-3">
+                    <div class="flex-grow-1">
                       <h5 class="mb-0">Charlie Harrell</h5>
                       <p class="card-text text-body">PRO</p>
                     </div>
@@ -240,6 +273,17 @@
             </div>
             <!-- End Account -->
           </li>
+          <li class="nav-item">
+            <!-- <div class="navbar-nasv-wrap-content-start"> -->
+            <!-- Navbar Vertical Toggle -->
+            <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+              <i class="bi bi-x-lg navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+              <i class="bi bi-list navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+            </button>
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- </div> -->
+          </li>
         </ul>
         <!-- End Navbar -->
       </div>
@@ -255,7 +299,7 @@
         <div class="navbar-vertical-footer-offset">
 
           <a class="navbar-brand" href="./of-welcome.html">
-            <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo">
+            <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
 
           </a>
           <!-- End Logo --->
@@ -425,11 +469,11 @@
               <div class="justify-content-between align-items-center d-flex gap-2">
                 <div class="col-sm-4 col-6">
 
-                  <input id="searchInput" type="text" class="form-control" placeholder="Search..." aria-label="Search users">
+                  <input id="ofa_searchInput" type="text" class="form-control" placeholder="Search..." aria-label="Search users">
                 </div>
 
                 <div class="d-flex col-sm-2 col-6 justify-content-end">
-                  <a href="#" id="resetBtnTable" class="btn btn-icon btn-soft-danger br-100 me-3"><i class="bi bi-x-lg"></i></a>
+                  <a href="#" id="ofa_resetBtnTable" class="btn btn-icon btn-soft-danger br-100 me-3"><i class="bi bi-x-lg"></i></a>
                   <a href="#" class="btn btn-soft-primary btn-icon btn-sm rounded-pill d-flex" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
                     <i class="bi bi-filter fs-1"></i>
                   </a>
@@ -443,7 +487,7 @@
             <!-- Table: PENDING -->
             <div>
               <div class="table-responsive">
-                <table class="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                <table class="js-table-a table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
                   <thead class="thead-light">
                     <tr>
                       <th data-sort="text" data-sort-state="0">Jobsite name <i class="bi bi-chevron-expand bi-rotate"></i>
@@ -485,7 +529,11 @@
                       <td>
                         <div class="d-flex justify-content-between">
                           <span class="badge bg-soft-primary text-primary fw-normal text-uppercase of-br" style="width: 4rem">IN USE</span>
-                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          <div>
+                            <a href="#" class="fs-6 text-uppercase text-dark me-2"><i class="bi bi-pencil-square"></i></a>
+                            <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          </div>
+
                         </div>
                       </td>
                     </tr>
@@ -511,7 +559,10 @@
 
                         <div class="d-flex justify-content-between">
                           <span class="badge bg-soft-primary text-primary fw-normal text-uppercase of-br" style="width: 4rem">IN USE</span>
-                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          <div>
+                            <a href="#" class="fs-6 text-uppercase text-dark me-2"><i class="bi bi-pencil-square"></i></a>
+                            <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          </div>
                         </div>
                       </td>
                     </tr>
@@ -536,7 +587,10 @@
                       <td>
                         <div class="d-flex justify-content-between">
                           <span class="badge bg-soft-secondary text-dark fw-normal text-uppercase of-br" style="width: 4rSem">UNASSIGNED</span>
-                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          <div>
+                            <a href="#" class="fs-6 text-uppercase text-dark me-2"><i class="bi bi-pencil-square"></i></a>
+                            <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          </div>
                         </div>
                       </td>
                     </tr>
@@ -561,7 +615,10 @@
                       <td>
                         <div class="d-flex justify-content-between">
                           <span class="badge bg-soft-secondary text-dark fw-normal text-uppercase of-br" style="width: 4rSem">UNASSIGNED</span>
-                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          <div>
+                            <a href="#" class="fs-6 text-uppercase text-dark me-2"><i class="bi bi-pencil-square"></i></a>
+                            <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          </div>
                         </div>
 
                       </td>
@@ -588,7 +645,10 @@
                       <td>
                         <div class="d-flex justify-content-between">
                           <span class="badge bg-soft-secondary text-dark fw-normal text-uppercase of-br" style="width: 4rSem">UNASSIGNED</span>
-                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          <div>
+                            <a href="#" class="fs-6 text-uppercase text-dark me-2"><i class="bi bi-pencil-square"></i></a>
+                            <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteJobsiteModal"><i class="bi bi-x-circle-fill"></i></a>
+                          </div>
                         </div>
                       </td>
                     </tr>
@@ -627,12 +687,15 @@
             <div class="card-footer mb-0 pb-0">
               <!-- Pagination -->
 
-              <p id="noResultsMsg" class="text-center" style="display: none;">No results found</p>
+              <p id="ofa_noResultsMsg" class="text-center" style="display: none;">No results found</p>
 
               <div class="d-flex align-items-center justify-content-between pb-3">
 
-                <span>7 jobsites</span>
-                <nav id="paginationNav" aria-label="Page navigation">
+                <div>
+                  <p class="mb-0 text-uppercase fs-6">Jobsites in use: <span class="text-dark fs-5">20</span> </p>
+                  <p class="mb-0 text-uppercase fs-6">Total Jobsites: <span class="text-dark fs-5">30</span> </p>
+                </div>
+                <nav id="ofa_paginationNav" aria-label="Page navigation">
                   <ul class="pagination justify-content-end">
 
                   </ul>
@@ -717,8 +780,8 @@
 
       <!--  AUTO-TEST FILTER -->
       <div class="mb-3">
-        <label for="autotestFilter" class="form-label">Auto-test Status</label>
-        <select id="autotestFilter" class="form-select">
+        <label for="ofa_autotestFilter" class="form-label">Auto-test Status</label>
+        <select id="ofa_autotestFilter" class="form-select">
           <option value="">All</option>
           <option value="Active">Active</option>
           <option value="Off">Off</option>
@@ -727,8 +790,8 @@
 
       <!--  COUNTY FILTER -->
       <div class="mb-3">
-        <label for="countyFilter" class="form-label">County</label>
-        <select id="countyFilter" class="form-select">
+        <label for="ofa_countyFilter" class="form-label">County</label>
+        <select id="ofa_countyFilter" class="form-select">
           <option value="">All</option>
           <option value="Los Angeles">Los Angeles</option>
           <option value="Orange">Orange</option>
@@ -740,8 +803,8 @@
 
       <!--  STATUS FILTER -->
       <div class="mb-3">
-        <label for="statusFilter" class="form-label">Status</label>
-        <select id="statusFilter" class="form-select">
+        <label for="ofa_statusFilter" class="form-label">Status</label>
+        <select id="ofa_statusFilter" class="form-select">
           <option value="">All</option>
           <option value="in use">In Use</option>
           <option value="unassigned">Unassigned</option>
@@ -749,7 +812,7 @@
       </div>
 
       <div>
-        <a href="#" id="resetFiltersBtn" class="btn btn-soft-primary br-100"><i class="bi bi-x-circle-fill me-2"></i>Reset
+        <a href="#" id="ofa_resetFiltersBtn" class="btn btn-soft-primary br-100"><i class="bi bi-x-circle-fill me-2"></i>Reset
           filters</a>
       </div>
 
@@ -768,10 +831,6 @@
       // INITIALIZATION OF NAVBAR VERTICAL ASIDE
       new HSSideNav('.js-navbar-vertical-aside').init()
 
-
-      // INITIALIZATION OF BOOTSTRAP DROPDOWN
-      // =======================================================
-      HSBsDropdown.init()
 
     })()
   </script>

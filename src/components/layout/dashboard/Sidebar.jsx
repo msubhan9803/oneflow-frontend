@@ -1,5 +1,7 @@
 import clsx from "clsx";
 import styles from "./index.module.scss";
+import { ROUTES } from "@/lib/constants";
+import Link from "next/link";
 
 export default function Sidebar({ disable, isOpen }) {
   return (
@@ -14,13 +16,14 @@ export default function Sidebar({ disable, isOpen }) {
     >
       <div className="navbar-vertical-container">
         <div className="navbar-vertical-footer-offset">
-          <a className="navbar-brand" href="/of-welcome.html">
+          <Link className="navbar-brand" href={ROUTES.home}>
             <img
-              className="navbar-brand-logo"
-              src="/assets/img/main/of_logo.svg"
+              className="navbar-brand-logos"
+              src="./assets/img/main/of_logo.svg"
               alt="One Flow Logo"
+              style={{ width: "9rem" }}
             />
-          </a>
+          </Link>
           {/* End Logo -*/}
           {/* Navbar Vertical Toggle */}
           {/* Content */}
