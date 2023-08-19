@@ -1,15 +1,20 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useJobsites from "@/lib/jobsite/useJobsites";
 import Link from "next/link";
 
 export default function Welcome() {
   const { user } = useAuth();
+  const { data: jobsites } = useJobsites();
 
   const isTermUser = user?.isNetPaymentTermRequired;
 
   return (
-    <DashboardLayout title="Welcome - One Flow" disableSidebar>
+    <DashboardLayout
+      title="Welcome - One Flow"
+      disableSidebar={jobsites.totalResults < 1}
+    >
       <div className="content container">
         <div className="row justify-content-center pt-3">
           <div className="col-12">

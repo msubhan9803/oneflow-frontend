@@ -200,7 +200,9 @@ export default function Header() {
                   <div className="dropdown-item-text">
                     <div className="d-flex align-items-center">
                       <div className="flex-grow-1">
-                        <h5 className="mb-0">Charlie Harrell</h5>
+                        <h5 className="mb-0">
+                          {user?.firstName} {user?.lastName}
+                        </h5>
                         {user && (
                           <p className="card-text text-body text-uppercase">
                             {user.role === "admin"
