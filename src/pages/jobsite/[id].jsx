@@ -7,10 +7,12 @@ import useJobsite from "@/lib/jobsite/useJobsite";
 import useNotes from "@/lib/jobsite/useNotes";
 import { formatDateWithTime } from "@/lib/utils";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function JobsiteDetails({ id }) {
   const { data: jobsite, isLoading } = useJobsite(id);
   const { data: notes, refetch: refetchNotes } = useNotes(id);
+  const [noteId, setNoteId] = useState();
 
   const { user } = useAuth();
 
@@ -399,6 +401,7 @@ export default function JobsiteDetails({ id }) {
                                         href="#"
                                         data-bs-toggle="modal"
                                         data-bs-target="#of_deleteNoteModal"
+                                        onClick={() => setNoteId(note.id)}
                                       >
                                         <i className="bi bi-x-lg text-secondary " />
                                       </a>
@@ -490,7 +493,7 @@ export default function JobsiteDetails({ id }) {
       <div>
         <CreateNote id={id} onSuccess={refetchNotes} />
         {/* DELETE NOTE MODAL */}
-        <DeleteNote id={id} onSuccess={refetchNotes} />
+        <DeleteNote id={noteId} onSuccess={refetchNotes} />
       </div>
     </DashboardLayout>
   );
