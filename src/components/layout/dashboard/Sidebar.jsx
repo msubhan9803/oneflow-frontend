@@ -44,7 +44,7 @@ export default function Sidebar({ disable, isOpen }) {
               <div className="nav-item">
                 <a
                   className="nav-link  align-items-center disabled"
-                  href="/of-jobsites.html"
+                  href={ROUTES.jobsites}
                 >
                   <img
                     className="me-2 opacity-50"
@@ -114,29 +114,20 @@ export default function Sidebar({ disable, isOpen }) {
                   className="nav-collapse collapse"
                   data-bs-parent="#navbarVerticalMenu"
                 >
-                  <a className="nav-link" href="/of-signup.html">
+                  <a className="nav-link" href={ROUTES.signup}>
                     Sign up
                   </a>
-                  <a className="nav-link" href="/of-login.html">
+                  <a className="nav-link" href={ROUTES.login}>
                     Login
                   </a>
-                  <a className="nav-link" href="/of-net-terms.html">
+                  <a className="nav-link" href={ROUTES.net_terms}>
                     Net terms Request
                   </a>
-                  <a className="nav-link" href="/of-forgot-password.html">
+                  <a className="nav-link" href={ROUTES.forgot_password}>
                     Forgot Passsword
                   </a>
-                  <a className="nav-link" href="/of-reset-password.html">
-                    Reset Passsword
-                  </a>
-                  <a className="nav-link" href="/of-account-verification.html">
-                    Acc. Verification
-                  </a>
-                  <a className="nav-link" href="/of-welcome.html">
+                  <a className="nav-link" href={ROUTES.welcome}>
                     Welcome - Normal
-                  </a>
-                  <a className="nav-link" href="/of-welcome-net.html">
-                    Welcome - Net
                   </a>
                 </div>
               </div>
@@ -161,22 +152,13 @@ export default function Sidebar({ disable, isOpen }) {
                   className="nav-collapse collapse"
                   data-bs-parent="#navbarVerticalMenu"
                 >
-                  <a className="nav-link" href="/of-add-jobsite-ob.html">
-                    Add jobsite (OB)
-                  </a>
-                  <a className="nav-link" href="/of-add-jobsite.html">
+                  <a className="nav-link" href={ROUTES.add_jobsite}>
                     Add jobsite
                   </a>
-                  <a className="nav-link" href="/of-edit-jobsite.html">
-                    Edit jobsite
-                  </a>
-                  <a className="nav-link" href="/of-jobsites.html">
+                  <a className="nav-link" href={ROUTES.jobsites}>
                     All jobsites
                   </a>
-                  <a className="nav-link" href="/of-jobsite-details.html">
-                    Jobsite details
-                  </a>
-                  <a className="nav-link" href="/of-empty-requests.html">
+                  {/* <a className="nav-link" href="/of-empty-requests.html">
                     Requests - Empty
                   </a>
                   <a className="nav-link" href="/of-empty-reports.html">
@@ -199,7 +181,7 @@ export default function Sidebar({ disable, isOpen }) {
                   </a>
                   <a className="nav-link" href="/of-request-details.html">
                     Request details
-                  </a>
+                  </a> */}
                 </div>
               </div>
               <div className="nav-item">
@@ -223,7 +205,7 @@ export default function Sidebar({ disable, isOpen }) {
                   className="nav-collapse collapse"
                   data-bs-parent="#navbarVerticalMenu"
                 >
-                  <a className="nav-link" href="/of-admin-customers.html">
+                  {/* <a className="nav-link" href="/of-admin-customers.html">
                     Customers
                   </a>
                   <a className="nav-link" href="/of-requests-admin.html">
@@ -231,13 +213,13 @@ export default function Sidebar({ disable, isOpen }) {
                   </a>
                   <a className="nav-link" href="/of-request-details-admin.html">
                     Requests details (A)
-                  </a>
-                  <a className="nav-link" href="/of-admin-jobsites.html">
+                  </a> */}
+                  <a className="nav-link" href={ROUTES.jobsites}>
                     Jobsites (A)
                   </a>
-                  <a className="nav-link" href="/of-admin-jobsite-details.html">
+                  {/* <a className="nav-link" href="/of-admin-jobsite-details.html">
                     Jobsites details (A)
-                  </a>
+                  </a> */}
                 </div>
               </div>
             </div>
