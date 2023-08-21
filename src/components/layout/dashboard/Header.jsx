@@ -189,7 +189,10 @@ export default function Header() {
                   data-bs-dropdown-animation
                 >
                   <span className="avatar avatar-sm avatar-soft-primary avatar-circle">
-                    <span className="avatar-initials">CH</span>
+                    <span className="avatar-initials">
+                      {user?.firstName?.[0]?.toUpperCase() || "C"}
+                      {user?.lastName?.[0]?.toUpperCase() || "H"}
+                    </span>
                   </span>
                 </a>
                 <div
@@ -218,9 +221,9 @@ export default function Header() {
                     My account
                   </a>
                   <div className="dropdown-divider" />
-                  <a className="dropdown-item" href="#">
+                  <button className="dropdown-item" onClick={signout}>
                     Sign out
-                  </a>
+                  </button>
                 </div>
               </div>
               {/* End Account */}

@@ -22,7 +22,7 @@ export default function useAuth() {
         router.push(ROUTES.login);
       }
     } else {
-      setStatus(AUTH_STATUS.unauthenticated);
+      router.push(ROUTES.login);
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -33,7 +33,7 @@ export default function useAuth() {
       user: "",
       status: AUTH_STATUS.loading,
       token: undefined,
-      signout: clearAll,
+      signout: () => {},
     };
   }
 
@@ -42,5 +42,6 @@ export default function useAuth() {
     status: status || AUTH_STATUS.loading,
     token,
     role: user?.role,
+    signout: clearAll,
   };
 }

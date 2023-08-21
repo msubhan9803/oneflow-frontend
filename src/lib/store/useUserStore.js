@@ -6,7 +6,7 @@ const useUserStore = create(
   persist(
     (set) => ({
       user: undefined,
-      status: "unauthenticated",
+      status: AUTH_STATUS.unauthenticated,
       token: undefined,
       signupData: undefined,
       setUser: (user) => set({ user }),

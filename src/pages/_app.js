@@ -24,7 +24,8 @@ export default function App({ Component, pageProps }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 
-  if (status === AUTH_STATUS.loading && Component.auth) return "...Loading";
+  if ((status === AUTH_STATUS.loading || !status) && Component.auth)
+    return "...Loading";
   if (status === AUTH_STATUS.unauthenticated && Component.auth)
     return "Redirecting to login page...";
 
