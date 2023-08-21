@@ -82,7 +82,7 @@ export default function Jobsites() {
                     <i className="bi bi-plus-circle-fill me-2" />
                     Add a jobsite
                   </Link>
-                  {user.role === "user" && (
+                  {user?.role === "user" && (
                     <>
                       <a
                         href="#"
@@ -180,7 +180,10 @@ export default function Jobsites() {
                               {jobsite.name}
                             </a>
                             <span className="text-small text-uppercase">
-                              last test: {formatDate(jobsite.updatedAt)}
+                              last test:{" "}
+                              {jobsite.lastTestDate
+                                ? formatDate(jobsite.lastTestDate)
+                                : "N/A"}
                             </span>
                             <span className="text-small text-uppercase">
                               Auto-test:{" "}
@@ -282,15 +285,12 @@ export default function Jobsites() {
                 ) : (
                   <div className="d-flex align-items-center justify-content-between pb-3">
                     <div>
-                      {user?.role !== "admin" && (
-                        <p className="mb-0 text-uppercase fs-6">
-                          Jobsites in use:{" "}
-                          <span className="text-dark fs-5">
-                            {data?.userJobsitesCount}/
-                            {data?.userPlanMaxJobsites}
-                          </span>{" "}
-                        </p>
-                      )}
+                      <p className="mb-0 text-uppercase fs-6">
+                        Jobsites in use:{" "}
+                        <span className="text-dark fs-5">
+                          {data?.inUseJobCount || 0}/{data?.totalResults}
+                        </span>{" "}
+                      </p>
                       <p className="mb-0 text-uppercase fs-6">
                         Total Jobsites:{" "}
                         <span className="text-dark fs-5">
