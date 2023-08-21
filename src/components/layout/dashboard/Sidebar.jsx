@@ -2,8 +2,14 @@ import clsx from "clsx";
 import styles from "./index.module.scss";
 import { ROUTES } from "@/lib/constants";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
 export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
+  const router = useRouter();
+
+  const showExtraLinks = router.pathname !== ROUTES.welcome;
+  const showFooter = router.pathname !== ROUTES.welcome;
+
   return (
     <>
       <div
@@ -129,72 +135,74 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </a>
                 </div>
                 {/* Collapse */}
-                <div className="nav-item">
-                  <a
-                    className={clsx(
-                      "nav-link dropdown-toggle",
-                      disable && "disabled"
-                    )}
-                    href="#Onboarding"
-                    role="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#Onboarding"
-                    aria-expanded="true"
-                    aria-controls="Onboarding"
-                  >
-                    <i className="bi bi-view-list me-3" />
-                    <span className="nav-link-title">Onboarding</span>
-                  </a>
-                  <div
-                    id="Onboarding"
-                    className="nav-collapse collapse"
-                    data-bs-parent="#navbarVerticalMenu"
-                  >
-                    <a className="nav-link" href={ROUTES.signup}>
-                      Sign up
-                    </a>
-                    <a className="nav-link" href={ROUTES.login}>
-                      Login
-                    </a>
-                    <a className="nav-link" href={ROUTES.net_terms}>
-                      Net terms Request
-                    </a>
-                    <a className="nav-link" href={ROUTES.forgot_password}>
-                      Forgot Passsword
-                    </a>
-                    <a className="nav-link" href={ROUTES.welcome}>
-                      Welcome - Normal
-                    </a>
-                  </div>
-                </div>
-                <div className="nav-item">
-                  <a
-                    className={clsx(
-                      "nav-link dropdown-toggle",
-                      disable && "disabled"
-                    )}
-                    href="#Screens"
-                    role="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#Screens"
-                    aria-expanded="true"
-                    aria-controls="Screens"
-                  >
-                    <i className="bi bi-view-list me-3" />
-                    <span className="nav-link-title">Screens</span>
-                  </a>
-                  <div
-                    id="Screens"
-                    className="nav-collapse collapse"
-                    data-bs-parent="#navbarVerticalMenu"
-                  >
-                    <a className="nav-link" href={ROUTES.add_jobsite}>
-                      Add jobsite
-                    </a>
-                    <a className="nav-link" href={ROUTES.jobsites}>
-                      All jobsites
-                    </a>
-                    {/* <a className="nav-link" href="/of-empty-requests.html">
+                {showExtraLinks && (
+                  <>
+                    <div className="nav-item">
+                      <a
+                        className={clsx(
+                          "nav-link dropdown-toggle",
+                          disable && "disabled"
+                        )}
+                        href="#Onboarding"
+                        role="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#Onboarding"
+                        aria-expanded="true"
+                        aria-controls="Onboarding"
+                      >
+                        <i className="bi bi-view-list me-3" />
+                        <span className="nav-link-title">Onboarding</span>
+                      </a>
+                      <div
+                        id="Onboarding"
+                        className="nav-collapse collapse"
+                        data-bs-parent="#navbarVerticalMenu"
+                      >
+                        <a className="nav-link" href={ROUTES.signup}>
+                          Sign up
+                        </a>
+                        <a className="nav-link" href={ROUTES.login}>
+                          Login
+                        </a>
+                        <a className="nav-link" href={ROUTES.net_terms}>
+                          Net terms Request
+                        </a>
+                        <a className="nav-link" href={ROUTES.forgot_password}>
+                          Forgot Passsword
+                        </a>
+                        <a className="nav-link" href={ROUTES.welcome}>
+                          Welcome - Normal
+                        </a>
+                      </div>
+                    </div>
+                    <div className="nav-item">
+                      <a
+                        className={clsx(
+                          "nav-link dropdown-toggle",
+                          disable && "disabled"
+                        )}
+                        href="#Screens"
+                        role="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#Screens"
+                        aria-expanded="true"
+                        aria-controls="Screens"
+                      >
+                        <i className="bi bi-view-list me-3" />
+                        <span className="nav-link-title">Screens</span>
+                      </a>
+                      <div
+                        id="Screens"
+                        className="nav-collapse collapse"
+                        data-bs-parent="#navbarVerticalMenu"
+                      >
+                        <a className="nav-link" href={ROUTES.add_jobsite}>
+                          Add jobsite
+                        </a>
+                        <a className="nav-link" href={ROUTES.jobsites}>
+                          All jobsites
+                        </a>
+                        {/* <a className="nav-link" href="/of-empty-requests.html">
                     Requests - Empty
                   </a>
                   <a className="nav-link" href="/of-empty-reports.html">
@@ -218,30 +226,30 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   <a className="nav-link" href="/of-request-details.html">
                     Request details
                   </a> */}
-                  </div>
-                </div>
-                <div className="nav-item">
-                  <a
-                    className={clsx(
-                      "nav-link dropdown-toggle",
-                      disable && "disabled"
-                    )}
-                    href="#Admin"
-                    role="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#Admin"
-                    aria-expanded="true"
-                    aria-controls="Admin"
-                  >
-                    <i className="bi bi-view-list me-3" />
-                    <span className="nav-link-title">Admin</span>
-                  </a>
-                  <div
-                    id="Admin"
-                    className="nav-collapse collapse"
-                    data-bs-parent="#navbarVerticalMenu"
-                  >
-                    {/* <a className="nav-link" href="/of-admin-customers.html">
+                      </div>
+                    </div>
+                    <div className="nav-item">
+                      <a
+                        className={clsx(
+                          "nav-link dropdown-toggle",
+                          disable && "disabled"
+                        )}
+                        href="#Admin"
+                        role="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#Admin"
+                        aria-expanded="true"
+                        aria-controls="Admin"
+                      >
+                        <i className="bi bi-view-list me-3" />
+                        <span className="nav-link-title">Admin</span>
+                      </a>
+                      <div
+                        id="Admin"
+                        className="nav-collapse collapse"
+                        data-bs-parent="#navbarVerticalMenu"
+                      >
+                        {/* <a className="nav-link" href="/of-admin-customers.html">
                     Customers
                   </a>
                   <a className="nav-link" href="/of-requests-admin.html">
@@ -250,229 +258,240 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   <a className="nav-link" href="/of-request-details-admin.html">
                     Requests details (A)
                   </a> */}
-                    <a className="nav-link" href={ROUTES.jobsites}>
-                      Jobsites (A)
-                    </a>
-                    {/* <a className="nav-link" href="/of-admin-jobsite-details.html">
+                        <a className="nav-link" href={ROUTES.jobsites}>
+                          Jobsites (A)
+                        </a>
+                        {/* <a className="nav-link" href="/of-admin-jobsite-details.html">
                     Jobsites details (A)
                   </a> */}
-                  </div>
-                </div>
+                      </div>
+                    </div>
+                  </>
+                )}
               </div>
             </div>
             {/* End Content */}
             {/* Footer */}
-            <div className="navbar-vertical-footer">
-              <ul className="navbar-vertical-footer-list">
-                <li className="navbar-vertical-footer-list-item">
-                  {/* Style Switcher */}
-                  <div className="dropdown dropup">
-                    <button
-                      type="button"
-                      className="btn btn-ghost-secondary btn-icon rounded-circle"
-                      id="selectThemeDropdown"
-                      data-bs-toggle="dropdown"
-                      aria-expanded="false"
-                      data-bs-dropdown-animation
-                    ></button>
-                    <div
-                      className="dropdown-menu navbar-dropdown-menu navbar-dropdown-menu-borderless"
-                      aria-labelledby="selectThemeDropdown"
-                    >
-                      <a
-                        className="dropdown-item"
-                        href="#"
-                        data-icon="bi-moon-stars"
-                        data-value="auto"
-                      >
-                        <i className="bi-moon-stars me-2" />
-                        <span
-                          className="text-truncate"
-                          title="Auto (system default)"
+            {showFooter && (
+              <>
+                <div className="navbar-vertical-footer">
+                  <ul className="navbar-vertical-footer-list">
+                    <li className="navbar-vertical-footer-list-item">
+                      {/* Style Switcher */}
+                      <div className="dropdown dropup">
+                        <button
+                          type="button"
+                          className="btn btn-ghost-secondary btn-icon rounded-circle"
+                          id="selectThemeDropdown"
+                          data-bs-toggle="dropdown"
+                          aria-expanded="false"
+                          data-bs-dropdown-animation
+                        ></button>
+                        <div
+                          className="dropdown-menu navbar-dropdown-menu navbar-dropdown-menu-borderless"
+                          aria-labelledby="selectThemeDropdown"
                         >
-                          Auto (system default)
-                        </span>
-                      </a>
-                      <a
-                        className="dropdown-item"
-                        href="#"
-                        data-icon="bi-brightness-high"
-                        data-value="default"
-                      >
-                        <i className="bi-brightness-high me-2" />
-                        <span
-                          className="text-truncate"
-                          title="Default (light mode)"
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            data-icon="bi-moon-stars"
+                            data-value="auto"
+                          >
+                            <i className="bi-moon-stars me-2" />
+                            <span
+                              className="text-truncate"
+                              title="Auto (system default)"
+                            >
+                              Auto (system default)
+                            </span>
+                          </a>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            data-icon="bi-brightness-high"
+                            data-value="default"
+                          >
+                            <i className="bi-brightness-high me-2" />
+                            <span
+                              className="text-truncate"
+                              title="Default (light mode)"
+                            >
+                              Default (light mode)
+                            </span>
+                          </a>
+                          <a
+                            className="dropdown-item active"
+                            href="#"
+                            data-icon="bi-moon"
+                            data-value="dark"
+                          >
+                            <i className="bi-moon me-2" />
+                            <span className="text-truncate" title="Dark">
+                              Dark
+                            </span>
+                          </a>
+                        </div>
+                      </div>
+                      {/* End Style Switcher */}
+                    </li>
+                    <li className="navbar-vertical-footer-list-item">
+                      {/* Other Links */}
+                      <div className="dropdown dropup">
+                        <button
+                          type="button"
+                          className="btn btn-ghost-secondary btn-icon rounded-circle"
+                          id="otherLinksDropdown"
+                          data-bs-toggle="dropdown"
+                          aria-expanded="false"
+                          data-bs-dropdown-animation
                         >
-                          Default (light mode)
-                        </span>
-                      </a>
-                      <a
-                        className="dropdown-item active"
-                        href="#"
-                        data-icon="bi-moon"
-                        data-value="dark"
-                      >
-                        <i className="bi-moon me-2" />
-                        <span className="text-truncate" title="Dark">
-                          Dark
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                  {/* End Style Switcher */}
-                </li>
-                <li className="navbar-vertical-footer-list-item">
-                  {/* Other Links */}
-                  <div className="dropdown dropup">
-                    <button
-                      type="button"
-                      className="btn btn-ghost-secondary btn-icon rounded-circle"
-                      id="otherLinksDropdown"
-                      data-bs-toggle="dropdown"
-                      aria-expanded="false"
-                      data-bs-dropdown-animation
-                    >
-                      <i className="bi-info-circle" />
-                    </button>
-                    <div
-                      className="dropdown-menu navbar-dropdown-menu-borderless"
-                      aria-labelledby="otherLinksDropdown"
-                    >
-                      <span className="dropdown-header">Help</span>
-                      <a className="dropdown-item" href="#">
-                        <i className="bi-journals dropdown-item-icon" />
-                        <span
-                          className="text-truncate"
-                          title="Resources & tutorials"
+                          <i className="bi-info-circle" />
+                        </button>
+                        <div
+                          className="dropdown-menu navbar-dropdown-menu-borderless"
+                          aria-labelledby="otherLinksDropdown"
                         >
-                          Resources &amp; tutorials
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <i className="bi-command dropdown-item-icon" />
-                        <span
-                          className="text-truncate"
-                          title="Keyboard shortcuts"
+                          <span className="dropdown-header">Help</span>
+                          <a className="dropdown-item" href="#">
+                            <i className="bi-journals dropdown-item-icon" />
+                            <span
+                              className="text-truncate"
+                              title="Resources & tutorials"
+                            >
+                              Resources &amp; tutorials
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <i className="bi-command dropdown-item-icon" />
+                            <span
+                              className="text-truncate"
+                              title="Keyboard shortcuts"
+                            >
+                              Keyboard shortcuts
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <i className="bi-alt dropdown-item-icon" />
+                            <span
+                              className="text-truncate"
+                              title="Connect other apps"
+                            >
+                              Connect other apps
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <i className="bi-gift dropdown-item-icon" />
+                            <span className="text-truncate" title="What's new?">
+                              {"What's new?"}
+                            </span>
+                          </a>
+                          <div className="dropdown-divider" />
+                          <span className="dropdown-header">Contacts</span>
+                          <a className="dropdown-item" href="#">
+                            <i className="bi-chat-left-dots dropdown-item-icon" />
+                            <span
+                              className="text-truncate"
+                              title="Contact support"
+                            >
+                              Contact support
+                            </span>
+                          </a>
+                        </div>
+                      </div>
+                      {/* End Other Links */}
+                    </li>
+                    <li className="navbar-vertical-footer-list-item">
+                      {/* Language */}
+                      <div className="dropdown dropup">
+                        <button
+                          type="button"
+                          className="btn btn-ghost-secondary btn-icon rounded-circle"
+                          id="selectLanguageDropdown"
+                          data-bs-toggle="dropdown"
+                          aria-expanded="false"
+                          data-bs-dropdown-animation
                         >
-                          Keyboard shortcuts
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <i className="bi-alt dropdown-item-icon" />
-                        <span
-                          className="text-truncate"
-                          title="Connect other apps"
+                          <img
+                            className="avatar avatar-xss avatar-circle"
+                            src="/assets/vendor/flag-icon-css/flags/1x1/us.svg"
+                            alt="United States Flag"
+                          />
+                        </button>
+                        <div
+                          className="dropdown-menu navbar-dropdown-menu-borderless"
+                          aria-labelledby="selectLanguageDropdown"
                         >
-                          Connect other apps
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <i className="bi-gift dropdown-item-icon" />
-                        <span className="text-truncate" title="What's new?">
-                          {"What's new?"}
-                        </span>
-                      </a>
-                      <div className="dropdown-divider" />
-                      <span className="dropdown-header">Contacts</span>
-                      <a className="dropdown-item" href="#">
-                        <i className="bi-chat-left-dots dropdown-item-icon" />
-                        <span className="text-truncate" title="Contact support">
-                          Contact support
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                  {/* End Other Links */}
-                </li>
-                <li className="navbar-vertical-footer-list-item">
-                  {/* Language */}
-                  <div className="dropdown dropup">
-                    <button
-                      type="button"
-                      className="btn btn-ghost-secondary btn-icon rounded-circle"
-                      id="selectLanguageDropdown"
-                      data-bs-toggle="dropdown"
-                      aria-expanded="false"
-                      data-bs-dropdown-animation
-                    >
-                      <img
-                        className="avatar avatar-xss avatar-circle"
-                        src="/assets/vendor/flag-icon-css/flags/1x1/us.svg"
-                        alt="United States Flag"
-                      />
-                    </button>
-                    <div
-                      className="dropdown-menu navbar-dropdown-menu-borderless"
-                      aria-labelledby="selectLanguageDropdown"
-                    >
-                      <span className="dropdown-header">Select language</span>
-                      <a className="dropdown-item" href="#">
-                        <img
-                          className="avatar avatar-xss avatar-circle me-2"
-                          src="/assets/vendor/flag-icon-css/flags/1x1/us.svg"
-                          alt="Flag"
-                        />
-                        <span className="text-truncate" title="English">
-                          English (US)
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <img
-                          className="avatar avatar-xss avatar-circle me-2"
-                          src="/assets/vendor/flag-icon-css/flags/1x1/gb.svg"
-                          alt="Flag"
-                        />
-                        <span className="text-truncate" title="English">
-                          English (UK)
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <img
-                          className="avatar avatar-xss avatar-circle me-2"
-                          src="/assets/vendor/flag-icon-css/flags/1x1/de.svg"
-                          alt="Flag"
-                        />
-                        <span className="text-truncate" title="Deutsch">
-                          Deutsch
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <img
-                          className="avatar avatar-xss avatar-circle me-2"
-                          src="/assets/vendor/flag-icon-css/flags/1x1/dk.svg"
-                          alt="Flag"
-                        />
-                        <span className="text-truncate" title="Dansk">
-                          Dansk
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <img
-                          className="avatar avatar-xss avatar-circle me-2"
-                          src="/assets/vendor/flag-icon-css/flags/1x1/it.svg"
-                          alt="Flag"
-                        />
-                        <span className="text-truncate" title="Italiano">
-                          Italiano
-                        </span>
-                      </a>
-                      <a className="dropdown-item" href="#">
-                        <img
-                          className="avatar avatar-xss avatar-circle me-2"
-                          src="/assets/vendor/flag-icon-css/flags/1x1/cn.svg"
-                          alt="Flag"
-                        />
-                        <span className="text-truncate" title="中文 (繁體)">
-                          中文 (繁體)
-                        </span>
-                      </a>
-                    </div>
-                  </div>
-                  {/* End Language */}
-                </li>
-              </ul>
-            </div>
+                          <span className="dropdown-header">
+                            Select language
+                          </span>
+                          <a className="dropdown-item" href="#">
+                            <img
+                              className="avatar avatar-xss avatar-circle me-2"
+                              src="/assets/vendor/flag-icon-css/flags/1x1/us.svg"
+                              alt="Flag"
+                            />
+                            <span className="text-truncate" title="English">
+                              English (US)
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <img
+                              className="avatar avatar-xss avatar-circle me-2"
+                              src="/assets/vendor/flag-icon-css/flags/1x1/gb.svg"
+                              alt="Flag"
+                            />
+                            <span className="text-truncate" title="English">
+                              English (UK)
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <img
+                              className="avatar avatar-xss avatar-circle me-2"
+                              src="/assets/vendor/flag-icon-css/flags/1x1/de.svg"
+                              alt="Flag"
+                            />
+                            <span className="text-truncate" title="Deutsch">
+                              Deutsch
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <img
+                              className="avatar avatar-xss avatar-circle me-2"
+                              src="/assets/vendor/flag-icon-css/flags/1x1/dk.svg"
+                              alt="Flag"
+                            />
+                            <span className="text-truncate" title="Dansk">
+                              Dansk
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <img
+                              className="avatar avatar-xss avatar-circle me-2"
+                              src="/assets/vendor/flag-icon-css/flags/1x1/it.svg"
+                              alt="Flag"
+                            />
+                            <span className="text-truncate" title="Italiano">
+                              Italiano
+                            </span>
+                          </a>
+                          <a className="dropdown-item" href="#">
+                            <img
+                              className="avatar avatar-xss avatar-circle me-2"
+                              src="/assets/vendor/flag-icon-css/flags/1x1/cn.svg"
+                              alt="Flag"
+                            />
+                            <span className="text-truncate" title="中文 (繁體)">
+                              中文 (繁體)
+                            </span>
+                          </a>
+                        </div>
+                      </div>
+                      {/* End Language */}
+                    </li>
+                  </ul>
+                </div>
+              </>
+            )}
             {/* End Footer */}
           </div>
         </div>

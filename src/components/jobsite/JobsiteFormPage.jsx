@@ -76,7 +76,7 @@ export default function JobsiteFormPage({ isEditMode }) {
         })
         .then((res) => res.data),
     {
-      enabled: isEditMode && !!router.query.id,
+      enabled: isEditMode && !!router.query.id && authHeaders.Authorization,
       onSuccess: (jobsite) =>
         Object.entries({
           jobsite_name: jobsite.name,
@@ -137,7 +137,7 @@ export default function JobsiteFormPage({ isEditMode }) {
                       className="alert alert-light mb-4 of-br mb-0 d-snone text-gray-700 text-center"
                       role="alert"
                     >
-                      <i className="bi bi-check2-circle" />
+                      <i className="bi bi-check2-circle me-2" />
                       <span className="fw-light">
                         We only service the following counties.
                       </span>
@@ -158,11 +158,13 @@ export default function JobsiteFormPage({ isEditMode }) {
                         <option disabled value="">
                           Select a county
                         </option>
-                        {counties?.map((county) => (
-                          <option value={county.id} key={county.id}>
-                            {county.name}
-                          </option>
-                        ))}
+                        {counties
+                          ?.sort((a, b) => a.name.localeCompare(b.name))
+                          .map((county) => (
+                            <option value={county.id} key={county.id}>
+                              {county.name}
+                            </option>
+                          ))}
                       </select>
                       <label htmlFor="nj_county">County</label>
                       <span className="invalid-feedback">Field required</span>
@@ -187,7 +189,7 @@ export default function JobsiteFormPage({ isEditMode }) {
                     <span className="invalid-feedback">Field required</span>
                   </div>
                   <span className="divider-center text-gray-700 mb-4">
-                    OR COORDINATES
+                    OR COORDINATES (OPTIONAL)
                   </span>
                   {/* COORDINATES */}
                   <div className="row">
@@ -256,9 +258,11 @@ export default function JobsiteFormPage({ isEditMode }) {
                   <div className="form-check mb-5">
                     <input
                       type="checkbox"
-                      id="nj_autoTestCheckbox"
                       className="form-check-input"
-                      {...formik.getFieldProps("auto_test")}
+                      checked={formik.values.auto_test}
+                      onChange={(event) =>
+                        formik.setFieldValue("auto_test", event.target.checked)
+                      }
                     />
                     <label
                       className="form-check-label fw-normal"
