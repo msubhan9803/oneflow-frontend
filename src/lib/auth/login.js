@@ -17,10 +17,11 @@ export default function login(store, body) {
       store.setToken(tokenData);
       store.setStatus(AUTH_STATUS.authenticated);
 
-      resolve("OK");
+      resolve(userData.role);
     } catch (error) {
       store.setStatus(AUTH_STATUS.unauthenticated);
-      reject(error.response.data.error);
+      if (error.response) reject(error.response.data.error);
+      else reject("Something went wrong");
     }
   });
 }

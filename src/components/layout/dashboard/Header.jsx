@@ -2,7 +2,7 @@ import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import Link from "next/link";
 
-export default function Header() {
+export default function Header({ setIsOpen, isOpen, isMobile }) {
   const { signout, user } = useAuth();
 
   return (
@@ -144,6 +144,7 @@ export default function Header() {
                                 {
                                   "Test 'Tasty Donuts' backflows by Aug 23, 2024"
                                 }
+                                showSidebar
                               </p>
                               <small className="col-auto text-muted">
                                 2hr ago
@@ -233,22 +234,38 @@ export default function Header() {
               {/* Navbar Vertical Toggle */}
               <button
                 type="button"
-                className="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler"
+                style={{
+                  width: "2.57125rem",
+                  height: "2.57125rem",
+                  fontSize: ".935rem",
+                  color: "#666",
+                  backgroundColor: "#fff",
+                  border: ".0625rem solid rgba(238,238,238,.7)",
+                  borderRadius: "50%",
+                  transition: ".4s",
+                  display: isMobile ? "flex" : "none",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+                onClick={() => setIsOpen((open) => !open)}
               >
-                <i
-                  className="bi bi-x-lg navbar-toggler-short-align"
-                  data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
-                  data-bs-toggle="tooltip"
-                  data-bs-placement="right"
-                  title="Collapse"
-                />
-                <i
-                  className="bi bi-list navbar-toggler-full-align"
-                  data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
-                  data-bs-toggle="tooltip"
-                  data-bs-placement="right"
-                  title="Expand"
-                />
+                {isOpen ? (
+                  <i
+                    className="bi bi-x-lg navbar-toggler-short-align"
+                    data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="right"
+                    title="Collapse"
+                  />
+                ) : (
+                  <i
+                    className="bi bi-list navbar-toggler-full-align"
+                    data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+                    data-bs-toggle="tooltip"
+                    data-bs-placement="right"
+                    title="Expand"
+                  />
+                )}
               </button>
               {/* End Navbar Vertical Toggle */}
               {/* </div> */}

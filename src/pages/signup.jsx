@@ -459,7 +459,7 @@ export default function Signup() {
                       className="alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center"
                       role="alert"
                     >
-                      <i className="bi bi-check2-circle" />
+                      <i className="bi bi-check2-circle me-2" />
                       <span className="fw-light">{error}</span>
                     </div>
                   )}

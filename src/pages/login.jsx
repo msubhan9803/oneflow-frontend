@@ -9,15 +9,26 @@ import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
+import { useMutation } from "react-query";
 import * as Yup from "yup";
 
 export default function Login() {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const { error, failure, executePromise, loading } = usePromiseHandler();
+  const { mutate, error, isError, isLoading } = useMutation(
+    ([store, values]) => login(store, values),
+    {
+      onSuccess: (role) => {
+        const searchParams = new URLSearchParams(window.location.search);
+        router.push(
+          searchParams.get("redirect") ||
+            (role === "admin" ? ROUTES.jobsites : ROUTES.home)
+        );
+      },
+    }
+  );
 
   const userStore = useUserStore();
-
-  const router = useRouter();
 
   const formik = useFormik({
     validateOnChange: false,
@@ -34,10 +45,7 @@ export default function Login() {
         .required("Password cannot be empty"),
     }),
     onSubmit: (values) => {
-      const searchParams = new URLSearchParams(window.location.search);
-      executePromise(login(userStore, values))
-        .then(() => router.push(searchParams.get("redirect") || ROUTES.home))
-        .catch(() => {});
+      mutate([userStore, values]);
     },
   });
 
@@ -159,7 +167,7 @@ export default function Login() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
-                      disabled={loading}
+                      disabled={isLoading}
                     >
                       Log in <i className="bi-chevron-right button-icon" />
                     </button>
@@ -168,7 +176,7 @@ export default function Login() {
                   <div
                     className={clsx(
                       "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
-                      !failure && "d-none"
+                      !isError && "d-none"
                     )}
                     role="alert"
                   >

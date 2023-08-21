@@ -9,21 +9,24 @@ import useWindowWidth from "@/lib/hooks/useWindowWidth";
 export default function DashboardLayout({ title, children, disableSidebar }) {
   const [isOpen, setIsOpen] = useState(false);
   const windowWidth = useWindowWidth();
+  const isMobile = windowWidth < 1024;
 
   return (
     <>
       <Head>
         <title>{title}</title>
       </Head>
-      <Header />
+      <Header setIsOpen={setIsOpen} isOpen={isOpen} isMobile={isMobile} />
       <main id="content" role="main" className="main">
         <Sidebar
           disable={disableSidebar}
           isOpen={windowWidth >= 1024 || isOpen}
+          isMobile={isMobile}
+          setIsOpen={setIsOpen}
         />
         <div
           style={{
-            paddingLeft: (windowWidth >= 1024 || isOpen) && "16.25rem",
+            paddingLeft: windowWidth >= 1024 && isOpen && "16.25rem",
           }}
         >
           {children}
