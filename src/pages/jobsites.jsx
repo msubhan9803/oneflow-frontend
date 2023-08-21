@@ -82,21 +82,25 @@ export default function Jobsites() {
                     <i className="bi bi-plus-circle-fill me-2" />
                     Add a jobsite
                   </Link>
-                  <a
-                    href="#"
-                    className="btn btn-outline-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
-                  >
-                    <i className="bi bi-plus-lg" />
-                  </a>
-                  <Link
-                    href={ROUTES.upgrade_plan}
-                    className="btn btn-primary btn-sm br-100"
-                    data-bs-toggle="tooltip"
-                    data-bs-placement="bottom"
-                    title="Get more jobsites"
-                  >
-                    <i className="bi bi-stars" /> Upgrade plan
-                  </Link>
+                  {user.role === "user" && (
+                    <>
+                      <a
+                        href="#"
+                        className="btn btn-outline-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
+                      >
+                        <i className="bi bi-plus-lg" />
+                      </a>
+                      <Link
+                        href={ROUTES.upgrade_plan}
+                        className="btn btn-primary btn-sm br-100"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="bottom"
+                        title="Get more jobsites"
+                      >
+                        <i className="bi bi-stars" /> Upgrade plan
+                      </Link>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -218,7 +222,7 @@ export default function Jobsites() {
                                 <div>
                                   <Link
                                     href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                    className="fs-6 text-uppercase text-dark me-2"
+                                    className="fs-6 text-uppercase text-dark me-3"
                                   >
                                     <i className="bi bi-pencil-square" />
                                   </Link>

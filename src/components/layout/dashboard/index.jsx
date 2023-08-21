@@ -26,7 +26,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
         />
         <div
           style={{
-            paddingLeft: windowWidth >= 1024 && isOpen && "16.25rem",
+            paddingLeft: windowWidth >= 1024 && "16.25rem",
           }}
         >
           {children}

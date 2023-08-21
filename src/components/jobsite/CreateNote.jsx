@@ -62,7 +62,9 @@ export default function CreateNote({ id, onSuccess }) {
                 <label htmlFor="of_noteDetails" className="form-label">
                   Details
                 </label>
-                <span id="maxLengthCount" className="text-muted" />
+                <span id="maxLengthCount" className="text-muted">
+                  {details.length || 0} / 250
+                </span>
               </div>
               <textarea
                 className="js-count-characters form-control"

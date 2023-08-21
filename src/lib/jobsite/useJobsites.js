@@ -55,6 +55,7 @@ export default function useJobsites({
     search: searchTerm,
     sortBy: sortParam,
     page: pageIndex,
+    limit: 5,
     ...filters,
   };
 

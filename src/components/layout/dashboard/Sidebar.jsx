@@ -17,7 +17,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
           position: "fixed",
           inset: 0,
           backgroundColor: "rgba(0,0,0,0.5)",
-          zIndex: 999,
+          zIndex: isMobile ? 999 : 100,
           opacity: isOpen && isMobile ? 1 : 0,
           pointerEvents: isOpen && isMobile ? "auto" : "none",
           transition: "opacity 0.3s ease-in-out",
@@ -32,7 +32,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
         style={{
           marginLeft: isOpen ? 0 : "-16.25rem",
           transition: "margin-left 0.3s ease-in-out",
-          zIndex: 999,
+          zIndex: isMobile ? 999 : 100,
         }}
       >
         <div className="navbar-vertical-container">

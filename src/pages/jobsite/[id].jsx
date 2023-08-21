@@ -93,7 +93,7 @@ export default function JobsiteDetails({ id }) {
                             aria-label="Search users"
                           />
                         </div>
-                        <div className="d-flex col-sm-2 col-6 justify-content-end">
+                        {/* <div className="d-flex col-sm-2 col-6 justify-content-end">
                           <a
                             href="#"
                             id="resetBtnTable"
@@ -101,7 +101,7 @@ export default function JobsiteDetails({ id }) {
                           >
                             <i className="bi bi-x-lg" />
                           </a>
-                        </div>
+                        </div> */}
                       </div>
                       <div className="table-responsive">
                         <table className="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
@@ -375,7 +375,7 @@ export default function JobsiteDetails({ id }) {
                               <div className="note-item">
                                 <div className="alert alert-light">
                                   <p className="mb-0">
-                                    <i className="bi bi-info-circle" />
+                                    <i className="bi bi-info-circle me-3" />
                                     {"You don't have any notes."}
                                   </p>
                                 </div>
