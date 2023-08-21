@@ -26,7 +26,7 @@ export default function Signup() {
   const formik = useFormik({
     validateOnChange: false,
     initialValues: {
-      account_type: accountTypes[0].value,
+      account_type: "",
       first_name: "",
       last_name: "",
       company_name: "",
@@ -166,6 +166,9 @@ export default function Signup() {
                       aria-label="Account type"
                       {...formik.getFieldProps("account_type")}
                     >
+                      <option value="" disabled>
+                        Select an option
+                      </option>
                       {accountTypes.map(({ label, value }) => (
                         <option key={value} value={value}>
                           {label}
