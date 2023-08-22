@@ -19,10 +19,8 @@ export default function useAuth() {
         setStatus(AUTH_STATUS.authenticated);
       } else {
         setStatus(AUTH_STATUS.unauthenticated);
-        router.push(ROUTES.login);
       }
     } else {
-      router.push(ROUTES.login);
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

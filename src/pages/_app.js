@@ -10,7 +10,7 @@ const queryClient = new QueryClient();
 
 export default function App({ Component, pageProps }) {
   const router = useRouter();
-  const { status } = useAuth();
+  const { status, token } = useAuth();
 
   useEffect(() => {
     if (status === AUTH_STATUS.unauthenticated && Component.auth) {

@@ -12,6 +12,7 @@ export const ROUTES = {
   jobsites: "/jobsites",
   upgrade_plan: "#",
   jobsite: "/jobsite",
+  schedule_test: "/schedule-test",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";

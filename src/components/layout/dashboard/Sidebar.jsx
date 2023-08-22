@@ -54,8 +54,8 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                 className="nav nav-pills nav-vertical card-navbar-nav"
               >
                 <div className="nav-item my-5">
-                  <a
-                    href="#"
+                  <Link
+                    href={ROUTES.schedule_test}
                     className={clsx(
                       "btn btn-sm btn-primary of-br fs-4 w-100",
                       disable && "disabled"
@@ -63,7 +63,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   >
                     <i className="bi bi-check-circle-fill me-2" />
                     Schedule test
-                  </a>
+                  </Link>
                 </div>
                 <div className="nav-item">
                   <a
@@ -204,26 +204,26 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                         </a>
                         {/* <a className="nav-link" href="/of-empty-requests.html">
                     Requests - Empty
-                  </a>
-                  <a className="nav-link" href="/of-empty-reports.html">
+                  </a> */}
+                        {/* <a className="nav-link" href="/of-empty-reports.html">
                     Reports - Empty
-                  </a>
-                  <a className="nav-link" href="/of-schedule-test.html">
-                    Schedule tests
-                  </a>
-                  <a className="nav-link" href="/of-schedule-test-net20.html">
+                  </a> */}
+                        <a className="nav-link" href={ROUTES.schedule_test}>
+                          Schedule tests
+                        </a>
+                        {/* <a className="nav-link" href="/of-schedule-test-net20.html">
                     Schedule tests - Net20
-                  </a>
-                  <a className="nav-link" href="/of-request-confirmation.html">
+                  </a> */}
+                        {/* <a className="nav-link" href="/of-request-confirmation.html">
                     Request Confirmation
-                  </a>
-                  <a className="nav-link" href="/of-check-status.html">
+                  </a> */}
+                        {/* <a className="nav-link" href="/of-check-status.html">
                     Status Checker
-                  </a>
-                  <a className="nav-link" href="/of-requests.html">
+                  </a> */}
+                        {/* <a className="nav-link" href="/of-requests.html">
                     All Requests
-                  </a>
-                  <a className="nav-link" href="/of-request-details.html">
+                  </a> */}
+                        {/* <a className="nav-link" href="/of-request-details.html">
                     Request details
                   </a> */}
                       </div>
