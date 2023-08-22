@@ -1,6 +1,68 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import clsx from "clsx";
+import { useFormik } from "formik";
+import ReactInputMask from "react-input-mask";
+import * as Yup from "yup";
+import Flatpickr from "react-flatpickr";
 
 export default function ScheduleTest() {
+  const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
+
+  const formik = useFormik({
+    initialValues: {
+      contact_name: "",
+      phone: "",
+      email_address: "",
+      jobsite: "",
+      add_jobsite: "",
+      date: "",
+      time: "",
+      quantity: "",
+      report: "",
+      new_installation: false,
+      locked_backflows: "",
+      backflows_inside_building: "",
+      backflows_requiring_staff: "",
+      fire_alarm: "",
+      fire_alarm_test_mode: "",
+      additional_instruction: "",
+    },
+    validationSchema: Yup.object().shape({
+      contact_name: requiredStringSchema,
+      phone: Yup.string()
+        .matches(/\(\d{3}\) \d{3}-\d{4}/, "Phone Number is incorrect.")
+        .required(FIELD_REQUIRED_MESSAGE),
+      email_address: Yup.string()
+        .email("Invalid email.")
+        .required(FIELD_REQUIRED_MESSAGE),
+      jobsite: requiredStringSchema,
+      add_jobsite: requiredStringSchema,
+      date: Yup.date()
+        .required(FIELD_REQUIRED_MESSAGE)
+        .min(new Date(), "Date must be today or in the future."),
+      // time: "",
+      quantity: Yup.number()
+        .min(1, "Quantity must be at least 1.")
+        .max(5, "Quantity must be less than 5.")
+        .required(FIELD_REQUIRED_MESSAGE),
+      report: requiredStringSchema,
+      new_installation: requiredStringSchema.oneOf(
+        ["Yes", "No"],
+        FIELD_REQUIRED_MESSAGE
+      ),
+      // locked_backflows: "",
+      // backflows_inside_building: "",
+      // backflows_requiring_staff: "",
+      // fire_alarm: "",
+      // fire_alarm_test_mode: "",
+      // additional_instruction: "",
+    }),
+    onSubmit: (values) => {
+      console.log(values);
+    },
+  });
+
   return (
     <DashboardLayout title="Schedule Test - One Flow">
       <div className="content container">
@@ -18,7 +80,7 @@ export default function ScheduleTest() {
             <form
               id="scheduleTestForm"
               className="mb-10 js-validate needs-validation"
-              noValidate
+              onSubmit={formik.handleSubmit}
             >
               {/*  1 CONTACT DETAILS */}
               <div className="col-12">
@@ -38,40 +100,53 @@ export default function ScheduleTest() {
                       <div className="col-sm-4 col-12 mb-4">
                         <div className="form-floating">
                           <input
-                            defaultValue
                             type="text"
                             name="Primary contact name"
-                            className="form-control"
+                            className={clsx(
+                              "form-control",
+                              formik.errors.contact_name &&
+                                formik.touched.contact_name &&
+                                "is-invalid"
+                            )}
                             id="st_primaryContact"
                             placeholder="Primary contact name"
-                            of_required
+                            {...formik.getFieldProps("contact_name")}
                           />
                           <label htmlFor="st_primaryContact">
                             Primary contact name
                           </label>
                           <span className="invalid-feedback">
-                            Field required.
+                            {formik.errors.contact_name}
                           </span>
                         </div>
                       </div>
                       {/* PHONE */}
                       <div className="col-sm-4 col-12 mb-4">
-                        <div className="form-floating">
-                          <input
-                            defaultValue
-                            type="text"
-                            name="Phone no."
-                            className="form-control phone-mask"
-                            id="st_phoneNo"
-                            placeholder="Phone no."
-                            of_required
-                            data-hs-mask-options='{
-                    "mask": "(000) 000-0000"
-                  }'
-                          />
-                          <label htmlFor="st_phoneNo">Phone no.</label>
+                        <div className="form-floating mb-4">
+                          <ReactInputMask
+                            mask={"(999) 999-9999"}
+                            maskChar=" "
+                            {...formik.getFieldProps("phone")}
+                          >
+                            {(inputProps) => (
+                              <input
+                                type="tel"
+                                name="Phone"
+                                className={clsx(
+                                  "form-control phone-mask",
+                                  formik.errors.phone &&
+                                    formik.touched.phone &&
+                                    "is-invalid"
+                                )}
+                                id="phone"
+                                placeholder="Phone"
+                                {...inputProps}
+                              />
+                            )}
+                          </ReactInputMask>
+                          <label htmlFor="phone">Phone</label>
                           <span className="invalid-feedback">
-                            Field required.
+                            {formik.errors.phone}
                           </span>
                         </div>
                       </div>
@@ -79,17 +154,21 @@ export default function ScheduleTest() {
                       <div className="col-sm-4 col-12">
                         <div className="form-floating">
                           <input
-                            defaultValue
                             type="text"
                             name="Email address"
-                            className="form-control"
+                            className={clsx(
+                              "form-control",
+                              formik.errors.email_address &&
+                                formik.touched.email_address &&
+                                "is-invalid"
+                            )}
                             id="st_emailAdress"
                             placeholder="Email"
-                            of_required
+                            {...formik.getFieldProps("email_address")}
                           />
                           <label htmlFor="st_emailAdress">Email address</label>
                           <span className="invalid-feedback">
-                            Field required.
+                            {formik.errors.email_address}
                           </span>
                         </div>
                       </div>
@@ -116,10 +195,16 @@ export default function ScheduleTest() {
                         <div className="form-floating">
                           <select
                             name="Jobsite"
-                            className="form-select jobsite-select"
+                            className={clsx(
+                              "form-select jobsite-select",
+                              formik.errors.jobsite &&
+                                formik.touched.jobsite &&
+                                "is-invalid"
+                            )}
                             id="st_selectJobsite"
+                            {...formik.getFieldProps("jobsite")}
                           >
-                            <option selected disabled value>
+                            <option disabled value="">
                               Select a jobsite
                             </option>
                             <option value="1234 Main St, Los Angeles, CA 90001">
@@ -134,7 +219,7 @@ export default function ScheduleTest() {
                           </select>
                           <label htmlFor="st_selectJobsite">Jobsite</label>
                           <span className="invalid-feedback">
-                            Field required.
+                            {formik.errors.jobsite}
                           </span>
                         </div>
                         <div className="mt-2 text-end">
@@ -148,21 +233,29 @@ export default function ScheduleTest() {
                     <div className="row d-flex">
                       {/* SERVICE REQUEST DATE*/}
                       <div className="col-sm-6 col-12 mb-4">
-                        <input
-                          defaultValue
-                          type="text"
+                        <Flatpickr
                           name="Service request date"
-                          className="form-control form-control-standard"
-                          id="st_serviceRequestDate"
+                          className={clsx(
+                            "form-control form-control-standard",
+                            formik.errors.date &&
+                              formik.touched.date &&
+                              "is-invalid"
+                          )}
                           placeholder="Select date..."
-                          of_required
+                          value={formik.values.date}
+                          onChange={([date]) => {
+                            formik.setFieldValue("date", date);
+                            formik.setFieldTouched("date", true);
+                          }}
                         />
+                        <span className="invalid-feedback">
+                          {formik.errors.date}
+                        </span>
                       </div>
                       {/* PREFERRED TIME WINDOW */}
                       <div className="col-sm-6 col-12 mb-4">
                         <div className="form-floating">
                           <input
-                            defaultValue
                             type="text"
                             name="Preferred time"
                             className="form-control time"
@@ -190,33 +283,63 @@ export default function ScheduleTest() {
                                 How many backflows are you testing?
                               </span>
                               <input
-                                className="js-result form-control form-control-quantity-counter"
+                                className={clsx(
+                                  "js-result form-control form-control-quantity-counter",
+                                  formik.errors.quantity &&
+                                    formik.touched.quantity &&
+                                    "is-invalid"
+                                )}
                                 min={1}
                                 max={5}
                                 type="number"
-                                defaultValue={1}
-                                of_required
+                                {...formik.getFieldProps("quantity")}
                               />
                             </div>
                             {/* End Col */}
                             <div className="col-auto">
-                              <a
+                              <button
                                 className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                                href="#"
+                                onClick={() =>
+                                  formik.setFieldValue(
+                                    "quantity",
+                                    Math.max(
+                                      (formik.values.quantity || 0) - 1,
+                                      1
+                                    )
+                                  )
+                                }
                               >
                                 <i className="bi bi-dash-lg" />
-                              </a>
-                              <a
+                              </button>
+                              <button
                                 className="js-plus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                                href="#"
+                                onClick={() =>
+                                  formik.setFieldValue(
+                                    "quantity",
+                                    Math.min(
+                                      (formik.values.quantity || 0) + 1,
+                                      5
+                                    )
+                                  )
+                                }
                               >
                                 <i className="bi bi-plus-lg" />
-                              </a>
+                              </button>
                             </div>
                             {/* End Col */}
                           </div>
                           {/* End Row */}
                         </div>
+                        <span
+                          className={clsx(
+                            "invalid-feedback",
+                            formik.errors.quantity &&
+                              formik.touched.quantity &&
+                              "d-block"
+                          )}
+                        >
+                          {formik.errors.quantity}
+                        </span>
                         {/* End Quantity */}
                       </div>
                       {/* UPLOAD REPORT */}
@@ -229,11 +352,28 @@ export default function ScheduleTest() {
                             Attach Report
                           </label>
                           <input
-                            className="form-control form-control-standard"
+                            className={clsx(
+                              "form-control form-control-standard",
+                              formik.errors.report &&
+                                formik.touched.report &&
+                                "is-invalid"
+                            )}
                             type="file"
+                            accept=".pdf,.png,.jpg"
                             id="st_attachReport"
+                            {...formik.getFieldProps("report")}
                           />
                         </div>
+                        <span
+                          className={clsx(
+                            "invalid-feedback",
+                            formik.errors.report &&
+                              formik.touched.report &&
+                              "d-block"
+                          )}
+                        >
+                          {formik.errors.report}
+                        </span>
                       </div>
                     </div>
                     <div className="row d-flex">
@@ -242,37 +382,55 @@ export default function ScheduleTest() {
                         <p className="text-gray-800">
                           New installation/replacement?
                         </p>
-                        <div className="form-check form-check-inline">
-                          <input
-                            type="radio"
-                            id="newInstallation1"
-                            defaultValue="Yes"
-                            className="form-check-input"
-                            name="newInstallation"
-                          />
-                          <label
-                            className="form-check-label accessibility"
-                            htmlFor="newInstallation1"
+                        <div>
+                          <div className="form-check form-check-inline">
+                            <input
+                              type="radio"
+                              id="newInstallation1"
+                              className="form-check-input"
+                              name="newInstallation"
+                              checked={formik.values.new_installation === "Yes"}
+                              onChange={() =>
+                                formik.setFieldValue("new_installation", "Yes")
+                              }
+                            />
+                            <label
+                              className="form-check-label accessibility"
+                              htmlFor="newInstallation1"
+                            >
+                              Yes
+                            </label>
+                          </div>
+                          {/* End Form Check */}
+                          {/* Form Check */}
+                          <div className="form-check form-check-inline">
+                            <input
+                              type="radio"
+                              id="newInstallation2"
+                              className="form-check-input indeterminate-checkbox"
+                              name="newInstallation"
+                              checked={formik.values.new_installation === "No"}
+                              onChange={() =>
+                                formik.setFieldValue("new_installation", "No")
+                              }
+                            />
+                            <label
+                              className="form-check-label accessibility"
+                              htmlFor="newInstallation2"
+                            >
+                              No
+                            </label>
+                          </div>
+                          <span
+                            className={clsx(
+                              "invalid-feedback",
+                              formik.errors.new_installation &&
+                                formik.touched.new_installation &&
+                                "d-block"
+                            )}
                           >
-                            Yes
-                          </label>
-                        </div>
-                        {/* End Form Check */}
-                        {/* Form Check */}
-                        <div className="form-check form-check-inline">
-                          <input
-                            type="radio"
-                            id="newInstallation2"
-                            defaultValue="No"
-                            className="form-check-input indeterminate-checkbox"
-                            name="newInstallation"
-                          />
-                          <label
-                            className="form-check-label accessibility"
-                            htmlFor="newInstallation2"
-                          >
-                            No
-                          </label>
+                            {formik.errors.new_installation}
+                          </span>
                         </div>
                         {/* End Form Check */}
                       </div>
@@ -606,13 +764,11 @@ export default function ScheduleTest() {
                       <div className="col-sm-6 col-12 mb-4">
                         <div className="form-floating">
                           <input
-                            defaultValue
                             type="text"
                             name="Name on card"
                             className="form-control"
                             id="st_nameOnCCard"
                             placeholder="Name on card"
-                            of_required
                           />
                           <label htmlFor="st_nameOnCCard">Name on card</label>
                           <span className="invalid-feedback">
@@ -624,13 +780,11 @@ export default function ScheduleTest() {
                       <div className="col-sm-6 col-12 mb-4">
                         <div className="form-floating">
                           <input
-                            defaultValue
                             type="number"
                             name="Card number"
                             className="form-control"
                             id="st_ccNumber"
                             placeholder="Card number"
-                            of_required
                           />
                           <label htmlFor="st_ccNumber">Card number</label>
                           <span className="invalid-feedback">
@@ -719,7 +873,6 @@ export default function ScheduleTest() {
                             className="form-control"
                             id="st_ccSecurityCode"
                             placeholder="CVV"
-                            of_required
                           />
                           <label htmlFor="st_ccSecurityCode">CVV</label>
                           <span className="invalid-feedback">
@@ -981,7 +1134,6 @@ export default function ScheduleTest() {
                             className="form-control"
                             id="st_billingZipcode"
                             placeholder="Zip code"
-                            of_required
                           />
                           <label htmlFor="st_billingZipcode">Zip code</label>
                           <span className="invalid-feedback">
@@ -1111,3 +1263,5 @@ export default function ScheduleTest() {
     </DashboardLayout>
   );
 }
+
+ScheduleTest.auth = true;

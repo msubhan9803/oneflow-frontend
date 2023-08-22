@@ -17,12 +17,15 @@
     "next": "13.4.13",
     "react": "18.2.0",
     "react-dom": "18.2.0",
+    "react-flatpickr": "^3.10.13",
     "react-input-mask": "^2.0.4",
     "react-query": "^3.39.3",
+    "react-timepicker": "^2.0.2",
     "yup": "^1.2.0",
     "zustand": "^4.4.1"
   },
   "devDependencies": {
+    "@types/react-flatpickr": "^3.8.8",
     "sass": "^1.65.1"
   }
 }
