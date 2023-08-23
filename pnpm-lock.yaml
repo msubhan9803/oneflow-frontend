@@ -44,9 +44,6 @@ dependencies:
   react-query:
     specifier: ^3.39.3
     version: 3.39.3(react-dom@18.2.0)(react@18.2.0)
-  react-timepicker:
-    specifier: ^2.0.2
-    version: 2.0.2(prop-types@15.8.1)(react@18.2.0)
   yup:
     specifier: ^1.2.0
     version: 1.2.0
@@ -2189,16 +2186,6 @@ packages:
       match-sorter: 6.3.1
       react: 18.2.0
       react-dom: 18.2.0(react@18.2.0)
-    dev: false
-
-  /react-timepicker@2.0.2(prop-types@15.8.1)(react@18.2.0):
-    resolution: {integrity: sha512-ysooxfKhlVCWVwI2tL/DaNBk2y5LcAEod+q9PuLAcVx9RN3e0Fs0+MzigHY7oBPa+p+GDyTwKWkkwb3K9DA+uA==}
-    peerDependencies:
-      prop-types: '>= 15.5.7'
-      react: '>= 15.5.0'
-    dependencies:
-      prop-types: 15.8.1
-      react: 18.2.0
     dev: false
 
   /react@18.2.0:

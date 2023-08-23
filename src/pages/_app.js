@@ -1,7 +1,6 @@
 import { AUTH_STATUS, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import "flatpickr/dist/themes/material_green.css";
-import "react-timepicker/timepicker.css";
 import "@/styles/globals.css";
 import { useRouter } from "next/router";
 import Script from "next/script";

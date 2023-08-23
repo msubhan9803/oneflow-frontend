@@ -1,6 +1,7 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import {
   FIELD_REQUIRED_MESSAGE,
+  ROUTES,
   YES_NO_ANSWERS,
   stripePublishableKey,
 } from "@/lib/constants";
@@ -14,6 +15,7 @@ import { Elements } from "@stripe/react-stripe-js";
 import { CardElement } from "@stripe/react-stripe-js";
 import { CardNumberElement } from "@stripe/react-stripe-js";
 import { CardExpiryElement } from "@stripe/react-stripe-js";
+import Link from "next/link";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -53,7 +55,6 @@ function ScheduleTestForm() {
       phone: "",
       email_address: "",
       jobsite: "",
-      add_jobsite: "",
       date: "",
       time: "",
       quantity: 0,
@@ -75,7 +76,6 @@ function ScheduleTestForm() {
         .email("Invalid email.")
         .required(FIELD_REQUIRED_MESSAGE),
       jobsite: requiredStringSchema,
-      // add_jobsite: requiredStringSchema,
       date: Yup.date()
         .required(FIELD_REQUIRED_MESSAGE)
         .min(new Date(), "Date must be today or in the future."),
@@ -240,9 +240,12 @@ function ScheduleTestForm() {
                   </span>
                 </div>
                 <div className="mt-2 text-end">
-                  <a href="#" className="text-uppercase fs-6">
+                  <Link
+                    href={ROUTES.add_jobsite}
+                    className="text-uppercase fs-6"
+                  >
                     <i className="bi bi-plus-circle-fill me-1" /> Add a Jobsite
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

@@ -33,7 +33,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
         </div>
         <Footer
           style={{
-            paddingLeft: windowWidth >= 1024 && "16.25rem",
+            marginLeft: windowWidth >= 1024 && "16.25rem",
           }}
         />
       </main>

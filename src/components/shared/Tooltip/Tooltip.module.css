@@ -1,0 +1,42 @@
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-trigger {
+  display: inline-block;
+}
+
+.tooltip {
+  position: absolute;
+  background-color: #1e1f20;
+  color: #ffffff;
+  pointer-events: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tooltip:before {
+  content: "";
+  position: absolute;
+  border-style: solid;
+  border-width: 6px;
+  border-color: transparent transparent #343a40 transparent;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+
+.tooltip-trigger:hover + .tooltip {
+  opacity: 1;
+}

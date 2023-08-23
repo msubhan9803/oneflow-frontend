@@ -22,7 +22,6 @@
     "react-flatpickr": "^3.10.13",
     "react-input-mask": "^2.0.4",
     "react-query": "^3.39.3",
-    "react-timepicker": "^2.0.2",
     "yup": "^1.2.0",
     "zustand": "^4.4.1"
   },
