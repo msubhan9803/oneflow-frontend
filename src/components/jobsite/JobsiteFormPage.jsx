@@ -77,7 +77,7 @@ export default function JobsiteFormPage({ isEditMode }) {
         })
         .then((res) => res.data),
     {
-      enabled: isEditMode && !!router.query.id && authHeaders.Authorization,
+      enabled: isEditMode && !!router.query.id && !!authHeaders.Authorization,
       onSuccess: (jobsite) =>
         Object.entries({
           jobsite_name: jobsite.name,
