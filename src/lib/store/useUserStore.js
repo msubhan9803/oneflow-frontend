@@ -13,7 +13,13 @@ const useUserStore = create(
       setStatus: (status) => set({ status }),
       setToken: (token) => set({ token }),
       setSignupData: (signupData) => set({ signupData }),
-      clearAll: () => set({}, true),
+      clearAll: () =>
+        set({
+          user: undefined,
+          status: AUTH_STATUS.unauthenticated,
+          token: undefined,
+          signupData: undefined,
+        }),
     }),
     {
       name: "user",

@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard";
 import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import createJobsite from "@/lib/jobsite/createJobsite";
+import useJobsites from "@/lib/jobsite/useJobsites";
 import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
@@ -89,10 +90,12 @@ export default function JobsiteFormPage({ isEditMode }) {
         }).forEach(([key, value]) => formik.setFieldValue(key, value)),
     }
   );
+  const { data: jobsites } = useJobsites();
 
   return (
     <DashboardLayout
       title={isEditMode ? "Edit Jobsite - One Flow" : "Add Jobsite - One Flow"}
+      disableSidebar={jobsites.totalResults < 1}
     >
       <div className="content container mb-10">
         <div className="row justify-content-center pt-3">
