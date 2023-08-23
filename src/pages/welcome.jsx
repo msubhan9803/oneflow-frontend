@@ -64,3 +64,5 @@ export default function Welcome() {
     </DashboardLayout>
   );
 }
+
+Welcome.auth = true;
