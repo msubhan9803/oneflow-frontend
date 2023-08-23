@@ -8,7 +8,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
   const router = useRouter();
 
   const showExtraLinks = router.pathname !== ROUTES.welcome;
-  const showFooter = router.pathname !== ROUTES.welcome;
+  const showFooter = false;
 
   return (
     <>

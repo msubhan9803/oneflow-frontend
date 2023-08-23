@@ -20,6 +20,7 @@ export default function App({ Component, pageProps }) {
           redirect: router.pathname,
         },
       });
+      return;
     }
 
     if (!token && status !== AUTH_STATUS.loading && Component.auth) {
@@ -28,6 +29,7 @@ export default function App({ Component, pageProps }) {
           redirect: router.pathname,
         },
       });
+      return;
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
