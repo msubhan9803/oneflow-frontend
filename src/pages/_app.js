@@ -23,7 +23,7 @@ export default function App({ Component, pageProps }) {
       });
     }
 
-    if (!token && Component.auth) {
+    if (!token && status !== AUTH_STATUS.loading && Component.auth) {
       router.push(ROUTES.login, {
         query: {
           redirect: router.pathname,
@@ -32,7 +32,7 @@ export default function App({ Component, pageProps }) {
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status]);
+  }, [status, token]);
 
   if ((status === AUTH_STATUS.loading || !status) && Component.auth)
     return "...Loading";

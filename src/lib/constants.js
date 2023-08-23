@@ -35,3 +35,6 @@ export const YES_NO_ANSWERS = {
   no: "no",
   not_sure: "not_sure",
 };
+
+export const stripePublishableKey =
+  "pk_test_51N40fHGZYQIem8Nz4F2ZcSQfqbIf2np8f3LcbMsQYnp5MTEKm2Qmbcpls5r8UaxktSYVItyyjcGbh5JW0lhYrGZX00BAifY2au";
