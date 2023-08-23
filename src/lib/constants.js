@@ -29,3 +29,9 @@ export const JOBSITE_STATUS_TYPES = {
   in_use: "inUse",
   unassigned: "unassigned",
 };
+
+export const YES_NO_ANSWERS = {
+  yes: "yes",
+  no: "no",
+  not_sure: "not_sure",
+};
