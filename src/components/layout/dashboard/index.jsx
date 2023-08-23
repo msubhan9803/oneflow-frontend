@@ -31,7 +31,11 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
         >
           {children}
         </div>
-        <Footer />
+        <Footer
+          style={{
+            paddingLeft: windowWidth >= 1024 && "16.25rem",
+          }}
+        />
       </main>
       <KeyboardShortcuts />
       {/* Activity */}
