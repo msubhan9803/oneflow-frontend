@@ -25,12 +25,6 @@ export default function useAuth() {
           },
         });
       }
-    } else {
-      router.push(ROUTES.login, {
-        query: {
-          redirect: router.pathname,
-        },
-      });
     }
 
     // eslint-disable-next-line react-hooks/exhaustive-deps

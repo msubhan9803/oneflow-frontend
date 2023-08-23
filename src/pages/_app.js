@@ -23,6 +23,14 @@ export default function App({ Component, pageProps }) {
       });
     }
 
+    if (!token && Component.auth) {
+      router.push(ROUTES.login, {
+        query: {
+          redirect: router.pathname,
+        },
+      });
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status]);
 

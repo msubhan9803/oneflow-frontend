@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import InputMask from "react-input-mask";
-import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
+import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import { useFormik } from "formik";
 import { useState } from "react";
 import { useRouter } from "next/router";
@@ -11,6 +11,8 @@ import Logo from "@/components/shared/Logo";
 import useUserStore from "@/lib/store/useUserStore";
 import signup from "@/lib/auth/signup";
 import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
+import { useMutation } from "react-query";
+import axios from "axios";
 
 const accountTypes = [
   { label: "Home Owner/Tenant", value: "homeOwnerOrTenant" },
@@ -20,6 +22,17 @@ const accountTypes = [
 export default function Signup() {
   const userStore = useUserStore();
   const { loading, error, executePromise } = usePromiseHandler();
+  const {
+    mutate: checkEmail,
+    error: checkError,
+    isLoading: isChecking,
+  } = useMutation((email) =>
+    axios.post(
+      `${BACKEND_URL}/v1/users/emailUniqueCheck?email=${encodeURIComponent(
+        email
+      )}`
+    )
+  );
 
   const router = useRouter();
 
@@ -68,21 +81,25 @@ export default function Signup() {
 
       return errors;
     },
-    onSubmit: (values) => {
+    onSubmit: async (values) => {
       if (values.require_net_terms) {
-        userStore.setSignupData({
-          accountType: values.account_type,
-          firstName: values.first_name,
-          lastName: values.last_name,
-          email: values.email,
-          phoneNumber: values.phone,
-          companyName: values.company_name,
-          password: values.password,
-          isNetPaymentTermRequired: values.require_net_terms,
-          isTermsAndConditionsAccepted: values.accept_terms,
-        });
+        checkEmail(values.email, {
+          onSuccess: () => {
+            userStore.setSignupData({
+              accountType: values.account_type,
+              firstName: values.first_name,
+              lastName: values.last_name,
+              email: values.email,
+              phoneNumber: values.phone,
+              companyName: values.company_name,
+              password: values.password,
+              isNetPaymentTermRequired: values.require_net_terms,
+              isTermsAndConditionsAccepted: values.accept_terms,
+            });
 
-        router.push(ROUTES.net_terms);
+            router.push(ROUTES.net_terms);
+          },
+        });
         return;
       }
 
@@ -437,7 +454,10 @@ export default function Signup() {
                       )}
                       type="checkbox"
                       id="termsCheckbox"
-                      {...formik.getFieldProps("accept_terms")}
+                      {...formik.getFieldProps({
+                        name: "accept_terms",
+                        as: "checkbox",
+                      })}
                     />
                     <label className="form-check-label" htmlFor="termsCheckbox">
                       I accept the <a href="#">Terms and Conditions</a>
@@ -451,19 +471,21 @@ export default function Signup() {
                     <button
                       type="submit"
                       className="btn btn-primary btn-lg fs-4 br-100"
-                      disabled={loading}
+                      disabled={loading || isChecking}
                     >
                       Create an account{" "}
                       <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
-                  {error && (
+                  {(error || checkError?.response?.data?.error) && (
                     <div
                       className="alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center"
                       role="alert"
                     >
                       <i className="bi bi-check2-circle me-2" />
-                      <span className="fw-light">{error}</span>
+                      <span className="fw-light">
+                        {error || checkError.response.data.error}
+                      </span>
                     </div>
                   )}
                 </form>
