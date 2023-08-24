@@ -15,20 +15,12 @@ export default function App({ Component, pageProps }) {
 
   useEffect(() => {
     if (status === AUTH_STATUS.unauthenticated && Component.auth) {
-      router.push(ROUTES.login, {
-        query: {
-          redirect: router.pathname,
-        },
-      });
+      router.push(ROUTES.login);
       return;
     }
 
     if (!token && status !== AUTH_STATUS.loading && Component.auth) {
-      router.push(ROUTES.login, {
-        query: {
-          redirect: router.pathname,
-        },
-      });
+      router.push(ROUTES.login);
       return;
     }
 
