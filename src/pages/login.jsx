@@ -1,32 +1,62 @@
 import Logo from "@/components/shared/Logo";
 import login from "@/lib/auth/login";
-import { ROUTES } from "@/lib/constants";
-import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
+import { BACKEND_URL, ROUTES } from "@/lib/constants";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUserStore from "@/lib/store/useUserStore";
 import clsx from "clsx";
 import { useFormik } from "formik";
+import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useState } from "react";
 import { useMutation } from "react-query";
 import * as Yup from "yup";
+import axios from "axios";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 
 export default function Login() {
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
-  const { mutate, error, isError, isLoading } = useMutation(
+  const noCustomRedirect = useRef(false);
+  const authHeaders = useAuthHeaders();
+  const { mutate: getJobsitesCount, isLoading: isLoadingJobsites } =
+    useMutation(async () => {
+      const res = await axios.get(`${BACKEND_URL}/v1/jobsites/getMyJobsites`, {
+        headers: authHeaders,
+      });
+      return res.data.totalResults;
+    });
+  const { mutate, error, isError, isLoading, isSuccess } = useMutation(
     ([store, values]) => login(store, values),
     {
-      onSuccess: (role) => {
+      onSuccess: (user) => {
         const searchParams = new URLSearchParams(window.location.search);
-        router.push(
-          searchParams.get("redirect") ||
-            (role === "admin" ? ROUTES.jobsites : ROUTES.home)
-        );
+        if (searchParams.get("redirect")) {
+          router.push(searchParams.get("redirect"));
+          noCustomRedirect.current = true;
+        }
+        if (user.role === "admin") {
+          router.push(ROUTES.requests);
+          noCustomRedirect.current = true;
+        }
       },
     }
   );
+
+  useEffect(() => {
+    if (
+      authHeaders.Authorization &&
+      isSuccess &&
+      router.isReady &&
+      !noCustomRedirect.current &&
+      !isLoadingJobsites
+    ) {
+      getJobsitesCount(null, {
+        onSuccess: (count) =>
+          router.push(count > 0 ? ROUTES.requests : ROUTES.welcome),
+      });
+    }
+  }, [authHeaders, router, isSuccess]);
 
   const userStore = useUserStore();
 
@@ -215,6 +245,7 @@ export default function Login() {
         </div>
         {/* End Content */}
       </main>
+      <LoadingScreen show={isLoadingJobsites || isLoading} />
     </>
   );
 }

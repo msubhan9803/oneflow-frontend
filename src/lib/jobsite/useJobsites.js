@@ -42,6 +42,7 @@ export default function useJobsites({
   searchTerm = "",
   filters = {},
   pageIndex = 1,
+  config = {},
 } = {}) {
   const headers = useAuthHeaders();
   const { user } = useAuth();
@@ -82,6 +83,7 @@ export default function useJobsites({
         totalResults: 0,
       },
       enabled: !!headers?.Authorization && !!user?.role,
+      ...config,
     }
   );
 }

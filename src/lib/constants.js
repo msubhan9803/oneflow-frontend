@@ -14,6 +14,7 @@ export const ROUTES = {
   jobsite: "/jobsite",
   schedule_test: "/schedule-test",
   check_status: "/check-status",
+  requests: "/of-requests.html",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";

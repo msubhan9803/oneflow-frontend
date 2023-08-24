@@ -17,7 +17,7 @@ export default function login(store, body) {
       store.setToken(tokenData);
       store.setStatus(AUTH_STATUS.authenticated);
 
-      resolve(userData.role);
+      resolve(userData);
     } catch (error) {
       store.setStatus(AUTH_STATUS.unauthenticated);
       if (error.response) reject(error.response.data.error);
