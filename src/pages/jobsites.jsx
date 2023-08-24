@@ -194,6 +194,16 @@ export default function Jobsites() {
                             <p className="table-text">
                               {jobsite.streetAddress.slice(0, 37)}
                             </p>
+                            <p class="table-text">
+                              Lat:{" "}
+                              {typeof jobsite.latitude !== "undefined"
+                                ? jobsite.latitude
+                                : "N/A"}
+                              , Long:{" "}
+                              {typeof jobsite.longitude !== "undefined"
+                                ? jobsite.longitude
+                                : "N/A"}
+                            </p>
                           </td>
                           <td>
                             <p className="table-text">
