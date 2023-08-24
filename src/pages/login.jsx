@@ -56,6 +56,8 @@ export default function Login() {
           router.push(count > 0 ? ROUTES.requests : ROUTES.welcome),
       });
     }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [authHeaders, router, isSuccess]);
 
   const userStore = useUserStore();
