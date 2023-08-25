@@ -10,14 +10,14 @@ import { useFormik } from "formik";
 import ReactInputMask from "react-input-mask";
 import * as Yup from "yup";
 import Flatpickr from "react-flatpickr";
-import { loadStripe } from "@stripe/stripe-js";
-import { Elements } from "@stripe/react-stripe-js";
-import { CardElement } from "@stripe/react-stripe-js";
-import { CardNumberElement } from "@stripe/react-stripe-js";
-import { CardExpiryElement } from "@stripe/react-stripe-js";
+// import { loadStripe } from "@stripe/stripe-js";
+// import { Elements } from "@stripe/react-stripe-js";
+// import { CardElement } from "@stripe/react-stripe-js";
+// import { CardNumberElement } from "@stripe/react-stripe-js";
+// import { CardExpiryElement } from "@stripe/react-stripe-js";
 import Link from "next/link";
 
-const stripePromise = loadStripe(stripePublishableKey);
+// const stripePromise = loadStripe(stripePublishableKey);
 
 export default function ScheduleTest() {
   return (
@@ -510,16 +510,16 @@ function ScheduleTestForm() {
               <p className="fs-2 mb-0 text-dark fw-normal">Payment details</p>
             </div>
             {/* CARD DETAILS  */}
-            <Elements stripe={stripePromise}>
+            {/* <Elements stripe={stripePromise}>
               <div className="row d-flex">
                 <div className="col-sm-6 col-12 mb-4">
                   <CardElement className="form-control" />
                 </div>
                 <div className="col-sm-6 col-12 mb-4">
-                  {/* <CardExpiryElement className="form-control" /> */}
+                  <CardExpiryElement className="form-control" />
                 </div>
               </div>
-            </Elements>
+            </Elements> */}
             <div className="row d-flex">
               {/* NAME ON CARD  */}
               <div className="col-sm-6 col-12 mb-4">
