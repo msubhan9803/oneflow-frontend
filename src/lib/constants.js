@@ -15,6 +15,8 @@ export const ROUTES = {
   schedule_test: "/schedule-test",
   check_status: "/check-status",
   requests: "/requests",
+  request_confirmation: "/request-confirmation",
+  request: "/request",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";

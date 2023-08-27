@@ -196,12 +196,12 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                         className="nav-collapse collapse"
                         data-bs-parent="#navbarVerticalMenu"
                       >
-                        <a className="nav-link" href={ROUTES.add_jobsite}>
+                        <Link className="nav-link" href={ROUTES.add_jobsite}>
                           Add jobsite
-                        </a>
-                        <a className="nav-link" href={ROUTES.jobsites}>
+                        </Link>
+                        <Link className="nav-link" href={ROUTES.jobsites}>
                           All jobsites
-                        </a>
+                        </Link>
                         {/* <a className="nav-link" href="/of-empty-requests.html">
                     Requests - Empty
                   </a> */}
@@ -214,15 +214,18 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                         {/* <a className="nav-link" href="/of-schedule-test-net20.html">
                     Schedule tests - Net20
                   </a> */}
-                        {/* <a className="nav-link" href="/of-request-confirmation.html">
-                    Request Confirmation
-                  </a> */}
-                        {/* <a className="nav-link" href="/of-check-status.html">
-                    Status Checker
-                  </a> */}
-                        {/* <a className="nav-link" href="/of-requests.html">
-                    All Requests
-                  </a> */}
+                        <Link
+                          className="nav-link"
+                          href={ROUTES.request_confirmation}
+                        >
+                          Request Confirmation
+                        </Link>
+                        <Link className="nav-link" href={ROUTES.check_status}>
+                          Status Checker
+                        </Link>
+                        <a className="nav-link" href={ROUTES.requests}>
+                          All Requests
+                        </a>
                         {/* <a className="nav-link" href="/of-request-details.html">
                     Request details
                   </a> */}

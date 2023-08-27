@@ -1,5 +1,7 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import { ROUTES } from "@/lib/constants";
 import clsx from "clsx";
+import Link from "next/link";
 
 export default function Reqeusts() {
   return (
@@ -15,14 +17,14 @@ export default function Reqeusts() {
               <div>
                 <div className="d-flex align-items-center">
                   <a
-                    href="./of-schedule-test.html"
+                    href={ROUTES.schedule_test}
                     className="btn btn-sm btn-soft-primary of-br fs-4 me-2 d-none d-sm-block"
                   >
                     <i className="bi bi-check-lg me-2" />
                     Schedule test
                   </a>
                   <a
-                    href="./of-schedule-test.html"
+                    href={ROUTES.schedule_test}
                     className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
                   >
                     <i className="bi bi-plus-lg" />
@@ -85,12 +87,12 @@ export default function Reqeusts() {
                           <span className="fs-4 mb-0 text-dark">
                             8225 S Hill St, Los Angeles, CA 90014
                           </span>
-                          <a
-                            href="./of-request-details.html"
+                          <Link
+                            href={ROUTES.request + "/test"}
                             className="order-no-text"
                           >
                             of#87659876
-                          </a>
+                          </Link>
                         </td>
                         <td>Aug 23 2023</td>
                         <td>9:00AM</td>
@@ -105,12 +107,12 @@ export default function Reqeusts() {
                           <span className="fs-4 mb-0 text-dark">
                             1234 Elm Street, Sacramento, CA 95814
                           </span>
-                          <a
-                            href="./of-request-details.html"
+                          <Link
+                            href={ROUTES.request + "/test"}
                             className="order-no-text"
                           >
                             of#23145678
-                          </a>
+                          </Link>
                         </td>
                         <td>Aug 26 2023</td>
                         <td>10:00AM</td>
@@ -125,12 +127,12 @@ export default function Reqeusts() {
                           <span className="fs-4 mb-0 text-dark">
                             5678 Maple Avenue, Los Angeles, CA 90001
                           </span>
-                          <a
-                            href="./of-request-details.html"
+                          <Link
+                            href={ROUTES.request + "/test"}
                             className="order-no-text"
                           >
                             of#12459001
-                          </a>
+                          </Link>
                         </td>
                         <td>Aug 23 2023</td>
                         <td>9:00AM</td>
@@ -145,12 +147,12 @@ export default function Reqeusts() {
                           <span className="fs-4 mb-0 text-dark">
                             1422 Alpine St, San Jose, CA 95110
                           </span>
-                          <a
-                            href="./of-request-details.html"
+                          <Link
+                            href={ROUTES.request + "/test"}
                             className="order-no-text"
                           >
                             of#32954001
-                          </a>
+                          </Link>
                         </td>
                         <td>Aug 17 2023</td>
                         <td>1:00PM</td>
@@ -165,12 +167,12 @@ export default function Reqeusts() {
                           <span className="fs-4 mb-0 text-dark">
                             13579 Cedar Road, San Jose, CA 95110
                           </span>
-                          <a
-                            href="./of-request-details.html"
+                          <Link
+                            href={ROUTES.request + "/test"}
                             className="order-no-text"
                           >
                             of#12459001
-                          </a>
+                          </Link>
                         </td>
                         <td>Aug 23 2023</td>
                         <td>12:00PM</td>

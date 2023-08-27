@@ -6,6 +6,7 @@ import { useRouter } from "next/router";
 import Script from "next/script";
 import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 
 const queryClient = new QueryClient();
 
@@ -27,10 +28,17 @@ export default function App({ Component, pageProps }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, token]);
 
-  if ((status === AUTH_STATUS.loading || !status) && Component.auth)
-    return "...Loading";
-  if (status === AUTH_STATUS.unauthenticated && Component.auth)
-    return "Redirecting to login page...";
+  if (status !== AUTH_STATUS.authenticated && Component.auth)
+    return (
+      <LoadingScreen
+        label={
+          status === AUTH_STATUS.unauthenticated
+            ? "Redirecting to login page..."
+            : "Loading..."
+        }
+        show
+      />
+    );
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -39,8 +47,8 @@ export default function App({ Component, pageProps }) {
       <Script src="/assets/js/vendor.min.js" />
       <Script src="/assets/js/theme.min.js" /> */}
       {/* <Script src="/js/bootstrap.bundle.min.js" /> */}
-      <Script src="https://tda-website.s3.us-west-1.amazonaws.com/code/vendor.min-v2.js" />
-      <Script src="https://tda-website.s3.us-west-1.amazonaws.com/code/theme.min-v2.js" />
+      <Script src=" https://tda-website.s3.us-west-1.amazonaws.com/code/vendor.min-v4.js" />
+      <Script src="https://tda-website.s3.us-west-1.amazonaws.com/code/theme.min-v4.js" />
     </QueryClientProvider>
   );
 }

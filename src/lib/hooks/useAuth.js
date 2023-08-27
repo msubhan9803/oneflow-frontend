@@ -3,6 +3,17 @@ import useUserStore from "../store/useUserStore";
 import { AUTH_STATUS, ROUTES } from "../constants";
 import { useRouter } from "next/router";
 
+/**
+ * Custom hook for managing authentication status and user information.
+ *
+ * @returns {{
+ *   user: Object,
+ *   status: string,
+ *   token: string | undefined,
+ *   role: "admin" | "user" | undefined,
+ *   signout: () => void
+ * }}
+ */
 export default function useAuth() {
   const { user, status, token, setStatus, clearAll } = useUserStore();
   const [isFirstRender, setIsFirstRender] = useState(true);
