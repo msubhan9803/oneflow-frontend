@@ -53,6 +53,7 @@ export default function useJobsites({
     .join(",");
 
   const params = {
+    populate: "createdByUser",
     search: searchTerm,
     sortBy: sortParam,
     page: pageIndex,

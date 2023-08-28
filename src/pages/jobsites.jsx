@@ -13,7 +13,7 @@ import { useMutation, useQuery } from "react-query";
 
 export default function Jobsites() {
   const authHeaders = useAuthHeaders();
-  const { user } = useAuth();
+  const { user, role } = useAuth();
   const { data: counties } = useQuery(["counties"], () =>
     axios
       .get(`${BACKEND_URL}/v1/counties/getAllCounties`)
@@ -39,6 +39,7 @@ export default function Jobsites() {
     filters,
     pageIndex,
   });
+
   const [deleteId, setDeleteId] = useState();
   const { mutate, isLoading: isDeleting } = useMutation(
     () =>
@@ -62,6 +63,8 @@ export default function Jobsites() {
       : "asc";
     setSortBy((sort) => ({ ...sort, [field]: sortField }));
   };
+
+  const isAdmin = role === "admin";
 
   return (
     <DashboardLayout title="Jobsites - One Flow">
@@ -173,12 +176,12 @@ export default function Jobsites() {
                       {data.results.map((jobsite) => (
                         <tr key={jobsite.id}>
                           <td className="d-flex flex-column">
-                            <a
+                            <Link
                               href={ROUTES.jobsite + "/" + jobsite.id}
                               className="fs-4 mb-0 text-dark"
                             >
                               {jobsite.name}
-                            </a>
+                            </Link>
                             <span className="text-small text-uppercase">
                               last test:{" "}
                               {jobsite.lastTestDate
@@ -206,6 +209,12 @@ export default function Jobsites() {
                             </p>
                           </td>
                           <td>
+                            {isAdmin && (
+                              <p className="table-text">
+                                {jobsite.createdByUser.firstName}{" "}
+                                {jobsite.createdByUser.lastName}
+                              </p>
+                            )}
                             <p className="table-text">
                               {jobsite.billingAddress.slice(0, 37)}
                             </p>
