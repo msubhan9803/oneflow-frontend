@@ -43,6 +43,8 @@ export default function useJobsites({
   filters = {},
   pageIndex = 1,
   config = {},
+  limit = 5,
+  populate = "createdByUser",
 } = {}) {
   const headers = useAuthHeaders();
   const { user } = useAuth();
@@ -53,11 +55,11 @@ export default function useJobsites({
     .join(",");
 
   const params = {
-    populate: "createdByUser",
+    populate,
     search: searchTerm,
     sortBy: sortParam,
     page: pageIndex,
-    limit: 5,
+    limit,
     ...filters,
   };
 

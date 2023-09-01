@@ -44,3 +44,11 @@ export function formatDateWithTime(isoDate) {
 
   return `${dayOfWeek}, ${month} ${day} ${year} - ${hours}:${minutes}${ampm}`;
 }
+
+export function isWithin48Hours(date) {
+  const now = new Date();
+  const timeDifferenceInMilliseconds = date - now;
+  const timeDifferenceInHours = timeDifferenceInMilliseconds / (1000 * 60 * 60);
+
+  return Math.abs(timeDifferenceInHours) <= 48;
+}

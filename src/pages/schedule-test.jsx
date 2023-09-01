@@ -16,6 +16,10 @@ import Flatpickr from "react-flatpickr";
 // import { CardNumberElement } from "@stripe/react-stripe-js";
 // import { CardExpiryElement } from "@stripe/react-stripe-js";
 import Link from "next/link";
+import useJobsites from "@/lib/jobsite/useJobsites";
+import useTimeSlots from "@/lib/settings/useTimeSlots";
+import useAllSettings from "@/lib/settings/useAllSettings";
+import { isWithin48Hours } from "@/lib/utils";
 
 // const stripePromise = loadStripe(stripePublishableKey);
 
@@ -47,6 +51,12 @@ function ScheduleTestForm() {
   const yesNoSchema = Yup.string()
     .oneOf(Object.keys(YES_NO_ANSWERS), requiredStringSchema)
     .required(FIELD_REQUIRED_MESSAGE);
+  const { data: jobsites } = useJobsites({
+    limit: 20,
+    populate: "county",
+  });
+  const { data: timeSlots } = useTimeSlots();
+  const { data: settings } = useAllSettings();
 
   const formik = useFormik({
     validateOnChange: false,
@@ -79,7 +89,7 @@ function ScheduleTestForm() {
       date: Yup.date()
         .required(FIELD_REQUIRED_MESSAGE)
         .min(new Date(), "Date must be today or in the future."),
-      // time: "",
+      time: requiredStringSchema,
       quantity: Yup.number()
         .min(1, "Quantity must be at least 1.")
         .max(5, "Quantity must be less than 5.")
@@ -100,6 +110,23 @@ function ScheduleTestForm() {
       console.log(values);
     },
   });
+
+  const cost_summary = {
+    backflowTestFee:
+      (jobsites?.results?.filter(
+        (jobsite) => jobsite.id === formik.values.jobsite
+      )[0]?.county.rateForCounty || 0) * formik.values.quantity,
+    rushFee: isWithin48Hours(
+      formik.values.date || new Date(Date.now() + 100000000000)
+    )
+      ? settings?.rushFee
+      : 0,
+    tax: settings?.tax || 0,
+    serviceFee: settings?.serviceFee || 0,
+  };
+
+  const getTotalCost = () =>
+    Object.values(cost_summary).reduce((acc, curr) => acc + curr, 0);
 
   return (
     <form
@@ -224,15 +251,11 @@ function ScheduleTestForm() {
                     <option disabled value="">
                       Select a jobsite
                     </option>
-                    <option value="1234 Main St, Los Angeles, CA 90001">
-                      1234 Main St, Los Angeles, CA 90001
-                    </option>
-                    <option value="5678 Elm St, San Francisco, CA 94102">
-                      5678 Elm St, San Francisco, CA 94102
-                    </option>
-                    <option value="9876 Oak Ave, San Diego, CA 92101">
-                      9876 Oak Ave, San Diego, CA 92101
-                    </option>
+                    {jobsites.results?.map((jobsite) => (
+                      <option key={jobsite.id} value={jobsite.id}>
+                        {jobsite.name}
+                      </option>
+                    ))}
                   </select>
                   <label htmlFor="st_selectJobsite">Jobsite</label>
                   <span className="invalid-feedback">
@@ -262,7 +285,6 @@ function ScheduleTestForm() {
                   value={formik.values.date}
                   onChange={([date]) => {
                     formik.setFieldValue("date", date);
-                    formik.setFieldTouched("date", true);
                   }}
                 />
                 <span className="invalid-feedback">{formik.errors.date}</span>
@@ -270,15 +292,27 @@ function ScheduleTestForm() {
               {/* PREFERRED TIME WINDOW */}
               <div className="col-sm-6 col-12 mb-4">
                 <div className="form-floating">
-                  <input
+                  <select
                     type="text"
                     name="Preferred time"
-                    className="form-control time"
+                    className={clsx(
+                      "form-control time",
+                      formik.errors.time && formik.touched.time && "is-invalid"
+                    )}
                     id="st_serviceRequestTime"
-                    placeholder="Preferred time"
-                  />
+                    {...formik.getFieldProps("time")}
+                  >
+                    <option value="" disabled>
+                      Select preferred time
+                    </option>
+                    {timeSlots?.map((slot) => (
+                      <option key={slot} value={slot}>
+                        {slot}
+                      </option>
+                    ))}
+                  </select>
                   <label htmlFor="st_serviceRequestTime">Preferred time</label>
-                  <span className="invalid-feedback">Field required.</span>
+                  <span className="invalid-feedback">{formik.errors.time}</span>
                 </div>
               </div>
             </div>
@@ -885,13 +919,15 @@ function ScheduleTestForm() {
                   <span>
                     No. of backflow tests:{" "}
                     <span className="text-dark text-decoration-underline">
-                      3
+                      {formik.values.quantity}
                     </span>
                   </span>
                 </div>
                 {/* Right: Fees */}
                 <div>
-                  <span className="fs-3 text-dark fee">$252.00</span>
+                  <span className="fs-3 text-dark fee">
+                    ${cost_summary.backflowTestFee.toFixed(2)}
+                  </span>
                 </div>
               </div>
               {/* RUSH/EMERGENCY FEE */}
@@ -905,7 +941,9 @@ function ScheduleTestForm() {
                 </div>
                 {/* Right: Fees */}
                 <div>
-                  <span className="fs-3 text-dark fee">$135.00</span>
+                  <span className="fs-3 text-dark fee">
+                    ${cost_summary.rushFee.toFixed(2)}
+                  </span>
                 </div>
               </div>
               {/* TAXES */}
@@ -916,7 +954,9 @@ function ScheduleTestForm() {
                 </div>
                 {/* Right: Fees */}
                 <div>
-                  <span className="fs-3 text-dark fee">$5.33</span>
+                  <span className="fs-3 text-dark fee">
+                    ${cost_summary?.tax.toFixed(2)}
+                  </span>
                 </div>
               </div>
               {/* SERVICE FEE */}
@@ -927,7 +967,9 @@ function ScheduleTestForm() {
                 </div>
                 {/* Right: Fees */}
                 <div>
-                  <span className="fs-3 text-dark fee">$2.50</span>
+                  <span className="fs-3 text-dark fee">
+                    ${cost_summary.serviceFee.toFixed(2)}
+                  </span>
                 </div>
               </div>
               {/* TOTAL FEES*/}
@@ -938,7 +980,9 @@ function ScheduleTestForm() {
                 </div>
                 {/* Right: Fees */}
                 <div>
-                  <p className="fs-3 text-dark fee">$394.83</p>
+                  <p className="fs-3 text-dark fee">
+                    ${getTotalCost().toFixed(2)}
+                  </p>
                 </div>
               </div>
               {/* COST SUMMARY DETAILS */}
