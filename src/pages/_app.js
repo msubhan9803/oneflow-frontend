@@ -47,8 +47,8 @@ export default function App({ Component, pageProps }) {
       <Script src="/assets/js/vendor.min.js" />
       <Script src="/assets/js/theme.min.js" /> */}
       {/* <Script src="/js/bootstrap.bundle.min.js" /> */}
-      <Script src=" https://tda-website.s3.us-west-1.amazonaws.com/code/vendor.min-v4.js" />
-      <Script src="https://tda-website.s3.us-west-1.amazonaws.com/code/theme.min-v4.js" />
+      <Script src="https://tda-website.s3.us-west-1.amazonaws.com/code/vendor.min-v5.js" />
+      <Script src="https://tda-website.s3.us-west-1.amazonaws.com/code/theme.min-v5.js" />
     </QueryClientProvider>
   );
 }
