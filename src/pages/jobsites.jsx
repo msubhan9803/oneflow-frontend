@@ -211,8 +211,8 @@ export default function Jobsites() {
                           <td>
                             {isAdmin && (
                               <p className="table-text">
-                                {jobsite.createdByUser.firstName}{" "}
-                                {jobsite.createdByUser.lastName}
+                                {jobsite.createdByUser?.firstName}{" "}
+                                {jobsite.createdByUser?.lastName}
                               </p>
                             )}
                             <p className="table-text">

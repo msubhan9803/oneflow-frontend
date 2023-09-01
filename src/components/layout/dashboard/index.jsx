@@ -8,7 +8,7 @@ import useWindowWidth from "@/lib/hooks/useWindowWidth";
 
 export default function DashboardLayout({ title, children, disableSidebar }) {
   const [isOpen, setIsOpen] = useState(false);
-  const windowWidth = useWindowWidth();
+  const windowWidth = useWindowWidth(640);
   const isMobile = windowWidth < 1024;
 
   return (
