@@ -1,9 +1,39 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import { ROUTES } from "@/lib/constants";
+import useDebounce from "@/lib/hooks/useDebounce";
+import useRequests from "@/lib/tests/useRequests";
+import { formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function Reqeusts() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+  const [pageIndex, setPageIndex] = useState(1);
+
+  const [sortBy, setSortBy] = useState({
+    scheduledDate: "",
+    preferredScheduledTime: "",
+    currentStatus: "",
+  });
+
+  const { data, isLoading } = useRequests({
+    searchTerm: debouncedSearchTerm,
+    pageIndex,
+    sortBy,
+  });
+
+  const handleSortClick = (field) => {
+    let sortField = sortBy[field]
+      ? sortBy[field] === "asc"
+        ? "desc"
+        : ""
+      : "asc";
+    setSortBy((sort) => ({ ...sort, [field]: sortField }));
+  };
+
   return (
     <DashboardLayout title="All requests - One Flow">
       <div className="content container">
@@ -12,7 +42,7 @@ export default function Reqeusts() {
             {/* HEADER */}
             <div className="d-flex mb-5 align-items-center justify-content-between">
               <div>
-                <h1 className="display-3 me-2 fw-normal">All requests</h1>
+                <h1 className="display-3 me-2 fw-normal">Requests</h1>
               </div>
               <div>
                 <div className="d-flex align-items-center">
@@ -44,6 +74,8 @@ export default function Reqeusts() {
                       className="form-control"
                       placeholder="Search..."
                       aria-label="Search users"
+                      value={searchTerm}
+                      onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
                   <div className="col-sm-2 col-4">
@@ -67,121 +99,72 @@ export default function Reqeusts() {
                           Service details{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th>
-                        <th data-sort="text" data-sort-state={0}>
+                        <th
+                          data-sort="text"
+                          data-sort-state={0}
+                          onClick={() => handleSortClick("scheduledDate")}
+                        >
                           Request date{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th>
-                        <th data-sort="text" data-sort-state={0}>
+                        <th
+                          data-sort="text"
+                          data-sort-state={0}
+                          onClick={() =>
+                            handleSortClick("preferredScheduledTime")
+                          }
+                        >
                           Request time{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th>
-                        <th data-sort="text" data-sort-state={0}>
+                        <th
+                          data-sort="text"
+                          data-sort-state={0}
+                          onClick={() => handleSortClick("currentStatus")}
+                        >
                           Status{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th>
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <span className="fs-4 mb-0 text-dark">
-                            8225 S Hill St, Los Angeles, CA 90014
-                          </span>
-                          <Link
-                            href={ROUTES.request + "/test"}
-                            className="order-no-text"
-                          >
-                            of#87659876
-                          </Link>
-                        </td>
-                        <td>Aug 23 2023</td>
-                        <td>9:00AM</td>
-                        <td>
-                          <span className="badge bg-soft-secondary rounded-pill status-badge">
-                            Pending
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <span className="fs-4 mb-0 text-dark">
-                            1234 Elm Street, Sacramento, CA 95814
-                          </span>
-                          <Link
-                            href={ROUTES.request + "/test"}
-                            className="order-no-text"
-                          >
-                            of#23145678
-                          </Link>
-                        </td>
-                        <td>Aug 26 2023</td>
-                        <td>10:00AM</td>
-                        <td>
-                          <span className="badge bg-soft-info rounded-pill status-badge">
-                            Scheduled
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <span className="fs-4 mb-0 text-dark">
-                            5678 Maple Avenue, Los Angeles, CA 90001
-                          </span>
-                          <Link
-                            href={ROUTES.request + "/test"}
-                            className="order-no-text"
-                          >
-                            of#12459001
-                          </Link>
-                        </td>
-                        <td>Aug 23 2023</td>
-                        <td>9:00AM</td>
-                        <td>
-                          <span className="badge bg-soft-secondary rounded-pill status-badge">
-                            Pending
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <span className="fs-4 mb-0 text-dark">
-                            1422 Alpine St, San Jose, CA 95110
-                          </span>
-                          <Link
-                            href={ROUTES.request + "/test"}
-                            className="order-no-text"
-                          >
-                            of#32954001
-                          </Link>
-                        </td>
-                        <td>Aug 17 2023</td>
-                        <td>1:00PM</td>
-                        <td>
-                          <span className="badge bg-soft-primary rounded-pill status-badge">
-                            Completed
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="d-flex flex-column">
-                          <span className="fs-4 mb-0 text-dark">
-                            13579 Cedar Road, San Jose, CA 95110
-                          </span>
-                          <Link
-                            href={ROUTES.request + "/test"}
-                            className="order-no-text"
-                          >
-                            of#12459001
-                          </Link>
-                        </td>
-                        <td>Aug 23 2023</td>
-                        <td>12:00PM</td>
-                        <td>
-                          <span className="badge bg-soft-info rounded-pill status-badge">
-                            Scheduled
-                          </span>
-                        </td>
-                      </tr>
+                      {data?.results?.map((request) => (
+                        <tr key={request.id}>
+                          <td className="d-flex flex-column">
+                            <span className="fs-4 mb-0 text-dark">
+                              {request.jobsiteId.streetAddress}
+                            </span>
+                            <Link
+                              href={
+                                ROUTES.request +
+                                "/" +
+                                request.serviceConfirmationNumber
+                              }
+                              className="order-no-text"
+                            >
+                              of#{request.serviceConfirmationNumber}
+                            </Link>
+                          </td>
+                          <td>{formatDate(request.scheduledDate)}</td>
+                          <td>{request.preferredScheduledTime}</td>
+                          <td>
+                            <span
+                              className={clsx(
+                                "badge bg-soft-secondary rounded-pill status-badge",
+                                {
+                                  pending: "bg-soft-secondary",
+                                  scheduled: "bg-soft-info",
+                                  repairsNeeded: "bg-soft-danger",
+                                  passed: "bg-soft-primary",
+                                  notAvailable: "bg-soft-danger",
+                                }[request.currentStatus] || "bg-soft-secondary"
+                              )}
+                            >
+                              {request.currentStatus}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
@@ -193,15 +176,21 @@ export default function Reqeusts() {
                 <p
                   id="noResultsMsg"
                   className="text-center mt-2"
-                  style={{ display: "none" }}
+                  style={{
+                    display: !data?.totalResults ? "block" : "none",
+                    position: "relative",
+                    paddingTop: isLoading ? "4rem" : 0,
+                    transition: "all 0.35s ease",
+                  }}
                 >
                   No results found
+                  <LoadingScreen show={isLoading} absolute />
                 </p>
                 <div className="d-flex justify-content-between ">
-                  <span>Total Records: 20</span>
+                  <span>Total Records: {data.totalResults}</span>
                   <nav id="paginationNav" aria-label="Page navigation">
                     <ul className="pagination justify-content-end">
-                      {Array.from({ length: 1 }).map((_, i) => (
+                      {Array.from({ length: data.totalPages }).map((_, i) => (
                         <li
                           className={clsx(
                             "page-item br-100",
@@ -211,7 +200,7 @@ export default function Reqeusts() {
                         >
                           <button
                             className="page-link br-100"
-                            // onClick={() => setPageIndex(i + 1)}
+                            onClick={() => setPageIndex(i + 1)}
                           >
                             {i + 1}
                           </button>

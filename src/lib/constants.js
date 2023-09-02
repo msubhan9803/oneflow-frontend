@@ -49,3 +49,11 @@ export const PAYMENT_TERMS_VALUES = {
   net30: 30,
   net45: 45,
 };
+
+export const TEST_STATUSES = [
+  "pending",
+  "scheduled",
+  "repairsNeeded",
+  "passed",
+  "notAvailable",
+];
