@@ -1,6 +1,7 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import { ROUTES } from "@/lib/constants";
+import { PAYMENT_TERMS_VALUES, ROUTES } from "@/lib/constants";
+import useAuth from "@/lib/hooks/useAuth";
 import useScheduleTest from "@/lib/tests/useScheduleTest";
 import { formatDate } from "@/lib/utils";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import { useRouter } from "next/router";
 
 export default function RequestConfirmation() {
   const router = useRouter();
+  const { user } = useAuth();
 
   const { data, isLoading } = useScheduleTest(
     router.query.id,
@@ -132,6 +134,23 @@ export default function RequestConfirmation() {
                       {/* Left: Fee desciption */}
                       <div>
                         <p className="fw-normal fs-3 text-dark mb-0">TOTAL</p>
+                        {user?.isNetPaymentTermRequired && (
+                          <span className="fs-6">
+                            Due on{" "}
+                            {formatDate(
+                              new Date(
+                                Date.now() +
+                                  PAYMENT_TERMS_VALUES[
+                                    user?.netPaymentTerm?.paymentTerms
+                                  ] *
+                                    24 *
+                                    60 *
+                                    60 *
+                                    1000
+                              )
+                            )}
+                          </span>
+                        )}
                       </div>
                       {/* Right: Fees */}
                       <div>
@@ -139,6 +158,23 @@ export default function RequestConfirmation() {
                           ${data?.total.toFixed(2)}
                         </p>
                       </div>
+                    </div>
+                    <div>
+                      {/* DUE NOW FEES*/}
+                      {user?.isNetPaymentTermRequired && (
+                        <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                          {/* Left: Fee desciption */}
+                          <div>
+                            <p className="fw-normal fs-3 text-dark mb-0">
+                              DUE NOW
+                            </p>
+                          </div>
+                          {/* Right: Fees */}
+                          <div>
+                            <p className="fs-3 text-dark fee">$0.00</p>
+                          </div>
+                        </div>
+                      )}
                     </div>
                     {/* COST SUMMARY DETAILS */}
                     <div className="d-flex align-items-center mb-4 mt-4">

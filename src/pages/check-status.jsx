@@ -18,7 +18,6 @@ export default function CheckStatus() {
 
   useEffect(() => {
     if (router.query.id) {
-      setServiceNumber(router.query.id);
       setReqNum(router.query.id);
     }
   }, [router?.query?.id]);
@@ -205,20 +204,23 @@ export default function CheckStatus() {
                   </div>
                 </div>
 
-                {(isLoading || data) && (
+                {
                   <div
                     style={{
-                      minHeight: "100px",
+                      minHeight: isLoading || data ? "100px" : 0,
                       position: "relative",
+                      marginTop: isLoading ? "16px" : !data ? "-16px" : 0,
                     }}
                   >
-                    <span className="divider-start text-cap text-dark mb-4 pt-4">
-                      Test Status
-                    </span>
+                    {data && (
+                      <span className="divider-start text-cap text-dark mb-4 pt-4">
+                        Test Status
+                      </span>
+                    )}
                     {data && STATUSES[data.currentStatus]}
                     <LoadingScreen show={isLoading} absolute />
                   </div>
-                )}
+                }
               </div>
             </div>
           </div>

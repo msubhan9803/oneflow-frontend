@@ -1,6 +1,7 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import {
   FIELD_REQUIRED_MESSAGE,
+  PAYMENT_TERMS_VALUES,
   ROUTES,
   YES_NO_ANSWERS,
   stripePublishableKey,
@@ -19,7 +20,7 @@ import Link from "next/link";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
-import { isWithin48Hours } from "@/lib/utils";
+import { formatDate, isWithin48Hours } from "@/lib/utils";
 import useAuth from "@/lib/hooks/useAuth";
 
 // const stripePromise = loadStripe(stripePublishableKey);
@@ -983,6 +984,23 @@ function ScheduleTestForm() {
                 {/* Left: Fee desciption */}
                 <div>
                   <p className="fw-normal fs-3 text-dark mb-0">TOTAL</p>
+                  {user?.isNetPaymentTermRequired && (
+                    <span className="fs-6">
+                      Due on{" "}
+                      {formatDate(
+                        new Date(
+                          Date.now() +
+                            PAYMENT_TERMS_VALUES[
+                              user?.netPaymentTerm?.paymentTerms
+                            ] *
+                              24 *
+                              60 *
+                              60 *
+                              1000
+                        )
+                      )}
+                    </span>
+                  )}
                 </div>
                 {/* Right: Fees */}
                 <div>
@@ -991,6 +1009,22 @@ function ScheduleTestForm() {
                   </p>
                 </div>
               </div>
+              <div>
+                {/* DUE NOW FEES*/}
+                {user?.isNetPaymentTermRequired && (
+                  <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                    {/* Left: Fee desciption */}
+                    <div>
+                      <p className="fw-normal fs-3 text-dark mb-0">DUE NOW</p>
+                    </div>
+                    {/* Right: Fees */}
+                    <div>
+                      <p className="fs-3 text-dark fee">$0.00</p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
               {/* COST SUMMARY DETAILS */}
               {/* TERMS AND CONDITIONS */}
               <div className="col-sm-8 col-12">

@@ -42,3 +42,9 @@ export const YES_NO_ANSWERS = {
 
 export const stripePublishableKey =
   "pk_test_51N40fHGZYQIem8Nz4F2ZcSQfqbIf2np8f3LcbMsQYnp5MTEKm2Qmbcpls5r8UaxktSYVItyyjcGbh5JW0lhYrGZX00BAifY2au";
+
+export const PAYMENT_TERMS_VALUES = {
+  net20: 20,
+  net30: 30,
+  net45: 45,
+};
