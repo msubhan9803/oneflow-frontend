@@ -216,11 +216,14 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </a> */}
                         <Link
                           className="nav-link"
-                          href={ROUTES.request_confirmation}
+                          href={ROUTES.request_confirmation + "?id=CFA3BFE2"}
                         >
                           Request Confirmation
                         </Link>
-                        <Link className="nav-link" href={ROUTES.check_status}>
+                        <Link
+                          className="nav-link"
+                          href={ROUTES.check_status + "?id=CFA3BFE2"}
+                        >
                           Status Checker
                         </Link>
                         <a className="nav-link" href={ROUTES.requests}>
