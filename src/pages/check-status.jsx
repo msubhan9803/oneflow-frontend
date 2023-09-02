@@ -1,13 +1,27 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import Tooltip from "@/components/shared/Tooltip";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import useScheduleTest from "@/lib/tests/useScheduleTest";
 import clsx from "clsx";
-import { useState } from "react";
+import { useRouter } from "next/router";
+import { useState, useEffect } from "react";
 import { string } from "yup";
 
 export default function CheckStatus() {
   const [reqNum, setReqNum] = useState();
+  const [serviceNumber, setServiceNumber] = useState();
   const [reqNumError, setReqNumError] = useState();
+  const { data, isLoading } = useScheduleTest(serviceNumber, "service_number");
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (router.query.id) {
+      setServiceNumber(router.query.id);
+      setReqNum(router.query.id);
+    }
+  }, [router?.query?.id]);
 
   const handleCheckSubmit = (event) => {
     event.preventDefault();
@@ -16,14 +30,96 @@ export default function CheckStatus() {
     string()
       .required(FIELD_REQUIRED_MESSAGE)
       .min(8, "Invalid request number.")
+      .matches(/\w+/, "Invalid request number.")
       .validate(reqNum)
       .then((data) => {
-        console.log(data);
+        setServiceNumber(data);
         setReqNumError(null);
       })
       .catch((error) => {
         setReqNumError(error);
       });
+  };
+
+  const STATUSES = {
+    pending: (
+      <div id="status-pending" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span className="status-icon me-3 bg-secondary p-3">
+            <i className="bi bi-question-lg" />
+          </span>
+          <p className="mb-0 fs-3 text-dark">Pending</p>
+        </div>
+        <div className="col-sm-4 col-8">
+          <p className="status-text">{data?.statusTracking.pending.message}</p>
+        </div>
+      </div>
+    ),
+    scheduled: (
+      <div id="status-scheduled" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span className="status-icon me-3 bg-info p-3">
+            <i className="bi bi-clipboard2-check-fill" />
+          </span>
+          <p className="mb-0 fs-3 text-dark">Scheduled</p>
+        </div>
+        <div className="col-sm-4 col-8">
+          <p className="status-text">
+            {data?.statusTracking.scheduled.message}
+          </p>
+        </div>
+      </div>
+    ),
+    repairsNeeded: (
+      <div id="status-failed" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span className="status-icon me-3 bg-danger p-3">
+            <i className="bi bi-exclamation-triangle-fill" />
+          </span>
+          <p className="mb-0 fs-3 text-dark">More tests required</p>
+        </div>
+        <div className="col-sm-4 col-8">
+          <p className="status-text">
+            {data?.statusTracking.scheduled.message}
+          </p>
+        </div>
+      </div>
+    ),
+    passed: (
+      <div id="status-passed" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span className="status-icon me-3 bg-primary p-3">
+            <i className="bi bi-shield-fill-check" />
+          </span>
+          <p className="mb-0 fs-3 text-dark">Completed</p>
+        </div>
+        <div className="col-sm-4 col-8">
+          <p className="status-text">{data?.statusTracking.passed.message}</p>
+        </div>
+      </div>
+    ),
+    notAvailable: (
+      <div id="status-reschedule" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span className="status-icon me-3 bg-dark p-3">
+            <i className="bi bi-person-x-fill" />
+          </span>
+          <p className="mb-0 fs-3 text-dark">Oops!</p>
+        </div>
+        <div className="col-sm-6 col-12 mb-2">
+          <p className="status-text">
+            {data?.statusTracking.notAvailable.message}
+          </p>
+        </div>
+        <a
+          href="#"
+          className="btn btn-sm btn-outline-dark br-100 me-4 w-sm-25 w-100"
+        >
+          <i className="bi bi-check-circle-fill me-2" />
+          Reschedule
+        </a>
+      </div>
+    ),
   };
 
   return (
@@ -59,7 +155,7 @@ export default function CheckStatus() {
                       value={reqNum}
                       onChange={(event) => {
                         const value = event.target.value;
-                        setReqNum(value.replace(/\D/g, "").slice(0, 8));
+                        setReqNum(value.replace(/\W/g, "").slice(0, 8));
                       }}
                     />
                     <label
@@ -108,89 +204,21 @@ export default function CheckStatus() {
                     <h3 className="fs-2 mb-0 text-dark fw-normal">9:00am</h3>
                   </div>
                 </div>
-                <span className="divider-start text-cap text-dark mb-4 pt-4">
-                  Test Status
-                </span>
-                {/* STATUS: PENDING */}
-                <div id="status-pending" className="d-flex flex-column">
-                  <div className="d-flex align-items-center mb-3">
-                    <span className="status-icon me-3 bg-secondary p-3">
-                      <i className="bi bi-question-lg" />
+
+                {(isLoading || data) && (
+                  <div
+                    style={{
+                      minHeight: "100px",
+                      position: "relative",
+                    }}
+                  >
+                    <span className="divider-start text-cap text-dark mb-4 pt-4">
+                      Test Status
                     </span>
-                    <p className="mb-0 fs-3 text-dark">Pending</p>
+                    {data && STATUSES[data.currentStatus]}
+                    <LoadingScreen show={isLoading} absolute />
                   </div>
-                  <div className="col-sm-4 col-8">
-                    <p className="status-text">
-                      Your backflow service request has not been confirmed as
-                      yet.
-                    </p>
-                  </div>
-                </div>
-                <div className="d-nosne">
-                  {/* STATUS: SCHEDULED */}
-                  <div id="status-scheduled" className="d-flex flex-column">
-                    <div className="d-flex align-items-center mb-3">
-                      <span className="status-icon me-3 bg-info p-3">
-                        <i className="bi bi-clipboard2-check-fill" />
-                      </span>
-                      <p className="mb-0 fs-3 text-dark">Scheduled</p>
-                    </div>
-                    <div className="col-sm-4 col-8">
-                      <p className="status-text">
-                        {`Your backflow service request has been confirmed. We'll
-                        see you soon.`}
-                      </p>
-                    </div>
-                  </div>
-                  {/* STATUS: MORE TESTS REQUIRED */}
-                  <div id="status-failed" className="d-flex flex-column">
-                    <div className="d-flex align-items-center mb-3">
-                      <span className="status-icon me-3 bg-danger p-3">
-                        <i className="bi bi-exclamation-triangle-fill" />
-                      </span>
-                      <p className="mb-0 fs-3 text-dark">More tests required</p>
-                    </div>
-                    <div className="col-sm-4 col-8">
-                      <p className="status-text">
-                        Your technician will be in touch soon with more details.
-                      </p>
-                    </div>
-                  </div>
-                  {/* STATUS: COMPLETED */}
-                  <div id="status-passed" className="d-flex flex-column">
-                    <div className="d-flex align-items-center mb-3">
-                      <span className="status-icon me-3 bg-primary p-3">
-                        <i className="bi bi-shield-fill-check" />
-                      </span>
-                      <p className="mb-0 fs-3 text-dark">Completed</p>
-                    </div>
-                    <div className="col-sm-4 col-8">
-                      <p className="status-text">
-                        Your technician will be in touch soon with more details.
-                      </p>
-                    </div>
-                  </div>
-                  {/* STATUS: RESCHEDULE */}
-                  <div id="status-reschedule" className="d-flex flex-column">
-                    <div className="d-flex align-items-center mb-3">
-                      <span className="status-icon me-3 bg-dark p-3">
-                        <i className="bi bi-person-x-fill" />
-                      </span>
-                      <p className="mb-0 fs-3 text-dark">Oops!</p>
-                    </div>
-                    <div className="col-sm-6 col-12 mb-2">
-                      <p className="status-text">{`You weren't ready for your appointment. You have been charged a
-                  trip fee ($25) and will need to reschedule.`}</p>
-                    </div>
-                    <a
-                      href="#"
-                      className="btn btn-sm btn-outline-dark br-100 me-4 w-sm-25 w-100"
-                    >
-                      <i className="bi bi-check-circle-fill me-1" />
-                      Reschedule
-                    </a>
-                  </div>
-                </div>
+                )}
               </div>
             </div>
           </div>

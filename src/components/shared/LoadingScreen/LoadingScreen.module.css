@@ -19,6 +19,10 @@
   pointer-events: auto;
 }
 
+.overlay.absolute {
+  position: absolute;
+}
+
 .loadingContainer {
   display: flex;
   flex-direction: column;

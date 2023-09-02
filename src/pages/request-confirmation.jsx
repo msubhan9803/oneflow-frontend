@@ -1,11 +1,22 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import { ROUTES } from "@/lib/constants";
+import useScheduleTest from "@/lib/tests/useScheduleTest";
+import { formatDate } from "@/lib/utils";
 import Link from "next/link";
+import { useRouter } from "next/router";
 
 export default function RequestConfirmation() {
+  const router = useRouter();
+
+  const { data, isLoading } = useScheduleTest(
+    router.query.id,
+    "service_number"
+  );
+
   return (
     <DashboardLayout title="Request Confirmation - One Flow">
-      <div className="content container">
+      <div className="content container mb-8">
         <div className="row justify-content-center">
           <div className="col-lg-10 col-12">
             {/* HEADER */}
@@ -28,7 +39,7 @@ export default function RequestConfirmation() {
                         Service CONFIRMATION no.
                       </span>
                       <h3 className="fs-2 mb-0 text-dark fw-normal">
-                        OF#87659876
+                        OF#{data?.serviceConfirmationNumber}
                       </h3>
                     </div>
                     <div className="col-sm-4 col-12 mb-4">
@@ -36,14 +47,16 @@ export default function RequestConfirmation() {
                         SERVICE REQUEST DATE
                       </span>
                       <h3 className="fs-2 mb-0 text-dark fw-normal">
-                        Aug 24, 2023
+                        {formatDate(data?.scheduledDate)}
                       </h3>
                     </div>
                     <div className="col-sm-4 col-12 mb-4">
                       <span className="text-small text-uppercase text-dark">
                         SERVICE REQUEST Time
                       </span>
-                      <h3 className="fs-2 mb-0 text-dark fw-normal">9:00am</h3>
+                      <h3 className="fs-2 mb-0 text-dark fw-normal">
+                        {data?.preferredScheduledTime}
+                      </h3>
                     </div>
                   </div>
                   <span className="divider-start text-dark h3 fw-light mb-4 py-4">
@@ -58,13 +71,18 @@ export default function RequestConfirmation() {
                         <span>
                           No. of backflow tests:{" "}
                           <span className="text-dark text-decoration-underline">
-                            3
+                            {data?.numberOfBackflows}
                           </span>
                         </span>
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$252.00</span>
+                        <span className="fs-3 text-dark fee">
+                          $
+                          {(
+                            data?.backflowTestFee * data?.numberOfBackflows
+                          ).toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* RUSH/EMERGENCY FEE */}
@@ -78,7 +96,9 @@ export default function RequestConfirmation() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$135.00</span>
+                        <span className="fs-3 text-dark fee">
+                          ${data?.rushFee.toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* TAXES */}
@@ -89,7 +109,9 @@ export default function RequestConfirmation() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$5.33</span>
+                        <span className="fs-3 text-dark fee">
+                          ${data?.tax.toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* SERVICE FEE */}
@@ -100,7 +122,9 @@ export default function RequestConfirmation() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$2.50</span>
+                        <span className="fs-3 text-dark fee">
+                          ${data?.serviceFee.toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* TOTAL FEES*/}
@@ -111,7 +135,9 @@ export default function RequestConfirmation() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <p className="fs-3 text-dark fee">$394.83</p>
+                        <p className="fs-3 text-dark fee">
+                          ${data?.total.toFixed(2)}
+                        </p>
                       </div>
                     </div>
                     {/* COST SUMMARY DETAILS */}
@@ -128,7 +154,9 @@ export default function RequestConfirmation() {
                     <span className="divider-end text-dark h3 fw-light mb-4 py-2" />
                     <div className="d-flex align-items-center justify-content-between mb-3">
                       <Link
-                        href={ROUTES.check_status}
+                        href={`${ROUTES.check_status}?id=${encodeURIComponent(
+                          data?.serviceConfirmationNumber
+                        )}`}
                         className="btn btn-soft-primary br-100 me-4"
                       >
                         <i className="bi bi-check-circle-fill me-1" />
@@ -143,6 +171,8 @@ export default function RequestConfirmation() {
           </div>
         </div>
       </div>
+
+      <LoadingScreen show={isLoading || !data} />
     </DashboardLayout>
   );
 }
