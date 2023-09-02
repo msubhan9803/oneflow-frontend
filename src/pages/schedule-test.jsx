@@ -22,6 +22,7 @@ import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import { formatDate, isWithin48Hours } from "@/lib/utils";
 import useAuth from "@/lib/hooks/useAuth";
+import useScheduleTest from "@/lib/tests/useScheduleATest";
 
 // const stripePromise = loadStripe(stripePublishableKey);
 
@@ -60,6 +61,7 @@ function ScheduleTestForm() {
   const { data: timeSlots } = useTimeSlots();
   const { data: settings } = useAllSettings();
   const { user } = useAuth();
+  const { mutate: scheduleTest, isLoading, error } = useScheduleTest();
 
   const formik = useFormik({
     validateOnChange: false,
@@ -71,14 +73,15 @@ function ScheduleTestForm() {
       date: "",
       time: "",
       quantity: 0,
-      report: "",
+      report: null,
       new_installation: false,
       locked_backflows: "",
       backflows_inside_building: "",
       backflows_requiring_staff: "",
       fire_alarm: "",
       fire_alarm_test_mode: "",
-      additional_instruction: "",
+      additional_instructions: "",
+      terms_and_conditions: false,
     },
     validationSchema: Yup.object().shape({
       contact_name: requiredStringSchema,
@@ -97,7 +100,7 @@ function ScheduleTestForm() {
         .min(1, "Quantity must be at least 1.")
         .max(5, "Quantity must be less than 5.")
         .required(FIELD_REQUIRED_MESSAGE),
-      report: requiredStringSchema,
+      report: Yup.mixed().required(FIELD_REQUIRED_MESSAGE),
       new_installation: requiredStringSchema.oneOf(
         [YES_NO_ANSWERS.yes, YES_NO_ANSWERS.no],
         FIELD_REQUIRED_MESSAGE
@@ -107,10 +110,30 @@ function ScheduleTestForm() {
       backflows_requiring_staff: yesNoSchema,
       fire_alarm: yesNoSchema,
       fire_alarm_test_mode: yesNoSchema,
-      additional_instruction: Yup.string(),
+      additional_instructions: Yup.string(),
+      terms_and_conditions: Yup.bool()
+        .oneOf([true], "You must accept the terms and conditions")
+        .required("You must accept the terms and conditions"),
     }),
     onSubmit: (values) => {
-      console.log(values);
+      scheduleTest({
+        ...cost_summary,
+        jobsiteId: values.jobsite,
+        primaryContactName: values.contact_name,
+        phoneNumber: values.phone,
+        email: values.email_address,
+        scheduledDate: values.date,
+        preferredScheduledTime: values.time,
+        numberOfBackflows: values.quantity,
+        newInstallationOrReplacement: values.new_installation,
+        anyLockedBackflows: values.locked_backflows,
+        anyBackflowInsideBuilding: values.backflows_inside_building,
+        anyLockedBackflowRequiringOnsiteStaff: values.backflows_requiring_staff,
+        isAlarm: values.fire_alarm,
+        isTestMode: values.fire_alarm_test_mode,
+        additionalInstructions: values.additional_instructions,
+        file: values.report,
+      });
     },
   });
 
@@ -402,7 +425,9 @@ function ScheduleTestForm() {
                     type="file"
                     accept=".pdf,.png,.jpg"
                     id="st_attachReport"
-                    {...formik.getFieldProps("report")}
+                    onChange={(event) => {
+                      formik.setFieldValue("report", event.target.files[0]);
+                    }}
                   />
                 </div>
                 <span
@@ -527,7 +552,7 @@ function ScheduleTestForm() {
                 placeholder="Enter details here..."
                 id="of_additionalDetails"
                 style={{ height: 100 }}
-                {...formik.getFieldProps("additional_details")}
+                {...formik.getFieldProps("additional_instructions")}
               />
               <label htmlFor="of_additionalDetails">
                 Enter details here...
@@ -1032,20 +1057,35 @@ function ScheduleTestForm() {
                   <input
                     type="checkbox"
                     id="st_termsConditions"
-                    className="form-check-input"
+                    className={clsx(
+                      "form-check-input",
+                      formik.errors.terms_and_conditions &&
+                        formik.touched.terms_and_conditions &&
+                        "is-invalid"
+                    )}
+                    value={formik.values.terms_and_conditions}
+                    onChange={(event) =>
+                      formik.setFieldValue(
+                        "terms_and_conditions",
+                        event.target.checked
+                      )
+                    }
                   />
                   <label
                     className="form-check-label"
                     htmlFor="st_termsConditions"
                   >
                     I agree to the{" "}
-                    <a
+                    <Link
                       className="text-decoration-underline text-primary"
-                      href="#"
+                      href={ROUTES.terms_and_conditions}
                     >
                       terms and conditions
-                    </a>
+                    </Link>
                   </label>
+                  <div className="invalid-feedback">
+                    {formik.errors.terms_and_conditions}
+                  </div>
                   <div className="text-small">
                     and by scheduling an appointment, I acknowledge and agree
                     that a trip fee ($25) may apply in case of lack of
@@ -1064,6 +1104,7 @@ function ScheduleTestForm() {
           <button
             type="submit"
             className="btn btn-primary btn-lg fs-4 of-br w-100 w-sm-50"
+            disabled={isLoading}
           >
             Schedule my test <i className="bi-chevron-right button-icon" />
           </button>

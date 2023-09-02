@@ -81,7 +81,7 @@ const schema = z.object({
  * @param {string} id the id of the test
  * @param {"id" | "service_number"} type the type of id
  */
-export default function useScheduleTest(id, type) {
+export default function useScheduleTestData(id, type) {
   const authHeaders = useAuthHeaders();
 
   return useQuery(

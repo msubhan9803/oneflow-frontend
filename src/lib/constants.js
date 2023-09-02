@@ -17,6 +17,7 @@ export const ROUTES = {
   requests: "/requests",
   request_confirmation: "/request-confirmation",
   request: "/request",
+  terms_and_conditions: "#",
 };
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";

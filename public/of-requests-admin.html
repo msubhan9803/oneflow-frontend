@@ -115,37 +115,23 @@
       <!-- Logo -->
 
       <a class="navbar-brand" href="./index.html" aria-label="Front">
-        <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 12rem;">
+        <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
 
       </a>
       <!-- End Logo -->
-
-      <div class="navbar-nav-wrap-content-start">
-        <!-- Navbar Vertical Toggle -->
-        <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
-          <i class="bi-arrow-bar-left navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
-          <i class="bi-arrow-bar-right navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
-        </button>
-
-        <!-- End Navbar Vertical Toggle -->
-
-        <!-- Search Form -->
-
-        <!-- End Search Form -->
-      </div>
 
       <div class="navbar-nav-wrap-content-end">
         <!-- Navbar -->
         <ul class="navbar-nav">
           <li class="nav-item">
             <!-- Notification -->
-            <div class="dropdown">
-              <button type="button" class="btn btn-ghost-secondary btn-icon rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+            <div class="dropdown d-none d-sm-block">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
                 <i class="bi-bell"></i>
                 <span class="btn-status btn-sm-status btn-status-danger"></span>
               </button>
 
-              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 25rem;">
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 18rem;">
                 <div class="card">
                   <!-- Header -->
                   <div class="card-header card-header-content-between">
@@ -160,39 +146,33 @@
                     <ul class="list-group list-group-flush navbar-card-list-group">
                       <!-- Item -->
                       <li class="list-group-item">
-                        <div class="row">
-
-                          <div class="col ms-n2">
-                            <h5 class="mb-1 fw-normal">Reminder</h5>
-                            <p class="text-body fw-light">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                        <a href="#">
+                          <div class="row">
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Reminder</h5>
+                              <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
                           </div>
-                          <!-- End Col -->
 
-                          <small class="col-auto text-muted">2hr</small>
-                          <!-- End Col -->
-                        </div>
-                        <!-- End Row -->
-
-                        <a class="stretched-link" href="#"></a>
+                        </a>
                       </li>
                       <!-- End Item -->
 
                       <!-- Item -->
                       <li class="list-group-item">
-                        <div class="row">
 
-                          <div class="col ms-n2">
-                            <h5 class="mb-1 fw-normal">Payment</h5>
-                            <p class="text-body fw-light">Your payment is due in 5 days</p>
+                        <a href="#">
+                          <div class="row">
+
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Payment</h5>
+                              <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+
                           </div>
-                          <!-- End Col -->
-
-                          <small class="col-auto text-muted">2hr</small>
-                          <!-- End Col -->
-                        </div>
-                        <!-- End Row -->
-
-                        <a class="stretched-link" href="#"></a>
+                        </a>
                       </li>
                       <!-- End Item -->
 
@@ -203,6 +183,63 @@
                 </div>
               </div>
             </div>
+
+            <!-- Mobile Drawer -->
+            <div class="d-block d-sm-none">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" data-bs-toggle="offcanvas" data-bs-target="#notificationsDrawer">
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+            </div>
+
+            <!-- OFFCANVAS: FILTER BAR -->
+            <div class="offcanvas offcanvas-end d-block d-sm-none" datas-bs-backdrop="false" tabindex="-1" id="notificationsDrawer" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header">
+                <h1 id="offcanvasRightLabel" class="fw-normal">Notifications</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-bodys">
+
+                <div>
+                  <!-- Tab Content -->
+                  <ul class="list-group list-group-flush navbar-card-list-group">
+                    <!-- Item -->
+                    <li class="list-group-item">
+                      <a href="#">
+                        <div class="row">
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+                        </div>
+
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                    <!-- Item -->
+                    <li class="list-group-item">
+
+                      <a href="#">
+                        <div class="row">
+
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+
+                        </div>
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
             <!-- End Notification -->
           </li>
 
@@ -210,19 +247,15 @@
             <!-- Account -->
             <div class="dropdown">
               <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
-                <div class="avatar avatar-sm avatar-circle">
-                  <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
-                  <span class="avatar-status avatar-sm-status avatar-status-success"></span>
-                </div>
+                <span class="avatar avatar-sm avatar-soft-primary avatar-circle">
+                  <span class="avatar-initials">CH</span>
+                </span>
               </a>
 
               <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
                 <div class="dropdown-item-text">
                   <div class="d-flex align-items-center">
-                    <div class="avatar avatar-sm avatar-circle">
-                      <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
-                    </div>
-                    <div class="flex-grow-1 ms-3">
+                    <div class="flex-grow-1">
                       <h5 class="mb-0">Charlie Harrell</h5>
                       <p class="card-text text-body">PRO</p>
                     </div>
@@ -240,6 +273,17 @@
             </div>
             <!-- End Account -->
           </li>
+          <li class="nav-item">
+            <!-- <div class="navbar-nasv-wrap-content-start"> -->
+            <!-- Navbar Vertical Toggle -->
+            <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+              <i class="bi bi-x-lg navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+              <i class="bi bi-list navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+            </button>
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- </div> -->
+          </li>
         </ul>
         <!-- End Navbar -->
       </div>
@@ -255,7 +299,7 @@
         <div class="navbar-vertical-footer-offset">
 
           <a class="navbar-brand" href="./of-welcome.html">
-            <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo">
+            <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
 
           </a>
           <!-- End Logo --->
@@ -325,7 +369,7 @@
               </div>
 
               <div class="nav-item">
-                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-expanded="true" aria-controls="Screens">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-controls="Screens">
                   <i class="bi bi-view-list me-3"></i>
                   <span class="nav-link-title">Screens</span>
                 </a>
@@ -342,8 +386,8 @@
                     jobsites</a>
                   <a class="nav-link" href="./of-jobsite-details.html">
                     Jobsite details</a>
-                  <a class="nav-link" href="./of-empty-requests.html">
-                    Requests - Empty</a>
+                  <a class="nav-link" href="./of-requests-net.html">
+                    Requests - OB Net Terms</a>
                   <a class="nav-link" href="./of-empty-reports.html">
                     Reports - Empty</a>
                   <a class="nav-link" href="./of-schedule-test.html">
@@ -362,7 +406,7 @@
               </div>
 
               <div class="nav-item">
-                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-expanded="true" aria-controls="Admin">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-controls="Admin">
                   <i class="bi bi-view-list me-3"></i>
                   <span class="nav-link-title">Admin</span>
                 </a>
@@ -438,7 +482,9 @@
                     <option value="">All</option>
                     <option value="Pending">Pending</option>
                     <option value="Scheduled">Scheduled</option>
-                    <option value="Completed">Completed</option>
+                    <option value="Repairs Needed">Repairs Needed</option>
+                    <option value="Passed">Passed</option>
+                    <option value="Not Available">Not Available</option>
                   </select>
                 </div>
 
@@ -536,7 +582,7 @@
                       </td>
 
                       <td>
-                        <span class="badge bg-soft-secondary rounded-pill status-badge">Pending</span>
+                        <span class="badge bg-soft-secondary rounded-pill status-badge">Not Available</span>
                       </td>
 
                     </tr>
@@ -579,6 +625,74 @@
 
                       <td>
                         <div class="d-flex flex-column">
+                          <span class="fs-4 mb-0 text-dark">John Pippin</span>
+                          <a href="./of-request-details-admin.html" class="order-no-text">of#14231625
+                          </a>
+                        </div>
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-5 mb-0 text-dark">Aug 28, 2023</span>
+                          <p class="table-text">1:00PM</p>
+                        </div>
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+
+                      <td>
+                        <span class="rank-icon">3</span>
+                      </td>
+
+                      <td>
+                        <span class="badge bg-soft-info br-100 status-badge">Scheduled</span>
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-4 mb-0 text-dark">Henry Wale</span>
+                          <a href="./of-request-details-admin.html" class="order-no-text">of#14231625
+                          </a>
+                        </div>
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-5 mb-0 text-dark">Aug 28, 2023</span>
+                          <p class="table-text">1:00PM</p>
+                        </div>
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+
+                      <td>
+                        <span class="rank-icon">3</span>
+                      </td>
+
+                      <td>
+                        <span class="badge bg-soft-info br-100 status-badge">Scheduled</span>
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td>
+                        <div class="d-flex flex-column">
                           <span class="fs-4 mb-0 text-dark">Sergio Rippin</span>
                           <a href="./of-request-details-admin.html" class="order-no-text">of#14231625
                           </a>
@@ -605,6 +719,74 @@
 
                       <td>
                         <span class="badge bg-soft-info br-100 status-badge">Scheduled</span>
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-4 mb-0 text-dark">Sergio Rippin</span>
+                          <a href="./of-request-details-admin.html" class="order-no-text">of#14231625
+                          </a>
+                        </div>
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-5 mb-0 text-dark">Aug 28, 2023</span>
+                          <p class="table-text">1:00PM</p>
+                        </div>
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+
+                      <td>
+                        <span class="rank-icon">3</span>
+                      </td>
+
+                      <td>
+                        <span class="badge bg-soft-danger rounded-pill status-badge">Repairs needed</span>
+                      </td>
+
+                    </tr>
+
+                    <tr>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-4 mb-0 text-dark">Sergio Rippin</span>
+                          <a href="./of-request-details-admin.html" class="order-no-text">of#14231625
+                          </a>
+                        </div>
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <span class="fs-5 mb-0 text-dark">Aug 28, 2023</span>
+                          <p class="table-text">1:00PM</p>
+                        </div>
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+                      <td>
+                        <p class="table-text fs-4"><i class="bi bi-x-circle me-1 text-secondary"></i>No</p>
+                      </td>
+
+                      <td>
+                        <span class="rank-icon">3</span>
+                      </td>
+
+                      <td>
+                        <span class="badge bg-soft-primary rounded-pill status-badge">Passed</span>
                       </td>
 
                     </tr>

@@ -8,21 +8,21 @@ export default function Reqeusts() {
     <DashboardLayout title="All requests - One Flow">
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
-          <div className="col-12 col-lg-10 pb-7">
+          <div className="col-12 col-lg-10">
             {/* HEADER */}
             <div className="d-flex mb-5 align-items-center justify-content-between">
               <div>
-                <h1 className="display-3 me-2 fw-normal">Requests</h1>
+                <h1 className="display-3 me-2 fw-normal">All requests</h1>
               </div>
               <div>
                 <div className="d-flex align-items-center">
-                  <a
+                  <Link
                     href={ROUTES.schedule_test}
                     className="btn btn-sm btn-soft-primary of-br fs-4 me-2 d-none d-sm-block"
                   >
                     <i className="bi bi-check-lg me-2" />
                     Schedule test
-                  </a>
+                  </Link>
                   <a
                     href={ROUTES.schedule_test}
                     className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
@@ -33,7 +33,7 @@ export default function Reqeusts() {
               </div>
             </div>
             {/* ACTIVE TABLE */}
-            <div className="card">
+            <div className="card mb-7">
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
@@ -188,7 +188,7 @@ export default function Reqeusts() {
               </div>
               {/* End Table */}
               {/* Footer */}
-              <div className="card-footer mb-2 pb-0">
+              <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
                 <p
                   id="noResultsMsg"
