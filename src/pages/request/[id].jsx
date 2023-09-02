@@ -1,12 +1,23 @@
 import DashboardLayout from "@/components/layout/dashboard";
-import { ROUTES } from "@/lib/constants";
+import LoadingScreen from "@/components/shared/LoadingScreen";
+import {
+  BACKEND_URL,
+  PAYMENT_TERMS_VALUES,
+  ROUTES,
+  YES_NO_ANSWERS,
+} from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useRequest from "@/lib/tests/useRequest";
+import { formatDate } from "@/lib/utils";
+import clsx from "clsx";
 import Link from "next/link";
 
-export default function RequestDetails() {
-  const { role } = useAuth();
+export default function RequestDetails({ id }) {
+  const { user, role } = useAuth();
 
   const isAdmin = role === "admin";
+
+  const { data: request, isLoading } = useRequest(id, "service_number");
 
   return (
     <DashboardLayout title="Request Details - One Flow">
@@ -34,7 +45,10 @@ export default function RequestDetails() {
                 </a>
               ) : (
                 <Link
-                  href={ROUTES.check_status}
+                  href={
+                    ROUTES.check_status +
+                    `?id=${request?.serviceConfirmationNumber}`
+                  }
                   className="btn btn-soft-primary br-100"
                 >
                   <i className="bi bi-info-circle me-1"></i> Check status
@@ -48,10 +62,21 @@ export default function RequestDetails() {
                     Request no.
                   </span>
                   <h1 className="display-3 mb-3 text-dark fw-light">
-                    OF#11012453
+                    OF#{request?.serviceConfirmationNumber}
                   </h1>
-                  <span className="badge bg-soft-secondary rounded-pill status-badge text-dark fw-normal">
-                    Pending
+                  <span
+                    className={clsx(
+                      "badge bg-soft-secondary rounded-pill status-badge text-dark fw-normal",
+                      {
+                        pending: "bg-soft-secondary",
+                        scheduled: "bg-soft-info",
+                        repairsNeeded: "bg-soft-danger",
+                        passed: "bg-soft-primary",
+                        notAvailable: "bg-soft-danger",
+                      }[request?.currentStatus] || "bg-soft-secondary"
+                    )}
+                  >
+                    {request?.currentStatus}
                   </span>
                 </div>
                 <div className="col-lg-6 col-sm-6 col-12 mb-4 text-sm-end text-start">
@@ -60,7 +85,7 @@ export default function RequestDetails() {
                       Service Address
                     </span>
                     <h3 className="display-5 mb-0 text-dark fw-light">
-                      3500 E Woodbine Rd, Orange CA 92867
+                      {request?.jobsiteId?.streetAddress}
                     </h3>
                   </div>
                   {isAdmin && (
@@ -136,7 +161,9 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Charlie Harrell</p>
+                        <p className="details-value">
+                          {request?.primaryContactName}
+                        </p>
                       </div>
                     </div>
                     <div className="row mb-2">
@@ -144,7 +171,7 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">Email address</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">charlieh@gmail.com</p>
+                        <p className="details-value">{request?.email}</p>
                       </div>
                     </div>
                     <div className="row mb-2">
@@ -152,7 +179,7 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">Phone no.</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">(234) 565-8172</p>
+                        <p className="details-value">{request?.phoneNumber}</p>
                       </div>
                     </div>
                   </div>
@@ -181,7 +208,9 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">County</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Orange</p>
+                        <p className="details-value">
+                          {request?.jobsiteId?.county.name}
+                        </p>
                       </div>
                     </div>
                     <div className="row mb-2">
@@ -189,7 +218,9 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">Requested date</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Aug 23, 2023</p>
+                        <p className="details-value">
+                          {request?.scheduledDate}
+                        </p>
                       </div>
                     </div>
                     <div className="row mb-2">
@@ -197,7 +228,9 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">Requested time</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">10:00AM</p>
+                        <p className="details-value">
+                          {request?.preferredScheduledTime}
+                        </p>
                       </div>
                     </div>
                     <div className="row mb-2">
@@ -205,7 +238,9 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">No. of backflows</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">3</p>
+                        <p className="details-value">
+                          {request?.numberOfBackflows}
+                        </p>
                       </div>
                     </div>
                     <div className="row mb-2">
@@ -214,12 +249,13 @@ export default function RequestDetails() {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value">
-                          <a
+                          <Link
                             className="text-dark text-decoration-underline"
-                            href="#"
+                            href={`${BACKEND_URL}/files/${request?.reportFileUrl}`}
+                            target="_blank"
                           >
                             View
-                          </a>
+                          </Link>
                         </p>
                       </div>
                     </div>
@@ -230,7 +266,11 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Yes</p>
+                        <p className="details-value text-capitalize">
+                          {request?.newInstallationOrReplacement
+                            ? YES_NO_ANSWERS.yes
+                            : YES_NO_ANSWERS.no}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -246,7 +286,9 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Yes</p>
+                        <p className="details-value text-capitalize">
+                          {YES_NO_ANSWERS[request?.anyBackflowInsideBuilding]}
+                        </p>
                       </div>
                     </div>
                     {/* LOCKED BACKFLOWS? */}
@@ -257,7 +299,9 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Yes</p>
+                        <p className="details-value text-capitalize">
+                          {YES_NO_ANSWERS[request?.anyLockedBackflows]}
+                        </p>
                       </div>
                     </div>
                     {/* LOCKED BACKFLOWS? */}
@@ -269,7 +313,13 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">No</p>
+                        <p className="details-value text-capitalize">
+                          {
+                            YES_NO_ANSWERS[
+                              request?.anyLockedBackflowRequiringOnsiteStaff
+                            ]
+                          }
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -283,7 +333,9 @@ export default function RequestDetails() {
                         <p className="details-label mb-0">Is there an alarm?</p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Yes</p>
+                        <p className="details-value text-capitalize">
+                          {YES_NO_ANSWERS[request?.isAlarm]}
+                        </p>
                       </div>
                     </div>
                     {/* LOCKED BACKFLOWS? */}
@@ -294,7 +346,9 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-6">
-                        <p className="details-value">Yes</p>
+                        <p className="details-value text-capitalize">
+                          {YES_NO_ANSWERS[request?.isTestMode]}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -308,8 +362,9 @@ export default function RequestDetails() {
                         </p>
                       </div>
                       <div className="col-sm-5">
-                        <p className="details-value">{`Check in with Kyle at the front desk. he will take you to the backflow
-                    room. If he's not there, call him at 734-562-8811`}</p>
+                        <p className="details-value">
+                          {request?.additionalInstructions}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -340,12 +395,18 @@ export default function RequestDetails() {
                       {/* Left: Fee desciption */}
                       <div>
                         <p className="details-label mb-0">
-                          No. of backflow tests: (x3)
+                          No. of backflow tests: (x{request?.numberOfBackflows})
                         </p>
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$252.00</span>
+                        <span className="fs-3 text-dark fee">
+                          $
+                          {(
+                            request?.numberOfBackflows *
+                            request?.backflowTestFee
+                          ).toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* RUSH/EMERGENCY FEE */}
@@ -359,7 +420,9 @@ export default function RequestDetails() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$135.00</span>
+                        <span className="fs-3 text-dark fee">
+                          ${request?.rushFee.toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* TAXES */}
@@ -370,7 +433,9 @@ export default function RequestDetails() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$5.33</span>
+                        <span className="fs-3 text-dark fee">
+                          ${request?.tax.toFixed(2)}
+                        </span>
                       </div>
                     </div>
                     {/* SERVICE FEE */}
@@ -381,7 +446,9 @@ export default function RequestDetails() {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <span className="fs-3 text-dark fee">$2.50</span>
+                        <span className="fs-3 text-dark fee">
+                          ${request?.serviceFee}
+                        </span>
                       </div>
                     </div>
                     {/* TOTAL FEES*/}
@@ -389,11 +456,45 @@ export default function RequestDetails() {
                       {/* Left: Fee desciption */}
                       <div>
                         <p className="fw-normal fs-3 text-dark mb-0">Total</p>
+                        {user?.isNetPaymentTermRequired && (
+                          <span className="fs-6">
+                            Due on{" "}
+                            {formatDate(
+                              new Date(
+                                Date.now() +
+                                  PAYMENT_TERMS_VALUES[
+                                    user?.netPaymentTerm?.paymentTerms
+                                  ] *
+                                    24 *
+                                    60 *
+                                    60 *
+                                    1000
+                              )
+                            )}
+                          </span>
+                        )}
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <p className="fs-3 text-dark fee">$394.83</p>
+                        <p className="fs-3 text-dark fee">${request?.total}</p>
                       </div>
+                    </div>
+                    <div>
+                      {/* DUE NOW FEES*/}
+                      {user?.isNetPaymentTermRequired && (
+                        <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                          {/* Left: Fee desciption */}
+                          <div>
+                            <p className="fw-normal fs-3 text-dark mb-0">
+                              DUE NOW
+                            </p>
+                          </div>
+                          {/* Right: Fees */}
+                          <div>
+                            <p className="fs-3 text-dark fee">$0.00</p>
+                          </div>
+                        </div>
+                      )}
                     </div>
                     {/* COST SUMMARY DETAILS */}
                   </div>
@@ -807,8 +908,16 @@ export default function RequestDetails() {
           </form>
         </div>
       </div>
+
+      <LoadingScreen show={isLoading || !request} />
     </DashboardLayout>
   );
 }
+
+export const getServerSideProps = (ctx) => ({
+  props: {
+    id: ctx.params.id,
+  },
+});
 
 RequestDetails.auth = true;

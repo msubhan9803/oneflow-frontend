@@ -52,3 +52,10 @@ export function isWithin48Hours(date) {
 
   return Math.abs(timeDifferenceInHours) <= 48;
 }
+
+/**
+ *
+ * @param {string} str
+ * @returns {string}
+ */
+export const capitalize = (str) => str[0].toUpperCase().concat(str.slice(1));

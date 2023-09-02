@@ -2,7 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import { PAYMENT_TERMS_VALUES, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
-import useScheduleTest from "@/lib/tests/useScheduleTest";
+import useRequest from "@/lib/tests/useRequest";
 import { formatDate } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -11,10 +11,7 @@ export default function RequestConfirmation() {
   const router = useRouter();
   const { user } = useAuth();
 
-  const { data, isLoading } = useScheduleTest(
-    router.query.id,
-    "service_number"
-  );
+  const { data, isLoading } = useRequest(router.query.id, "service_number");
 
   return (
     <DashboardLayout title="Request Confirmation - One Flow">

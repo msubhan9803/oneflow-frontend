@@ -2,7 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import Tooltip from "@/components/shared/Tooltip";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
-import useScheduleTest from "@/lib/tests/useScheduleTest";
+import useRequest from "@/lib/tests/useRequest";
 import clsx from "clsx";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
@@ -12,7 +12,7 @@ export default function CheckStatus() {
   const [reqNum, setReqNum] = useState();
   const [serviceNumber, setServiceNumber] = useState();
   const [reqNumError, setReqNumError] = useState();
-  const { data, isLoading } = useScheduleTest(serviceNumber, "service_number");
+  const { data, isLoading } = useRequest(serviceNumber, "service_number");
 
   const router = useRouter();
 
