@@ -8,16 +8,22 @@ import {
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useRequest from "@/lib/tests/useRequest";
-import { formatDate } from "@/lib/utils";
+import { camelCaseToRegularCase, formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
+
+import UpdateStatusModal from "@/components/request/UpdateStatusModal";
 
 export default function RequestDetails({ id }) {
   const { user, role } = useAuth();
 
   const isAdmin = role === "admin";
 
-  const { data: request, isLoading } = useRequest(id, "service_number");
+  const {
+    data: request,
+    isLoading,
+    refetch: refetchRequest,
+  } = useRequest(id, "service_number");
 
   return (
     <DashboardLayout title="Request Details - One Flow">
@@ -555,6 +561,7 @@ export default function RequestDetails({ id }) {
 
       {/* Modals */}
       <div>
+        <UpdateStatusModal refetchRequest={refetchRequest} id={request.id} />
         <div
           id="rd_tripFeeModal"
           className="modal fade mx-auto"
@@ -648,20 +655,19 @@ export default function RequestDetails({ id }) {
                         max={5}
                         type="number"
                         defaultValue={1}
-                        of_required
                       />
                     </div>
                     {/* End Col */}
                     <div className="col-auto">
                       <a
                         className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                        href="javascript:;"
+                        href="#"
                       >
                         <i className="bi bi-dash-lg" />
                       </a>
                       <a
                         className="js-plus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                        href="javascript:;"
+                        href="#"
                       >
                         <i className="bi bi-plus-lg" />
                       </a>
@@ -681,76 +687,6 @@ export default function RequestDetails({ id }) {
                 </button>
                 <button type="button" className="btn btn-primary btn-sm br-100">
                   Yes, add
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          id="rd_updateStatusModal"
-          className="modal fade mx-auto"
-          data-bs-backdrop="static"
-          tabIndex={-1}
-          role="dialog"
-          aria-labelledby="rd_updateStatusModal"
-          aria-hidden="true"
-        >
-          <div
-            className="modal-dialog modal-dialog-centered modal-sm mx-auto"
-            role="document"
-          >
-            <div className="modal-content">
-              <div
-                className="position-absolute"
-                style={{ right: "1.5rem", top: "1.5rem" }}
-              >
-                <button
-                  type="button"
-                  className="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                />
-              </div>
-              <div className="pt-4">
-                <h2 className="fs-1 fw-normal text-center">Update status</h2>
-              </div>
-              <div className="modal-body">
-                <div className="form-floating">
-                  <select
-                    name="Update status"
-                    className="js-select form-select jobsite-select"
-                    id="cr_status"
-                    autoComplete="off"
-                    data-hs-tom-select-options='{
-"placeholder": "Status",
-"hideSearch": true
-}'
-                  >
-                    <option selected disabled value>
-                      Status
-                    </option>
-                    <option value="PENDING">PENDING</option>
-                    <option value="SCHEDULED">SCHEDULED</option>
-                    <option value="MORE TESTS REQUIRED">
-                      MORE TESTS REQUIRED
-                    </option>
-                    <option value="COMPLETED">COMPLETED</option>
-                    <option value="NOT AVAILABLE">NOT AVAILABLE</option>
-                  </select>
-                  <label htmlFor="st_selectJobsite">Jobsite</label>
-                  <span className="invalid-feedback">Field required.</span>
-                </div>
-              </div>
-              <div className="modal-footer justify-content-center p-3">
-                <button
-                  type="button"
-                  className="btn btn-soft-secondary btn-sm br-100"
-                  data-bs-dismiss="modal"
-                >
-                  No, cancel
-                </button>
-                <button type="button" className="btn btn-primary btn-sm br-100">
-                  Save changes
                 </button>
               </div>
             </div>
@@ -790,7 +726,6 @@ export default function RequestDetails({ id }) {
                 className="form-control"
                 id="cr_title"
                 placeholder="Title"
-                of_required
               />
               <label htmlFor="cr_title">Title</label>
               <span className="invalid-feedback">Field required.</span>
@@ -804,7 +739,6 @@ export default function RequestDetails({ id }) {
                 className="form-control"
                 id="cr_location"
                 placeholder="Location"
-                of_required
               />
               <label htmlFor="cr_location">Location</label>
               <span className="invalid-feedback">Field required.</span>
@@ -826,7 +760,6 @@ export default function RequestDetails({ id }) {
                   className="form-control js-date bg-light"
                   id="cr_startDate"
                   placeholder="Select date..."
-                  of_required
                 />
                 <span className="invalid-feedback">Field required.</span>
               </div>
@@ -842,7 +775,6 @@ export default function RequestDetails({ id }) {
                   className="form-control js-date bg-light"
                   id="cr_endDate"
                   placeholder="Select date..."
-                  of_required
                 />
               </div>
               <span className="invalid-feedback">Field required.</span>
@@ -864,7 +796,6 @@ export default function RequestDetails({ id }) {
                   className="form-control js-time"
                   id="cr_startTime"
                   placeholder="Start time..."
-                  of_required
                 />
                 <span className="invalid-feedback">Field required.</span>
               </div>

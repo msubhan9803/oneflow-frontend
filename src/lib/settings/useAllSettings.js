@@ -26,7 +26,7 @@ export default function useAllSettings() {
         .get(`${BACKEND_URL}/v1/settings/getAllAdminSettings`, {
           headers: authHeaders,
         })
-        .then((res) => schema.parse(res.data)),
+        .then((res) => schema.safeParse(res.data)),
     {
       enabled: !!authHeaders.Authorization,
     }

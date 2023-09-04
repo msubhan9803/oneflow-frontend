@@ -3,12 +3,16 @@ import styles from "./index.module.scss";
 import { ROUTES } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import useAuth from "@/lib/hooks/useAuth";
 
 export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
   const router = useRouter();
 
+  const { user } = useAuth();
+
   const showExtraLinks = !disable;
   const showFooter = false;
+  const isScheduleTestDisabled = disable;
 
   return (
     <>

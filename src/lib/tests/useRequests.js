@@ -5,93 +5,87 @@ import axios from "axios";
 import useAuth from "../hooks/useAuth";
 import { z } from "zod";
 
-// Define schemas for nested objects
-const statusTrackingSchema = z.object({
-  pending: z.object({
-    time: z.string(),
-    message: z.string(),
-  }),
-  scheduled: z.object({
-    time: z.string(),
-    message: z.string(),
-  }),
-  repairsNeeded: z.object({
-    time: z.string(),
-    details: z.string(),
-    message: z.string(),
-  }),
-  passed: z.object({
-    time: z.string(),
-    message: z.string(),
-  }),
-  notAvailable: z.object({
-    time: z.string(),
-    message: z.string(),
-  }),
+const statusSchema = z.object({
+  time: z.string().nullable().optional(),
+  message: z.string().nullable().optional(),
+  details: z.string().nullable().optional(),
 });
 
-const createdByUserNetPaymentTermSchema = z.object({
-  fullName: z.string(),
-  roleOrJobTitle: z.string(),
-  phoneNumber: z.string(),
-  email: z.string(),
-  paymentTerms: z.string(),
-});
-
-const createdByUserSubscriptionSchema = z.object({
-  _id: z.string(),
-  subscribedPlan: z.string(),
-  subscriptionStartedDate: z.string(),
-});
+const backflowStatusSchema = z.object(
+  TEST_STATUSES.reduce(
+    (acc, curr) => ({
+      ...acc,
+      [curr]: statusSchema,
+    }),
+    {}
+  )
+);
 
 const createdByUserSchema = z.object({
-  netPaymentTerm: createdByUserNetPaymentTermSchema,
+  netPaymentTerm: z.object({
+    fullName: z.string(),
+    roleOrJobTitle: z.string(),
+    phoneNumber: z.string(),
+    email: z.string(),
+    paymentTerms: z.string(),
+  }),
   role: z.string(),
   isEmailVerified: z.boolean(),
   isNetPaymentTermRequired: z.boolean(),
   accountType: z.string(),
+  companyName: z.string(),
+  email: z.string(),
   firstName: z.string(),
   lastName: z.string(),
-  email: z.string(),
   phoneNumber: z.string(),
-  companyName: z.string(),
   isTermsAndConditionsAccepted: z.boolean(),
   createdAt: z.string(),
   updatedAt: z.string(),
   currentSubscriptionPlan: z.string(),
-  subscriptionsTracking: z.array(createdByUserSubscriptionSchema),
+  subscriptionsTracking: z.array(
+    z.object({
+      _id: z.string(),
+      subscribedPlan: z.string(),
+      subscriptionStartedDate: z.string(),
+    })
+  ),
   id: z.string(),
 });
 
-const jobsiteIdSchema = z.union([
-  z.string(),
-  z.object({
-    autoTestAnnually: z.boolean(),
-    status: z.string(),
-    lastTestDate: z.string(),
-    name: z.string(),
-    county: z.string(),
-    streetAddress: z.string(),
-    latitude: z.number(),
-    longitude: z.number(),
-    billingAddress: z.string(),
-    createdByUser: z.string(),
-    createdAt: z.string(),
-    updatedAt: z.string(),
-    id: z.string(),
-  }),
-]);
+const jobsiteIdSchema = z.object({
+  autoTestAnnually: z.boolean(),
+  status: z.string(),
+  lastTestDate: z.string(),
+  name: z.string(),
+  county: z.string(),
+  streetAddress: z.string(),
+  latitude: z.number(),
+  longitude: z.number(),
+  billingAddress: z.string(),
+  createdByUser: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  id: z.string(),
+});
 
-const objectSchema = z.object({
+const statusTrackingSchema = z.object({
+  pending: backflowStatusSchema,
+  scheduled: backflowStatusSchema,
+  repairsNeeded: backflowStatusSchema,
+  passed: backflowStatusSchema,
+  notAvailable: backflowStatusSchema,
+});
+
+const backflowResultSchema = z.object({
   stripe: z.object({
-    products: z.array(z.unknown()), // Empty array of unknown types
+    products: z.array(z.unknown()),
   }),
   statusTracking: statusTrackingSchema,
   isNetTerms: z.boolean(),
   rushFee: z.number(),
-  dueIn: z.string(),
+  dueIn: z.string().nullable(),
   termsAndConditionsAccepted: z.boolean(),
-  currentStatus: z.enum(TEST_STATUSES),
+  currentStatus: z.string(),
   jobsiteId: jobsiteIdSchema,
   primaryContactName: z.string(),
   phoneNumber: z.string(),
@@ -119,7 +113,7 @@ const objectSchema = z.object({
 });
 
 const schema = z.object({
-  results: z.array(objectSchema),
+  results: z.array(backflowResultSchema),
   page: z.number(),
   limit: z.number(),
   totalPages: z.number(),
@@ -168,7 +162,11 @@ export default function useRequests({
             .join("&")}`,
           { headers }
         )
-        .then((res) => schema.parse(res.data)),
+        .then((res) => {
+          // console.log(res.data);
+          // return schema.safeParse(res.data);
+          return res.data;
+        }),
     {
       initialData: {
         results: [],

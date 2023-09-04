@@ -23,6 +23,7 @@ import useAllSettings from "@/lib/settings/useAllSettings";
 import { formatDate, isWithin48Hours } from "@/lib/utils";
 import useAuth from "@/lib/hooks/useAuth";
 import useScheduleTest from "@/lib/tests/useScheduleATest";
+import { useRouter } from "next/router";
 
 // const stripePromise = loadStripe(stripePublishableKey);
 
@@ -50,6 +51,7 @@ export default function ScheduleTest() {
 }
 
 function ScheduleTestForm() {
+  const router = useRouter();
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
   const yesNoSchema = Yup.string()
     .oneOf(Object.keys(YES_NO_ANSWERS), requiredStringSchema)
@@ -116,24 +118,33 @@ function ScheduleTestForm() {
         .required("You must accept the terms and conditions"),
     }),
     onSubmit: (values) => {
-      scheduleTest({
-        ...cost_summary,
-        jobsiteId: values.jobsite,
-        primaryContactName: values.contact_name,
-        phoneNumber: values.phone,
-        email: values.email_address,
-        scheduledDate: values.date,
-        preferredScheduledTime: values.time,
-        numberOfBackflows: values.quantity,
-        newInstallationOrReplacement: values.new_installation,
-        anyLockedBackflows: values.locked_backflows,
-        anyBackflowInsideBuilding: values.backflows_inside_building,
-        anyLockedBackflowRequiringOnsiteStaff: values.backflows_requiring_staff,
-        isAlarm: values.fire_alarm,
-        isTestMode: values.fire_alarm_test_mode,
-        additionalInstructions: values.additional_instructions,
-        file: values.report,
-      });
+      scheduleTest(
+        {
+          ...cost_summary,
+          jobsiteId: values.jobsite,
+          primaryContactName: values.contact_name,
+          phoneNumber: values.phone,
+          email: values.email_address,
+          scheduledDate: values.date,
+          preferredScheduledTime: values.time,
+          numberOfBackflows: values.quantity,
+          newInstallationOrReplacement: values.new_installation,
+          anyLockedBackflows: values.locked_backflows,
+          anyBackflowInsideBuilding: values.backflows_inside_building,
+          anyLockedBackflowRequiringOnsiteStaff:
+            values.backflows_requiring_staff,
+          isAlarm: values.fire_alarm,
+          isTestMode: values.fire_alarm_test_mode,
+          additionalInstructions: values.additional_instructions,
+          file: values.report,
+        },
+        {
+          onSuccess: () => {
+            formik.resetForm();
+            router.push(ROUTES.requests);
+          },
+        }
+      );
     },
   });
 

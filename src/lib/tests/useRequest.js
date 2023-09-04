@@ -5,9 +5,9 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 import { z } from "zod";
 
 const statusSchema = z.object({
-  time: z.string(),
-  message: z.string(),
-  details: z.string().optional(),
+  time: z.string().nullable().optional(),
+  message: z.string().nullable().optional(),
+  details: z.string().nullable().optional(),
 });
 
 const countySchema = z.object({

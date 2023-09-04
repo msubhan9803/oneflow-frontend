@@ -1,0 +1,26 @@
+import { useMutation } from "react-query";
+import useAuthHeaders from "../hooks/useAuthHeaders";
+import { BACKEND_URL } from "../constants";
+import axios from "axios";
+
+export default function useUpdateStatus() {
+  const authHeaders = useAuthHeaders();
+
+  return useMutation(
+    /**
+     * a mutator function to update request
+     * @param {string[]} params
+     */
+    ([id, newStatus, details]) => {
+      axios.post(
+        `${BACKEND_URL}/v1/scheduledTests/updateScheduleTestStatus?scheduledTestId=${id}&newStatus=${newStatus}${
+          details ? `&details=${encodeURIComponent(details)}` : ""
+        }`,
+        null,
+        {
+          headers: { ...authHeaders },
+        }
+      );
+    }
+  );
+}

@@ -59,3 +59,14 @@ export function isWithin48Hours(date) {
  * @returns {string}
  */
 export const capitalize = (str) => str[0].toUpperCase().concat(str.slice(1));
+
+/**
+ *
+ * @param {string} camelCaseString input string
+ * @returns regular case string
+ */
+export const camelCaseToRegularCase = (camelCaseString) =>
+  camelCaseString
+    .replace(/([a-z])([A-Z])/g, "$1 $2") // Insert space before capital letters
+    .replace(/([A-Z])([A-Z][a-z])/g, "$1 $2") // Insert space between consecutive capital letters
+    .toLowerCase(); // Convert to lowercase

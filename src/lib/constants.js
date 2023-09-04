@@ -57,3 +57,9 @@ export const TEST_STATUSES = [
   "passed",
   "notAvailable",
 ];
+
+export const IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES = {
+  notApplicable: "notApplicable",
+  pending: "pending",
+  approved: "approved",
+};

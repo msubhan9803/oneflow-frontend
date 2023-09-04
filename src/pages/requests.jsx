@@ -1,9 +1,10 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import { ROUTES } from "@/lib/constants";
+import { ROUTES, YES_NO_ANSWERS } from "@/lib/constants";
+import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useRequests from "@/lib/tests/useRequests";
-import { formatDate } from "@/lib/utils";
+import { camelCaseToRegularCase, formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
 import { useState } from "react";
@@ -25,6 +26,8 @@ export default function Reqeusts() {
     sortBy,
   });
 
+  const { user } = useAuth();
+
   const handleSortClick = (field) => {
     let sortField = sortBy[field]
       ? sortBy[field] === "asc"
@@ -33,6 +36,115 @@ export default function Reqeusts() {
       : "asc";
     setSortBy((sort) => ({ ...sort, [field]: sortField }));
   };
+
+  const getUserTableRow = (request) => (
+    <tr key={request.id}>
+      <td className="d-flex flex-column">
+        <span className="fs-4 mb-0 text-dark">
+          {request.jobsiteId.streetAddress}
+        </span>
+        <Link
+          href={ROUTES.request + "/" + request.serviceConfirmationNumber}
+          className="order-no-text"
+        >
+          of#{request.serviceConfirmationNumber}
+        </Link>
+      </td>
+      <td>{formatDate(request.scheduledDate)}</td>
+      <td>{request.preferredScheduledTime}</td>
+      <td>
+        <span
+          className={clsx(
+            "badge bg-soft-secondary rounded-pill status-badge",
+            {
+              pending: "bg-soft-secondary",
+              scheduled: "bg-soft-info",
+              repairsNeeded: "bg-soft-danger",
+              passed: "bg-soft-primary",
+              notAvailable: "bg-soft-danger",
+            }[request.currentStatus] || "bg-soft-secondary"
+          )}
+        >
+          {camelCaseToRegularCase(request.currentStatus)}
+        </span>
+      </td>
+    </tr>
+  );
+
+  const getAdminTableRow = (request) => (
+    <tr key={request.id}>
+      <td>
+        <div className="d-flex flex-column">
+          <span className="fs-4 mb-0 text-dark">
+            {request.createdByUser.firstName} {request.createdByUser.lastName}
+          </span>
+          <Link
+            href={ROUTES.request + "/" + request.serviceConfirmationNumber}
+            className="order-no-text"
+          >
+            of#{request.serviceConfirmationNumber}
+          </Link>
+        </div>
+      </td>
+
+      <td>
+        <div className="d-flex flex-column">
+          <span className="fs-5 mb-0 text-dark">
+            {formatDate(request.scheduledDate)}
+          </span>
+          <p className="table-text">{request.preferredScheduledTime}</p>
+        </div>
+      </td>
+
+      <td>
+        <p className="table-text fs-4 text-capitalize">
+          {request.newInstallationOrReplacement ? (
+            <i className="bi bi-check-circle me-1 text-primary"></i>
+          ) : (
+            <i className="bi bi-x-circle me-1 text-secondary"></i>
+          )}
+          {request.newInstallationOrReplacement
+            ? YES_NO_ANSWERS.yes
+            : YES_NO_ANSWERS.no}
+        </p>
+      </td>
+      <td>
+        <p className="table-text fs-4 text-capitalize">
+          {request.rushFee > 0 ? (
+            <i className="bi bi-check-circle me-1 text-primary"></i>
+          ) : (
+            <i className="bi bi-x-circle me-1 text-secondary"></i>
+          )}
+          {request.rushFee > 0 ? YES_NO_ANSWERS.yes : YES_NO_ANSWERS.no}
+        </p>
+      </td>
+
+      <td>
+        <span className="rank-icon">
+          {3 -
+            Number(request.newInstallationOrReplacement) -
+            Number(request.rushFee > 0)}
+        </span>
+      </td>
+
+      <td>
+        <span
+          className={clsx(
+            "badge bg-soft-secondary rounded-pill status-badge",
+            {
+              pending: "bg-soft-secondary",
+              scheduled: "bg-soft-info",
+              repairsNeeded: "bg-soft-danger",
+              passed: "bg-soft-primary",
+              notAvailable: "bg-soft-danger",
+            }[request.currentStatus] || "bg-soft-secondary"
+          )}
+        >
+          {camelCaseToRegularCase(request.currentStatus)}
+        </span>
+      </td>
+    </tr>
+  );
 
   return (
     <DashboardLayout title="All requests - One Flow">
@@ -95,76 +207,35 @@ export default function Reqeusts() {
                   <table className="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
-                        <th data-sort="text" data-sort-state={0}>
-                          Service details{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th
-                          data-sort="text"
-                          data-sort-state={0}
-                          onClick={() => handleSortClick("scheduledDate")}
-                        >
-                          Request date{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th
-                          data-sort="text"
-                          data-sort-state={0}
-                          onClick={() =>
-                            handleSortClick("preferredScheduledTime")
-                          }
-                        >
-                          Request time{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th
-                          data-sort="text"
-                          data-sort-state={0}
-                          onClick={() => handleSortClick("currentStatus")}
-                        >
-                          Status{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
+                        {(user.role === "admin"
+                          ? [
+                              { header: "Primary contact", key: "" },
+                              { header: "Service details", key: "" },
+                              { header: "New Install/Rep", key: "" },
+                              { header: "Rush", key: "" },
+                              { header: "Priority", key: "" },
+                              { header: "Status", key: "" },
+                            ]
+                          : [
+                              { header: "Service details", key: "" },
+                              { header: "Request date", key: "" },
+                              { header: "Request time", key: "" },
+                              { header: "Status", key: "" },
+                            ]
+                        ).map((item) => (
+                          <th key={item.header}>
+                            {item.header}{" "}
+                            <i className="bi bi-chevron-expand bi-rotate" />
+                          </th>
+                        ))}
                       </tr>
                     </thead>
                     <tbody>
-                      {data?.results?.map((request) => (
-                        <tr key={request.id}>
-                          <td className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">
-                              {request.jobsiteId.streetAddress}
-                            </span>
-                            <Link
-                              href={
-                                ROUTES.request +
-                                "/" +
-                                request.serviceConfirmationNumber
-                              }
-                              className="order-no-text"
-                            >
-                              of#{request.serviceConfirmationNumber}
-                            </Link>
-                          </td>
-                          <td>{formatDate(request.scheduledDate)}</td>
-                          <td>{request.preferredScheduledTime}</td>
-                          <td>
-                            <span
-                              className={clsx(
-                                "badge bg-soft-secondary rounded-pill status-badge",
-                                {
-                                  pending: "bg-soft-secondary",
-                                  scheduled: "bg-soft-info",
-                                  repairsNeeded: "bg-soft-danger",
-                                  passed: "bg-soft-primary",
-                                  notAvailable: "bg-soft-danger",
-                                }[request.currentStatus] || "bg-soft-secondary"
-                              )}
-                            >
-                              {request.currentStatus}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
+                      {data?.results?.map((request) =>
+                        user.role === "admin"
+                          ? getAdminTableRow(request)
+                          : getUserTableRow(request)
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -187,7 +258,9 @@ export default function Reqeusts() {
                   <LoadingScreen show={isLoading} absolute />
                 </p>
                 <div className="d-flex justify-content-between ">
-                  <span>Total Records: {data.totalResults}</span>
+                  <span className="mb-2">
+                    Total Records: {data.totalResults}
+                  </span>
                   <nav id="paginationNav" aria-label="Page navigation">
                     <ul className="pagination justify-content-end">
                       {Array.from({ length: data.totalPages }).map((_, i) => (
