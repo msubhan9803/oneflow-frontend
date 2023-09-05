@@ -41,8 +41,10 @@ export default function ConfirmRequestModal({ request }) {
         {
           jobsiteName: values.title,
           userInfo: values.who,
-          endDate: new Date(values.endDate).toISOString(),
-          startDate: new Date(values.startDate).toISOString(),
+          endDate: new Date(values.endDate).toISOString().replace(".000Z", ""),
+          startDate: new Date(values.startDate)
+            .toISOString()
+            .replace(".000Z", ""),
           endTime: values.endTime,
           startTime: values.startTime,
           location: values.location,
