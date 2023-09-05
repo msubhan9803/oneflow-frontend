@@ -570,10 +570,14 @@ export default function RequestDetails({ id }) {
       </div>
 
       {/* Modals */}
-      <UpdateStatusModal refetchRequest={refetchRequest} id={request?.id} />
-      <ApplyTripFeeModal id={request?.id} />
-      <AddTestsModal id={request?.id} />
-      <ConfirmRequestModal id={request?.id} />
+      {isAdmin && (
+        <>
+          <UpdateStatusModal refetchRequest={refetchRequest} id={request?.id} />
+          <ApplyTripFeeModal id={request?.id} />
+          <AddTestsModal id={request?.id} />
+          <ConfirmRequestModal request={request} />
+        </>
+      )}
 
       {/* Loading Screen */}
       <LoadingScreen show={isLoading || !request} />

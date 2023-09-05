@@ -1,4 +1,77 @@
-export default function ConfirmRequestModal({ id }) {
+import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import clsx from "clsx";
+import { useFormik } from "formik";
+import { useEffect } from "react";
+import * as Yup from "yup";
+import Flatpickr from "react-flatpickr";
+import useTimeSlots from "@/lib/settings/useTimeSlots";
+import useConfirmRequest from "@/lib/tests/useConfirmRequest";
+
+export default function ConfirmRequestModal({ request }) {
+  const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
+
+  const { mutate: confirmRequest, isLoading } = useConfirmRequest();
+  const { data: timeSlots } = useTimeSlots();
+
+  const formik = useFormik({
+    initialValues: {
+      title: "",
+      who: "",
+      location: "",
+      startDate: "",
+      endDate: "",
+      startTime: "",
+      endTime: "",
+      notes: "",
+      technician: "",
+    },
+    validationSchema: Yup.object().shape({
+      title: requiredStringSchema,
+      who: requiredStringSchema,
+      location: requiredStringSchema,
+      startDate: Yup.date().required(FIELD_REQUIRED_MESSAGE),
+      endDate: Yup.date().required(FIELD_REQUIRED_MESSAGE),
+      startTime: requiredStringSchema,
+      endTime: requiredStringSchema,
+      technician: requiredStringSchema,
+      // notes: requiredStringSchema,
+    }),
+    onSubmit: (values) => {
+      confirmRequest(
+        {
+          jobsiteName: values.title,
+          userInfo: values.who,
+          endDate: new Date(values.endDate).toISOString(),
+          startDate: new Date(values.startDate).toISOString(),
+          endTime: values.endTime,
+          startTime: values.startTime,
+          location: values.location,
+          scheduleTestId: request.id,
+          notes: values.notes,
+          technician: values.technician,
+        },
+        {
+          onSuccess: () => {
+            document.querySelector("#close-confirm-modal").click();
+          },
+        }
+      );
+    },
+  });
+
+  useEffect(() => {
+    if (request) {
+      formik.setFieldValue("title", request.jobsiteId.name);
+      formik.setFieldValue(
+        "who",
+        `${request.primaryContactName} - ${request.phoneNumber}`
+      );
+      formik.setFieldValue("location", request.jobsiteId.streetAddress);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [request]);
+
   return (
     <div
       className="offcanvas offcanvas-end confirm-request"
@@ -18,35 +91,60 @@ export default function ConfirmRequestModal({ id }) {
           className="btn-close"
           data-bs-dismiss="offcanvas"
           aria-label="Close"
+          id="close-confirm-modal"
         />
       </div>
       <div className="offcanvas-body">
-        <form id="confirmRequestForm">
+        <form id="confirmRequestForm" onSubmit={formik.handleSubmit}>
           {/* TITLE */}
           <div className="form-floating mb-4">
             <input
-              defaultValue="Charlie Harell - (234) 565-8172"
               type="text"
               name="Title"
-              className="form-control"
-              id="cr_title"
               placeholder="Title"
+              id="cr_title"
+              className={clsx(
+                "form-control",
+                formik.errors.title && formik.touched.title && "is-invalid"
+              )}
+              {...formik.getFieldProps("title")}
             />
             <label htmlFor="cr_title">Title</label>
-            <span className="invalid-feedback">Field required.</span>
+            <span className="invalid-feedback">{formik.errors.title}</span>
+          </div>
+          {/* WHO */}
+          <div className="form-floating mb-4">
+            <input
+              type="text"
+              name="Who"
+              placeholder="Who"
+              id="cr_who"
+              className={clsx(
+                "form-control",
+                formik.errors.who && formik.touched.who && "is-invalid"
+              )}
+              {...formik.getFieldProps("who")}
+            />
+            <label htmlFor="cr_who">Who</label>
+            <span className="invalid-feedback">{formik.errors.who}</span>
           </div>
           {/* LOCATION */}
           <div className="form-floating mb-4">
             <input
-              defaultValue="3500 E Woodbine Rd, Orange CA 92867"
               type="text"
               name="Location"
-              className="form-control"
               id="cr_location"
               placeholder="Location"
+              className={clsx(
+                "form-control",
+                formik.errors.location &&
+                  formik.touched.location &&
+                  "is-invalid"
+              )}
+              {...formik.getFieldProps("location")}
             />
             <label htmlFor="cr_location">Location</label>
-            <span className="invalid-feedback">Field required.</span>
+            <span className="invalid-feedback">{formik.errors.location}</span>
           </div>
           {/* DATES */}
           <span className="divider-start text-dark text-cap mb-4 py-2">
@@ -58,31 +156,47 @@ export default function ConfirmRequestModal({ id }) {
               <label htmlFor="cr_startDate" className="mb-1">
                 Start date
               </label>
-              <input
-                defaultValue
-                type="text"
+              <Flatpickr
                 name="Service request date"
-                className="form-control js-date bg-light"
                 id="cr_startDate"
                 placeholder="Select date..."
+                className={clsx(
+                  "form-control form-control-standard",
+                  formik.errors.startDate &&
+                    formik.touched.startDate &&
+                    "is-invalid"
+                )}
+                value={formik.values.startDate}
+                onChange={([startDate]) => {
+                  formik.setFieldValue("startDate", startDate);
+                }}
               />
-              <span className="invalid-feedback">Field required.</span>
+              <span className="invalid-feedback">
+                {formik.errors.startDate}
+              </span>
             </div>
             {/* END DATE */}
             <div className="col-sm-6 col-12 mb-4">
               <label htmlFor="cr_endDate" className="mb-1">
                 End date
               </label>
-              <input
-                defaultValue
-                type="text"
+              <Flatpickr
                 name="Service request date"
-                className="form-control js-date bg-light"
                 id="cr_endDate"
                 placeholder="Select date..."
+                className={clsx(
+                  "form-control form-control-standard",
+                  formik.errors.endDate &&
+                    formik.touched.endDate &&
+                    "is-invalid"
+                )}
+                value={formik.values.endDate}
+                onChange={([endDate]) => {
+                  formik.setFieldValue("endDate", endDate);
+                }}
               />
             </div>
-            <span className="invalid-feedback">Field required.</span>
+            <span className="invalid-feedback">{formik.errors.endDate}</span>
           </div>
           {/* TIMES */}
           <span className="divider-start text-dark text-cap mb-4 py-2">
@@ -94,31 +208,58 @@ export default function ConfirmRequestModal({ id }) {
               <label htmlFor="cr_startTime" className="mb-1">
                 Start time
               </label>
-              <input
-                defaultValue
-                type="text"
+              <select
                 name="Start time"
-                className="form-control js-time"
                 id="cr_startTime"
-                placeholder="Start time..."
-              />
-              <span className="invalid-feedback">Field required.</span>
+                className={clsx(
+                  "form-control js-time",
+                  formik.errors.startTime &&
+                    formik.touched.startTime &&
+                    "is-invalid"
+                )}
+                {...formik.getFieldProps("startTime")}
+              >
+                <option value="" disabled>
+                  Start time...
+                </option>
+                {timeSlots?.map((slot) => (
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
+                ))}
+              </select>
+              <span className="invalid-feedback">
+                {formik.errors.startTime}
+              </span>
             </div>
             {/* END TIME */}
             <div className="col-sm-6 col-12 mb-4">
               <label htmlFor="cr_endTime" className="mb-1">
                 End time
               </label>
-              <input
-                defaultValue
-                type="text"
+              <select
                 name="End time"
-                className="form-control js-time"
                 id="cr_endTime"
-                placeholder="End time..."
-                required
-              />
-              <span className="invalid-feedback">Field required.</span>
+                className={clsx(
+                  "form-control js-time",
+                  formik.errors.endTime &&
+                    formik.touched.endTime &&
+                    "is-invalid"
+                )}
+                {...formik.getFieldProps("endTime")}
+              >
+                <option value="" disabled>
+                  End time...
+                </option>
+                {timeSlots?.map((slot) => (
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
+                ))}
+              </select>
+              <span className="invalid-feedback">
+                {formik.errors.startTime}
+              </span>
             </div>
           </div>
           {/* NOTES */}
@@ -129,18 +270,45 @@ export default function ConfirmRequestModal({ id }) {
               placeholder="Notes..."
               id="cr_additionalDetails"
               style={{ height: 100 }}
-              defaultValue={""}
+              {...formik.getFieldProps("notes")}
             />
             <label htmlFor="cr_additionalDetails">Notes...</label>
           </div>
-          <a
-            href="./of-check-status.html"
-            type="submit"
-            className="btn btn-large btn-primary br-100"
-          >
+          <div className="mb-5">
+            <div className="form-floating mb-2">
+              <select
+                name="technician"
+                className={clsx(
+                  "form-select",
+                  formik.errors.technician &&
+                    formik.touched.technician &&
+                    "is-invalid"
+                )}
+                id="cr_assignedTechnician"
+                autoComplete="off"
+                {...formik.getFieldProps("technician")}
+              >
+                <option value="" disabled>
+                  Select a technician
+                </option>
+                <option value="John James">John James</option>
+                <option value="Henry Ford">Henry Ford</option>
+                <option value="Bren Davis">Bren Davis</option>
+              </select>
+              <label htmlFor="cr_assignedTechnician">Assign to</label>
+              <span className="invalid-feedback">
+                {formik.errors.technician}
+              </span>
+            </div>
+            <a href="#" className="text-uppercase fs-6">
+              <i className="bi bi-plus-circle-fill me-1" /> Add a technician
+            </a>
+          </div>
+
+          <button type="submit" className="btn btn-large btn-primary br-100">
             <i className="bi bi-check-circle-fill me-1" />
             Schedule request
-          </a>
+          </button>
         </form>
       </div>
     </div>
