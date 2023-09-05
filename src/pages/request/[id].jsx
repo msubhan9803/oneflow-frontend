@@ -8,11 +8,19 @@ import {
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useRequest from "@/lib/tests/useRequest";
-import { camelCaseToRegularCase, formatDate } from "@/lib/utils";
+import {
+  formatDate,
+  formatDateWithTime,
+  snakeToRegularCase,
+} from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
 
 import UpdateStatusModal from "@/components/request/UpdateStatusModal";
+import useRequestLogs from "@/lib/tests/useRequestLogs";
+import ConfirmRequestModal from "@/components/request/ConfirmRequestModal";
+import ApplyTripFeeModal from "@/components/request/ApplyTripFeeModal";
+import AddTestsModal from "@/components/request/AddTestsModal";
 
 export default function RequestDetails({ id }) {
   const { user, role } = useAuth();
@@ -24,6 +32,8 @@ export default function RequestDetails({ id }) {
     isLoading,
     refetch: refetchRequest,
   } = useRequest(id, "service_number");
+
+  const { data: logs } = useRequestLogs(request?.id, "id");
 
   return (
     <DashboardLayout title="Request Details - One Flow">
@@ -293,7 +303,9 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {YES_NO_ANSWERS[request?.anyBackflowInsideBuilding]}
+                          {snakeToRegularCase(
+                            request?.anyBackflowInsideBuilding
+                          )}
                         </p>
                       </div>
                     </div>
@@ -306,7 +318,7 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {YES_NO_ANSWERS[request?.anyLockedBackflows]}
+                          {snakeToRegularCase(request?.anyLockedBackflows)}
                         </p>
                       </div>
                     </div>
@@ -320,11 +332,9 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {
-                            YES_NO_ANSWERS[
-                              request?.anyLockedBackflowRequiringOnsiteStaff
-                            ]
-                          }
+                          {snakeToRegularCase(
+                            request?.anyLockedBackflowRequiringOnsiteStaff
+                          )}
                         </p>
                       </div>
                     </div>
@@ -340,7 +350,7 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {YES_NO_ANSWERS[request?.isAlarm]}
+                          {snakeToRegularCase(request?.isAlarm)}
                         </p>
                       </div>
                     </div>
@@ -353,7 +363,7 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {YES_NO_ANSWERS[request?.isTestMode]}
+                          {snakeToRegularCase(request?.isTestMode)}
                         </p>
                       </div>
                     </div>
@@ -427,7 +437,7 @@ export default function RequestDetails({ id }) {
                       {/* Right: Fees */}
                       <div>
                         <span className="fs-3 text-dark fee">
-                          ${request?.rushFee.toFixed(2)}
+                          ${request?.rushFee?.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -440,7 +450,7 @@ export default function RequestDetails({ id }) {
                       {/* Right: Fees */}
                       <div>
                         <span className="fs-3 text-dark fee">
-                          ${request?.tax.toFixed(2)}
+                          ${request?.tax?.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -525,17 +535,17 @@ export default function RequestDetails({ id }) {
                 <div className="card-body">
                   {/* COST DETAILS */}
                   <div className="row">
-                    {Array.from({ length: 3 }).map((_, i) => (
+                    {logs?.map((log) => (
                       <div
                         className="d-flex align-items-center justify-content-between mb-4"
-                        key={i}
+                        key={log.id}
                       >
                         <div className="d-flex flex-column">
                           <span className="text-intro text-uppercase text-black">
-                            Charged customer for aditional tests
+                            {log.logMessage}
                           </span>
                           <span className="fs-6 fw-light text-uppercase">
-                            3 Tests - $207.00
+                            {log.logDescription}
                           </span>
                         </div>
                         <div className="d-flex flex-column text-end">
@@ -545,7 +555,7 @@ export default function RequestDetails({ id }) {
                             </span>
                           )}
                           <span className="fs-6 fw-light text-uppercase">
-                            Aug 25, 2023 - 2:37PM
+                            {formatDateWithTime(log.updatedAt)}
                           </span>
                         </div>
                       </div>
@@ -560,286 +570,12 @@ export default function RequestDetails({ id }) {
       </div>
 
       {/* Modals */}
-      <div>
-        <UpdateStatusModal refetchRequest={refetchRequest} id={request.id} />
-        <div
-          id="rd_tripFeeModal"
-          className="modal fade mx-auto"
-          data-bs-backdrop="static"
-          tabIndex={-1}
-          role="dialog"
-          aria-labelledby="rd_tripFeeModal"
-          aria-hidden="true"
-        >
-          <div
-            className="modal-dialog modal-dialog-centered modal-sm mx-auto"
-            role="document"
-          >
-            <div className="modal-content text-center">
-              <div
-                className="position-absolute"
-                style={{ right: "1.5rem", top: "1.5rem" }}
-              >
-                <button
-                  type="button"
-                  className="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                />
-              </div>
-              <div className="pt-4">
-                <h2 className="fs-1 fw-normal text-center">Apply a trip fee</h2>
-              </div>
-              <div className="modal-body">
-                <img
-                  src="/assets/img/icons/alert.svg"
-                  className="mb-4 w-25"
-                  alt=""
-                />
-                <p className="fw-normal">
-                  Charge Charlie Harrell a trip fee of $50.00?
-                </p>
-              </div>
-              <div className="modal-footer justify-content-center p-3">
-                <button
-                  type="button"
-                  className="btn btn-soft-secondary btn-sm br-100"
-                  data-bs-dismiss="modal"
-                >
-                  No, cancel
-                </button>
-                <button type="button" className="btn btn-primary btn-sm br-100">
-                  Yes, charge
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div
-          id="rd_addTestsModal"
-          className="modal fade mx-auto"
-          data-bs-backdrop="static"
-          tabIndex={-1}
-          role="dialog"
-          aria-labelledby="rd_addTestsModal"
-          aria-hidden="true"
-        >
-          <div
-            className="modal-dialog modal-dialog-centered modal-sm mx-auto"
-            role="document"
-          >
-            <div className="modal-content text-center">
-              <div
-                className="position-absolute"
-                style={{ right: "1.5rem", top: "1.5rem" }}
-              >
-                <button
-                  type="button"
-                  className="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                />
-              </div>
-              <div className="pt-4">
-                <h2 className="fs-1 fw-normal text-center">Additional tests</h2>
-                <p>Enter the amount below</p>
-              </div>
-              <div className="modal-body">
-                <div className="quantity-counter">
-                  <div className="js-quantity-counter row align-items-start">
-                    <div className="col text-start">
-                      <span className="d-block small">No. of backflows</span>
-                      <input
-                        className="js-result form-control form-control-quantity-counter"
-                        min={1}
-                        max={5}
-                        type="number"
-                        defaultValue={1}
-                      />
-                    </div>
-                    {/* End Col */}
-                    <div className="col-auto">
-                      <a
-                        className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                        href="#"
-                      >
-                        <i className="bi bi-dash-lg" />
-                      </a>
-                      <a
-                        className="js-plus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                        href="#"
-                      >
-                        <i className="bi bi-plus-lg" />
-                      </a>
-                    </div>
-                    {/* End Col */}
-                  </div>
-                  {/* End Row */}
-                </div>
-              </div>
-              <div className="modal-footer justify-content-center p-3">
-                <button
-                  type="button"
-                  className="btn btn-soft-secondary btn-sm br-100"
-                  data-bs-dismiss="modal"
-                >
-                  No, cancel
-                </button>
-                <button type="button" className="btn btn-primary btn-sm br-100">
-                  Yes, add
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <UpdateStatusModal refetchRequest={refetchRequest} id={request?.id} />
+      <ApplyTripFeeModal id={request?.id} />
+      <AddTestsModal id={request?.id} />
+      <ConfirmRequestModal id={request?.id} />
 
-      {/* OFFCANVAS BACKFLOW DETAILS */}
-      <div
-        className="offcanvas offcanvas-end confirm-request"
-        datas-bs-backdrop="false"
-        tabIndex={-1}
-        id="confirmRequest"
-        aria-labelledby="confirmRequestLabel"
-      >
-        <div className="offcanvas-header">
-          <div>
-            <h1 id="offcanvasRightLabel" className="fw-normal mb-1">
-              Confirm request
-            </h1>
-          </div>
-          <button
-            type="button"
-            className="btn-close"
-            data-bs-dismiss="offcanvas"
-            aria-label="Close"
-          />
-        </div>
-        <div className="offcanvas-body">
-          <form id="confirmRequestForm">
-            {/* TITLE */}
-            <div className="form-floating mb-4">
-              <input
-                defaultValue="Charlie Harell - (234) 565-8172"
-                type="text"
-                name="Title"
-                className="form-control"
-                id="cr_title"
-                placeholder="Title"
-              />
-              <label htmlFor="cr_title">Title</label>
-              <span className="invalid-feedback">Field required.</span>
-            </div>
-            {/* LOCATION */}
-            <div className="form-floating mb-4">
-              <input
-                defaultValue="3500 E Woodbine Rd, Orange CA 92867"
-                type="text"
-                name="Location"
-                className="form-control"
-                id="cr_location"
-                placeholder="Location"
-              />
-              <label htmlFor="cr_location">Location</label>
-              <span className="invalid-feedback">Field required.</span>
-            </div>
-            {/* DATES */}
-            <span className="divider-start text-dark text-cap mb-4 py-2">
-              Dates
-            </span>
-            <div className="row d-flex">
-              {/* START DATE */}
-              <div className="col-sm-6 col-12 mb-4">
-                <label htmlFor="cr_startDate" className="mb-1">
-                  Start date
-                </label>
-                <input
-                  defaultValue
-                  type="text"
-                  name="Service request date"
-                  className="form-control js-date bg-light"
-                  id="cr_startDate"
-                  placeholder="Select date..."
-                />
-                <span className="invalid-feedback">Field required.</span>
-              </div>
-              {/* END DATE */}
-              <div className="col-sm-6 col-12 mb-4">
-                <label htmlFor="cr_endDate" className="mb-1">
-                  End date
-                </label>
-                <input
-                  defaultValue
-                  type="text"
-                  name="Service request date"
-                  className="form-control js-date bg-light"
-                  id="cr_endDate"
-                  placeholder="Select date..."
-                />
-              </div>
-              <span className="invalid-feedback">Field required.</span>
-            </div>
-            {/* TIMES */}
-            <span className="divider-start text-dark text-cap mb-4 py-2">
-              Time
-            </span>
-            <div className="row d-flex">
-              {/* START TIME */}
-              <div className="col-sm-6 col-12 mb-4">
-                <label htmlFor="cr_startTime" className="mb-1">
-                  Start time
-                </label>
-                <input
-                  defaultValue
-                  type="text"
-                  name="Start time"
-                  className="form-control js-time"
-                  id="cr_startTime"
-                  placeholder="Start time..."
-                />
-                <span className="invalid-feedback">Field required.</span>
-              </div>
-              {/* END TIME */}
-              <div className="col-sm-6 col-12 mb-4">
-                <label htmlFor="cr_endTime" className="mb-1">
-                  End time
-                </label>
-                <input
-                  defaultValue
-                  type="text"
-                  name="End time"
-                  className="form-control js-time"
-                  id="cr_endTime"
-                  placeholder="End time..."
-                  required
-                />
-                <span className="invalid-feedback">Field required.</span>
-              </div>
-            </div>
-            {/* NOTES */}
-            <div className="form-floating mb-4">
-              <textarea
-                name="Notes"
-                className="form-control"
-                placeholder="Notes..."
-                id="cr_additionalDetails"
-                style={{ height: 100 }}
-                defaultValue={""}
-              />
-              <label htmlFor="cr_additionalDetails">Notes...</label>
-            </div>
-            <a
-              href="./of-check-status.html"
-              type="submit"
-              className="btn btn-large btn-primary br-100"
-            >
-              <i className="bi bi-check-circle-fill me-1" />
-              Schedule request
-            </a>
-          </form>
-        </div>
-      </div>
-
+      {/* Loading Screen */}
       <LoadingScreen show={isLoading || !request} />
     </DashboardLayout>
   );

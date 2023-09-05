@@ -1,0 +1,24 @@
+import { useMutation } from "react-query";
+import useAuthHeaders from "../hooks/useAuthHeaders";
+import { BACKEND_URL } from "../constants";
+import axios from "axios";
+
+export default function useApplyTripFee() {
+  const authHeaders = useAuthHeaders();
+
+  return useMutation(
+    /**
+     * a mutator function to update request
+     * @param {string} id
+     */
+    (id) => {
+      axios.post(
+        `${BACKEND_URL}/v1/scheduledTests/applyTripFee?scheduledTestId=${id}`,
+        null,
+        {
+          headers: { ...authHeaders },
+        }
+      );
+    }
+  );
+}

@@ -182,7 +182,7 @@ export default function Header({ setIsOpen, isOpen, isMobile }) {
               <div className="dropdown">
                 <a
                   className="navbar-dropdown-account-wrapper"
-                  href="javascript:;"
+                  href="#"
                   id="accountNavbarDropdown"
                   data-bs-toggle="dropdown"
                   aria-expanded="false"

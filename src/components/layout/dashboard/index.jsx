@@ -315,7 +315,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
           </ul>
           {/* End Step */}
           <div className="d-grid">
-            <a className="btn btn-white" href="javascript:;">
+            <a className="btn btn-white" href="#">
               View all <i className="bi-chevron-right" />
             </a>
           </div>

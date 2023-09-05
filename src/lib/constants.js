@@ -22,7 +22,10 @@ export const ROUTES = {
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
-export const BACKEND_URL = "https://one-flow-api.vercel.app";
+export const BACKEND_URL =
+  process.env.NODE_ENV === "development"
+    ? "http://localhost:4000"
+    : "https://one-flow-api.vercel.app";
 
 export const AUTH_STATUS = {
   unauthenticated: "unauthenticated",

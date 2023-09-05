@@ -14,6 +14,9 @@ dependencies:
   axios:
     specifier: ^1.4.0
     version: 1.4.0
+  case-alchemy:
+    specifier: ^1.1.2
+    version: 1.1.2
   clsx:
     specifier: ^2.0.0
     version: 2.0.0
@@ -610,6 +613,11 @@ packages:
 
   /caniuse-lite@1.0.30001519:
     resolution: {integrity: sha512-0QHgqR+Jv4bxHMp8kZ1Kn8CH55OikjKJ6JmKkZYP1F3D7w+lnFXF70nG5eNfsZS89jadi5Ywy5UCSKLAglIRkg==}
+    dev: false
+
+  /case-alchemy@1.1.2:
+    resolution: {integrity: sha512-G65A9mRi6gToqe8PVM853t2xGlToSZwfQB2CMz9FvxDfyc1Hi6Gcw/gfv4xCxzKbHNDBKNv82863yxwKOcG22Q==}
+    engines: {node: '>=12.0'}
     dev: false
 
   /chalk@4.1.2:
