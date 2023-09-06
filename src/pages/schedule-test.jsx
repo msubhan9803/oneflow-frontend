@@ -4,7 +4,6 @@ import {
   PAYMENT_TERMS_VALUES,
   ROUTES,
   YES_NO_ANSWERS,
-  stripePublishableKey,
 } from "@/lib/constants";
 import clsx from "clsx";
 import { useFormik } from "formik";
@@ -137,6 +136,7 @@ function ScheduleTestForm() {
           isTestMode: values.fire_alarm_test_mode,
           additionalInstructions: values.additional_instructions,
           file: values.report,
+          total: getTotalCost(),
         },
         {
           onSuccess: () => {

@@ -259,22 +259,24 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
-                    <div className="row mb-2">
-                      <div className="col-sm-6">
-                        <p className="details-label mb-0">Attached report</p>
+                    {request?.reportFileUrl && (
+                      <div className="row mb-2">
+                        <div className="col-sm-6">
+                          <p className="details-label mb-0">Attached report</p>
+                        </div>
+                        <div className="col-sm-6">
+                          <p className="details-value">
+                            <Link
+                              className="text-dark text-decoration-underline"
+                              href={`${BACKEND_URL}/files/${request?.reportFileUrl}`}
+                              target="_blank"
+                            >
+                              View
+                            </Link>
+                          </p>
+                        </div>
                       </div>
-                      <div className="col-sm-6">
-                        <p className="details-value">
-                          <Link
-                            className="text-dark text-decoration-underline"
-                            href={`${BACKEND_URL}/files/${request?.reportFileUrl}`}
-                            target="_blank"
-                          >
-                            View
-                          </Link>
-                        </p>
-                      </div>
-                    </div>
+                    )}
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">
