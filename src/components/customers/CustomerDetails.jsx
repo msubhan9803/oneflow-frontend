@@ -1,7 +1,14 @@
 import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+import useRequests from "@/lib/tests/useRequests";
 import Link from "next/link";
 
 export default function CustomerDetails({ customer }) {
+  const { data: requests } = useRequests({
+    id: customer.id,
+  });
+
+  console.log(requests);
+
   return (
     <div
       className="offcanvas offcanvas-end customer-details-drawer"

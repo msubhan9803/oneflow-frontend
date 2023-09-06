@@ -128,6 +128,7 @@ export default function useRequests({
   config = {},
   limit = 5,
   populate = "createdByUser,jobsiteId",
+  id,
 } = {}) {
   const headers = useAuthHeaders();
   const { user } = useAuth();
@@ -148,11 +149,13 @@ export default function useRequests({
 
   const endpoint =
     user?.role === "admin"
-      ? "getAllExistingScheduledTests"
+      ? id
+        ? `getAllScheduledTestsByUserId/${id}`
+        : "getAllExistingScheduledTests"
       : "getMyAllScheduledTests";
 
   return useQuery(
-    ["requests", headers, user?.role, params],
+    ["requests", headers, user?.role, id, params],
     () =>
       axios
         .get(
@@ -168,13 +171,15 @@ export default function useRequests({
           return res.data;
         }),
     {
-      initialData: {
-        results: [],
-        page: 1,
-        limit,
-        totalPages: 0,
-        totalResults: 0,
-      },
+      initialData: id
+        ? []
+        : {
+            results: [],
+            page: 1,
+            limit,
+            totalPages: 0,
+            totalResults: 0,
+          },
       enabled: !!headers?.Authorization && !!user?.role,
       ...config,
     }
