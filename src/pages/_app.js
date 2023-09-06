@@ -1,4 +1,9 @@
-import { AUTH_STATUS, ROUTES } from "@/lib/constants";
+import {
+  ADMIN_ONLY_ROUTES,
+  AUTH_STATUS,
+  ROUTES,
+  UNPROTECTED_ROUTES,
+} from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import "flatpickr/dist/themes/material_green.css";
 import "@/styles/globals.css";
@@ -14,13 +19,20 @@ export default function App({ Component, pageProps }) {
   const router = useRouter();
   const { status, token } = useAuth();
 
+  const requiresAuth =
+    Component.auth ||
+    !UNPROTECTED_ROUTES.find((route) => route === router.pathname);
+  const adminOnly =
+    Component.adminOnly ||
+    ADMIN_ONLY_ROUTES.find((route) => route === router.pathname);
+
   useEffect(() => {
-    if (status === AUTH_STATUS.unauthenticated && Component.auth) {
+    if (status === AUTH_STATUS.unauthenticated && requiresAuth) {
       router.push(ROUTES.login);
       return;
     }
 
-    if (!token && status !== AUTH_STATUS.loading && Component.auth) {
+    if (!token && status !== AUTH_STATUS.loading && requiresAuth) {
       router.push(ROUTES.login);
       return;
     }
@@ -28,7 +40,7 @@ export default function App({ Component, pageProps }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, token]);
 
-  if (status !== AUTH_STATUS.authenticated && Component.auth)
+  if (status !== AUTH_STATUS.authenticated && requiresAuth)
     return (
       <LoadingScreen
         label={

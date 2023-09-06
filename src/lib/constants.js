@@ -18,7 +18,18 @@ export const ROUTES = {
   request_confirmation: "/request-confirmation",
   request: "/request",
   terms_and_conditions: "#",
+  customers: "/customers",
 };
+
+export const UNPROTECTED_ROUTES = [
+  ROUTES.login,
+  ROUTES.signup,
+  ROUTES.forgot_password,
+  ROUTES.reset_password,
+  ROUTES.terms_and_conditions,
+];
+
+export const ADMIN_ONLY_ROUTES = [ROUTES.customers];
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 

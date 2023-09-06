@@ -8,7 +8,7 @@ import useAuth from "@/lib/hooks/useAuth";
 export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
   const router = useRouter();
 
-  const { user } = useAuth();
+  const { user, role } = useAuth();
 
   const showExtraLinks = !disable;
   const showFooter = false;
@@ -220,13 +220,13 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </a> */}
                         <Link
                           className="nav-link"
-                          href={ROUTES.request_confirmation + "?id=CFA3BFE2"}
+                          href={ROUTES.request_confirmation + "?id=936A0700"}
                         >
                           Request Confirmation
                         </Link>
                         <Link
                           className="nav-link"
-                          href={ROUTES.check_status + "?id=CFA3BFE2"}
+                          href={ROUTES.check_status + "?id=936A0700"}
                         >
                           Status Checker
                         </Link>
@@ -238,44 +238,52 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </a> */}
                       </div>
                     </div>
-                    <div className="nav-item">
-                      <a
-                        className={clsx(
-                          "nav-link dropdown-toggle",
-                          disable && "disabled"
-                        )}
-                        href="#Admin"
-                        role="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#Admin"
-                        aria-expanded="true"
-                        aria-controls="Admin"
-                      >
-                        <i className="bi bi-view-list me-3" />
-                        <span className="nav-link-title">Admin</span>
-                      </a>
-                      <div
-                        id="Admin"
-                        className="nav-collapse collapse"
-                        data-bs-parent="#navbarVerticalMenu"
-                      >
-                        {/* <a className="nav-link" href="/of-admin-customers.html">
-                    Customers
-                  </a>
-                  <a className="nav-link" href="/of-requests-admin.html">
-                    All Requests (A)
-                  </a>
-                  <a className="nav-link" href="/of-request-details-admin.html">
-                    Requests details (A)
-                  </a> */}
-                        <a className="nav-link" href={ROUTES.jobsites}>
-                          Jobsites (A)
+                    {role === "admin" && (
+                      <div className="nav-item">
+                        <a
+                          className={clsx(
+                            "nav-link dropdown-toggle",
+                            disable && "disabled"
+                          )}
+                          href="#Admin"
+                          role="button"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#Admin"
+                          aria-expanded="true"
+                          aria-controls="Admin"
+                        >
+                          <i className="bi bi-view-list me-3" />
+                          <span className="nav-link-title">Admin</span>
                         </a>
-                        {/* <a className="nav-link" href="/of-admin-jobsite-details.html">
-                    Jobsites details (A)
-                  </a> */}
+                        <div
+                          id="Admin"
+                          className="nav-collapse collapse"
+                          data-bs-parent="#navbarVerticalMenu"
+                        >
+                          <Link className="nav-link" href={ROUTES.customers}>
+                            Customers
+                          </Link>
+                          <Link className="nav-link" href={ROUTES.requests}>
+                            All Requests (A)
+                          </Link>
+                          {/* <a
+                          className="nav-link"
+                          href="/of-request-details-admin.html"
+                        >
+                          Requests details (A)
+                        </a> */}
+                          {/* <a className="nav-link" href={ROUTES.jobsites}>
+                          Jobsites (A)
+                        </a> */}
+                          {/* <a
+                          className="nav-link"
+                          href="/of-admin-jobsite-details.html"
+                        >
+                          Jobsites details (A)
+                        </a> */}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </>
                 )}
               </div>
