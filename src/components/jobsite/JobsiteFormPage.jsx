@@ -18,7 +18,9 @@ export default function JobsiteFormPage({ isEditMode }) {
     ["counties"],
     () =>
       axios
-        .get(`${BACKEND_URL}/v1/counties/getAllCounties`)
+        .get(`${BACKEND_URL}/v1/counties/getAllCounties`, {
+          headers: authHeaders,
+        })
         .then((res) => res.data),
     {
       initialData: [],

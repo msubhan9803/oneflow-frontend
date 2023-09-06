@@ -16,7 +16,9 @@ export default function Jobsites() {
   const { user, role } = useAuth();
   const { data: counties } = useQuery(["counties"], () =>
     axios
-      .get(`${BACKEND_URL}/v1/counties/getAllCounties`)
+      .get(`${BACKEND_URL}/v1/counties/getAllCounties`, {
+        headers: authHeaders,
+      })
       .then((res) => res.data)
   );
   const [sortBy, setSortBy] = useState({

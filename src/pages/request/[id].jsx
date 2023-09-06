@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import {
   BACKEND_URL,
+  MEDIA_ENDPOINT,
   PAYMENT_TERMS_VALUES,
   ROUTES,
   YES_NO_ANSWERS,
@@ -268,7 +269,7 @@ export default function RequestDetails({ id }) {
                           <p className="details-value">
                             <Link
                               className="text-dark text-decoration-underline"
-                              href={`${BACKEND_URL}/files/${request?.reportFileUrl}`}
+                              href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${request?.reportFileUrl}`}
                               target="_blank"
                             >
                               View

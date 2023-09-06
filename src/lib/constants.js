@@ -82,3 +82,5 @@ export const USER_ACCOUNT_TYPES = {
   commercial: "commercial",
   homeOwnerOrTenant: "Home owner/tenant",
 };
+
+export const MEDIA_ENDPOINT = "/s3/getMedia";
