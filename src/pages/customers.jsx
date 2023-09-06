@@ -4,8 +4,10 @@ import FilterBar from "@/components/customers/FilterBar";
 import NetCustomerDetails from "@/components/customers/NetCustomerDetails";
 import NewCustomer from "@/components/customers/NewCustomer";
 import DashboardLayout from "@/components/layout/dashboard";
-import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+import { BACKEND_URL, USER_ACCOUNT_TYPES } from "@/lib/constants";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUsers from "@/lib/users/useUsers";
+import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
 import { useState } from "react";
@@ -13,9 +15,22 @@ import { useState } from "react";
 export default function Customers() {
   const [pageIndex, setPageIndex] = useState(1);
   const [selectedCustomerId, setSelectedCustomerId] = useState();
+  const [selectedCustomer, setSelectedCustomer] = useState({});
   const { data, isLoading, refetch } = useUsers({
     pageIndex,
   });
+  const authHeaders = useAuthHeaders();
+
+  const handleToggleAccess = (id) => {
+    axios
+      .post(`${BACKEND_URL}/v1/users/toggleUserAccess/${id}`, null, {
+        headers: authHeaders,
+      })
+      .then(() => {
+        refetch();
+      })
+      .catch((error) => console.info(error));
+  };
 
   return (
     <DashboardLayout title="Customers - One Flow">
@@ -126,6 +141,7 @@ export default function Customers() {
                                 data-bs-toggle="offcanvas"
                                 data-bs-target="#reg_customerDetails"
                                 aria-controls="customerDetails"
+                                onClick={() => setSelectedCustomer(customer)}
                               >
                                 {customer.fullName}
                               </a>
@@ -190,6 +206,7 @@ export default function Customers() {
                                   <a
                                     href="#"
                                     className="fs-6 text-secondary text-decoration-underline"
+                                    delete
                                   >
                                     Verify
                                   </a>
@@ -209,6 +226,10 @@ export default function Customers() {
                                 <input
                                   type="checkbox"
                                   className="form-check-input"
+                                  onClick={() =>
+                                    handleToggleAccess(customer.id)
+                                  }
+                                  checked={customer.isAccountEnabled}
                                 />
                               </div>
                               <a
@@ -322,7 +343,7 @@ export default function Customers() {
       {/* Modals */}
       <DeleteCustomer id={selectedCustomerId} refetch={refetch} />
       <NewCustomer />
-      <CustomerDetails />
+      <CustomerDetails customer={selectedCustomer} />
       <NetCustomerDetails />
       <FilterBar />
     </DashboardLayout>

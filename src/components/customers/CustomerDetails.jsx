@@ -1,4 +1,7 @@
-export default function CustomerDetails() {
+import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+import Link from "next/link";
+
+export default function CustomerDetails({ customer }) {
   return (
     <div
       className="offcanvas offcanvas-end customer-details-drawer"
@@ -24,20 +27,23 @@ export default function CustomerDetails() {
         <div className="row mb-3">
           <div className="col-sm-6 col-6">
             <p className="mb-0">First name</p>
-            <p className="fs-3 mb-0 text-dark">Carlos</p>
+            <p className="fs-3 mb-0 text-dark">{customer.firstName}</p>
           </div>
           <div className="col-sm-6 col-6">
             <p className="mb-0">Last name</p>
-            <p className="fs-3 mb-0 text-dark">Schinner</p>
+            <p className="fs-3 mb-0 text-dark">{customer.lastName}</p>
           </div>
         </div>
         <div className="row mb-3">
           <div className="col-sm-6 col-6">
             <p className="mb-0">Phone</p>
             <p className="mb-0 text-dark">
-              <a className="customer-link text-dark" href="tel:+15186151812">
-                (346) 509-6409
-              </a>
+              <Link
+                className="customer-link text-dark"
+                href={`tel:${customer.phoneNumber}`}
+              >
+                {customer.phoneNumber}
+              </Link>
             </p>
           </div>
           <div className="col-sm-6 col-6">
@@ -45,21 +51,25 @@ export default function CustomerDetails() {
             <p className="mb-0 text-dark">
               <a
                 className="customer-link text-dark"
-                href="mailto:charlieh@gmail.com"
+                href={`mailto:${customer.email}`}
               >
-                carlos.s@outlook.com
+                {customer.email}
               </a>
             </p>
           </div>
         </div>
         <div className="row mb-3">
-          <div className="col-sm-6 col-6">
-            <p className="mb-0">Company name</p>
-            <p className="mb-0 text-dark">Schinner &amp; Co, LLC</p>
-          </div>
+          {customer.company && (
+            <div className="col-sm-6 col-6">
+              <p className="mb-0">Company name</p>
+              <p className="mb-0 text-dark">{customer.company}</p>
+            </div>
+          )}
           <div className="col-sm-6 col-6">
             <p className="mb-0">Account type</p>
-            <p className="mb-0 text-dark">Commercial</p>
+            <p className="mb-0 text-dark">
+              {USER_ACCOUNT_TYPES[customer.accountType]}
+            </p>
           </div>
         </div>
         <div className="row mb-3">
@@ -67,7 +77,7 @@ export default function CustomerDetails() {
             <p className="mb-1">Plan</p>
             <a href="#">
               <span className="badge bg-soft-secondary py-1 rounded-pill status-badge">
-                Free
+                {customer.currentSubscriptionPlan?.name}
               </span>
             </a>
           </div>

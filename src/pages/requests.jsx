@@ -76,7 +76,7 @@ export default function Reqeusts() {
       <td>
         <div className="d-flex flex-column">
           <span className="fs-4 mb-0 text-dark">
-            {request.createdByUser.firstName} {request.createdByUser.lastName}
+            {request.createdByUser?.fullName}
           </span>
           <Link
             href={ROUTES.request + "/" + request.serviceConfirmationNumber}
