@@ -28,6 +28,7 @@
     "zustand": "^4.4.1"
   },
   "devDependencies": {
+    "@types/react": "^18.2.21",
     "@types/react-flatpickr": "^3.8.8",
     "sass": "^1.65.1"
   }

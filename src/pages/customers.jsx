@@ -4,8 +4,19 @@ import FilterBar from "@/components/customers/FilterBar";
 import NetCustomerDetails from "@/components/customers/NetCustomerDetails";
 import NewCustomer from "@/components/customers/NewCustomer";
 import DashboardLayout from "@/components/layout/dashboard";
+import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+import useUsers from "@/lib/users/useUsers";
+import clsx from "clsx";
+import Link from "next/link";
+import { useState } from "react";
 
 export default function Customers() {
+  const [pageIndex, setPageIndex] = useState(1);
+  const [selectedCustomerId, setSelectedCustomerId] = useState();
+  const { data, isLoading, refetch } = useUsers({
+    pageIndex,
+  });
+
   return (
     <DashboardLayout title="Customers - One Flow">
       <div className="content container mb-6">
@@ -105,339 +116,116 @@ export default function Customers() {
                     </thead>
                     <tbody>
                       {/* Commercial User */}
-                      <tr style={{}}>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="fs-4 mb-0 text-dark"
-                              data-bs-toggle="offcanvas"
-                              data-bs-target="#reg_customerDetails"
-                              aria-controls="customerDetails"
-                            >
-                              Jimmy Jenkins
-                            </a>
-                            <span className="acc-type-text">Commercial</span>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span>
+                      {data?.results?.map((customer) => (
+                        <tr key={customer.id}>
+                          <td>
+                            <div className="d-flex flex-column">
                               <a
-                                className="contact-link"
-                                href="tel:+15186151812"
+                                href="#"
+                                className="fs-4 mb-0 text-dark"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#reg_customerDetails"
+                                aria-controls="customerDetails"
                               >
-                                (235) 112-1812
+                                {customer.fullName}
                               </a>
-                            </span>
-                            <span>
-                              <a
-                                className="contact-link"
-                                href="mailto:charlieh@gmail.com"
-                              >
-                                jimmy@gmail.com
-                              </a>
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <a href="#">
-                            <span className="badge bg-soft-secondary rounded-pill status-badge">
-                              FREE
-                            </span>
-                          </a>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">None</span>
-                          </div>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            <i className="bi bi-exclamation-circle" /> Pending
-                          </p>
-                          <p className="table-text">
-                            <a
-                              href="#"
-                              className="text-secondary fs-6 text-decoration-underline"
-                            >
-                              Resend
-                            </a>
-                            ⁃{" "}
-                            <a
-                              href="#"
-                              className="fs-6 text-secondary text-decoration-underline"
-                            >
-                              Verify
-                            </a>
-                          </p>
-                        </td>
-                        <td>
-                          <div className="d-flex">
-                            <div className="form-check form-switch mb-0">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                              />
+                              <span className="acc-type-text">
+                                {USER_ACCOUNT_TYPES[customer.accountType]}{" "}
+                                {customer.isNetPaymentTermRequired && "- NET"}
+                              </span>
                             </div>
-                            <a
-                              href="#"
-                              className="fs-6 text-uppercase text-dark"
-                              data-bs-toggle="modal"
-                              data-bs-target="#anc_deleteCustomerModal"
-                            >
-                              <i className="bi bi-x-circle-fill" />
-                            </a>
-                          </div>
-                        </td>
-                      </tr>
-                      {/* Normal User */}
-                      <tr style={{}}>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="fs-4 mb-0 text-dark"
-                              data-bs-toggle="offcanvas"
-                              data-bs-target="#reg_customerDetails"
-                              aria-controls="customerDetails"
-                            >
-                              Charlie Harrell
-                            </a>
-                            <span className="acc-type-text">
-                              Home owner/tenant
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span>
-                              <a
-                                className="contact-link"
-                                href="tel:+15186151812"
-                              >
-                                (518) 615-1812
-                              </a>
-                            </span>
-                            <span>
-                              <a
-                                className="contact-link"
-                                href="mailto:charlieh@gmail.com"
-                              >
-                                charlieh@gmail.com
-                              </a>
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <a href="#">
-                            <span className="badge bg-soft-secondary rounded-pill status-badge">
-                              PRO
-                            </span>
-                          </a>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">
-                              Mastercard
-                            </span>
-                            <span className="acc-type-text">
-                              Expires: 09/23
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            <i className="bi bi-patch-check-fill text-primary" />{" "}
-                            Verified
-                          </p>
-                        </td>
-                        <td>
-                          <div className=" d-flex">
-                            <div className="form-check form-switch mb-0">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                                defaultChecked
-                              />
+                          </td>
+                          <td>
+                            <div className="d-flex flex-column">
+                              <span>
+                                <Link
+                                  className="contact-link"
+                                  href={`tel:${customer.phoneNumber}`}
+                                >
+                                  {customer.phoneNumber}
+                                </Link>
+                              </span>
+                              <span>
+                                <Link
+                                  className="contact-link"
+                                  href={`mailto:${customer.email}`}
+                                >
+                                  {customer.email}
+                                </Link>
+                              </span>
                             </div>
-                            <a
-                              href="#"
-                              className="fs-6 text-uppercase text-dark"
-                              data-bs-toggle="modal"
-                              data-bs-target="#anc_deleteCustomerModal"
-                            >
-                              <i className="bi bi-x-circle-fill" />
+                          </td>
+                          <td>
+                            <a href="#">
+                              <span className="badge bg-soft-secondary rounded-pill status-badge">
+                                {customer.currentSubscriptionPlan.name}
+                              </span>
                             </a>
-                          </div>
-                        </td>
-                      </tr>
-                      {/* Commercial User - Net */}
-                      <tr style={{}}>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="fs-4 mb-0 text-dark"
-                              data-bs-toggle="offcanvas"
-                              data-bs-target="#net_customerDetails"
-                              aria-controls="customerDetails"
-                            >
-                              Carlos Schinner
-                            </a>
-                            <span className="acc-type-text">
-                              Commercial - net
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span>
-                              <a
-                                className="contact-link"
-                                href="tel:+15186151812"
-                              >
-                                (346) 509-6409
-                              </a>
-                            </span>
-                            <span>
-                              <a
-                                className="contact-link"
-                                href="mailto:charlieh@gmail.com"
-                              >
-                                carlos.s@outlook.com
-                              </a>
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <a href="#">
-                            <span className="badge bg-soft-secondary rounded-pill status-badge">
-                              PRO PLUS
-                            </span>
-                          </a>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">Visa</span>
-                            <span className="acc-type-text">
-                              Expires: 09/23
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            <i className="bi bi-patch-check-fill text-primary" />{" "}
-                            Verified
-                          </p>
-                          <p className="table-text">
-                            <i className="bi bi-exclamation-circle" /> Net terms
-                            required
-                          </p>
-                        </td>
-                        <td>
-                          <div className="d-flex">
-                            <div className="form-check form-switch mb-0">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                                defaultChecked
-                              />
+                          </td>
+                          <td>
+                            <div className="d-flex flex-column">
+                              <span className="fs-4 mb-0 text-dark">None</span>
                             </div>
-                            <a
-                              href="#"
-                              className="fs-6 text-uppercase text-dark"
-                              data-bs-toggle="modal"
-                              data-bs-target="#anc_deleteCustomerModal"
-                            >
-                              <i className="bi bi-x-circle-fill" />
-                            </a>
-                          </div>
-                        </td>
-                      </tr>
-                      {/* Commercial User - Net */}
-                      <tr style={{}}>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="fs-4 mb-0 text-dark"
-                              data-bs-toggle="offcanvas"
-                              data-bs-target="#net_customerDetails"
-                              aria-controls="customerDetails"
-                            >
-                              Bill Wosniak
-                            </a>
-                            <span className="acc-type-text">
-                              Commercial - net
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span>
+                          </td>
+                          <td>
+                            {customer.isEmailVerified ? (
+                              <p className="table-text">
+                                <i className="bi bi-patch-check-fill text-primary" />{" "}
+                                Verified
+                              </p>
+                            ) : (
+                              <>
+                                <p className="table-text">
+                                  <i className="bi bi-exclamation-circle" />{" "}
+                                  Pending
+                                </p>
+                                <p className="table-text">
+                                  <a
+                                    href="#"
+                                    className="text-secondary fs-6 text-decoration-underline"
+                                  >
+                                    Resend
+                                  </a>
+                                  ⁃{" "}
+                                  <a
+                                    href="#"
+                                    className="fs-6 text-secondary text-decoration-underline"
+                                  >
+                                    Verify
+                                  </a>
+                                </p>
+                              </>
+                            )}
+                            {customer.isNetPaymentTermRequired && (
+                              <p className="table-text">
+                                <i className="bi bi-exclamation-circle" /> Net
+                                terms required
+                              </p>
+                            )}
+                          </td>
+                          <td>
+                            <div className="d-flex">
+                              <div className="form-check form-switch mb-0">
+                                <input
+                                  type="checkbox"
+                                  className="form-check-input"
+                                />
+                              </div>
                               <a
-                                className="contact-link"
-                                href="tel:+15186151812"
+                                href="#"
+                                className="fs-6 text-uppercase text-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#anc_deleteCustomerModal"
+                                onClick={() =>
+                                  setSelectedCustomerId(customer.id)
+                                }
                               >
-                                (346) 509-6409
+                                <i className="bi bi-x-circle-fill" />
                               </a>
-                            </span>
-                            <span>
-                              <a
-                                className="contact-link"
-                                href="mailto:charlieh@gmail.com"
-                              >
-                                carlos.s@outlook.com
-                              </a>
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <a href="#">
-                            <span className="badge bg-soft-secondary rounded-pill status-badge">
-                              PRO PLUS
-                            </span>
-                          </a>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">Amex</span>
-                            <span className="acc-type-text">
-                              Expires: 11/28
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <p className="table-text">
-                            <i className="bi bi-patch-check-fill text-primary" />{" "}
-                            Verified
-                          </p>
-                          <p className="table-text">
-                            <i className="bi bi-exclamation-circle" /> Net terms
-                            required
-                          </p>
-                        </td>
-                        <td>
-                          <div className="d-flex">
-                            <div className="form-check form-switch mb-0">
-                              <input
-                                type="checkbox"
-                                className="form-check-input"
-                                defaultChecked
-                              />
                             </div>
-                            <a
-                              href="#"
-                              className="fs-6 text-uppercase text-dark"
-                              data-bs-toggle="modal"
-                              data-bs-target="#anc_deleteCustomerModal"
-                            >
-                              <i className="bi bi-x-circle-fill" />
-                            </a>
-                          </div>
-                        </td>
-                      </tr>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
@@ -449,19 +237,30 @@ export default function Customers() {
                 <p
                   id="cus_noResultsMsg"
                   className="text-center"
-                  style={{ display: "none" }}
+                  style={{ display: !data && !isLoading ? "block" : "none" }}
                 >
                   No results found
                 </p>
                 <div className="d-flex align-items-center justify-content-between pb-3">
-                  <span>202 Customers</span>
+                  <span>{data.totalResults} Customers</span>
                   <nav id="cus_paginationNav" aria-label="Page navigation">
                     <ul className="pagination justify-content-end">
-                      <li className="page-item br-100 active">
-                        <a className="page-link br-100" href="#">
-                          1
-                        </a>
-                      </li>
+                      {Array.from({ length: data.totalPages }).map((_, i) => (
+                        <li
+                          className={clsx(
+                            "page-item br-100",
+                            i + 1 === pageIndex && "active"
+                          )}
+                          key={`pagination${i}`}
+                        >
+                          <button
+                            className="page-link br-100"
+                            onClick={() => setPageIndex(i + 1)}
+                          >
+                            {i + 1}
+                          </button>
+                        </li>
+                      ))}
                     </ul>
                   </nav>
                 </div>
@@ -521,7 +320,7 @@ export default function Customers() {
       </div>
 
       {/* Modals */}
-      <DeleteCustomer />
+      <DeleteCustomer id={selectedCustomerId} refetch={refetch} />
       <NewCustomer />
       <CustomerDetails />
       <NetCustomerDetails />

@@ -267,7 +267,7 @@ export default function Reqeusts() {
                         <li
                           className={clsx(
                             "page-item br-100",
-                            i === 0 && "active"
+                            i + 1 === pageIndex && "active"
                           )}
                           key={`pagination${i}`}
                         >

@@ -2,7 +2,7 @@ export default function CustomerDetails() {
   return (
     <div
       className="offcanvas offcanvas-end customer-details-drawer"
-      data-bs-backdrop="false"
+      // data-bs-backdrop="false"
       tabIndex={-1}
       id="reg_customerDetails"
       aria-labelledby="customerDetailsLabel"

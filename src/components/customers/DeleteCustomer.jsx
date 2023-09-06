@@ -1,4 +1,17 @@
-export default function DeleteCustomer() {
+import useDeleteUser from "@/lib/users/useDeleteUser";
+
+export default function DeleteCustomer({ id, refetch }) {
+  const { mutate: deleteCustomer, isLoading } = useDeleteUser();
+
+  const handleClick = () => {
+    deleteCustomer(id, {
+      onSuccess: () => {
+        refetch();
+        document.querySelector("#close-delete-modal").click();
+      },
+    });
+  };
+
   return (
     <div
       id="anc_deleteCustomerModal"
@@ -47,10 +60,15 @@ export default function DeleteCustomer() {
               type="button"
               className="btn btn-light btn-sm of-br"
               data-bs-dismiss="modal"
+              id="close-delete-modal"
             >
               No, cancel
             </button>
-            <button type="button" className="btn btn-primary btn-sm of-br">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm of-br"
+              onClick={handleClick}
+            >
               Yes, delete
             </button>
           </div>

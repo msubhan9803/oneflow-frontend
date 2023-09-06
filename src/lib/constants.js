@@ -77,3 +77,8 @@ export const IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES = {
   pending: "pending",
   approved: "approved",
 };
+
+export const USER_ACCOUNT_TYPES = {
+  commercial: "commercial",
+  homeOwnerOrTenant: "Home owner/tenant",
+};
