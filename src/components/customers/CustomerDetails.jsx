@@ -19,14 +19,19 @@ export default function CustomerDetails({ customer, refetch }) {
 
   const { mutate: handleApproveNetTerms, isLoading: isVerifying } = useMutation(
     () =>
-      axios
-        .post(`${BACKEND_URL}/v1/users/approveNetUser/${customer.id}`, null, {
+      axios.post(
+        `${BACKEND_URL}/v1/users/approveNetUser/${customer.id}`,
+        null,
+        {
           headers: authHeaders,
-        })
-        .then(() => {
-          refetch();
-          document.querySelector("#close-customer-details-modal").click();
-        })
+        }
+      ),
+    {
+      onSuccess: () => {
+        refetch();
+        document.querySelector("#close-customer-details-modal").click();
+      },
+    }
   );
 
   requests = requests instanceof Array ? requests : [];
