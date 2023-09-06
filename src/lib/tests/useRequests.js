@@ -171,15 +171,13 @@ export default function useRequests({
           return res.data;
         }),
     {
-      initialData: id
-        ? []
-        : {
-            results: [],
-            page: 1,
-            limit,
-            totalPages: 0,
-            totalResults: 0,
-          },
+      initialData: {
+        results: [],
+        page: 1,
+        limit,
+        totalPages: 0,
+        totalResults: 0,
+      },
       enabled: !!headers?.Authorization && !!user?.role,
       ...config,
     }

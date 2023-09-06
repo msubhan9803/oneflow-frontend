@@ -1,13 +1,29 @@
-import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+import { BACKEND_URL, ROUTES, USER_ACCOUNT_TYPES } from "@/lib/constants";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useRequests from "@/lib/tests/useRequests";
+import axios from "axios";
 import Link from "next/link";
 
-export default function CustomerDetails({ customer }) {
-  const { data: requests } = useRequests({
+export default function CustomerDetails({ customer, refetch }) {
+  const authHeaders = useAuthHeaders();
+
+  let { data: requests } = useRequests({
     id: customer.id,
   });
 
-  console.log(requests);
+  requests = requests instanceof Array ? requests : [];
+
+  const handleApproveNetTerms = () => {
+    axios
+      .post(`${BACKEND_URL}/v1/users/approveNetUser/${customer.id}`, null, {
+        headers: authHeaders,
+      })
+      .then(() => {
+        refetch();
+        document.querySelector("#close-customer-details-modal").click();
+      })
+      .catch(() => {});
+  };
 
   return (
     <div
@@ -28,6 +44,7 @@ export default function CustomerDetails({ customer }) {
           className="btn-close"
           data-bs-dismiss="offcanvas"
           aria-label="Close"
+          id="close-customer-details-modal"
         />
       </div>
       <div className="offcanvas-body">
@@ -89,6 +106,72 @@ export default function CustomerDetails({ customer }) {
             </a>
           </div>
         </div>
+        {customer.isNetPaymentTermRequired && (
+          <div>
+            <span className="divider-start text-dark h3 fw-light mb-4 pt-4">
+              Net details
+            </span>
+            <div className="row mb-3">
+              <div className="col-sm-6 col-6">
+                <p className="mb-0">Full name</p>
+                <p className="fs-3 mb-0 text-dark">
+                  {customer.netPaymentTerm.fullName}
+                </p>
+              </div>
+            </div>
+            {/* Role & Phone */}
+            <div className="row mb-3">
+              <div className="col-sm-6 col-6">
+                <p className="mb-0">Role / Job title</p>
+                <p className="mb-0 text-dark">
+                  {customer.netPaymentTerm.roleOrJobTitle}
+                </p>
+              </div>
+              <div className="col-sm-6 col-6">
+                <p className="mb-0">Phone</p>
+                <p className="mb-0 text-dark">
+                  <Link
+                    className="customer-link text-dark"
+                    href={`tel:${customer.netPaymentTerm.roleOrJobTitle}`}
+                  >
+                    {customer.netPaymentTerm.phoneNumber}
+                  </Link>
+                </p>
+              </div>
+            </div>
+            {/* Email & Net Terms */}
+            <div className="row mb-3">
+              <div className="col-sm-6 col-6">
+                <p className="mb-0">Email</p>
+                <p className="mb-0 text-dark">
+                  <Link
+                    className="customer-link text-dark"
+                    href={`mailto:${customer.netPaymentTerm.email}`}
+                  >
+                    {customer.netPaymentTerm.email}
+                  </Link>
+                </p>
+              </div>
+              <div className="col-sm-6 col-6">
+                <p className="mb-0">Terms</p>
+                <p className="mb-0 text-dark">
+                  {customer.netPaymentTerm.paymentTerms}
+                </p>
+              </div>
+            </div>
+            {/* Confirm*/}
+            <div className="row mb-3 mt-5">
+              <div className="col-sm-6 col-12">
+                <button
+                  className="br-100 btn btn-soft-primary btn-sm"
+                  onClick={handleApproveNetTerms}
+                >
+                  <i className="bi bi-check2-circle me-1" /> Approve net terms
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
         <div>
           <span className="divider-start text-dark h3 fw-light mb-4 pt-4">
             Scheduled requests
@@ -96,7 +179,12 @@ export default function CustomerDetails({ customer }) {
           <div className="row mb-3">
             <div className="col-sm-6 col-6">
               <p className="mb-0">Total</p>
-              <p className="fs-3 mb-0 text-dark">$765.00</p>
+              <p className="fs-3 mb-0 text-dark">
+                $
+                {requests
+                  .reduce((sum, request) => sum + (request.total || 0), 0)
+                  .toFixed(2)}
+              </p>
             </div>
           </div>
           <div className="row mb-3">
@@ -111,54 +199,30 @@ export default function CustomerDetails({ customer }) {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <th>
-                          <a
-                            href="./of-request-details.html"
-                            className="order-no-text"
-                          >
-                            of#23145678
-                          </a>
-                          <p className="table-text">
-                            825 S Hill St Los Angeles California 90014
-                          </p>
-                        </th>
-                        <td>
-                          <p className="table-text text-dark">$345.00</p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>
-                          <a
-                            href="./of-request-details.html"
-                            className="order-no-text"
-                          >
-                            of#23145678
-                          </a>
-                          <p className="table-text">
-                            1234 Elm Street, Sacramento, CA 95814
-                          </p>
-                        </th>
-                        <td>
-                          <p className="table-text text-dark">$420.00</p>
-                        </td>
-                      </tr>
-                      <tr>
-                        <th>
-                          <a
-                            href="./of-request-details.html"
-                            className="order-no-text"
-                          >
-                            of#23145678
-                          </a>
-                          <p className="table-text">
-                            13579 Cedar Road, San Jose, CA 95110
-                          </p>
-                        </th>
-                        <td>
-                          <p className="table-text text-dark">$345.00</p>
-                        </td>
-                      </tr>
+                      {requests.map((request) => (
+                        <tr key={request.id}>
+                          <th>
+                            <Link
+                              href={
+                                ROUTES.request +
+                                "/" +
+                                request.serviceConfirmationNumber
+                              }
+                              className="order-no-text"
+                            >
+                              of#{request.serviceConfirmationNumber}
+                            </Link>
+                            <p className="table-text">
+                              {request.jobsiteId.streetAddress}
+                            </p>
+                          </th>
+                          <td>
+                            <p className="table-text text-dark">
+                              ${(request.total || 0).toFixed(2)}
+                            </p>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>

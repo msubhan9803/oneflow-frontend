@@ -343,7 +343,7 @@ export default function Customers() {
       {/* Modals */}
       <DeleteCustomer id={selectedCustomerId} refetch={refetch} />
       <NewCustomer />
-      <CustomerDetails customer={selectedCustomer} />
+      <CustomerDetails customer={selectedCustomer} refetch={refetch} />
       <NetCustomerDetails />
       <FilterBar />
     </DashboardLayout>
