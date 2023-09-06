@@ -551,7 +551,7 @@ export default function RequestDetails({ id }) {
                         <div className="d-flex flex-column text-end">
                           {isAdmin && (
                             <span className="text-intro text-uppercase text-black">
-                              {request?.createdByUser}
+                              {log?.createdByUser}
                             </span>
                           )}
                           <span className="fs-6 fw-light text-uppercase">
