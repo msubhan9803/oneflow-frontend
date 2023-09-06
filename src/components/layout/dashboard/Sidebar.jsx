@@ -24,7 +24,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
           zIndex: isMobile ? 999 : 100,
           opacity: isOpen && isMobile ? 1 : 0,
           pointerEvents: isOpen && isMobile ? "auto" : "none",
-          transition: "opacity 0.3s ease-in-out",
+          // transition: "opacity 0.3s ease-in-out",
         }}
         onClick={() => setIsOpen(false)}
       />
@@ -35,7 +35,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
         )}
         style={{
           marginLeft: isOpen ? 0 : "-16.25rem",
-          transition: "margin-left 0.3s ease-in-out",
+          // transition: "margin-left 0.3s ease-in-out",
           zIndex: isMobile ? 999 : 100,
         }}
       >
@@ -87,12 +87,12 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </a>
                 </div>
                 <div className="nav-item">
-                  <a
+                  <Link
                     className={clsx(
                       "nav-link align-items-center",
                       disable && "disabled"
                     )}
-                    href="#"
+                    href={ROUTES.requests}
                   >
                     <img
                       className={clsx("me-2", disable && "opacity-50")}
@@ -101,7 +101,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                       alt=""
                     />
                     <span className="nav-link-title fs-4">Requests</span>
-                  </a>
+                  </Link>
                 </div>
                 <div className="nav-item">
                   <a

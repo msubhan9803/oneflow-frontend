@@ -102,7 +102,7 @@ function ScheduleTestForm() {
         .min(1, "Quantity must be at least 1.")
         .max(5, "Quantity must be less than 5.")
         .required(FIELD_REQUIRED_MESSAGE),
-      report: Yup.mixed().required(FIELD_REQUIRED_MESSAGE),
+      // report: Yup.mixed().required(FIELD_REQUIRED_MESSAGE),
       new_installation: requiredStringSchema.oneOf(
         [YES_NO_ANSWERS.yes, YES_NO_ANSWERS.no],
         FIELD_REQUIRED_MESSAGE
@@ -632,7 +632,7 @@ function ScheduleTestForm() {
                       id="st_ccExpMonth"
                       autoComplete="off"
                     >
-                      <option selected disabled value>
+                      <option disabled value="">
                         Select a month
                       </option>
                       <option value="January">January</option>
