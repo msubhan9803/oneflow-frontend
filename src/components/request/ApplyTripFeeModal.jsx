@@ -1,12 +1,13 @@
 import useApplyTripFee from "@/lib/tests/useApplyTripFee";
 
-export default function ApplyTripFeeModal({ id }) {
+export default function ApplyTripFeeModal({ refetchRequest, id }) {
   const { mutate: applyTripFee } = useApplyTripFee();
 
   const handleClick = () => {
     applyTripFee(id, {
       onSuccess: () => {
         document.querySelector("#close-modal").click();
+        refetchRequest();
       },
     });
   };

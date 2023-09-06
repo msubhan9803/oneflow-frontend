@@ -81,11 +81,13 @@ export default function UpdateStatusModal({ refetchRequest, id }) {
                 <option value="" disabled>
                   Status
                 </option>
-                {TEST_STATUSES.map((status) => (
-                  <option key={status} value={status}>
-                    {camelCaseToRegularCase(status).toUpperCase()}
-                  </option>
-                ))}
+                {TEST_STATUSES.filter((status) => status !== "scheduled").map(
+                  (status) => (
+                    <option key={status} value={status}>
+                      {camelCaseToRegularCase(status).toUpperCase()}
+                    </option>
+                  )
+                )}
               </select>
               <label htmlFor="cr_status">Status</label>
               <span className="invalid-feedback">{formik.errors.status}</span>

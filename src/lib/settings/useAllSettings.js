@@ -4,16 +4,26 @@ import { BACKEND_URL } from "../constants";
 import useAuthHeaders from "../hooks/useAuthHeaders";
 import { z } from "zod";
 
-const schema = z.object({
-  rushFee: z.number(),
+const organizationSchema = z.object({
+  _id: z.string(),
   nameOfOrganization: z.string(),
   organizationAddress: z.string(),
   organizationPhone: z.string(),
-  organizationEmail: z.string(),
+  organizationEmail: z.string().email(),
+});
+
+const technicianSchema = z.object({
+  _id: z.string(),
   technicianName: z.string(),
   technicianPhone: z.string(),
+});
+
+const schema = z.object({
+  rushFee: z.number(),
   serviceFee: z.number(),
   tax: z.number(),
+  organizationsList: z.array(organizationSchema),
+  techniciansList: z.array(technicianSchema),
   id: z.string(),
 });
 
@@ -26,7 +36,7 @@ export default function useAllSettings() {
         .get(`${BACKEND_URL}/v1/settings/getAllAdminSettings`, {
           headers: authHeaders,
         })
-        .then((res) => schema.safeParse(res.data)),
+        .then((res) => schema.parse(res.data)),
     {
       enabled: !!authHeaders.Authorization,
     }

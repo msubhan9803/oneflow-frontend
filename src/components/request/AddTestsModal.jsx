@@ -1,7 +1,7 @@
 import useAddExtraTests from "@/lib/tests/useAddExtraTests";
 import { useState } from "react";
 
-export default function AddTestsModal({ id }) {
+export default function AddTestsModal({ refetchRequest, id }) {
   const { mutate: addExtraTests, isLoading } = useAddExtraTests();
 
   const [number, setNumber] = useState(1);
@@ -18,6 +18,7 @@ export default function AddTestsModal({ id }) {
       onSuccess: () => {
         document.querySelector("button#close-add-test-modal").click();
         setNumber(1);
+        refetchRequest();
       },
     });
   };

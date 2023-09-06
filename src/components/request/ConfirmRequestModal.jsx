@@ -6,12 +6,14 @@ import * as Yup from "yup";
 import Flatpickr from "react-flatpickr";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useConfirmRequest from "@/lib/tests/useConfirmRequest";
+import useAllSettings from "@/lib/settings/useAllSettings";
 
 export default function ConfirmRequestModal({ request }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
 
   const { mutate: confirmRequest, isLoading } = useConfirmRequest();
   const { data: timeSlots } = useTimeSlots();
+  const { data: settings } = useAllSettings();
 
   const formik = useFormik({
     initialValues: {
@@ -55,6 +57,7 @@ export default function ConfirmRequestModal({ request }) {
         {
           onSuccess: () => {
             document.querySelector("#close-confirm-modal").click();
+            refetchRequest();
           },
         }
       );
@@ -293,9 +296,14 @@ export default function ConfirmRequestModal({ request }) {
                 <option value="" disabled>
                   Select a technician
                 </option>
-                <option value="John James">John James</option>
-                <option value="Henry Ford">Henry Ford</option>
-                <option value="Bren Davis">Bren Davis</option>
+                {settings?.techniciansList.map((technician) => (
+                  <option
+                    key={technician._id}
+                    value={technician.technicianName}
+                  >
+                    {technician.technicianName}
+                  </option>
+                ))}
               </select>
               <label htmlFor="cr_assignedTechnician">Assign to</label>
               <span className="invalid-feedback">

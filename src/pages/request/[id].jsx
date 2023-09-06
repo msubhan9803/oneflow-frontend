@@ -551,7 +551,7 @@ export default function RequestDetails({ id }) {
                         <div className="d-flex flex-column text-end">
                           {isAdmin && (
                             <span className="text-intro text-uppercase text-black">
-                              John Stoeckel
+                              {request?.createdByUser}
                             </span>
                           )}
                           <span className="fs-6 fw-light text-uppercase">
@@ -573,9 +573,12 @@ export default function RequestDetails({ id }) {
       {isAdmin && (
         <>
           <UpdateStatusModal refetchRequest={refetchRequest} id={request?.id} />
-          <ApplyTripFeeModal id={request?.id} />
-          <AddTestsModal id={request?.id} />
-          <ConfirmRequestModal request={request} />
+          <ApplyTripFeeModal refetchRequest={refetchRequest} id={request?.id} />
+          <AddTestsModal refetchRequest={refetchRequest} id={request?.id} />
+          <ConfirmRequestModal
+            refetchRequest={refetchRequest}
+            request={request}
+          />
         </>
       )}
 
