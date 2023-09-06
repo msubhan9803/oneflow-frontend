@@ -4,7 +4,11 @@ import FilterBar from "@/components/customers/FilterBar";
 import NetCustomerDetails from "@/components/customers/NetCustomerDetails";
 import NewCustomer from "@/components/customers/NewCustomer";
 import DashboardLayout from "@/components/layout/dashboard";
-import { BACKEND_URL, USER_ACCOUNT_TYPES } from "@/lib/constants";
+import {
+  BACKEND_URL,
+  IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
+  USER_ACCOUNT_TYPES,
+} from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUsers from "@/lib/users/useUsers";
 import axios from "axios";
@@ -143,7 +147,7 @@ export default function Customers() {
                                 aria-controls="customerDetails"
                                 onClick={() => setSelectedCustomer(customer)}
                               >
-                                {customer.fullName}
+                                {customer.fullName}{" "}
                               </a>
                               <span className="acc-type-text">
                                 {USER_ACCOUNT_TYPES[customer.accountType]}{" "}
@@ -213,12 +217,14 @@ export default function Customers() {
                                 </p>
                               </>
                             )}
-                            {customer.isNetPaymentTermRequired && (
-                              <p className="table-text">
-                                <i className="bi bi-exclamation-circle" /> Net
-                                terms required
-                              </p>
-                            )}
+                            {customer.isNetTermsApprovedByAdmin !==
+                              IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES.approved &&
+                              customer.isNetPaymentTermRequired && (
+                                <p className="table-text">
+                                  <i className="bi bi-exclamation-circle" /> Net
+                                  terms required
+                                </p>
+                              )}
                           </td>
                           <td>
                             <div className="d-flex">

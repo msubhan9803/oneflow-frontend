@@ -72,11 +72,11 @@ export const TEST_STATUSES = [
   "notAvailable",
 ];
 
-export const IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES = {
+export const IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES = Object.freeze({
   notApplicable: "notApplicable",
   pending: "pending",
   approved: "approved",
-};
+});
 
 export const USER_ACCOUNT_TYPES = {
   commercial: "commercial",

@@ -48,6 +48,7 @@ const userSchema = z.object({
   subscriptionsTracking: subscriptionsTrackingSchema,
   fullName: z.string(),
   id: z.string(),
+  isNetTermsApprovedByAdmin: z.string().optional(),
 });
 
 const resultsSchema = z.array(userSchema);

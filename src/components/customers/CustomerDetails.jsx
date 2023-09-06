@@ -1,8 +1,14 @@
-import { BACKEND_URL, ROUTES, USER_ACCOUNT_TYPES } from "@/lib/constants";
+import {
+  BACKEND_URL,
+  IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
+  ROUTES,
+  USER_ACCOUNT_TYPES,
+} from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useRequests from "@/lib/tests/useRequests";
 import axios from "axios";
 import Link from "next/link";
+import { useMutation } from "react-query";
 
 export default function CustomerDetails({ customer, refetch }) {
   const authHeaders = useAuthHeaders();
@@ -11,19 +17,19 @@ export default function CustomerDetails({ customer, refetch }) {
     id: customer.id,
   });
 
-  requests = requests instanceof Array ? requests : [];
+  const { mutate: handleApproveNetTerms, isLoading: isVerifying } = useMutation(
+    () =>
+      axios
+        .post(`${BACKEND_URL}/v1/users/approveNetUser/${customer.id}`, null, {
+          headers: authHeaders,
+        })
+        .then(() => {
+          refetch();
+          document.querySelector("#close-customer-details-modal").click();
+        })
+  );
 
-  const handleApproveNetTerms = () => {
-    axios
-      .post(`${BACKEND_URL}/v1/users/approveNetUser/${customer.id}`, null, {
-        headers: authHeaders,
-      })
-      .then(() => {
-        refetch();
-        document.querySelector("#close-customer-details-modal").click();
-      })
-      .catch(() => {});
-  };
+  requests = requests instanceof Array ? requests : [];
 
   return (
     <div
@@ -160,16 +166,20 @@ export default function CustomerDetails({ customer, refetch }) {
               </div>
             </div>
             {/* Confirm*/}
-            <div className="row mb-3 mt-5">
-              <div className="col-sm-6 col-12">
-                <button
-                  className="br-100 btn btn-soft-primary btn-sm"
-                  onClick={handleApproveNetTerms}
-                >
-                  <i className="bi bi-check2-circle me-1" /> Approve net terms
-                </button>
+            {customer.isNetTermsApprovedByAdmin !==
+              IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES.approved && (
+              <div className="row mb-3 mt-5">
+                <div className="col-sm-6 col-12">
+                  <button
+                    className="br-100 btn btn-soft-primary btn-sm"
+                    onClick={handleApproveNetTerms}
+                    disabled={isVerifying}
+                  >
+                    <i className="bi bi-check2-circle me-1" /> Approve net terms
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         )}
         <div>
