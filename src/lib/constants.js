@@ -83,4 +83,4 @@ export const USER_ACCOUNT_TYPES = {
   homeOwnerOrTenant: "Home owner/tenant",
 };
 
-export const MEDIA_ENDPOINT = "/s3/getMedia";
+export const MEDIA_ENDPOINT = "/v1/s3/getMedia";
