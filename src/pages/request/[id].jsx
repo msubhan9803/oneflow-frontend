@@ -10,6 +10,7 @@ import {
 import useAuth from "@/lib/hooks/useAuth";
 import useRequest from "@/lib/tests/useRequest";
 import {
+  camelCaseToRegularCase,
   formatDate,
   formatDateWithTime,
   snakeToRegularCase,
@@ -93,7 +94,7 @@ export default function RequestDetails({ id }) {
                       }[request?.currentStatus] || "bg-soft-secondary"
                     )}
                   >
-                    {request?.currentStatus}
+                    {camelCaseToRegularCase(request?.currentStatus)}
                   </span>
                 </div>
                 <div className="col-lg-6 col-sm-6 col-12 mb-4 text-sm-end text-start">

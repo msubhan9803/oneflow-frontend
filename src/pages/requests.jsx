@@ -7,9 +7,12 @@ import useRequests from "@/lib/tests/useRequests";
 import { camelCaseToRegularCase, formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState } from "react";
 
 export default function Reqeusts() {
+  const router = useRouter();
+
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
   const [pageIndex, setPageIndex] = useState(1);
@@ -37,8 +40,25 @@ export default function Reqeusts() {
     setSortBy((sort) => ({ ...sort, [field]: sortField }));
   };
 
+  const navigateToDetails = (event, request) => {
+    event.stopPropagation();
+
+    const clickableElements = ["A", "BUTTON", "INPUT"];
+    const isClickable = clickableElements.includes(event.target.tagName);
+
+    if (isClickable) {
+      return;
+    }
+
+    router.push(ROUTES.request + "/" + request.serviceConfirmationNumber);
+  };
+
   const getUserTableRow = (request) => (
-    <tr key={request.id}>
+    <tr
+      key={request.id}
+      onClick={(event) => navigateToDetails(event, request)}
+      className="cursor-pointer"
+    >
       <td className="d-flex flex-column">
         <span className="fs-4 mb-0 text-dark">
           {request.jobsiteId.streetAddress}
@@ -72,7 +92,11 @@ export default function Reqeusts() {
   );
 
   const getAdminTableRow = (request) => (
-    <tr key={request.id}>
+    <tr
+      key={request.id}
+      onClick={(event) => navigateToDetails(event, request)}
+      className="cursor-pointer"
+    >
       <td>
         <div className="d-flex flex-column">
           <span className="fs-4 mb-0 text-dark">
@@ -156,23 +180,26 @@ export default function Reqeusts() {
               <div>
                 <h1 className="display-3 me-2 fw-normal">Requests</h1>
               </div>
-              <div>
-                <div className="d-flex align-items-center">
-                  <Link
-                    href={ROUTES.schedule_test}
-                    className="btn btn-sm btn-soft-primary of-br fs-4 me-2 d-none d-sm-block"
-                  >
-                    <i className="bi bi-check-lg me-2" />
-                    Schedule test
-                  </Link>
-                  <a
-                    href={ROUTES.schedule_test}
-                    className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
-                  >
-                    <i className="bi bi-plus-lg" />
-                  </a>
+              {(!user?.isNetPaymentTermRequired ||
+                user?.isNetTermsApprovedByAdmin) && (
+                <div>
+                  <div className="d-flex align-items-center">
+                    <Link
+                      href={ROUTES.schedule_test}
+                      className="btn btn-sm btn-soft-primary of-br fs-4 me-2 d-none d-sm-block"
+                    >
+                      <i className="bi bi-check-lg me-2" />
+                      Schedule test
+                    </Link>
+                    <a
+                      href={ROUTES.schedule_test}
+                      className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
+                    >
+                      <i className="bi bi-plus-lg" />
+                    </a>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
             {/* ACTIVE TABLE */}
             <div className="card mb-7">
@@ -204,7 +231,7 @@ export default function Reqeusts() {
               {/* Table: PENDING */}
               <div>
                 <div className="table-responsive">
-                  <table className="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                  <table className="js-table table table-borderless table-thead-bordered table-nowrap table-hover table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
                         {(user.role === "admin"

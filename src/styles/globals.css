@@ -1,2 +1,6 @@
 @import "../assets/css/theme.min.css";
 @import "../assets/css/vendor.min.css";
+
+.cursor-pointer {
+  cursor: pointer;
+}

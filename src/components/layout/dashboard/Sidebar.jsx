@@ -12,7 +12,8 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
 
   const showExtraLinks = !disable;
   const showFooter = false;
-  const isScheduleTestDisabled = disable;
+  const isScheduleTestShown =
+    !user?.isNetPaymentTermRequired || user?.isNetTermsApprovedByAdmin;
 
   return (
     <>
@@ -57,18 +58,20 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                 id="navbarVerticalMenu"
                 className="nav nav-pills nav-vertical card-navbar-nav"
               >
-                <div className="nav-item my-5">
-                  <Link
-                    href={ROUTES.schedule_test}
-                    className={clsx(
-                      "btn btn-sm btn-primary of-br fs-4 w-100",
-                      disable && "disabled"
-                    )}
-                  >
-                    <i className="bi bi-check-circle-fill me-2" />
-                    Schedule test
-                  </Link>
-                </div>
+                {isScheduleTestShown && (
+                  <div className="nav-item my-5">
+                    <Link
+                      href={ROUTES.schedule_test}
+                      className={clsx(
+                        "btn btn-sm btn-primary of-br fs-4 w-100",
+                        disable && "disabled"
+                      )}
+                    >
+                      <i className="bi bi-check-circle-fill me-2" />
+                      Schedule test
+                    </Link>
+                  </div>
+                )}
                 <div className="nav-item">
                   <a
                     className={clsx(
