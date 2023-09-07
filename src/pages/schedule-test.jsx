@@ -145,7 +145,7 @@ function ScheduleTestForm() {
 
       try {
         const { data } = await axios.post(
-          `${BACKEND_URL}/v1/scheduledTests/create-payment-intent?total=${Math.round(
+          `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${Math.round(
             total
           )}`,
           {
