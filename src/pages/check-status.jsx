@@ -1,4 +1,5 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import RescheduleTest from "@/components/request/status-checker/RescheduleTest";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import Tooltip from "@/components/shared/Tooltip";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
@@ -12,7 +13,10 @@ export default function CheckStatus() {
   const [reqNum, setReqNum] = useState();
   const [serviceNumber, setServiceNumber] = useState();
   const [reqNumError, setReqNumError] = useState();
-  const { data, isLoading } = useRequest(serviceNumber, "service_number");
+  const { data, isLoading, refetch } = useRequest(
+    serviceNumber,
+    "service_number"
+  );
 
   const router = useRouter();
 
@@ -98,26 +102,11 @@ export default function CheckStatus() {
       </div>
     ),
     notAvailable: (
-      <div id="status-reschedule" className="d-flex flex-column">
-        <div className="d-flex align-items-center mb-3">
-          <span className="status-icon me-3 bg-dark p-3">
-            <i className="bi bi-person-x-fill" />
-          </span>
-          <p className="mb-0 fs-3 text-dark">Oops!</p>
-        </div>
-        <div className="col-sm-6 col-12 mb-2">
-          <p className="status-text">
-            {data?.statusTracking.notAvailable.message}
-          </p>
-        </div>
-        <a
-          href="#"
-          className="btn btn-sm btn-outline-dark br-100 me-4 w-sm-25 w-100"
-        >
-          <i className="bi bi-check-circle-fill me-2" />
-          Reschedule
-        </a>
-      </div>
+      <RescheduleTest
+        message={data?.statusTracking.notAvailable.message}
+        refetch={refetch}
+        id={data?.id}
+      />
     ),
   };
 
