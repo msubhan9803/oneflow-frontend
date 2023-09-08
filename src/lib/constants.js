@@ -56,7 +56,7 @@ export const YES_NO_ANSWERS = {
 };
 
 export const stripePublishableKey =
-  "pk_test_51N40fHGZYQIem8Nz4F2ZcSQfqbIf2np8f3LcbMsQYnp5MTEKm2Qmbcpls5r8UaxktSYVItyyjcGbh5JW0lhYrGZX00BAifY2au";
+  "pk_test_51NkLIdA1EMChZuc9J51iXrRrDTN9ErNiKPrcTupENjGHPQ1QkOhi97Nsbf8esX2RYqf9pKnjuNuSKTU1mocrXaPa00r8C4uBCf";
 
 export const PAYMENT_TERMS_VALUES = {
   net20: 20,
