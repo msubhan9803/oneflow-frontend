@@ -1,7 +1,6 @@
 import CustomerDetails from "@/components/customers/CustomerDetails";
 import DeleteCustomer from "@/components/customers/DeleteCustomer";
 import FilterBar from "@/components/customers/FilterBar";
-import NetCustomerDetails from "@/components/customers/NetCustomerDetails";
 import NewCustomer from "@/components/customers/NewCustomer";
 import DashboardLayout from "@/components/layout/dashboard";
 import {
