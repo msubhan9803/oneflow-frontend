@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import styles from "./index.module.scss";
-import { ROUTES } from "@/lib/constants";
+import { IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES, ROUTES } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import useAuth from "@/lib/hooks/useAuth";
@@ -13,7 +13,9 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
   const showExtraLinks = !disable;
   const showFooter = false;
   const isScheduleTestShown =
-    !user?.isNetPaymentTermRequired || user?.isNetTermsApprovedByAdmin;
+    !user?.isNetPaymentTermRequired ||
+    user?.isNetTermsApprovedByAdmin ===
+      IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES.approved;
 
   return (
     <>

@@ -2,7 +2,6 @@ import Logo from "@/components/shared/Logo";
 import verifyEmail from "@/lib/auth/verifyEmail";
 import { ROUTES } from "@/lib/constants";
 import usePromiseHandler from "@/lib/hooks/usePromiseHandler";
-import useUserStore from "@/lib/store/useUserStore";
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -18,7 +17,7 @@ export default function AccountVerfication() {
 
     if (!token) return;
 
-    token && executePromise(verifyEmail(token));
+    executePromise(verifyEmail(token));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router.query]);
 

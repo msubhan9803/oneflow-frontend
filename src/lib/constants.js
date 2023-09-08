@@ -1,4 +1,4 @@
-export const ROUTES = {
+export const ROUTES = Object.freeze({
   home: "/welcome",
   welcome: "/welcome",
   signup: "/signup",
@@ -19,7 +19,7 @@ export const ROUTES = {
   request: "/request",
   terms_and_conditions: "#",
   customers: "/customers",
-};
+});
 
 export const UNPROTECTED_ROUTES = [
   ROUTES.login,
@@ -27,6 +27,8 @@ export const UNPROTECTED_ROUTES = [
   ROUTES.forgot_password,
   ROUTES.reset_password,
   ROUTES.terms_and_conditions,
+  ROUTES.net_terms,
+  ROUTES.account_verfication,
 ];
 
 export const ADMIN_ONLY_ROUTES = [ROUTES.customers];

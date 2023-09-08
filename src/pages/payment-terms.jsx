@@ -108,7 +108,9 @@ export default function NetTerms() {
                       name="Full name"
                       className={clsx(
                         "form-control",
-                        formik.errors.full_name && "is-invalid"
+                        formik.errors.full_name &&
+                          formik.touched.full_name &&
+                          "is-invalid"
                       )}
                       id="of_reqNetName"
                       placeholder="Full name"
@@ -126,7 +128,9 @@ export default function NetTerms() {
                       name="Job title"
                       className={clsx(
                         "form-control",
-                        formik.errors.role && "is-invalid"
+                        formik.errors.role &&
+                          formik.touched.role &&
+                          "is-invalid"
                       )}
                       id="of_reqNetRole"
                       placeholder="Job title"
@@ -152,7 +156,9 @@ export default function NetTerms() {
                               name="Phone"
                               className={clsx(
                                 "form-control phone-mask",
-                                formik.errors.phone && "is-invalid"
+                                formik.errors.phone &&
+                                  formik.touched.phone &&
+                                  "is-invalid"
                               )}
                               id="phone"
                               placeholder="Phone"
@@ -173,7 +179,9 @@ export default function NetTerms() {
                           name="Email"
                           className={clsx(
                             "form-control",
-                            formik.errors.email_address && "is-invalid"
+                            formik.errors.email_address &&
+                              formik.touched.email_address &&
+                              "is-invalid"
                           )}
                           id="of_email"
                           placeholder="Email Address"
@@ -191,7 +199,9 @@ export default function NetTerms() {
                     <select
                       className={clsx(
                         "form-select account-type js-select",
-                        formik.errors.payment_terms && "is-invalid"
+                        formik.errors.payment_terms &&
+                          formik.touched.payment_terms &&
+                          "is-invalid"
                       )}
                       id="of_netPeriod"
                       aria-label="Net Period"

@@ -1,6 +1,10 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import { ROUTES, YES_NO_ANSWERS } from "@/lib/constants";
+import {
+  IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
+  ROUTES,
+  YES_NO_ANSWERS,
+} from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useRequests from "@/lib/tests/useRequests";
@@ -181,7 +185,8 @@ export default function Reqeusts() {
                 <h1 className="display-3 me-2 fw-normal">Requests</h1>
               </div>
               {(!user?.isNetPaymentTermRequired ||
-                user?.isNetTermsApprovedByAdmin) && (
+                user?.isNetTermsApprovedByAdmin ===
+                  IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES.approved) && (
                 <div>
                   <div className="d-flex align-items-center">
                     <Link
@@ -202,7 +207,7 @@ export default function Reqeusts() {
               )}
             </div>
             {/* ACTIVE TABLE */}
-            <div className="card mb-7">
+            <div className="card mb-3">
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
@@ -234,7 +239,7 @@ export default function Reqeusts() {
                   <table className="js-table table table-borderless table-thead-bordered table-nowrap table-hover table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
-                        {(user.role === "admin"
+                        {(user?.role === "admin"
                           ? [
                               { header: "Primary contact", key: "" },
                               { header: "Service details", key: "" },
@@ -259,7 +264,7 @@ export default function Reqeusts() {
                     </thead>
                     <tbody>
                       {data?.results?.map((request) =>
-                        user.role === "admin"
+                        user?.role === "admin"
                           ? getAdminTableRow(request)
                           : getUserTableRow(request)
                       )}
@@ -313,6 +318,24 @@ export default function Reqeusts() {
               </div>
               {/* End Footer */}
             </div>
+            {user.isNetTermsApprovedByAdmin ===
+              IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES.pending && (
+              <div
+                className="alert bg-white of-br border border-1 mb-0 fw-light"
+                role="alert"
+              >
+                <i className="bi bi-exclamation-circle-fill ms-2 me-2" />
+                {`You can't schedule any tests right now. While you wait for your
+                net-terms request to be approved, save some time by adding your `}
+                <Link
+                  className="text-decoration-underline"
+                  href={ROUTES.jobsites}
+                >
+                  jobsites
+                </Link>
+                .
+              </div>
+            )}
           </div>
         </div>
         {/* End Row */}
