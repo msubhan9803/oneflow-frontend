@@ -73,12 +73,12 @@ function ScheduleTestForm() {
   const { data: timeSlots } = useTimeSlots();
   const { data: settings } = useAllSettings();
   const { user } = useAuth();
-  const { mutate: scheduleTest, isLoading, error } = useScheduleTest();
+  const { mutate: scheduleTest, isLoading } = useScheduleTest();
+  const [loading, setLoading] = useState(false);
+
   const stripe = useStripe();
   const elements = useElements();
   const authHeaders = useAuthHeaders();
-
-  const [country, setCountry] = useState("");
 
   const formik = useFormik({
     validateOnChange: false,
@@ -133,84 +133,91 @@ function ScheduleTestForm() {
         .required("You must accept the terms and conditions"),
     }),
     onSubmit: async (values) => {
-      debugger;
       const total = getTotalCost();
       const cardNumberElement = elements.getElement(CardNumberElement);
-      const cardExpiryElement = elements.getElement(CardExpiryElement);
-      const cardCvcElement = elements.getElement(CardCvcElement);
 
       if (!stripe || !elements) {
         return;
       }
 
+      setLoading(true);
+
       try {
-        const { data } = await axios.post(
-          `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${Math.round(
-            total
-          )}`,
+        let paymentMethod, paymentIntent, data;
+
+        if (!user.isNetPaymentTermRequired) {
+          data = (
+            await axios.post(
+              `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${encodeURIComponent(
+                total
+              )}`,
+              null,
+              {
+                headers: authHeaders,
+              }
+            )
+          ).data;
+
+          paymentMethod = (
+            await stripe.createPaymentMethod({
+              type: "card",
+              card: cardNumberElement,
+            })
+          ).paymentMethod;
+
+          const { paymentIntent: intent, error } =
+            await stripe.confirmCardPayment(data.clientSecret, {
+              payment_method: { card: cardNumberElement },
+            });
+
+          paymentIntent = intent;
+
+          if (error) {
+            throw error;
+          }
+        }
+
+        scheduleTest(
           {
-            method: "POST",
+            ...cost_summary,
+            jobsiteId: values.jobsite,
+            primaryContactName: values.contact_name,
+            phoneNumber: values.phone,
+            email: values.email_address,
+            scheduledDate: values.date,
+            preferredScheduledTime: values.time,
+            numberOfBackflows: values.quantity,
+            newInstallationOrReplacement: values.new_installation,
+            anyLockedBackflows: values.locked_backflows,
+            anyBackflowInsideBuilding: values.backflows_inside_building,
+            anyLockedBackflowRequiringOnsiteStaff:
+              values.backflows_requiring_staff,
+            isAlarm: values.fire_alarm,
+            isTestMode: values.fire_alarm_test_mode,
+            additionalInstructions: values.additional_instructions,
+            file: values.report,
+            total,
+            stripeCustomerId: data?.stripeCustomerId,
+            paymentMethodId: paymentMethod?.id,
+            cardBrand: paymentMethod?.card.brand,
+            cardExpMonth: paymentMethod?.card.exp_month,
+            cardExpYear: paymentMethod?.card.exp_year,
+            cardLast4: paymentMethod?.card.last4,
+            paymentIntentId: paymentIntent?.id,
+            paymentIntentAmount: paymentIntent?.amount,
+            paymentIntentCurrency: paymentIntent?.currency,
           },
           {
-            headers: { ...authHeaders },
-          }
-        );
-
-        const { paymentMethod } = await stripe.createPaymentMethod({
-          type: "card",
-          card: cardNumberElement,
-        });
-
-        const { paymentIntent, error } = await stripe.confirmCardPayment(
-          data.clientSecret,
-          {
-            payment_method: { card: cardNumberElement },
-          }
-        );
-
-        if (error) {
-          console.log(error);
-        } else {
-          scheduleTest(
-            {
-              ...cost_summary,
-              jobsiteId: values.jobsite,
-              primaryContactName: values.contact_name,
-              phoneNumber: values.phone,
-              email: values.email_address,
-              scheduledDate: values.date,
-              preferredScheduledTime: values.time,
-              numberOfBackflows: values.quantity,
-              newInstallationOrReplacement: values.new_installation,
-              anyLockedBackflows: values.locked_backflows,
-              anyBackflowInsideBuilding: values.backflows_inside_building,
-              anyLockedBackflowRequiringOnsiteStaff:
-                values.backflows_requiring_staff,
-              isAlarm: values.fire_alarm,
-              isTestMode: values.fire_alarm_test_mode,
-              additionalInstructions: values.additional_instructions,
-              file: values.report,
-              total: getTotalCost(),
-              stripeCustomerId: data.stripeCustomerId,
-              paymentMethodId: paymentMethod.id,
-              cardBrand: paymentMethod.card.brand,
-              cardExpMonth: paymentMethod.card.exp_month,
-              cardExpYear: paymentMethod.card.exp_year,
-              cardLast4: paymentMethod.card.last4,
-              paymentIntentId: paymentIntent.id,
-              paymentIntentAmount: paymentIntent.amount,
-              paymentIntentCurrency: paymentIntent.currency,
+            onSuccess: () => {
+              formik.resetForm();
+              router.push(ROUTES.requests);
             },
-            {
-              onSuccess: () => {
-                formik.resetForm();
-                router.push(ROUTES.requests);
-              },
-            }
-          );
-        }
+          }
+        );
       } catch (error) {
         console.log(error);
+      } finally {
+        setLoading(false);
       }
     },
   });
@@ -231,10 +238,6 @@ function ScheduleTestForm() {
 
   const getTotalCost = () =>
     Object.values(cost_summary).reduce((acc, curr) => acc + curr, 0);
-
-  const handleCountryChange = (event) => {
-    setCountry(event.target.value);
-  };
 
   return (
     <form
@@ -654,33 +657,22 @@ function ScheduleTestForm() {
               <p className="fs-2 mb-0 text-dark fw-normal">Payment details</p>
             </div>
             {/* CARD DETAILS  */}
-            <div className="row d-flex">
-              {/* <div className="col-sm-6 col-12 mb-4">
-                  <CardElement className="form-control" />
-                </div> */}
-              {/* <div className="col-sm-6 col-12 mb-4">
-                  <CardExpiryElement className="form-control" />
-                </div> */}
-
-              <label>
-                Card number
-                <CardNumberElement className="form-control" />
-              </label>
-              <label className="col-sm-6 col-12 mb-4">
-                Expiry date
-                <CardExpiryElement className="form-control" />
-              </label>
-              <label className="col-sm-6 col-12 mb-4">
-                CVC
-                <CardCvcElement className="form-control" />
-              </label>
-              {/* <button
-                className="btn btn-primary btn-lg fs-4 of-br w-100 w-sm-50"
-                type="submit"
-              >
-                Pay
-              </button> */}
-            </div>
+            {!user.isNetPaymentTermRequired && (
+              <div className="row d-flex">
+                <div className="mb-4">
+                  <label className="form-label">Card number</label>
+                  <CardNumberElement className="form-control py-3" />
+                </div>
+                <div className="col-sm-6 col-12 mb-4">
+                  <label className="form-label">Expiry date</label>
+                  <CardExpiryElement className="form-control py-3" />
+                </div>
+                <div className="col-sm-6 col-12 mb-4">
+                  <label className="form-label">CVC</label>
+                  <CardCvcElement className="form-control py-3" />
+                </div>
+              </div>
+            )}
             <span className="divider-start text-dark h3 fw-light mb-4 py-3">
               Cost summary
             </span>
@@ -846,7 +838,7 @@ function ScheduleTestForm() {
           <button
             type="submit"
             className="btn btn-primary btn-lg fs-4 of-br w-100 w-sm-50"
-            disabled={isLoading}
+            disabled={isLoading && loading}
           >
             Schedule my test <i className="bi-chevron-right button-icon" />
           </button>
