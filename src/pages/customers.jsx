@@ -349,7 +349,6 @@ export default function Customers() {
       <DeleteCustomer id={selectedCustomerId} refetch={refetch} />
       <NewCustomer />
       <CustomerDetails customer={selectedCustomer} refetch={refetch} />
-      <NetCustomerDetails />
       <FilterBar />
     </DashboardLayout>
   );
