@@ -10,13 +10,16 @@ import {
 } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useDebounce from "@/lib/hooks/useDebounce";
+import useResendEmail from "@/lib/users/useResendEmail";
 import useUsers from "@/lib/users/useUsers";
+import useVerifyUser from "@/lib/users/useVerifyUser";
 import { capitalize } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 export default function Customers() {
   const router = useRouter();
@@ -75,6 +78,9 @@ export default function Customers() {
 
     router.push("#");
   };
+
+  const { mutate: resendEmail } = useResendEmail();
+  const { mutate: verifyUser, isLoading: verfiying } = useVerifyUser();
 
   return (
     <DashboardLayout title="Customers - One Flow">
@@ -179,7 +185,10 @@ export default function Customers() {
                             key: "",
                           },
                         ].map((item) => (
-                          <th key={item.header}>
+                          <th
+                            key={item.header}
+                            onClick={() => handleSortClick(item.key)}
+                          >
                             {item.header + " "}
                             {item.key && (
                               <i className="bi bi-chevron-expand bi-rotate" />
@@ -277,6 +286,20 @@ export default function Customers() {
                                   <a
                                     href="#"
                                     className="text-secondary fs-6 text-decoration-underline"
+                                    onClick={(event) => {
+                                      event.preventDefault();
+                                      event.stopPropagation();
+
+                                      resendEmail(customer.id, {
+                                        onSuccess: () => {
+                                          toast("Sent verification email.", {
+                                            icon: (
+                                              <i className="bi bi-check-circle me-2 text-primary" />
+                                            ),
+                                          });
+                                        },
+                                      });
+                                    }}
                                   >
                                     Resend
                                   </a>
@@ -284,6 +307,25 @@ export default function Customers() {
                                   <a
                                     href="#"
                                     className="fs-6 text-secondary text-decoration-underline"
+                                    onClick={(event) => {
+                                      event.preventDefault();
+                                      event.stopPropagation();
+
+                                      if (verfiying) return;
+
+                                      verifyUser(customer.id, {
+                                        onSuccess: () => {
+                                          toast("Verified account", {
+                                            icon: (
+                                              <i className="bi bi-shield-check me-2 text-primary" />
+                                            ),
+                                          });
+
+                                          refetch();
+                                        },
+                                      });
+                                    }}
+                                    disabled={verfiying}
                                   >
                                     Verify
                                   </a>

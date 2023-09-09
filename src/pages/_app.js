@@ -7,11 +7,13 @@ import {
 import useAuth from "@/lib/hooks/useAuth";
 import "flatpickr/dist/themes/material_green.css";
 import "@/styles/globals.css";
+import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";
 import Script from "next/script";
 import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import { ToastContainer } from "react-toastify";
 
 const queryClient = new QueryClient();
 
@@ -66,6 +68,14 @@ export default function App({ Component, pageProps }) {
       <Script
         src="https://tda-website.s3.us-west-1.amazonaws.com/code/theme.min-v5.js"
         defer
+      />
+      <ToastContainer
+        position="bottom-right"
+        hideProgressBar
+        closeButton={<button type="button" className="btn-close me-2 m-auto" />}
+        style={{
+          borderRadius: "12px",
+        }}
       />
     </QueryClientProvider>
   );
