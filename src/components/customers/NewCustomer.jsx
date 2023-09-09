@@ -207,7 +207,7 @@ export default function NewCustomer() {
                   <label htmlFor="signupPassword">Password</label>
                   <a
                     className="password-target input-group-append input-group-text"
-                    href="javascript:;"
+                    href="#"
                   >
                     <i className="password-show-icon bi-eye-slash" />
                   </a>
@@ -241,7 +241,7 @@ export default function NewCustomer() {
                   </label>
                   <a
                     className="confirm-password-target input-group-append input-group-text"
-                    href="javascript:;"
+                    href="#"
                   >
                     <i className="confirm-password-show-icon bi-eye-slash" />
                   </a>

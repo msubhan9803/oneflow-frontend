@@ -119,7 +119,7 @@ export default function ResetPassword() {
                               onClick={() => {
                                 setShowPassword((show) => !show);
                               }}
-                              href="javascript:void(0)"
+                              href="#"
                             >
                               <i
                                 className={`password-show-icon ${
@@ -168,7 +168,7 @@ export default function ResetPassword() {
                               onClick={() => {
                                 setShowConfirmPassword((show) => !show);
                               }}
-                              href="javascript:void(0)"
+                              href="#"
                             >
                               <i
                                 className={`password-show-icon ${

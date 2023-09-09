@@ -320,7 +320,7 @@ export default function Reqeusts() {
                 </div>
                 <div className="d-flex justify-content-between ">
                   <span className="mb-2">
-                    Total Records: {data.totalResults}
+                    Total Records: {JSON.stringify(data?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">
                     <ul className="pagination justify-content-end">

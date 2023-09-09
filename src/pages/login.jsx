@@ -167,7 +167,7 @@ export default function Login() {
                           onClick={() => {
                             setShowPassword((show) => !show);
                           }}
-                          href="javascript:void(0)"
+                          href="#"
                         >
                           <i
                             className={`password-show-icon ${
