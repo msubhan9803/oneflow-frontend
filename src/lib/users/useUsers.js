@@ -8,7 +8,7 @@ const netPaymentTermSchema = z.object({
   fullName: z.string(),
   roleOrJobTitle: z.string(),
   phoneNumber: z.string(),
-  email: z.string(),
+  email: z.string().optional(),
   paymentTerms: z.string(),
 });
 
@@ -49,6 +49,16 @@ const userSchema = z.object({
   fullName: z.string(),
   id: z.string(),
   isNetTermsApprovedByAdmin: z.string().optional(),
+  stripe: z
+    .object({
+      cardBrand: z.string().optional(),
+      cardExpMonth: z.string().optional(),
+      cardExpYear: z.string().optional(),
+      cardLast4: z.string().optional(),
+      paymentMethodId: z.string().optional(),
+      stripeCustomerId: z.string().optional(),
+    })
+    .optional(),
 });
 
 const resultsSchema = z.array(userSchema);
@@ -62,7 +72,10 @@ const schema = z.object({
 });
 
 export default function useUsers({
-  sortBy = {},
+  sortBy = {
+    field: "",
+    direction: "",
+  },
   searchTerm = "",
   filters = {},
   pageIndex = 1,
@@ -72,10 +85,10 @@ export default function useUsers({
 } = {}) {
   const headers = useAuthHeaders();
 
-  const sortParam = Object.entries(sortBy)
-    .map(([key, value]) => (value ? `${key}:${value}` : ""))
-    .filter(Boolean)
-    .join(",");
+  const sortParam =
+    sortBy.field && sortBy.direction
+      ? encodeURIComponent(`${sortBy.field}:${sortBy.direction}`)
+      : "";
 
   const params = {
     populate,

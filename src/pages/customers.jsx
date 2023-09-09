@@ -9,19 +9,36 @@ import {
   USER_ACCOUNT_TYPES,
 } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
+import useDebounce from "@/lib/hooks/useDebounce";
 import useUsers from "@/lib/users/useUsers";
+import { capitalize } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState } from "react";
 
 export default function Customers() {
+  const router = useRouter();
+
   const [pageIndex, setPageIndex] = useState(1);
   const [selectedCustomerId, setSelectedCustomerId] = useState();
   const [selectedCustomer, setSelectedCustomer] = useState({});
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+
+  const [sortBy, setSortBy] = useState({
+    field: "",
+    direction: "",
+  });
+
   const { data, isLoading, refetch } = useUsers({
     pageIndex,
+    sortBy,
+    searchTerm: debouncedSearchTerm,
   });
+
   const authHeaders = useAuthHeaders();
 
   const handleToggleAccess = (id) => {
@@ -29,10 +46,34 @@ export default function Customers() {
       .post(`${BACKEND_URL}/v1/users/toggleUserAccess/${id}`, null, {
         headers: authHeaders,
       })
-      .then(() => {
-        refetch();
-      })
+      .then(() => refetch())
       .catch((error) => console.info(error));
+  };
+
+  const handleSortClick = (field) => {
+    const direction = sortBy.direction
+      ? sortBy.direction === "asc"
+        ? "desc"
+        : ""
+      : "asc";
+
+    setSortBy({
+      field,
+      direction: sortBy.field === field ? direction : "asc",
+    });
+  };
+
+  const navigateToDetails = (event, customer) => {
+    event.stopPropagation();
+
+    const clickableElements = ["A", "BUTTON", "INPUT"];
+    const isClickable = clickableElements.includes(event.target.tagName);
+
+    if (isClickable) {
+      return;
+    }
+
+    router.push("#");
   };
 
   return (
@@ -81,6 +122,8 @@ export default function Customers() {
                       className="form-control"
                       placeholder="Search..."
                       aria-label="Search users"
+                      value={searchTerm}
+                      onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
                   <div className="d-flex col-sm-2 col-6 justify-content-end">
@@ -107,35 +150,54 @@ export default function Customers() {
               {/* Table: PENDING */}
               <div>
                 <div className="table-responsive">
-                  <table className="cus_js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                  <table className="cus_js-table table table-borderless table-thead-bordered table-nowrap table-hover table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
-                        <th data-sort="text" data-sort-state={0}>
-                          Primary contact{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          Contact details{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          Plan <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          Payment method{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th data-sort="text" data-sort-state={0}>
-                          Account Status{" "}
-                          <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
-                        <th>Actions</th>
+                        {[
+                          {
+                            header: "Primary contact",
+                            key: "fullName",
+                          },
+                          {
+                            header: "Contact details",
+                            key: "phoneNumber",
+                          },
+                          {
+                            header: "Plan",
+                            key: "currentSubscriptionPlan.name",
+                          },
+                          {
+                            header: "Payment method",
+                            key: "",
+                          },
+                          {
+                            header: "Account Status",
+                            key: "isEmailVerified",
+                          },
+                          {
+                            header: "Actions",
+                            key: "",
+                          },
+                        ].map((item) => (
+                          <th key={item.header}>
+                            {item.header + " "}
+                            {item.key && (
+                              <i className="bi bi-chevron-expand bi-rotate" />
+                            )}
+                          </th>
+                        ))}
                       </tr>
                     </thead>
                     <tbody>
                       {/* Commercial User */}
                       {data?.results?.map((customer) => (
-                        <tr key={customer.id}>
+                        <tr
+                          onClick={(event) =>
+                            navigateToDetails(event, customer)
+                          }
+                          className="cursor-pointer"
+                          key={customer.id}
+                        >
                           <td>
                             <div className="d-flex flex-column">
                               <a
@@ -183,7 +245,20 @@ export default function Customers() {
                           </td>
                           <td>
                             <div className="d-flex flex-column">
-                              <span className="fs-4 mb-0 text-dark">None</span>
+                              <span className="fs-4 mb-0 text-dark">
+                                {capitalize(
+                                  customer?.stripe?.cardBrand || "none"
+                                )}
+                              </span>
+                              <span className="acc-type-text">
+                                {customer?.stripe?.cardExpMonth &&
+                                  customer?.stripe?.cardExpYear &&
+                                  `Expires: ${
+                                    customer.stripe.cardExpMonth
+                                  }/${customer.stripe.cardExpYear.slice(
+                                    2
+                                  )}`.toUpperCase()}
+                              </span>
                             </div>
                           </td>
                           <td>
@@ -209,7 +284,6 @@ export default function Customers() {
                                   <a
                                     href="#"
                                     className="fs-6 text-secondary text-decoration-underline"
-                                    delete
                                   >
                                     Verify
                                   </a>
@@ -235,6 +309,7 @@ export default function Customers() {
                                     handleToggleAccess(customer.id)
                                   }
                                   checked={customer.isAccountEnabled}
+                                  readOnly
                                 />
                               </div>
                               <a
