@@ -36,10 +36,18 @@ export default function Customers() {
     direction: "",
   });
 
+  const [filters, setFilters] = useState({
+    isNetTermsApprovedByAdmin: "",
+    accountType: "",
+    currentSubscriptionPlan: "",
+    cardBrand: "",
+  });
+
   const { data, isLoading, refetch } = useUsers({
     pageIndex,
     sortBy,
     searchTerm: debouncedSearchTerm,
+    filters,
   });
 
   const authHeaders = useAuthHeaders();
@@ -420,7 +428,7 @@ export default function Customers() {
       <DeleteCustomer id={selectedCustomerId} refetch={refetch} />
       <NewCustomer />
       <CustomerDetails customer={selectedCustomer} refetch={refetch} />
-      <FilterBar />
+      <FilterBar filters={filters} setFilters={setFilters} />
     </DashboardLayout>
   );
 }

@@ -1,4 +1,10 @@
-import { TransformCase, fromSnake, toLower } from "case-alchemy";
+import {
+  TransformCase,
+  fromCamel,
+  fromSnake,
+  toLower,
+  toTitle,
+} from "case-alchemy";
 
 export function formatDate(isoDateString) {
   const options = { year: "numeric", month: "short", day: "numeric" };
@@ -97,3 +103,5 @@ export function calculateTimeRemaining(dateString) {
 
   return timeRemaining;
 }
+
+export const camelToTitleCase = TransformCase(fromCamel, toTitle);

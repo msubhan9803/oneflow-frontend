@@ -86,3 +86,9 @@ export const USER_ACCOUNT_TYPES = {
 };
 
 export const MEDIA_ENDPOINT = "/v1/s3/getMedia";
+
+export const SUBSCRIPTION_TYPES = {
+  free: "free",
+  pro: "pro",
+  proPlus: "proPlus",
+};

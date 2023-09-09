@@ -1,6 +1,21 @@
-import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+import {
+  IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
+  SUBSCRIPTION_TYPES,
+  USER_ACCOUNT_TYPES,
+} from "@/lib/constants";
+import {
+  camelCaseToRegularCase,
+  camelToTitleCase,
+  capitalize,
+} from "@/lib/utils";
 
-export default function FilterBar() {
+export default function FilterBar({ filters, setFilters }) {
+  const getFieldProps = (field) => ({
+    value: filters[field],
+    onChange: (event) =>
+      setFilters((f) => ({ ...f, [field]: event.target.value })),
+  });
+
   return (
     <div
       className="offcanvas offcanvas-end"
@@ -25,13 +40,15 @@ export default function FilterBar() {
           <label htmlFor="cus_accountTypeFilter" className="form-label">
             Account type
           </label>
-          <select id="cus_accountTypeFilter" className="form-select">
-            <option value="" disabled>
-              All
-            </option>
+          <select
+            id="cus_accountTypeFilter"
+            className="form-select"
+            {...getFieldProps("accountType")}
+          >
+            <option value="">All</option>
             {Object.entries(USER_ACCOUNT_TYPES).map(([key, label]) => (
               <option key={key} value={key}>
-                {label}
+                {capitalize(label)}
               </option>
             ))}
           </select>
@@ -40,11 +57,17 @@ export default function FilterBar() {
           <label htmlFor="cus_planTypeFilter" className="form-label">
             Plan type
           </label>
-          <select id="cus_planTypeFilter" className="form-select">
-            <option value>All</option>
-            <option value="FREE">FREE</option>
-            <option value="PRO">PRO</option>
-            <option value="PRO PLUS">PRO PLUS</option>
+          <select
+            id="cus_planTypeFilter"
+            className="form-select"
+            {...getFieldProps("currentSubscriptionPlan")}
+          >
+            <option value="">All</option>
+            {Object.keys(SUBSCRIPTION_TYPES).map((type) => (
+              <option key={type} value={type}>
+                {camelCaseToRegularCase(type).toUpperCase()}
+              </option>
+            ))}
             {/* Add other plan types if needed */}
           </select>
         </div>
@@ -52,34 +75,52 @@ export default function FilterBar() {
           <label htmlFor="cus_paymentMethodFilter" className="form-label">
             Payment method
           </label>
-          <select id="cus_paymentMethodFilter" className="form-select">
-            <option value>All</option>
-            <option value="None">None</option>
-            <option value="Visa">Visa</option>
-            <option value="Mastercard">Mastercard</option>
-            <option value="Amex">Amex</option>
+          <select
+            id="cus_paymentMethodFilter"
+            className="form-select"
+            {...getFieldProps("cardBrand")}
+          >
+            <option value="">All</option>
+            {"visa,mastercard,amex".split(",").map((type) => (
+              <option key={type} value={type}>
+                {capitalize(camelCaseToRegularCase(type))}
+              </option>
+            ))}
           </select>
         </div>
         <div className="mb-3">
           <label htmlFor="cus_accountStatusFilter" className="form-label">
             Account status
           </label>
-          <select id="cus_accountStatusFilter" className="form-select">
-            <option value>All</option>
-            <option value="Pending">Pending</option>
-            <option value="Verified">Verified</option>
-            <option value="Net terms">Net terms</option>
+          <select
+            id="cus_accountStatusFilter"
+            className="form-select"
+            {...getFieldProps("isNetTermsApprovedByAdmin")}
+          >
+            <option value="">All</option>
+            {Object.keys(IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES).map((type) => (
+              <option key={type} value={type}>
+                {camelToTitleCase(type)}
+              </option>
+            ))}
           </select>
         </div>
         <div>
-          <a
-            href="#"
+          <button
             id="cus_resetFiltersBtn"
             className="btn btn-soft-primary br-100"
+            onClick={() =>
+              setFilters((f) =>
+                Object.keys(f).reduce(
+                  (acc, curr) => ({ ...acc, [curr]: "" }),
+                  {}
+                )
+              )
+            }
           >
             <i className="bi bi-x-circle-fill me-2" />
             Reset filters
-          </a>
+          </button>
         </div>
       </div>
     </div>
