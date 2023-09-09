@@ -91,7 +91,7 @@ function ScheduleTestForm() {
       time: "",
       quantity: 0,
       report: null,
-      new_installation: false,
+      new_installation: "",
       locked_backflows: "",
       backflows_inside_building: "",
       backflows_requiring_staff: "",
@@ -187,7 +187,8 @@ function ScheduleTestForm() {
             scheduledDate: values.date,
             preferredScheduledTime: values.time,
             numberOfBackflows: values.quantity,
-            newInstallationOrReplacement: values.new_installation,
+            newInstallationOrReplacement:
+              values.new_installation === YES_NO_ANSWERS.yes,
             anyLockedBackflows: values.locked_backflows,
             anyBackflowInsideBuilding: values.backflows_inside_building,
             anyLockedBackflowRequiringOnsiteStaff:
