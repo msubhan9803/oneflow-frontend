@@ -38,8 +38,6 @@ export default function Reqeusts() {
     },
   });
 
-  console.log(data?.totalPages);
-
   const { user } = useAuth();
 
   const handleSortClick = (field) => {
@@ -68,9 +66,8 @@ export default function Reqeusts() {
     router.push(ROUTES.request + "/" + request.serviceConfirmationNumber);
   };
 
-  const getUserTableRow = (request) => (
+  const UserTableRow = ({ request }) => (
     <tr
-      key={request.id}
       onClick={(event) => navigateToDetails(event, request)}
       className="cursor-pointer"
     >
@@ -106,9 +103,8 @@ export default function Reqeusts() {
     </tr>
   );
 
-  const getAdminTableRow = (request) => (
+  const AdminTableRow = ({ request }) => (
     <tr
-      key={request.id}
       onClick={(event) => navigateToDetails(event, request)}
       className="cursor-pointer"
     >
@@ -131,12 +127,12 @@ export default function Reqeusts() {
           <span className="fs-5 mb-0 text-dark">
             {formatDate(request.scheduledDate)}
           </span>
-          <p className="table-text">{request.preferredScheduledTime}</p>
+          <div className="table-text">{request.preferredScheduledTime}</div>
         </div>
       </td>
 
       <td>
-        <p className="table-text fs-4 text-capitalize">
+        <div className="table-text fs-4 text-capitalize">
           {request.newInstallationOrReplacement ? (
             <i className="bi bi-check-circle me-1 text-primary"></i>
           ) : (
@@ -145,17 +141,17 @@ export default function Reqeusts() {
           {request.newInstallationOrReplacement
             ? YES_NO_ANSWERS.yes
             : YES_NO_ANSWERS.no}
-        </p>
+        </div>
       </td>
       <td>
-        <p className="table-text fs-4 text-capitalize">
+        <div className="table-text fs-4 text-capitalize">
           {request.isRush ? (
             <i className="bi bi-check-circle me-1 text-primary"></i>
           ) : (
             <i className="bi bi-x-circle me-1 text-secondary"></i>
           )}
           {request.isRush ? YES_NO_ANSWERS.yes : YES_NO_ANSWERS.no}
-        </p>
+        </div>
       </td>
 
       <td>
@@ -295,9 +291,11 @@ export default function Reqeusts() {
                     </thead>
                     <tbody>
                       {data?.results?.map((request) =>
-                        user?.role === "admin"
-                          ? getAdminTableRow(request)
-                          : getUserTableRow(request)
+                        user?.role === "admin" ? (
+                          <AdminTableRow key={request._id} request={request} />
+                        ) : (
+                          <UserTableRow key={request._id} request={request} />
+                        )
                       )}
                     </tbody>
                   </table>
@@ -307,7 +305,7 @@ export default function Reqeusts() {
               {/* Footer */}
               <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
-                <p
+                <div
                   id="noResultsMsg"
                   className="text-center mt-2"
                   style={{
@@ -319,7 +317,7 @@ export default function Reqeusts() {
                 >
                   No results found
                   <LoadingScreen show={isLoading} absolute />
-                </p>
+                </div>
                 <div className="d-flex justify-content-between ">
                   <span className="mb-2">
                     Total Records: {data.totalResults}
