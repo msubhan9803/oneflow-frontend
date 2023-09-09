@@ -121,7 +121,10 @@ const schema = z.object({
 });
 
 export default function useRequests({
-  sortBy = {},
+  sortBy = {
+    field: "",
+    direction: "",
+  },
   searchTerm = "",
   filters = {},
   pageIndex = 1,
@@ -133,10 +136,10 @@ export default function useRequests({
   const headers = useAuthHeaders();
   const { user } = useAuth();
 
-  const sortParam = Object.entries(sortBy)
-    .map(([key, value]) => (value ? `${key}:${value}` : ""))
-    .filter(Boolean)
-    .join(",");
+  const sortParam =
+    sortBy.field && sortBy.direction
+      ? encodeURIComponent(`${sortBy.field}:${sortBy.direction}`)
+      : "";
 
   const params = {
     populate,

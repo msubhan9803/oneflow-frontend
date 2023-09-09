@@ -3,12 +3,13 @@ import LoadingScreen from "@/components/shared/LoadingScreen";
 import {
   IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
   ROUTES,
+  TEST_STATUSES,
   YES_NO_ANSWERS,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useRequests from "@/lib/tests/useRequests";
-import { camelCaseToRegularCase, formatDate } from "@/lib/utils";
+import { camelCaseToRegularCase, capitalize, formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -22,26 +23,36 @@ export default function Reqeusts() {
   const [pageIndex, setPageIndex] = useState(1);
 
   const [sortBy, setSortBy] = useState({
-    scheduledDate: "",
-    preferredScheduledTime: "",
-    currentStatus: "",
+    field: "",
+    direction: "",
   });
+
+  const [currentStatus, setCurrentStatus] = useState("");
 
   const { data, isLoading } = useRequests({
     searchTerm: debouncedSearchTerm,
     pageIndex,
     sortBy,
+    filters: {
+      currentStatus,
+    },
   });
+
+  console.log(data?.totalPages);
 
   const { user } = useAuth();
 
   const handleSortClick = (field) => {
-    let sortField = sortBy[field]
-      ? sortBy[field] === "asc"
+    const direction = sortBy.direction
+      ? sortBy.direction === "asc"
         ? "desc"
         : ""
       : "asc";
-    setSortBy((sort) => ({ ...sort, [field]: sortField }));
+
+    setSortBy({
+      field,
+      direction: sortBy.field === field ? direction : "asc",
+    });
   };
 
   const navigateToDetails = (event, request) => {
@@ -104,7 +115,7 @@ export default function Reqeusts() {
       <td>
         <div className="d-flex flex-column">
           <span className="fs-4 mb-0 text-dark">
-            {request.createdByUser?.fullName}
+            {request.primaryContactName}
           </span>
           <Link
             href={ROUTES.request + "/" + request.serviceConfirmationNumber}
@@ -138,21 +149,17 @@ export default function Reqeusts() {
       </td>
       <td>
         <p className="table-text fs-4 text-capitalize">
-          {request.rushFee > 0 ? (
+          {request.isRush ? (
             <i className="bi bi-check-circle me-1 text-primary"></i>
           ) : (
             <i className="bi bi-x-circle me-1 text-secondary"></i>
           )}
-          {request.rushFee > 0 ? YES_NO_ANSWERS.yes : YES_NO_ANSWERS.no}
+          {request.isRush ? YES_NO_ANSWERS.yes : YES_NO_ANSWERS.no}
         </p>
       </td>
 
       <td>
-        <span className="rank-icon">
-          {3 -
-            Number(request.newInstallationOrReplacement) -
-            Number(request.rushFee > 0)}
-        </span>
+        <span className="rank-icon">{request.rank}</span>
       </td>
 
       <td>
@@ -207,7 +214,7 @@ export default function Reqeusts() {
               )}
             </div>
             {/* ACTIVE TABLE */}
-            <div className="card mb-3">
+            <div className="card mb-7">
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
@@ -223,11 +230,20 @@ export default function Reqeusts() {
                     />
                   </div>
                   <div className="col-sm-2 col-4">
-                    <select id="statusFilter" className="form-select">
-                      <option value>Filter</option>
-                      <option value="Pending">Pending</option>
-                      <option value="Scheduled">Scheduled</option>
-                      <option value="Completed">Completed</option>
+                    <select
+                      id="statusFilter"
+                      className="form-select"
+                      value={currentStatus}
+                      onChange={(event) => setCurrentStatus(event.target.value)}
+                    >
+                      <option value="" disabled>
+                        Filter
+                      </option>
+                      {TEST_STATUSES.map((status) => (
+                        <option key={status} value={status}>
+                          {capitalize(camelCaseToRegularCase(status))}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -241,21 +257,36 @@ export default function Reqeusts() {
                       <tr>
                         {(user?.role === "admin"
                           ? [
-                              { header: "Primary contact", key: "" },
-                              { header: "Service details", key: "" },
-                              { header: "New Install/Rep", key: "" },
-                              { header: "Rush", key: "" },
-                              { header: "Priority", key: "" },
-                              { header: "Status", key: "" },
+                              {
+                                header: "Primary contact",
+                                key: "primaryContact",
+                              },
+                              { header: "Service details", key: "updatedAt" },
+                              {
+                                header: "New Install/Rep",
+                                key: "newInstallationOrReplacement",
+                              },
+                              { header: "Rush", key: "isRush" },
+                              { header: "Priority", key: "rank" },
+                              { header: "Status", key: "currentStatus" },
                             ]
                           : [
-                              { header: "Service details", key: "" },
-                              { header: "Request date", key: "" },
-                              { header: "Request time", key: "" },
-                              { header: "Status", key: "" },
+                              {
+                                header: "Service details",
+                                key: "jobsite.streetAddress",
+                              },
+                              { header: "Request date", key: "scheduledDate" },
+                              {
+                                header: "Request time",
+                                key: "preferredScheduledTime",
+                              },
+                              { header: "Status", key: "currentStatus" },
                             ]
                         ).map((item) => (
-                          <th key={item.header}>
+                          <th
+                            key={item.header}
+                            onClick={() => handleSortClick(item.key)}
+                          >
                             {item.header}{" "}
                             <i className="bi bi-chevron-expand bi-rotate" />
                           </th>
