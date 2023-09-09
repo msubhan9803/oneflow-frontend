@@ -411,52 +411,6 @@ export default function Customers() {
               </div>
               {/* End Footer */}
             </div>
-            <div className="d-flex justify-content-md-end justify-content-center">
-              {/* Verification email toast */}
-              <div
-                className="toast align-items-center fade show"
-                style={{ boxShadow: "none" }}
-                role="alert"
-                aria-live="assertive"
-                aria-atomic="true"
-              >
-                <div className="d-flex">
-                  <div className="toast-body fw-light">
-                    <i className="bi bi-check-circle me-2 text-primary" />
-                    Sent verification email.
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-close me-2 m-auto"
-                    data-bs-dismiss="toast"
-                    aria-label="Close"
-                  />
-                </div>
-              </div>
-              {/* End Toast */}
-              {/* Verified account toast */}
-              <div
-                className="toast align-items-center fade show"
-                style={{ boxShadow: "none" }}
-                role="alert"
-                aria-live="assertive"
-                aria-atomic="true"
-              >
-                <div className="d-flex">
-                  <div className="toast-body fw-light">
-                    <i className="bi bi-shield-check me-2 text-primary" />
-                    Verified account
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-close me-2 m-auto"
-                    data-bs-dismiss="toast"
-                    aria-label="Close"
-                  />
-                </div>
-              </div>
-              {/* Sent verification toast */}
-            </div>
           </div>
         </div>
         {/* End Row */}

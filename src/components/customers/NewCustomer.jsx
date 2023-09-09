@@ -192,7 +192,7 @@ export default function NewCustomer() {
             </div>
           )}
           {/* NET DETAILS */}
-          {formik.values.require_net_terms && (
+          {formik.values.require_net_terms && isCommercial && (
             <div className="net-details-field">
               {/* FULL NAME */}
               <div className="form-floating mb-4">

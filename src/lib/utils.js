@@ -75,3 +75,25 @@ export const camelCaseToRegularCase = (camelCaseString) =>
 
 const _snakeToRegularCase = TransformCase(fromSnake, toLower);
 export const snakeToRegularCase = (str) => _snakeToRegularCase(str || "");
+
+export function calculateTimeRemaining(dateString) {
+  // Convert the date string to a Date object
+  const targetDate = new Date(dateString);
+
+  // Get the current date
+  const currentDate = new Date();
+
+  // Calculate the time difference in milliseconds
+  const timeDifference = targetDate - currentDate;
+
+  // Calculate days and hours
+  const days = Math.floor(timeDifference / (1000 * 60 * 60 * 24));
+  const hours = Math.floor(
+    (timeDifference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+  );
+
+  // Construct the formatted time remaining string
+  const timeRemaining = `${days}d ${hours}h`;
+
+  return timeRemaining;
+}

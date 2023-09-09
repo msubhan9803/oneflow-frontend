@@ -1,3 +1,5 @@
+import { USER_ACCOUNT_TYPES } from "@/lib/constants";
+
 export default function FilterBar() {
   return (
     <div
@@ -24,10 +26,14 @@ export default function FilterBar() {
             Account type
           </label>
           <select id="cus_accountTypeFilter" className="form-select">
-            <option value>All</option>
-            <option value="Home owner/tenant">Home owner/tenant</option>
-            <option value="Commercial">Commercial</option>
-            {/* Add other account types if needed */}
+            <option value="" disabled>
+              All
+            </option>
+            {Object.entries(USER_ACCOUNT_TYPES).map(([key, label]) => (
+              <option key={key} value={key}>
+                {label}
+              </option>
+            ))}
           </select>
         </div>
         <div className="mb-3">

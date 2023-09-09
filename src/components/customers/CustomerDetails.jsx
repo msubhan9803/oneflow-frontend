@@ -5,15 +5,18 @@ import {
   USER_ACCOUNT_TYPES,
 } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
+import useMarkPaid from "@/lib/tests/useMarkPaid";
 import useRequests from "@/lib/tests/useRequests";
+import { calculateTimeRemaining } from "@/lib/utils";
 import axios from "axios";
+import clsx from "clsx";
 import Link from "next/link";
 import { useMutation } from "react-query";
 
 export default function CustomerDetails({ customer, refetch }) {
   const authHeaders = useAuthHeaders();
 
-  let { data: requests } = useRequests({
+  let { data: requests, refetch: refetchDetails } = useRequests({
     id: customer.id,
   });
 
@@ -35,6 +38,19 @@ export default function CustomerDetails({ customer, refetch }) {
   );
 
   requests = requests instanceof Array ? requests : [];
+
+  const { mutate: markPaid } = useMarkPaid();
+
+  const markPaidHandler = (event, id, newState) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    markPaid([id, newState], {
+      onSuccess: () => {
+        refetchDetails();
+      },
+    });
+  };
 
   return (
     <div
@@ -210,7 +226,12 @@ export default function CustomerDetails({ customer, refetch }) {
                     <thead>
                       <tr>
                         <th>Request details</th>
-                        <th>Amount</th>
+                        <th>
+                          {customer.isNetPaymentTermRequired
+                            ? "Billing details"
+                            : "Amount"}
+                        </th>
+                        {customer.isNetPaymentTermRequired && <th>Actions</th>}
                       </tr>
                     </thead>
                     <tbody>
@@ -230,12 +251,53 @@ export default function CustomerDetails({ customer, refetch }) {
                             <p className="table-text">
                               {request.jobsiteId.streetAddress}
                             </p>
+                            {customer.isNetPaymentTermRequired && (
+                              <p
+                                class={clsx(
+                                  "text-uppercase fs-6 fw-normal",
+                                  request.isPaid ? "text-primary" : "text-dark"
+                                )}
+                              >
+                                {request.isPaid ? "Paid" : "Unpaid"}
+                              </p>
+                            )}
                           </th>
                           <td>
                             <p className="table-text text-dark">
                               ${(request.total || 0).toFixed(2)}
                             </p>
+                            {request.dueIn && (
+                              <div className="table-text">
+                                {calculateTimeRemaining(request.dueIn)}
+                              </div>
+                            )}
                           </td>
+                          {customer.isNetPaymentTermRequired && (
+                            <div>
+                              <p className="table-text fs-6">
+                                <a
+                                  href="#"
+                                  className="text-decoration-underline text-secondary"
+                                  onClick={(event) =>
+                                    markPaidHandler(event, request.id, true)
+                                  }
+                                >
+                                  Mark paid
+                                </a>
+                              </p>
+                              <p className="table-text fs-6">
+                                <a
+                                  href="#"
+                                  className="text-decoration-underline text-secondary"
+                                  onClick={(event) =>
+                                    markPaidHandler(event, request.id, false)
+                                  }
+                                >
+                                  Mark unpaid
+                                </a>
+                              </p>
+                            </div>
+                          )}
                         </tr>
                       ))}
                     </tbody>
