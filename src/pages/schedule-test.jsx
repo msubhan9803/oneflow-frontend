@@ -1,5 +1,4 @@
-import { useState } from "react";
-import DashboardLayout from "@/components/layout/dashboard";
+// lib
 import {
   FIELD_REQUIRED_MESSAGE,
   PAYMENT_TERMS_VALUES,
@@ -8,11 +7,8 @@ import {
   stripePublishableKey,
   BACKEND_URL,
 } from "@/lib/constants";
-import clsx from "clsx";
-import { useFormik } from "formik";
-import ReactInputMask from "react-input-mask";
-import * as Yup from "yup";
-import Flatpickr from "react-flatpickr";
+
+// stripe
 import { loadStripe } from "@stripe/stripe-js";
 import {
   Elements,
@@ -22,16 +18,32 @@ import {
   useStripe,
   useElements,
 } from "@stripe/react-stripe-js";
+
+// components
 import Link from "next/link";
+import Flatpickr from "react-flatpickr";
+import ReactInputMask from "react-input-mask";
+import DashboardLayout from "@/components/layout/dashboard";
+
+// lib
 import axios from "axios";
+import * as Yup from "yup";
+
+// utils
+import { formatDate, isWithin48Hours } from "@/lib/utils";
+import clsx from "clsx";
+
+// hooks
+import { useState } from "react";
+import { useFormik } from "formik";
+import useCountries from "@/lib/settings/useCountries";
+import useAuth from "@/lib/hooks/useAuth";
+import { useRouter } from "next/router";
+import useScheduleTest from "@/lib/tests/useScheduleATest";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
-import { formatDate, isWithin48Hours } from "@/lib/utils";
-import useAuth from "@/lib/hooks/useAuth";
-import useScheduleTest from "@/lib/tests/useScheduleATest";
-import { useRouter } from "next/router";
-import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -72,6 +84,7 @@ function ScheduleTestForm() {
   });
   const { data: timeSlots } = useTimeSlots();
   const { data: settings } = useAllSettings();
+  const { data: countries } = useCountries();
   const { user } = useAuth();
   const { mutate: scheduleTest, isLoading } = useScheduleTest();
   const [loading, setLoading] = useState(false);
@@ -98,6 +111,8 @@ function ScheduleTestForm() {
       fire_alarm: "",
       fire_alarm_test_mode: "",
       additional_instructions: "",
+      country: "",
+      zip_code: "",
       terms_and_conditions: false,
     },
     validationSchema: Yup.object().shape({
@@ -131,6 +146,8 @@ function ScheduleTestForm() {
       terms_and_conditions: Yup.bool()
         .oneOf([true], "You must accept the terms and conditions")
         .required("You must accept the terms and conditions"),
+      country: requiredStringSchema,
+      zip_code: Yup.number().required(FIELD_REQUIRED_MESSAGE),
     }),
     onSubmit: async (values) => {
       const total = getTotalCost();
@@ -198,6 +215,8 @@ function ScheduleTestForm() {
             additionalInstructions: values.additional_instructions,
             file: values.report,
             total,
+            country: values.country,
+            zipCode: values.zip_code,
             stripeCustomerId: data?.stripeCustomerId,
             paymentMethodId: paymentMethod?.id,
             cardBrand: paymentMethod?.card.brand,
@@ -671,6 +690,55 @@ function ScheduleTestForm() {
                 <div className="col-sm-6 col-12 mb-4">
                   <label className="form-label">CVC</label>
                   <CardCvcElement className="form-control py-3" />
+                </div>
+                <div className="col-sm-6 col-12 mb-4">
+                  <div className="form-floating">
+                    <select
+                      type="text"
+                      name="country"
+                      className={clsx(
+                        "form-control",
+                        formik.errors.country &&
+                          formik.touched.country &&
+                          "is-invalid"
+                      )}
+                      placeholder="Country"
+                      {...formik.getFieldProps("country")}
+                    >
+                      <option value="" disabled>
+                        Select country
+                      </option>
+                      {countries?.map((country) => (
+                        <option key={country.key} value={country.label}>
+                          {country.label}
+                        </option>
+                      ))}
+                    </select>
+                    <label htmlFor="st_primaryContact">Country</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.country}
+                    </span>
+                  </div>
+                </div>
+                <div className="form-floating col-sm-6 col-12 mb-4">
+                  <div className="form-floating">
+                    <input
+                      type="text"
+                      name="zip_code"
+                      className={clsx(
+                        "form-control",
+                        formik.errors.zip_code &&
+                          formik.touched.zip_code &&
+                          "is-invalid"
+                      )}
+                      placeholder="Zip code"
+                      {...formik.getFieldProps("zip_code")}
+                    />
+                    <label htmlFor="st_primaryContact">Zip code</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.zip_code}
+                    </span>
+                  </div>
                 </div>
               </div>
             )}

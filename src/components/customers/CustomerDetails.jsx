@@ -12,6 +12,7 @@ import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
 import { useMutation } from "react-query";
+import { toast } from "react-toastify";
 
 export default function CustomerDetails({ customer, refetch }) {
   const authHeaders = useAuthHeaders();
@@ -32,7 +33,9 @@ export default function CustomerDetails({ customer, refetch }) {
     {
       onSuccess: () => {
         refetch();
-        document.querySelector("#close-customer-details-modal").click();
+        toast.success(
+          "Your net-terms have been approved. You can now schedule tests."
+        );
       },
     }
   );
