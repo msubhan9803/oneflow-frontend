@@ -1,7 +1,10 @@
 import { FIELD_REQUIRED_MESSAGE, USER_ACCOUNT_TYPES } from "@/lib/constants";
+import useRegisterUser from "@/lib/users/useRegisterUser";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { useState } from "react";
+import ReactInputMask from "react-input-mask";
+import { toast } from "react-toastify";
 import * as Yup from "yup";
 
 export default function NewCustomer() {
@@ -9,6 +12,8 @@ export default function NewCustomer() {
     { label: "Home Owner/Tenant", value: "homeOwnerOrTenant" },
     { label: "Commercial", value: "commercial" },
   ];
+
+  const { mutate: registerUser, isLoading } = useRegisterUser();
 
   const formik = useFormik({
     validateOnChange: false,
@@ -22,6 +27,9 @@ export default function NewCustomer() {
       email: "",
       password: "",
       confirm_password: "",
+      full_name: "",
+      role: "",
+      payment_terms: "",
     },
     validationSchema: Yup.object().shape({
       first_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
@@ -38,11 +46,8 @@ export default function NewCustomer() {
       confirm_password: Yup.string()
         .oneOf([Yup.ref("password"), null], "Passwords must match")
         .required(FIELD_REQUIRED_MESSAGE),
-      accept_terms: Yup.bool()
-        .oneOf([true], "Please accept our Terms and Conditions.")
-        .required("Please accept our Terms and Conditions."),
     }),
-    validate: (values) => {
+    validate: async (values) => {
       const errors = {};
 
       if (
@@ -52,9 +57,58 @@ export default function NewCustomer() {
         errors.company_name = FIELD_REQUIRED_MESSAGE;
       }
 
+      if (
+        values.account_type === accountTypes[1].value &&
+        values.require_net_terms
+      ) {
+        await Yup.object()
+          .shape({
+            full_name: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+            role: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+            payment_terms: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+          })
+          .validate(values)
+          .catch((error) => {
+            errors[error.path] = error.message;
+          });
+      }
+
       return errors;
     },
-    onSubmit: async (values) => {},
+    onSubmit: async (values) => {
+      if (isLoading) return;
+
+      registerUser(
+        {
+          accountType: values.account_type,
+          firstName: values.first_name,
+          lastName: values.last_name,
+          companyName: values.company_name,
+          isNetPaymentTermRequired: values.require_net_terms,
+          phoneNumber: values.phone,
+          email: values.email,
+          password: values.password,
+          netPaymentTerm: {
+            fullName: values.full_name,
+            roleOrJobTitle: values.role,
+            paymentTerms: values.payment_terms,
+            phoneNumber: values.phone,
+            email: values.email,
+          },
+          isTermsAndConditionsAccepted: true, // This value doesn't come from the source object
+        },
+        {
+          onSuccess: () => {
+            toast.success("Registerd new user.");
+            document.querySelector("#close-new-customer-modal").click();
+            formik.resetForm();
+          },
+          onError: () => {
+            toast.error("Something went wrong");
+          },
+        }
+      );
+    },
   });
 
   const [showPassword, setShowPassword] = useState(false);
@@ -82,6 +136,7 @@ export default function NewCustomer() {
           className="btn-close"
           data-bs-dismiss="offcanvas"
           aria-label="Close"
+          id="close-new-customer-modal"
         />
       </div>
       <div className="offcanvas-body">
@@ -199,62 +254,94 @@ export default function NewCustomer() {
                 <input
                   type="text"
                   name="Full name"
-                  className="form-control"
-                  id="anc_reqNetName"
+                  className={clsx(
+                    "form-control",
+                    formik.errors.full_name && "is-invalid"
+                  )}
+                  id="of_reqNetName"
                   placeholder="Full name"
+                  {...formik.getFieldProps("full_name")}
                 />
-                <label htmlFor="anc_reqNetName">Full name</label>
-                <span className="invalid-feedback">Name required</span>
+                <label htmlFor="of_reqNetName">Full name</label>
+                <span className="invalid-feedback">
+                  {formik.errors.full_name}
+                </span>
               </div>
               {/* Job Title */}
               <div className="form-floating mb-4">
                 <input
                   type="text"
                   name="Job title"
-                  className="form-control"
-                  id="anc_reqNetRole"
+                  className={clsx(
+                    "form-control",
+                    formik.errors.role && "is-invalid"
+                  )}
+                  id="of_reqNetRole"
                   placeholder="Job title"
+                  {...formik.getFieldProps("role")}
                 />
-                <label htmlFor="anc_reqNetRole">Role/Job title</label>
-                <span className="invalid-feedback">
-                  Role/Job title required
-                </span>
+                <label htmlFor="of_reqNetRole">Role/Job title</label>
+                <span className="invalid-feedback">{formik.errors.role}</span>
               </div>
+
               {/* PAYMENT TERMS */}
               <div className="form-floating mb-4">
                 <select
-                  className="form-select account-type js-select"
-                  id="anc_netPeriod"
+                  className={clsx(
+                    "form-select account-type js-select",
+                    formik.errors.payment_terms && "is-invalid"
+                  )}
+                  id="of_netPeriod"
                   aria-label="Net Period"
                   autoComplete="off"
+                  {...formik.getFieldProps("payment_terms")}
                 >
                   <option disabled value="">
                     Select term
                   </option>
-                  <option value="NET-20">NET 20</option>
-                  <option value="NET-30">NET 30</option>
-                  <option value="NET-45">NET 45</option>
+                  {["NET 20", "NET 30", "NET 45"].map((term) => (
+                    <option
+                      key={term}
+                      value={term.replaceAll(" ", "").toLowerCase()}
+                    >
+                      {term}
+                    </option>
+                  ))}
                 </select>
-                <label htmlFor="anc_netPeriod">Payment terms</label>
+                <label htmlFor="of_netPeriod">Payment terms</label>
+                <span className="invalid-feedback">
+                  {formik.errors.payment_terms}
+                </span>
               </div>
             </div>
           )}
-          {/* PHONE & TEL */}
+          {/* PHONE & EMAIL */}
           <div className="row">
             <div className="col-sm-6">
               <div className="form-floating mb-4">
-                <input
-                  type="text"
-                  name="Phone"
-                  className="form-control js-input-mask"
-                  id="anc_phone"
-                  placeholder="Phone"
-                  data-hs-mask-options='{
-  "mask": "(000) 000-0000"
-}'
-                />
-                <label htmlFor="anc_phone">Phone</label>
-                <span className="invalid-feedback">Field required.</span>
+                <ReactInputMask
+                  mask={"(999) 999-9999"}
+                  maskChar=" "
+                  {...formik.getFieldProps("phone")}
+                >
+                  {(inputProps) => (
+                    <input
+                      type="tel"
+                      name="Phone"
+                      className={clsx(
+                        "form-control phone-mask",
+                        formik.errors.phone &&
+                          formik.touched.phone &&
+                          "is-invalid"
+                      )}
+                      id="phone"
+                      placeholder="Phone"
+                      {...inputProps}
+                    />
+                  )}
+                </ReactInputMask>
+                <label htmlFor="phone">Phone</label>
+                <span className="invalid-feedback">{formik.errors.phone}</span>
               </div>
             </div>
             <div className="col-sm-6">
@@ -262,13 +349,16 @@ export default function NewCustomer() {
                 <input
                   type="text"
                   name="Email"
-                  className="form-control"
-                  id="anc_email"
+                  className={clsx(
+                    "form-control",
+                    formik.errors.email && formik.touched.email && "is-invalid"
+                  )}
+                  id="of_email"
                   placeholder="Email Address"
+                  {...formik.getFieldProps("email")}
                 />
-
-                <label htmlFor="anc_email">Email address</label>
-                <span className="invalid-feedback">Field required.</span>
+                <label htmlFor="of_email">Email address</label>
+                <span className="invalid-feedback">{formik.errors.email}</span>
               </div>
             </div>
           </div>
@@ -377,7 +467,11 @@ export default function NewCustomer() {
             </div>
           </div>
           <div className="d-grid gap-2">
-            <button type="submit" className="btn btn-primary btn-lg fs-4 of-br">
+            <button
+              type="submit"
+              className="btn btn-primary btn-lg fs-4 of-br"
+              disabled={isLoading}
+            >
               Create an account <i className="bi-chevron-right button-icon" />
             </button>
           </div>
