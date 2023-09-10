@@ -7,7 +7,7 @@ import ReactInputMask from "react-input-mask";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 
-export default function NewCustomer() {
+export default function NewCustomer({ refetch }) {
   const accountTypes = [
     { label: "Home Owner/Tenant", value: "homeOwnerOrTenant" },
     { label: "Commercial", value: "commercial" },
@@ -102,6 +102,7 @@ export default function NewCustomer() {
             toast.success("Registerd new user.");
             document.querySelector("#close-new-customer-modal").click();
             formik.resetForm();
+            refetch();
           },
           onError: () => {
             toast.error("Something went wrong");
