@@ -48,9 +48,17 @@ export default function CustomerDetails({ customer, refetch }) {
     event.preventDefault();
     event.stopPropagation();
 
+    // const toast_id = toast.loading("Updating data");
+
     markPaid([id, newState], {
       onSuccess: () => {
         refetchDetails();
+        // toast.update(toast_id, {
+        //   isLoading: false,
+        //   type: "success",
+        //   render: `Updated to ${newState ? "Paid" : "Unpaid"}`,
+        //   autoClose: 0,
+        // });
       },
     });
   };

@@ -24,24 +24,32 @@ export default function useAuth() {
       setIsFirstRender(false);
     }
 
-    if (token) {
-      const expiryDate = new Date(token.expires);
-      if (expiryDate.getTime() > Date.now()) {
-        setStatus(AUTH_STATUS.authenticated);
-      } else {
-        setStatus(AUTH_STATUS.unauthenticated);
-        router.push(
-          ROUTES.login,
-          router.pathname !== ROUTES.login
-            ? {
-                query: {
-                  redirect: router.pathname,
-                },
-              }
-            : undefined
-        );
+    const tokenExpiryHandler = () => {
+      if (token) {
+        const expiryDate = new Date(token.expires);
+        if (expiryDate.getTime() > Date.now()) {
+          setStatus(AUTH_STATUS.authenticated);
+        } else {
+          setStatus(AUTH_STATUS.unauthenticated);
+          router.push(
+            ROUTES.login,
+            router.pathname !== ROUTES.login
+              ? {
+                  query: {
+                    redirect: router.pathname,
+                  },
+                }
+              : undefined
+          );
+        }
       }
-    }
+    };
+
+    tokenExpiryHandler();
+
+    const intervalId = window.setInterval(tokenExpiryHandler, 1000);
+
+    return () => window.clearInterval(intervalId);
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
