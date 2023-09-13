@@ -74,7 +74,7 @@ export default function Customers() {
     });
   };
 
-  const navigateToDetails = (event, customer) => {
+  const navigateToDetails = (event, linkId) => {
     event.stopPropagation();
 
     const clickableElements = ["A", "BUTTON", "INPUT"];
@@ -84,7 +84,7 @@ export default function Customers() {
       return;
     }
 
-    router.push("#");
+    document.querySelector("#" + linkId).click();
   };
 
   const { mutate: resendEmail } = useResendEmail();
@@ -210,7 +210,7 @@ export default function Customers() {
                       {data?.results?.map((customer) => (
                         <tr
                           onClick={(event) =>
-                            navigateToDetails(event, customer)
+                            navigateToDetails(event, "details-" + customer.id)
                           }
                           className="cursor-pointer"
                           key={customer.id}
@@ -224,6 +224,7 @@ export default function Customers() {
                                 data-bs-target="#reg_customerDetails"
                                 aria-controls="customerDetails"
                                 onClick={() => setSelectedCustomer(customer)}
+                                id={"details-" + customer.id}
                               >
                                 {customer.fullName}{" "}
                               </a>
