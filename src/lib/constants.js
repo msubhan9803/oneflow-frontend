@@ -19,6 +19,8 @@ export const ROUTES = Object.freeze({
   request: "/request",
   terms_and_conditions: "#",
   customers: "/customers",
+  reports: "/reports",
+  report: "/report",
 });
 
 export const UNPROTECTED_ROUTES = [

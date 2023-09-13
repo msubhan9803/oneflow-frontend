@@ -109,12 +109,12 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </Link>
                 </div>
                 <div className="nav-item">
-                  <a
+                  <Link
                     className={clsx(
                       "nav-link align-items-center",
                       disable && "disabled"
                     )}
-                    href="#"
+                    href={ROUTES.reports}
                   >
                     <img
                       className={clsx("me-2", disable && "opacity-50")}
@@ -123,7 +123,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                       alt=""
                     />
                     <span className="nav-link-title fs-4">Reports</span>
-                  </a>
+                  </Link>
                 </div>
                 <div className="nav-item">
                   <a
