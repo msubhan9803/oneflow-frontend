@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import useUserStore from "../store/useUserStore";
-import { AUTH_STATUS, ROUTES } from "../constants";
+import { AUTH_STATUS, ROUTES, UNPROTECTED_ROUTES } from "../constants";
 import { useRouter } from "next/router";
 
 /**
@@ -25,7 +25,7 @@ export default function useAuth() {
     }
 
     const tokenExpiryHandler = () => {
-      if (token) {
+      if (token && !UNPROTECTED_ROUTES.includes(router.pathname)) {
         const expiryDate = new Date(token.expires);
         if (expiryDate.getTime() > Date.now()) {
           setStatus(AUTH_STATUS.authenticated);
