@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>Report Details (Admin) - One Flow</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/css/vendor.min.css">
+
+  <!-- CSS Front Template -->
+  <link rel="stylesheet" href="./assets/css/theme.min.css?v=1.0">
+
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+  <script>
+        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
+        window.hs_config.gulpRGBA = (p1) => {
+  const options = p1.split(',')
+  const hex = options[0].toString()
+  const transparent = options[1].toString()
+
+  var c;
+  if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+    c= hex.substring(1).split('');
+    if(c.length== 3){
+      c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c= '0x'+c.join('');
+    return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+',' + transparent + ')';
+  }
+  throw new Error('Bad Hex');
+}
+        window.hs_config.gulpDarken = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = -parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        window.hs_config.gulpLighten = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        </script>
+</head>
+
+<body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl">
+
+  <!-- ========== HEADER ========== -->
+  <header id="header" class="navbar navbar-expand-lg navbar-fixed navbar-height navbar-container navbar-bordered bg-light">
+    <div class="navbar-nav-wrap">
+      <!-- Logo -->
+
+      <a class="navbar-brand" href="./index.html" aria-label="Front">
+        <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
+
+      </a>
+      <!-- End Logo -->
+
+      <div class="navbar-nav-wrap-content-end">
+        <!-- Navbar -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <!-- Notification -->
+            <div class="dropdown d-none d-sm-block">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 18rem;">
+                <div class="card">
+                  <!-- Header -->
+                  <div class="card-header card-header-content-between">
+                    <h4 class="card-title mb-0 fw-normal">Notifications</h4>
+
+                  </div>
+                  <!-- End Header -->
+
+                  <!-- Body -->
+                  <div>
+                    <!-- Tab Content -->
+                    <ul class="list-group list-group-flush navbar-card-list-group">
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <a href="#">
+                          <div class="row">
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Reminder</h5>
+                              <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+                          </div>
+
+                        </a>
+                      </li>
+                      <!-- End Item -->
+
+                      <!-- Item -->
+                      <li class="list-group-item">
+
+                        <a href="#">
+                          <div class="row">
+
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Payment</h5>
+                              <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+
+                          </div>
+                        </a>
+                      </li>
+                      <!-- End Item -->
+
+                    </ul>
+                  </div>
+                  <!-- End Body -->
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div class="d-block d-sm-none">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" data-bs-toggle="offcanvas" data-bs-target="#notificationsDrawer">
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+            </div>
+
+            <!-- OFFCANVAS: FILTER BAR -->
+            <div class="offcanvas offcanvas-end d-block d-sm-none" datas-bs-backdrop="false" tabindex="-1" id="notificationsDrawer" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header">
+                <h1 id="offcanvasRightLabel" class="fw-normal">Notifications</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-bodys">
+
+                <div>
+                  <!-- Tab Content -->
+                  <ul class="list-group list-group-flush navbar-card-list-group">
+                    <!-- Item -->
+                    <li class="list-group-item">
+                      <a href="#">
+                        <div class="row">
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+                        </div>
+
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                    <!-- Item -->
+                    <li class="list-group-item">
+
+                      <a href="#">
+                        <div class="row">
+
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+
+                        </div>
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+            <!-- End Notification -->
+          </li>
+
+          <li class="nav-item">
+            <!-- Account -->
+            <div class="dropdown">
+              <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <span class="avatar avatar-sm avatar-soft-primary avatar-circle">
+                  <span class="avatar-initials">CH</span>
+                </span>
+              </a>
+
+              <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
+                <div class="dropdown-item-text">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                      <h5 class="mb-0">Charlie Harrell</h5>
+                      <p class="card-text text-body">PRO</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">My account</a>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">Sign out</a>
+              </div>
+            </div>
+            <!-- End Account -->
+          </li>
+          <li class="nav-item">
+            <!-- <div class="navbar-nasv-wrap-content-start"> -->
+            <!-- Navbar Vertical Toggle -->
+            <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+              <i class="bi bi-x-lg navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+              <i class="bi bi-list navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+            </button>
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- </div> -->
+          </li>
+        </ul>
+        <!-- End Navbar -->
+      </div>
+    </div>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main" class="main">
+    <!-- Navbar Vertical -->
+    <aside class="js-navbar-vertical-aside navbar navbar-vertical-aside navbar-vertical navbar-vertical-fixed navbar-expand-xl navbar-bordered bg-light  ">
+      <div class="navbar-vertical-container">
+        <div class="navbar-vertical-footer-offset">
+
+          <a class="navbar-brand" href="./of-welcome.html">
+            <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
+
+          </a>
+          <!-- End Logo --->
+
+          <!-- Navbar Vertical Toggle -->
+
+          <!-- End Navbar Vertical Toggle -->
+
+          <!-- Content -->
+          <div class="navbar-vertical-content">
+            <div id="navbarVerticalMenu" class="nav nav-pills nav-vertical card-navbar-nav">
+
+              <div class="nav-item my-5">
+
+                <a href="#" class="btn btn-sm btn-primary of-br fs-4 w-100"><i class="bi bi-check-circle-fill me-2"></i>
+                  Schedule
+                  test</a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./of-jobsites.html">
+
+                  <img class="me-2 opacity-50" src="./assets/img/icons/job-sites.svg" style="width: 2rem;">
+
+                  <span class="nav-link-title fs-4">Job sites</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/requests.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Requests</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#l">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/reports.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Reports</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./documentation/typography.html" data-placement="left">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/settings.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Settings</span>
+                </a>
+              </div>
+
+              <!-- Collapse -->
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Onboarding" role="button" data-bs-toggle="collapse" data-bs-target="#Onboarding" aria-expanded="true" aria-controls="Onboarding">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Onboarding</span>
+                </a>
+
+                <div id="Onboarding" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+                  <a class="nav-link" href="./of-signup.html">Sign up</a>
+                  <a class="nav-link" href="./of-login.html">Login</a>
+                  <a class="nav-link" href="./of-net-terms.html">Net terms Request</a>
+                  <a class="nav-link" href="./of-forgot-password.html">Forgot Passsword</a>
+                  <a class="nav-link" href="./of-reset-password.html">Reset Passsword</a>
+                  <a class="nav-link" href="./of-account-verification.html">Acc. Verification</a>
+                  <a class="nav-link" href="./of-welcome.html">Welcome - Normal</a>
+                  <a class="nav-link" href="./of-welcome-net.html">Welcome - Net</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-controls="Screens">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Screens</span>
+                </a>
+
+                <div id="Screens" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-add-jobsite-ob.html">Add
+                    jobsite (OB)</a>
+                  <a class="nav-link" href="./of-add-jobsite.html">Add
+                    jobsite</a>
+                  <a class="nav-link" href="./of-edit-jobsite.html">Edit
+                    jobsite</a>
+                  <a class="nav-link" href="./of-jobsites.html">All
+                    jobsites</a>
+                  <a class="nav-link" href="./of-jobsite-details.html">
+                    Jobsite details</a>
+                  <a class="nav-link" href="./of-requests-net.html">
+                    Requests - OB Net Terms</a>
+                  <a class="nav-link" href="./of-empty-reports.html">
+                    Reports - Empty</a>
+                  <a class="nav-link" href="./of-schedule-test.html">
+                    Schedule tests</a>
+                  <a class="nav-link" href="./of-schedule-test-net20.html">
+                    Schedule tests - Net20</a>
+                  <a class="nav-link" href="./of-request-confirmation.html">
+                    Request Confirmation</a>
+                  <a class="nav-link" href="./of-check-status.html">
+                    Status Checker</a>
+                  <a class="nav-link" href="./of-requests.html">
+                    All Requests</a>
+                  <a class="nav-link" href="./of-request-details.html">
+                    Request details</a>
+                  <a class="nav-link" href="./of-reports.html">
+                    Reports</a>
+
+                  <a class="nav-link" href="./of-report-details.html">
+                    Report details</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-controls="Admin">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Admin</span>
+                </a>
+
+                <div id="Admin" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-admin-customers.html">
+                    Customers</a>
+                  <a class="nav-link" href="./of-requests-admin.html">
+                    All Requests (A)</a>
+                  <a class="nav-link" href="./of-request-details-admin.html">
+                    Requests details (A)</a>
+                  <a class="nav-link" href="./of-admin-jobsites.html">
+                    Jobsites (A)</a>
+
+                  <a class="nav-link" href="./of-admin-jobsite-details.html">
+                    Jobsites details (A)</a>
+
+                  <a class="nav-link" href="./of-reports-admin.html">
+                    Reports (A)</a>
+
+                  <a class="nav-link" href="./of-report-details-admin.html">
+                    Report details (A)</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- End Content -->
+
+          <!-- Footer -->
+
+        </div>
+      </div>
+    </aside>
+    <!-- End Navbar Vertical -->
+
+    <!-- Content -->
+    <div class="content container">
+      <div class="row justify-content-center">
+
+        <div class="col-lg-12 col-12">
+
+          <!-- HEADER -->
+          <div class="d-flex mb-3 mb-sm-5 align-items-center justify-content-between">
+
+            <a href="./of-reports-admin.html" class="btn btn-icon btn-primary rounded-pill fw-bold"><i class="bi bi-chevron-left"></i></a>
+
+            <a href="./of-check-status.html" class="btn btn-soft-primary br-100"><i class="bi bi-info-circle me-1"></i>
+              Check status</a>
+
+          </div>
+
+          <div class="row justify-content-between">
+            <div class="col-lg-6 col-sm-6 col-12 mb-sm-4 mb-8">
+              <span class="text-intro text-uppercase text-dark">Service details</span>
+              <h1 class="display-3 text-dark fw-light">OF#87659876</h1>
+              <h3 class="display-5 mb-0 text-dark fw-light">3500 E Woodbine Rd, Orange CA 92867</h3>
+              <p class="fs-4 fw-light text-secondary text-uppercase">Sep 5th, 2023 - 10:00AM</p>
+              <span class="badge bg-soft-secondary rounded-pill status-badge">Pending</span>
+            </div>
+
+            <div class="col-lg-6 col-sm-6 col-12 text-sm-end text-start">
+              <span class="text-intro text-uppercase text-dark">Customer details</span>
+              <h3 class="display-4 mb-0 text-dark fw-light">Charlie Harrell</h3>
+              <p><a href="#" class="fs-4 fw-light text-secondary text-uppercase">517-841-2911</a></p>
+
+              <a href="#" class="btn btn-sm btn-soft-secondary br-100 text-uppercase" data-bs-toggle="modal" data-bs-target="#repD_updateStatusModal">Update
+                Status <i class="bi bi-chevron-down ms-3"></i>
+              </a>
+            </div>
+
+          </div>
+
+          <div class="border border-1 my-5"></div>
+
+          <div class="row mb-5">
+            <div class="col-lg-6 col-sm-8 col-12 mb-sm-0 mb-5">
+              <div class="d-flex">
+
+                <!-- NEW TEST -->
+                <a href="#" data-bs-toggle="modal" data-bs-target="#ofRep_addTestModal" class="btn btn-outline-primary br-100 me-3 d-none d-sm-flex"><i class="bi bi-plus-lg me-3"></i>
+                  Add test</a>
+
+                <!-- NEW TEST - MOBILE -->
+                <a href="#" data-bs-toggle="modal" data-bs-target="#ofRep_addTestModal" class="btn btn-icon btn-outline-primary rounded-pill fw-bold me-3 d-flex d-sm-none"><i class="bi bi-plus-lg fs-2"></i></a>
+
+                <!-- ATTACH FILE -->
+                <a href="#" class="btn btn-icon btn-outline-primary rounded-pill fw-bold me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Attach file"><i class="bi bi-paperclip fs-2"></i></a>
+
+                <!-- SHARE REPORT -->
+                <div class="justify-content-center align-items-center me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Share report">
+                  <a href="#" data-bs-toggle="modal" data-bs-target="#ofRep_shareReportModal" class="btn btn-icon btn-outline-primary rounded-pill fw-bold"><i class="bi bi-envelope-check fs-2"></i></a>
+                </div>
+
+                <!-- ADD NOTE -->
+                <div class="justify-content-center align-items-center me-3" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Add note">
+                  <a href="#" data-bs-toggle="modal" data-bs-target="#of_addNoteModalReports" class="btn btn-icon btn-outline-primary rounded-pill fw-bold"><i class="bi bi-journal-plus fs-2"></i></a>
+                </div>
+
+                <!-- VIEW NOTES -->
+                <div class="justify-content-center align-items-center" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="View notes">
+                  <a href="#" data-bs-toggle="offcanvas" data-bs-target="#reportNotes" aria-controls="reportNotes" class="btn btn-icon btn-outline-primary rounded-pill fw-bold"><i class="bi bi-chat-left-text-fill fs-2"></i></a>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="col-lg-6 col-sm-4 col-12 text-lg-end text-sm-end text-start">
+              <h3 class="fs-3 mb-3 text-dark fw-light">Files</h3>
+
+              <div class="d-flex flex-column">
+                <div>
+                  <a href="#" class="text-secondary fs-5 text-decoration-underline fw-light me-2">1242 S
+                    Main...pdf</a> <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+                </div>
+
+                <div>
+                  <a href="#" class="text-secondary fs-5 text-decoration-underline fw-light me-2">1242 S
+                    Main (2)...pdf</a> <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- ACTIVE TABLE -->
+          <div class="card mb-7">
+            <!-- Header -->
+            <div class="card-header">
+              <div class="justify-content-between align-items-center d-flex gap-2">
+                <div class="col-sm-6 col-lg-4 col-6">
+                  <input id="repAD_searchInput" type="text" class="form-control" placeholder="Search..." aria-label="Search users">
+                </div>
+
+                <div class="col-sm-3 col-lg-2 col-6">
+                  <select id="repAD_statusFilter" class="form-select">
+                    <option value="">Filter</option>
+                    <option value="Passed">Passed</option>
+                    <option value="Failed">Failed</option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+            <!-- End Header -->
+
+            <!-- Table: PENDING -->
+            <div>
+              <div class="table-responsive">
+                <table class="repAD_js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                  <thead class="thead-light">
+                    <tr>
+                      <th data-sort="text" data-sort-state="0">Serial no.<i class="bi bi-chevron-expand bi-rotate"></i>
+                      </th>
+
+                      <th data-sort="text" data-sort-state="0">Device info<i class="bi bi-chevron-expand bi-rotate"></i>
+                      </th>
+                      <th data-sort="text" data-sort-state="0">Location<i class="bi bi-chevron-expand bi-rotate"></i>
+                      </th>
+
+                      <th data-sort="text" data-sort-state="0">Created <i class="bi bi-chevron-expand bi-rotate"></i>
+                      </th>
+                      <th data-sort="text" data-sort-state="0">Snapshots <i class="bi bi-chevron-expand bi-rotate"></i>
+                      </th>
+                      <th data-sort="text" data-sort-state="0">Status <i class="bi bi-chevron-expand bi-rotate"></i>
+                      </th>
+
+                      <th>Actions</th>
+
+                    </tr>
+                  </thead>
+
+                  <tbody>
+
+                    <tr>
+                      <td>
+
+                        <a href="#" class="mb-0 text-dark serial-no">415A1
+                        </a>
+
+                      </td>
+
+                      <td>
+                        <!-- MAKE + MODEL -->
+                        <div class="d-flex flex-column">
+                          <span class="acc-type-text">Make & Model</span>
+
+                          <span>FEBCO - 825Y
+                          </span>
+                        </div>
+                      </td>
+
+                      <td>
+                        <p class="table-text">Basement</p>
+                      </td>
+
+                      <td>
+                        <p class="table-text">Sep 11, 2023 - 14:23</p>
+                      </td>
+
+                      <td>
+
+                        <div class="d-flex flex-column">
+                          <a href="#" class="text-secondary fs-6 text-decoration-underline text-uppercase fw-light">IMG4251424-1.png</a>
+                          <a href="#" class="text-secondary fs-6 text-decoration-underline text-uppercase fw-light">IMG4251424-1.png</a>
+
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <span class="badge bg-soft-primary rounded-pill status-badge text-primary">Passed</span>
+                      </td>
+
+                      <td>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#ofRep_updateTestModal" class="fs-6 text-uppercase me-1 text-gray-700">Edit</a>
+                        <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteTestModal"><i class="bi bi-x-circle-fill"></i></a>
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td>
+
+                        <a href="#" class="mb-0 text-dark serial-no">AAY6751
+                        </a>
+
+                      </td>
+
+                      <td>
+                        <!-- MAKE + MODEL -->
+                        <div class="d-flex flex-column">
+                          <span class="acc-type-text">Make & Model</span>
+
+                          <span>FEBCO - 6725s
+                          </span>
+                        </div>
+                      </td>
+
+                      <td>
+
+                        <p class="table-text">Kitchen</p>
+                      </td>
+
+                      <td>
+                        <p class="table-text">Sep 7, 2023 - 14:23</p>
+                      </td>
+
+                      <td>
+
+                        <div class="d-flex flex-column">
+                          <a href="#" class="text-secondary fs-6 text-decoration-underline text-uppercase fw-light">IMG4251424-1.png</a>
+
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <span class="badge bg-soft-danger rounded-pill status-badge">Failed</span>
+                      </td>
+
+                      <td>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#ofRep_updateTestModal" class="fs-6 text-uppercase me-1 text-gray-700">Edit</a>
+                        <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#of_deleteTestModal"><i class="bi bi-x-circle-fill"></i></a>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- End Table -->
+
+            <!-- Footer -->
+            <div class="card-footer mb-0 pb-0">
+              <!-- Pagination -->
+
+              <p id="repAD_noResultsMsg" class="text-center mt-2 fw-light" style="display: none;">No tests yet for this
+                report</p>
+
+              <div class="d-flex justify-content-between pb-3">
+
+                <span>Total Records: 20</span>
+                <nav id="repAD_paginationNav" aria-label="Page navigation">
+                  <ul class="pagination justify-content-end">
+
+                  </ul>
+                </nav>
+              </div>
+
+              <!-- End Pagination -->
+            </div>
+            <!-- End Footer -->
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+    <!-- End Content -->
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="row justify-content-between align-items-center">
+        <div class="col">
+          <p class="fs-6 mb-0">&copy; 2023 One Flow Backflow, ltd</p>
+        </div>
+        <!-- End Col -->
+
+        <div class="col-auto">
+          <div class="d-flex justify-content-end">
+
+            <ul class="list-inline list-separator">
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">FAQ</a>
+              </li>
+
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">Contact</a>
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+        <!-- End Col -->
+      </div>
+      <!-- End Row -->
+    </div>
+    <!-- End Footer -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- MODALS & DRAWERS  -->
+
+  <!-- ADD TEST MODAL -->
+  <div class="modal fade" id="ofRep_addTestModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="ofRep_addTestModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add new test</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addBackflowTestForm">
+
+            <span class="divider-start text-dark text-uppercase mb-4">Device details</span>
+            <!-- DEVICE SERIAL NO. -->
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="Device - serial" class="form-control" id="rnt_serialNo" placeholder="Serial no.">
+              <label for="rnt_serialNo">Serial no.</label>
+              <span class="invalid-feedback">Field required</span>
+
+            </div>
+
+            <!-- DEVICE MAKE & MODEL -->
+            <div class="row">
+              <div class="col-sm-6">
+
+                <div class="form-floating mb-4">
+                  <input type="text" name="Device - make" class="form-control" id="rnt_Make" placeholder="Make">
+                  <label for="rnt_Make">Make</label>
+                </div>
+
+              </div>
+
+              <div class="col-sm-6">
+
+                <div class="form-floating mb-4">
+                  <input type="text" name="Device - model" class="form-control" id="rnt_Model" placeholder="Model">
+                  <label for="rnt_Model">Model</label>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- DEVICE LOCATION-->
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Device location on property" class="form-control" id="rnt_DeviceLocation" placeholder="Device location on property">
+              <label for="rnt_DeviceLocation">Device location on property</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <!-- TEST STATUS -->
+            <div class="col-12 mb-4">
+              <div class="form-floating">
+                <select name="Test status" class="form-select county-select" id="rnt_testStatus">
+                  <option selected disabled value="">Select an option</option>
+                  <option value="PASSED">PASSED</option>
+                  <option value="FAILED">FAILED</option>
+                </select>
+                <label for="rnt_testStatus">Test status</label>
+                <span class="invalid-feedback">Field required</span>
+              </div>
+            </div>
+
+            <!-- NOTES -->
+            <div class="col-12 mb-4">
+              <div class="form-floating">
+                <textarea name="Notes" class="form-control" placeholder="Enter details here..." id="rnt_reportNotes" style="height: 100px"></textarea>
+                <label for="rnt_reportNotes">Enter details here...</label>
+              </div>
+            </div>
+
+            <!-- UPLOAD SNAPSHOTS -->
+            <div class="col-12 mb-4">
+              <div class="d-flex flex-column">
+                <label for="rnt_attachSnapshots" class="form-label">Upload snapshots (2 max)</label>
+                <input class="form-control form-control-standard" type="file" id="rnt_attachSnapshots">
+              </div>
+
+              <div class="d-flex flex-column mt-4 d-none">
+                <div class="snapshot-item mb-2">
+                  <span class="text-uppercase fs-6 fw-normal">IMG14245152.jpg</span>
+                  <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+                </div>
+                <div class="snapshot-item mb-2">
+                  <span class="text-uppercase fs-6 fw-normal">IMG142487152.jpg</span>
+                  <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Add test <i class="bi-chevron-right button-icon"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATE TEST MODAL - ADMIN -->
+  <div class="modal fade" id="ofRep_updateTestModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="ofRep_updateTestModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Update test</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addBackflowTestForm">
+
+            <span class="divider-start text-dark text-uppercase mb-4">Device details</span>
+            <!-- DEVICE SERIAL NO. -->
+
+            <div class="form-floating mb-4">
+
+              <input value="415A1" type="text" name="Device - serial" class="form-control" id="rnt_serialNo" placeholder="Serial no.">
+              <label for="rnt_serialNo">Serial no.</label>
+              <span class="invalid-feedback">Field required</span>
+
+            </div>
+
+            <!-- DEVICE MAKE & MODEL -->
+            <div class="row">
+              <div class="col-sm-6">
+
+                <div class="form-floating mb-4">
+                  <input value="FEBCO" type="text" name="Device - make" class="form-control" id="rnt_Make" placeholder="Make">
+                  <label for="rnt_Make">Make</label>
+                </div>
+
+              </div>
+
+              <div class="col-sm-6">
+
+                <div class="form-floating mb-4">
+                  <input value="825Y" type="text" name="Device - model" class="form-control" id="rnt_Model" placeholder="Model">
+                  <label for="rnt_Model">Model</label>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- DEVICE LOCATION-->
+            <div class="form-floating mb-4">
+              <input value="Basement" type="text" name="Device location on property" class="form-control" id="rnt_DeviceLocation" placeholder="Device location on property">
+              <label for="rnt_DeviceLocation">Device location on property</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <!-- TEST STATUS -->
+            <div class="col-12 mb-4">
+              <div class="form-floating">
+                <select name="Test status" class="form-select county-select" id="rnt_testStatus">
+                  <option disabled value="">Select an option</option>
+                  <option selected value="PASSED">PASSED</option>
+                  <option value="FAILED">FAILED</option>
+                </select>
+                <label for="rnt_testStatus">Test status</label>
+                <span class="invalid-feedback">Field required</span>
+              </div>
+            </div>
+
+            <!-- NOTES -->
+            <div class="col-12 mb-4">
+              <div class="form-floating">
+                <textarea name="Notes" class="form-control" placeholder="Enter details here..." id="rnt_reportNotes" style="height: 100px">This is a note</textarea>
+                <label for="rnt_reportNotes">Enter details here...</label>
+              </div>
+            </div>
+
+            <!-- UPLOAD SNAPSHOTS -->
+            <div class="col-12 mb-4">
+              <div class="d-flex flex-column">
+                <label for="rnt_attachSnapshots" class="form-label">Upload snapshots (2 max)</label>
+                <input class="form-control form-control-standard" type="file" id="rnt_attachSnapshots">
+              </div>
+
+              <div class="d-flex flex-column mt-4">
+                <div class="snapshot-item mb-2">
+                  <span class="text-uppercase fs-6 fw-normal">IMG14245152.jpg</span>
+                  <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+                </div>
+                <div class="snapshot-item mb-2">
+                  <span class="text-uppercase fs-6 fw-normal">IMG142487152.jpg</span>
+                  <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Update test <i class="bi-chevron-right button-icon"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHARE REPORT MODAL - ADMIN -->
+  <div class="modal fade" id="ofRep_shareReportModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="ofRep_shareReportModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Share report</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="shareReportForm">
+
+            <!-- DEVICE SERIAL NO. -->
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Email subject" class="form-control" id="sr_subject" placeholder="Subject">
+              <label for="sr_subject">Subject</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <!-- Select -->
+            <div class="tom-select-custom mb-4">
+              <label for="sr_selectEmails" class="text-intro text-uppercase text-dark mb-2">Send to</label>
+              <select class="js-report-emails-admin form-select" autocomplete="off" multiple data-hs-tom-select-options='{
+      "create": true,
+      "placeholder": "Add or type email address"
+    }'>
+
+                <option value="jteller@calwater.com">jteller@calwater.com</option>
+                <option value="mjones@mesawater.com">mjones@mesawater.com</option>
+              </select>
+            </div>
+            <!-- End Select -->
+
+            <!-- ATTACHMENTS -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <span class="text-dark text-uppercase">Attachments</span>
+
+              <a href="#" class="text-primary text-uppercase fs-6"><i class="bi bi-plus-circle"></i>
+                Add file</a>
+            </div>
+
+            <div class="d-flex flex-column mb-4">
+              <div>
+                <a href="#" class="text-secondary fs-5 text-decoration-underline fw-light me-2">1242 S
+                  Main...pdf</a> <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+              </div>
+
+              <div>
+                <a href="#" class="text-secondary fs-5 text-decoration-underline fw-light me-2">1242 S
+                  Main (2)...pdf</a> <a href="#"><i class="bi bi-x-lg text-danger"></i></a>
+              </div>
+
+            </div>
+
+            <span class="divider-start text-dark text-uppercase mb-4">Message</span>
+
+            <div class="col-12 mb-4">
+              <div class="form-floating">
+                <textarea name="Notes" class="form-control" placeholder="Enter details here..." id="sr_emailBody" style="height: 250px"></textarea>
+                <label for="sr_emailBody" class="fw-light">Enter details here...</label>
+              </div>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Send <i class="bi-chevron-right button-icon"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATE REPORT STATUS MODAL - ADMIN -->
+  <div id="repD_updateStatusModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="repD_updateStatusModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document">
+
+      <div class="modal-content">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center">Update status</h2>
+        </div>
+        <div class="modal-body">
+
+          <div class="form-floating">
+            <select name="Update status" class="form-select jobsite-select" id="cr_status">
+              <option selected disabled value="">Select status</option>
+              <option value="PENDING">PENDING
+              </option>
+              <option value="COMPLETED">COMPLETED
+              </option>
+
+            </select>
+            <label for="st_selectJobsite">Options</label>
+            <span class="invalid-feedback">Field required.</span>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-soft-secondary btn-sm br-100" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm br-100">Save changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal -->
+
+  <!-- ADD NOTE MODAL - ADMIN -->
+  <div id="of_addNoteModalReports" class="modal fade" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="of_addNoteModalReports" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="fs-1 fw-normal text-center">Add note</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form action="">
+          <div class="modal-body">
+            <div class="d-flex justify-content-between">
+              <label for="of_noteDetails" class="form-label">Details</label>
+
+              <span id="maxLengthCount" class="text-muted"></span>
+            </div>
+            <textarea class="js-count-characters-reports form-control" id="of_noteDetails" placeholder="Note details" rows="4" maxlength="250" data-hs-count-characters-options='{
+                        "output": "#maxLengthCount"
+                      }'></textarea>
+          </div>
+          <div class="modal-footer justify-content-start p-3">
+            <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm of-br">Add note</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE TEST MDOAL - ADMIN -->
+  <div id="of_deleteTestModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="of_deleteTestModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 20rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center" id="exampleModalCenterTitle">Delete test?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-light">Are you sure you want to delete this test? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES DRAWER - ADMIN -->
+  <div class="offcanvas offcanvas-end reports-drawer" datas-bs-backdrop="false" tabindex="-1" id="reportNotes" aria-labelledby="reportNotesLabel">
+    <div class="offcanvas-header">
+      <div>
+        <h1 id="offcanvasRightLabel" class="fw-normal mb-1">Notes</h1>
+      </div>
+
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+
+      <div class="row mb-3">
+        <div class="col-12">
+          <div class="note-item border-bottom">
+
+            <div class="row d-flex justify-content-between">
+
+              <div class="col-sm-10 col-11">
+                <div class="note-header d-flex flex-column mb-2">
+                  <span class="fs-4 fw-normal text-dark">Wed, Aug 8 2023 - 05:39PM</span>
+
+                </div>
+
+                <p class="note-text">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Perspiciatis
+                  error, qui reiciendis
+                  cumque dolor quam?</p>
+              </div>
+
+              <div class="col-auto col-1">
+                <a href="#"><i class="bi bi-trash3 text-secondary"></i></a>
+              </div>
+
+              <div class="p-3 d-flex align-items-center justify-content-between mt-3 text-intro text-dark badge bg-light">
+
+                <span>Delete note?</span>
+
+                <div>
+                  <a href="#" class="text-secondary me-3"><i class="bi bi-check-lg text-primary me-1"></i>YES</a>
+
+                  <a href="#" class="text-secondary"><i class="bi bi-x-lg text-danger me-1"></i>NO</a>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- END MODALS & DRAWERS -->
+
+    <!-- JS Implementing Plugins -->
+    <script src="./assets/js/vendor.min.js"></script>
+
+    <!-- JS Front -->
+    <script src="./assets/js/theme.min.js"></script>
+
+    <!-- JS Plugins Init. -->
+    <script>
+      (function () {
+        // INITIALIZATION OF NAVBAR VERTICAL ASIDE
+        new HSSideNav('.js-navbar-vertical-aside').init();
+
+        // INITIALIZATION OF COUNT CHARACTERS
+        new HSCountCharacters('.js-count-characters-reports')
+
+        // INITIALIZATION OF SELECT
+        HSCore.components.HSTomSelect.init('.js-report-emails-admin')
+
+      })()
+    </script>
+
+</body>
+
+</html>
