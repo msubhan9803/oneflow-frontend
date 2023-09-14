@@ -164,12 +164,12 @@ export default function CheckStatus() {
                       Check Status{" "}
                       <i className="bi-chevron-right button-icon" />
                     </button>
-                    <p className="fs-light fs-6 pt-2 mb-0">
+                    <div className="fs-light fs-6 pt-2 mb-0">
                       Where to find{" "}
                       <Tooltip text="Check your requests or email">
                         <i className=" ms-1 bi bi-question-circle-fill" />
                       </Tooltip>
-                    </p>
+                    </div>
                   </div>
                 </form>
               </div>
