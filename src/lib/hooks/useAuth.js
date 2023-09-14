@@ -31,16 +31,7 @@ export default function useAuth() {
           setStatus(AUTH_STATUS.authenticated);
         } else {
           setStatus(AUTH_STATUS.unauthenticated);
-          router.push(
-            ROUTES.login,
-            router.pathname !== ROUTES.login
-              ? {
-                  query: {
-                    redirect: router.pathname,
-                  },
-                }
-              : undefined
-          );
+          router.push(ROUTES.login);
         }
       }
     };

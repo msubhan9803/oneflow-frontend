@@ -1,4 +1,47 @@
+import { slowDeepCopy } from "@/lib/utils";
+import clsx from "clsx";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import { FileInput } from "../shared/form/FileInput";
+import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+
 export default function AddTestModal() {
+  const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
+
+  const formik = useFormik({
+    initialValues: {
+      serial_no: "",
+      make: "",
+      model: "",
+      device_location: "",
+      test_status: "",
+      details: "",
+      snapshots: [],
+    },
+    validationSchema: Yup.object().shape({
+      serial_no: requiredStringSchema,
+      make: requiredStringSchema,
+      model: requiredStringSchema,
+      device_location: requiredStringSchema,
+      test_status: requiredStringSchema,
+      details: Yup.string(),
+      snapshots: Yup.array().max(2, "Max 2 snapshots"),
+    }),
+    onSubmit: (values) => console.log(values),
+  });
+
+  /**
+   *
+   * @param {string} className
+   * @param {string} field
+   * @returns {string}
+   */
+  const formControlClassName = (className, field) =>
+    clsx(
+      className,
+      formik.errors[field] && formik.touched[field] && "is-invalid"
+    );
+
   return (
     <div
       className="modal fade"
@@ -21,22 +64,24 @@ export default function AddTestModal() {
             />
           </div>
           <div className="modal-body">
-            <form id="addBackflowTestForm">
+            <form id="addBackflowTestForm" onSubmit={formik.handleSubmit}>
               <span className="divider-start text-dark text-uppercase mb-4">
                 Device details
               </span>
               {/* DEVICE SERIAL NO. */}
               <div className="form-floating mb-4">
                 <input
-                  defaultValue
                   type="text"
                   name="Device - serial"
-                  className="form-control"
+                  className={formControlClassName("form-control", "serial_no")}
                   id="rnt_serialNo"
                   placeholder="Serial no."
+                  {...formik.getFieldProps("serial_no")}
                 />
                 <label htmlFor="rnt_serialNo">Serial no.</label>
-                <span className="invalid-feedback">Field required</span>
+                <span className="invalid-feedback">
+                  {formik.errors.serial_no}
+                </span>
               </div>
               {/* DEVICE MAKE & MODEL */}
               <div className="row">
@@ -45,11 +90,15 @@ export default function AddTestModal() {
                     <input
                       type="text"
                       name="Device - make"
-                      className="form-control"
+                      className={formControlClassName("form-control", "make")}
                       id="rnt_Make"
                       placeholder="Make"
+                      {...formik.getFieldProps("make")}
                     />
                     <label htmlFor="rnt_Make">Make</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.make}
+                    </span>
                   </div>
                 </div>
                 <div className="col-sm-6">
@@ -57,45 +106,60 @@ export default function AddTestModal() {
                     <input
                       type="text"
                       name="Device - model"
-                      className="form-control"
+                      className={formControlClassName("form-control", "model")}
                       id="rnt_Model"
                       placeholder="Model"
+                      {...formik.getFieldProps("model")}
                     />
                     <label htmlFor="rnt_Model">Model</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.model}
+                    </span>
                   </div>
                 </div>
               </div>
               {/* DEVICE LOCATION*/}
               <div className="form-floating mb-4">
                 <input
-                  defaultValue
                   type="text"
                   name="Device location on property"
-                  className="form-control"
+                  className={formControlClassName(
+                    "form-control",
+                    "device_location"
+                  )}
                   id="rnt_DeviceLocation"
                   placeholder="Device location on property"
+                  {...formik.getFieldProps("device_location")}
                 />
                 <label htmlFor="rnt_DeviceLocation">
                   Device location on property
                 </label>
-                <span className="invalid-feedback">Field required</span>
+                <span className="invalid-feedback">
+                  {formik.errors.device_location}
+                </span>
               </div>
               {/* TEST STATUS */}
               <div className="col-12 mb-4">
                 <div className="form-floating">
                   <select
                     name="Test status"
-                    className="form-select county-select"
+                    className={formControlClassName(
+                      "form-select county-select",
+                      "test_status"
+                    )}
                     id="rnt_testStatus"
+                    {...formik.getFieldProps("test_status")}
                   >
-                    <option selected disabled value>
+                    <option disabled value="">
                       Select an option
                     </option>
                     <option value="PASSED">PASSED</option>
                     <option value="FAILED">FAILED</option>
                   </select>
                   <label htmlFor="rnt_testStatus">Test status</label>
-                  <span className="invalid-feedback">Field required</span>
+                  <span className="invalid-feedback">
+                    {formik.errors.test_status}
+                  </span>
                 </div>
               </div>
               {/* NOTES */}
@@ -107,7 +171,7 @@ export default function AddTestModal() {
                     placeholder="Enter details here..."
                     id="rnt_reportNotes"
                     style={{ height: 100 }}
-                    defaultValue={""}
+                    {...formik.getFieldProps("details")}
                   />
                   <label htmlFor="rnt_reportNotes">Enter details here...</label>
                 </div>
@@ -118,29 +182,52 @@ export default function AddTestModal() {
                   <label htmlFor="rnt_attachSnapshots" className="form-label">
                     Upload snapshots (2 max)
                   </label>
-                  <input
-                    className="form-control form-control-standard"
-                    type="file"
-                    id="rnt_attachSnapshots"
+                  <FileInput
+                    className={formControlClassName(
+                      "form-control form-control-standard",
+                      "snapshots"
+                    )}
+                    onChange={(files) =>
+                      formik.setFieldValue("snapshots", Array.from(files))
+                    }
+                    fileList={formik.values.snapshots}
                   />
+                  <div className="invalid-feedback">
+                    {formik.errors.snapshots}
+                  </div>
                 </div>
-                <div className="d-flex flex-column mt-4 d-none">
-                  <div className="snapshot-item mb-2">
-                    <span className="text-uppercase fs-6 fw-normal">
-                      IMG14245152.jpg
-                    </span>
-                    <a href="#">
-                      <i className="bi bi-x-lg text-danger" />
-                    </a>
-                  </div>
-                  <div className="snapshot-item mb-2">
-                    <span className="text-uppercase fs-6 fw-normal">
-                      IMG142487152.jpg
-                    </span>
-                    <a href="#">
-                      <i className="bi bi-x-lg text-danger" />
-                    </a>
-                  </div>
+                <div
+                  className={clsx(
+                    "d-flex flex-column mt-4",
+                    !formik.values.snapshots?.length && "d-none"
+                  )}
+                >
+                  {formik.values.snapshots?.map(
+                    /**
+                     *
+                     * @param {File} file
+                     * @param {number} index
+                     * @returns {React.JSX}
+                     */
+                    (file, i) => (
+                      <div key={`snapshot-${i}`} className="snapshot-item mb-2">
+                        <span className="text-uppercase fs-6 fw-normal">
+                          {file.name}
+                        </span>
+                        <span
+                          onClick={() =>
+                            formik.setFieldValue(
+                              "snapshots",
+                              formik.values.snapshots.filter((f) => f !== file)
+                            )
+                          }
+                          className="cursor-pointer ms-2"
+                        >
+                          <i className="bi bi-x-lg text-danger" />
+                        </span>
+                      </div>
+                    )
+                  )}
                 </div>
               </div>
               <div className="d-grid gap-2">

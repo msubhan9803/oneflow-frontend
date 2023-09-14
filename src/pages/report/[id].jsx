@@ -16,7 +16,7 @@ export default function ReportDetails() {
   const { role } = useAuth();
 
   return (
-    <DashboardLayout title="All Reports - One Flow">
+    <DashboardLayout title="Report Details - One Flow">
       <div className="content container">
         <div className="row justify-content-center">
           <div className="col-lg-12 col-12">

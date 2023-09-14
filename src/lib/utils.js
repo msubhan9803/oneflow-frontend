@@ -105,3 +105,5 @@ export function calculateTimeRemaining(dateString) {
 }
 
 export const camelToTitleCase = TransformCase(fromCamel, toTitle);
+
+export const slowDeepCopy = (data) => JSON.parse(JSON.stringify(data));
