@@ -57,10 +57,6 @@ export default function App({ Component, pageProps }) {
   return (
     <QueryClientProvider client={queryClient}>
       <Component {...pageProps} />
-      {/* <Script src="/assets/js/bootstrap.bundle.min.js" />
-      <Script src="/assets/js/vendor.min.js" />
-      <Script src="/assets/js/theme.min.js" /> */}
-      {/* <Script src="/js/bootstrap.bundle.min.js" /> */}
       <Script
         src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/vendor.min.js"
         defer

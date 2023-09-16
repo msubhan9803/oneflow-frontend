@@ -1,10 +1,234 @@
 import DashboardLayout from "@/components/layout/dashboard";
-import { ROUTES } from "@/lib/constants";
+import LoadingScreen from "@/components/shared/LoadingScreen";
+import {
+  BACKEND_URL,
+  MEDIA_ENDPOINT,
+  ROUTES,
+  TEST_STATUSES,
+} from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useDebounce from "@/lib/hooks/useDebounce";
+import useReports, { reportSchema } from "@/lib/reports/useReports";
+import {
+  camelCaseToRegularCase,
+  capitalize,
+  formatDateWithTime,
+  textOverflow,
+} from "@/lib/utils";
+import clsx from "clsx";
 import Link from "next/link";
+import { useRouter } from "next/router";
+import { useState } from "react";
+import { z } from "zod";
 
 export default function Reports() {
-  const { role } = useAuth();
+  const { role, user } = useAuth();
+  const router = useRouter();
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+  const [pageIndex, setPageIndex] = useState(1);
+
+  const [sortBy, setSortBy] = useState({
+    field: "",
+    direction: "",
+  });
+
+  const [status, setStatus] = useState("");
+
+  const { data, isLoading } = useReports({
+    searchTerm: debouncedSearchTerm,
+    pageIndex,
+    sortBy,
+    filters: {
+      status,
+    },
+  });
+
+  const getDetailsRoute = (report) => ROUTES.report + "/" + report?._id;
+
+  const handleSortClick = (field) => {
+    const direction = sortBy.direction
+      ? sortBy.direction === "asc"
+        ? "desc"
+        : ""
+      : "asc";
+
+    setSortBy({
+      field,
+      direction: sortBy.field === field ? direction : "asc",
+    });
+  };
+
+  /**
+   * @param {MouseEvent} event
+   * @param {z.infer<reportSchema>} report
+   */
+  const navigateToDetails = (event, report) => {
+    event.stopPropagation();
+
+    const clickableElements = ["A", "BUTTON", "INPUT"];
+    const isClickable = clickableElements.includes(event.target.tagName);
+
+    if (isClickable) {
+      return;
+    }
+
+    router.push(getDetailsRoute(report));
+  };
+
+  /**
+   * @param {object} props
+   * @param {z.infer<reportSchema>} props.report
+   */
+  const UserTableRow = ({ report }) => {
+    return (
+      <tr>
+        <td>
+          <div className="d-flex flex-column">
+            <a
+              href={getDetailsRoute(report)}
+              className="fs-3 mb-0 text-dark text-uppercase"
+            >
+              of#{report.scheduledTestRef?.serviceConfirmationNumber}
+            </a>
+          </div>
+        </td>
+
+        <td>
+          <div className="d-flex flex-column">
+            <span className="fs-4 mb-0 text-dark">
+              {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
+            </span>
+            <p className="table-text text-secondary fs-6">
+              <span>
+                {formatDateWithTime(report.scheduledTestRef?.updatedAt)}
+              </span>
+            </p>
+          </div>
+        </td>
+
+        <td>
+          <div className="d-flex flex-column">
+            {report?.files?.map((file) => (
+              <a
+                key={file}
+                href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
+                className="text-secondary fs-6 text-decoration-underline fw-light"
+              >
+                {textOverflow(file.slice(0, file.lastIndexOf(".")), 15) +
+                  "." +
+                  file.split(".").at(-1)}
+              </a>
+            ))}
+          </div>
+        </td>
+
+        <td>
+          <span
+            className={clsx(
+              "badge bg-soft-secondary rounded-pill status-badge",
+              {
+                pending: "bg-soft-secondary",
+                scheduled: "bg-soft-info",
+                repairsNeeded: "bg-soft-danger",
+                passed: "bg-soft-primary",
+                notAvailable: "bg-soft-danger",
+              }[report.status] || "bg-soft-secondary"
+            )}
+          >
+            {report?.status}
+          </span>
+        </td>
+      </tr>
+    );
+  };
+
+  /**
+   * @param {object} props
+   * @param {z.infer<reportSchema>} props.report
+   */
+  const AdminTableRow = ({ report }) => {
+    return (
+      <tr
+        className="cursor-pointer"
+        onClick={(event) => navigateToDetails(event, report)}
+      >
+        <td>
+          <div className="d-flex flex-column">
+            <Link
+              href={getDetailsRoute(report)}
+              className="fs-4 mb-0 text-dark"
+            >
+              {report.jobsiteRef?.createdByUser?.fullName}
+            </Link>
+            <span className="acc-type-text">
+              {report.jobsiteRef?.createdByUser?.accountType}
+              {report.jobsiteRef?.createdByUser?.isNetPaymentTermRequired &&
+                " - NET"}
+            </span>
+          </div>
+        </td>
+        <td>
+          <div className="d-flex flex-column">
+            <Link
+              href={
+                ROUTES.request +
+                "/" +
+                report.scheduledTestRef?.serviceConfirmationNumber
+              }
+              className="fs-4 mb-0 text-dark text-uppercase"
+            >
+              of#{report.scheduledTestRef?.serviceConfirmationNumber}
+            </Link>
+            <p className="table-text text-secondary fs-6">
+              <span>
+                {formatDateWithTime(report.scheduledTestRef?.updatedAt)}
+              </span>
+            </p>
+          </div>
+        </td>
+        <td>
+          <div className="d-flex flex-column">
+            <span className="mb-0 table-text">
+              {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
+            </span>
+          </div>
+        </td>
+        <td>
+          <div className="d-flex flex-column">
+            {report?.files?.map((file) => (
+              <a
+                key={file}
+                href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
+                className="text-secondary fs-6 text-decoration-underline fw-light"
+              >
+                {textOverflow(file.slice(0, file.lastIndexOf(".")), 15) +
+                  "." +
+                  file.split(".").at(-1)}
+              </a>
+            ))}
+          </div>
+        </td>
+        <td>
+          <span
+            className={clsx(
+              "badge bg-soft-secondary rounded-pill status-badge",
+              {
+                pending: "bg-soft-secondary",
+                scheduled: "bg-soft-info",
+                repairsNeeded: "bg-soft-danger",
+                passed: "bg-soft-primary",
+                notAvailable: "bg-soft-danger",
+              }[report.status] || "bg-soft-secondary"
+            )}
+          >
+            {report?.status}
+          </span>
+        </td>
+      </tr>
+    );
+  };
 
   return (
     <DashboardLayout title="All Reports - One Flow">
@@ -46,13 +270,25 @@ export default function Reports() {
                       className="form-control"
                       placeholder="Search..."
                       aria-label="Search users"
+                      value={searchTerm}
+                      onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
                   <div className="col-sm-3 col-lg-2 col-6">
-                    <select id="repU_statusFilter" className="form-select">
-                      <option value>Filter</option>
-                      <option value="Pending">Pending</option>
-                      <option value="Completed">Completed</option>
+                    <select
+                      id="statusFilter"
+                      className="form-select"
+                      value={status}
+                      onChange={(event) => setStatus(event.target.value)}
+                    >
+                      <option value="" disabled>
+                        Filter
+                      </option>
+                      {["pending", "completed"].map((status) => (
+                        <option key={status} value={status}>
+                          {capitalize(camelCaseToRegularCase(status))}
+                        </option>
+                      ))}
                     </select>
                   </div>
                 </div>
@@ -61,40 +297,53 @@ export default function Reports() {
               {/* Table: PENDING */}
               <div>
                 <div className="table-responsive">
-                  <table className="repU_js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                  <table className="repU_js-table table table-borderless table-thead-bordered table-nowrap table-hover table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
                         {(role === "admin"
                           ? [
                               {
                                 header: "Primary contact",
-                                key: "",
+                                key: "scheduledTestRef.primaryContactName",
                               },
                               {
                                 header: "Service details",
-                                key: "",
+                                key: "scheduledTestRef.serviceConfirmationNumber",
                               },
                               {
                                 header: "Jobsite",
-                                key: "",
+                                key: "jobsiteRef.streetAddress",
                               },
                               {
                                 header: "Files",
-                                key: "",
+                                key: "filesLength",
                               },
                               {
                                 header: "Status",
-                                key: "",
+                                key: "status",
                               },
                             ]
                           : [
-                              { header: "Request no.", key: "" },
-                              { header: "Service details", key: "" },
+                              {
+                                header: "Request no.",
+                                key: "scheduledTestRef.serviceConfirmationNumber",
+                              },
+                              {
+                                header: "Service details",
+                                key: "jobsiteRef.streetAddress",
+                              },
                               { header: "Files", key: "" },
-                              { header: "Status", key: "" },
+                              { header: "Status", key: "status" },
                             ]
                         ).map((item) => (
-                          <th key={item.header}>
+                          <th
+                            key={item.header}
+                            onClick={
+                              item.key
+                                ? () => handleSortClick(item.key)
+                                : undefined
+                            }
+                          >
                             {item.header}
                             <i className="bi bi-chevron-expand bi-rotate" />
                           </th>
@@ -102,84 +351,13 @@ export default function Reports() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href={ROUTES.report + "/87659876"}
-                              className="fs-3 mb-0 text-dark text-uppercase"
-                            >
-                              of#4ADF5141
-                            </a>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">
-                              1242 S Main St, Los Angeles, CA 90014
-                            </span>
-                            <p className="table-text text-secondary fs-6">
-                              <span>Aug 21 2023 ⁃ 9:00AM</span>
-                            </p>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="text-secondary fs-6 text-decoration-underline fw-light"
-                            >
-                              1242 S Main...pdf
-                            </a>
-                            <a
-                              href="#"
-                              className="text-secondary fs-6 text-decoration-underline fw-light"
-                            >
-                              1242 S Main (2)...pdf
-                            </a>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="badge bg-soft-primary rounded-pill status-badge text-primary">
-                            COMPLETED
-                          </span>
-                        </td>
-                      </tr>
-                      <tr>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href={ROUTES.report + "/87659876"}
-                              className="fs-3 mb-0 text-dark text-uppercase"
-                            >
-                              of#87659876
-                            </a>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <span className="fs-4 mb-0 text-dark">
-                              8225 S Hill St, Los Angeles, CA 90014
-                            </span>
-                            <p className="table-text text-secondary fs-6">
-                              <span>Aug 23 2023 ⁃ 9:00AM</span>
-                            </p>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <p>
-                              <i className="bi bi-exclamation-circle me-1 text-dark" />
-                              N/A
-                            </p>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="badge bg-soft-secondary rounded-pill status-badge">
-                            Pending
-                          </span>
-                        </td>
-                      </tr>
+                      {data?.results?.map((report) =>
+                        role === "admin" ? (
+                          <AdminTableRow key={report._id} report={report} />
+                        ) : (
+                          <UserTableRow key={report._id} report={report} />
+                        )
+                      )}
                     </tbody>
                   </table>
                 </div>
@@ -188,17 +366,42 @@ export default function Reports() {
               {/* Footer */}
               <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
-                <p
-                  id="repU_noResultsMsg"
+                <div
+                  id="noResultsMsg"
                   className="text-center mt-2"
-                  style={{ display: "none" }}
+                  style={{
+                    display: !data?.totalResults ? "block" : "none",
+                    position: "relative",
+                    paddingTop: isLoading ? "4rem" : 0,
+                    transition: "all 0.35s ease",
+                  }}
                 >
-                  No requests found
-                </p>
-                <div className="d-flex justify-content-between pb-3">
-                  <span>Total Records: 20</span>
-                  <nav id="repU_paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end"></ul>
+                  No results found
+                  <LoadingScreen show={isLoading} absolute />
+                </div>
+                <div className="d-flex justify-content-between ">
+                  <span className="mb-2">
+                    Total Records: {JSON.stringify(data?.totalResults)}
+                  </span>
+                  <nav id="paginationNav" aria-label="Page navigation">
+                    <ul className="pagination justify-content-end">
+                      {Array.from({ length: data.totalPages }).map((_, i) => (
+                        <li
+                          className={clsx(
+                            "page-item br-100",
+                            i + 1 === pageIndex && "active"
+                          )}
+                          key={`pagination${i}`}
+                        >
+                          <button
+                            className="page-link br-100"
+                            onClick={() => setPageIndex(i + 1)}
+                          >
+                            {i + 1}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
                   </nav>
                 </div>
                 {/* End Pagination */}
