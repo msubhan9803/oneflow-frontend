@@ -332,7 +332,7 @@ export default function Reports() {
                                 header: "Service details",
                                 key: "jobsiteRef.streetAddress",
                               },
-                              { header: "Files", key: "" },
+                              { header: "Files", key: "filesLength" },
                               { header: "Status", key: "status" },
                             ]
                         ).map((item) => (
