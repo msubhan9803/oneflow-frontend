@@ -7,6 +7,7 @@ import Flatpickr from "react-flatpickr";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useConfirmRequest from "@/lib/tests/useConfirmRequest";
 import useAllSettings from "@/lib/settings/useAllSettings";
+import { formatDateToMMDDYYYY } from "@/lib/utils";
 
 export default function ConfirmRequestModal({ request }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
@@ -171,6 +172,11 @@ export default function ConfirmRequestModal({ request }) {
                     formik.touched.startDate &&
                     "is-invalid"
                 )}
+                render={(props, ref) => (
+                  <span ref={ref} {...props}>
+                    {formatDateToMMDDYYYY(props.value) || props.placeholder}
+                  </span>
+                )}
                 value={formik.values.startDate}
                 onChange={([startDate]) => {
                   formik.setFieldValue("startDate", startDate);
@@ -194,6 +200,11 @@ export default function ConfirmRequestModal({ request }) {
                   formik.errors.endDate &&
                     formik.touched.endDate &&
                     "is-invalid"
+                )}
+                render={(props, ref) => (
+                  <span ref={ref} {...props}>
+                    {formatDateToMMDDYYYY(props.value) || props.placeholder}
+                  </span>
                 )}
                 value={formik.values.endDate}
                 onChange={([endDate]) => {

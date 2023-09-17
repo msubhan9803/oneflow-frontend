@@ -30,7 +30,7 @@ import axios from "axios";
 import * as Yup from "yup";
 
 // utils
-import { formatDate, isWithin48Hours } from "@/lib/utils";
+import { formatDate, formatDateToMMDDYYYY, isWithin48Hours } from "@/lib/utils";
 import clsx from "clsx";
 
 // hooks
@@ -413,6 +413,11 @@ function ScheduleTestForm() {
                     formik.errors.date && formik.touched.date && "is-invalid"
                   )}
                   placeholder="Select date..."
+                  render={(props, ref) => (
+                    <span ref={ref} {...props}>
+                      {formatDateToMMDDYYYY(props.value) || props.placeholder}
+                    </span>
+                  )}
                   value={formik.values.date}
                   onChange={([date]) => {
                     formik.setFieldValue("date", date);
@@ -471,7 +476,7 @@ function ScheduleTestForm() {
                     {/* End Col */}
                     <div className="col-auto">
                       <button
-                        className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
+                        className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle me-1"
                         onClick={() =>
                           formik.setFieldValue(
                             "quantity",

@@ -237,7 +237,7 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value">
-                          {request?.scheduledDate}
+                          {formatDate(request?.scheduledDate)}
                         </p>
                       </div>
                     </div>

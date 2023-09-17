@@ -1,6 +1,7 @@
 import { BACKEND_URL, FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
+import { formatDateToMMDDYYYY } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
@@ -86,6 +87,11 @@ export default function RescheduleTest({ message, id, refetch }) {
                   formik.errors.date && formik.touched.date && "is-invalid"
                 )}
                 placeholder="Select date..."
+                render={(props, ref) => (
+                  <span ref={ref} {...props}>
+                    {formatDateToMMDDYYYY(props.value) || props.placeholder}
+                  </span>
+                )}
                 value={formik.values.date}
                 onChange={([date]) => {
                   formik.setFieldValue("date", date);
