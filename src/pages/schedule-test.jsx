@@ -113,6 +113,7 @@ function ScheduleTestForm() {
       additional_instructions: "",
       country: "",
       zip_code: "",
+      name_on_card: "",
       terms_and_conditions: false,
     },
     validationSchema: Yup.object().shape({
@@ -146,9 +147,20 @@ function ScheduleTestForm() {
       terms_and_conditions: Yup.bool()
         .oneOf([true], "You must accept the terms and conditions")
         .required("You must accept the terms and conditions"),
-      country: requiredStringSchema,
-      zip_code: Yup.number().required(FIELD_REQUIRED_MESSAGE),
     }),
+    validate: async (values) => {
+      let errors = {};
+
+      const requiredFields = ["name_on_card", "country", "zip_code"];
+
+      if (!user.isNetPaymentTermRequired) {
+        requiredFields.forEach((field) => {
+          errors[field] = values[field] ? null : FIELD_REQUIRED_MESSAGE;
+        });
+      }
+
+      return errors;
+    },
     onSubmit: async (values) => {
       const total = getTotalCost();
       const cardNumberElement = elements.getElement(CardNumberElement);
@@ -684,7 +696,25 @@ function ScheduleTestForm() {
             {/* CARD DETAILS  */}
             {!user.isNetPaymentTermRequired && (
               <div className="row d-flex">
-                <div className="mb-4">
+                <div className="col-sm-6 col-12 mb-4">
+                  <label className="form-label">Name on card</label>
+                  <input
+                    type="text"
+                    className={clsx(
+                      "form-control",
+                      formik.errors.name_on_card &&
+                        formik.touched.name_on_card &&
+                        "is-invalid"
+                    )}
+                    placeholder="Name on card"
+                    style={{ paddingBlock: "0.78rem" }}
+                    {...formik.getFieldProps("name_on_card")}
+                  />
+                  <span className="invalid-feedback">
+                    {formik.errors.name_on_card}
+                  </span>
+                </div>
+                <div className="col-sm-6 col-12 mb-4">
                   <label className="form-label">Card number</label>
                   <CardNumberElement className="form-control py-3" />
                 </div>
