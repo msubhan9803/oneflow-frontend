@@ -7,19 +7,34 @@ import ShareReportModal from "@/components/report/ShareReportModal";
 import UpdateTestModal from "@/components/report/UpdateTestModal";
 import UpdateStatusModal from "@/components/request/UpdateStatusModal";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import useBackflows from "@/lib/backflows/useBackflows";
 import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useDebounce from "@/lib/hooks/useDebounce";
 import useReport from "@/lib/reports/useReport";
 import { formatDateWithTime, textOverflow } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useState } from "react";
 
 export default function ReportDetails() {
   const router = useRouter();
   const { role } = useAuth();
 
   const { data: report, isLoading } = useReport(router.query?.id);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+
+  const [status, setStatus] = useState("");
+
+  const { data: backflows } = useBackflows(router.query?.id, "report_id", {
+    searchTerm: debouncedSearchTerm,
+    filters: {
+      status,
+    },
+  });
 
   return (
     <DashboardLayout title="Report Details - One Flow">
@@ -236,13 +251,20 @@ export default function ReportDetails() {
                       className="form-control"
                       placeholder="Search..."
                       aria-label="Search users"
+                      value={searchTerm}
+                      onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
                   <div className="col-sm-3 col-lg-2 col-6">
-                    <select id="repAD_statusFilter" className="form-select">
-                      <option value>Filter</option>
-                      <option value="Passed">Passed</option>
-                      <option value="Failed">Failed</option>
+                    <select
+                      id="repAD_statusFilter"
+                      className="form-select"
+                      value={status}
+                      onChange={(event) => setStatus(event.target.value)}
+                    >
+                      <option value="">Filter</option>
+                      <option value="passed">Passed</option>
+                      <option value="failed">Failed</option>
                     </select>
                   </div>
                 </div>
@@ -275,126 +297,79 @@ export default function ReportDetails() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <a href="#" className="mb-0 text-dark serial-no">
-                            415A1
-                          </a>
-                        </td>
-                        <td>
-                          {/* MAKE + MODEL */}
-                          <div className="d-flex flex-column">
-                            <span className="acc-type-text">
-                              Make &amp; Model
-                            </span>
-                            <span>FEBCO - 825Y</span>
-                          </div>
-                        </td>
-                        <td>
-                          <p className="table-text">Basement</p>
-                        </td>
-                        <td>
-                          <p className="table-text">Sep 11, 2023 - 14:23</p>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
-                            >
-                              IMG4251424-1.png
-                            </a>
-                            <a
-                              href="#"
-                              className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
-                            >
-                              IMG4251424-1.png
-                            </a>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="badge bg-soft-primary rounded-pill status-badge text-primary">
-                            Passed
-                          </span>
-                        </td>
-                        {role === "admin" && (
+                      {backflows?.results?.map((backflow) => (
+                        <tr key={backflow.id}>
                           <td>
-                            <a
-                              href="#"
-                              data-bs-toggle="modal"
-                              data-bs-target="#ofRep_updateTestModal"
-                              className="fs-6 text-uppercase me-1 text-gray-700"
-                            >
-                              Edit
-                            </a>
-                            <a
-                              href="#"
-                              className="fs-6 text-uppercase text-dark"
-                              data-bs-toggle="modal"
-                              data-bs-target="#of_deleteTestModal"
-                            >
-                              <i className="bi bi-x-circle-fill" />
+                            <a href="#" className="mb-0 text-dark serial-no">
+                              {backflow.serialNumber}
                             </a>
                           </td>
-                        )}
-                      </tr>
-                      <tr>
-                        <td>
-                          <a href="#" className="mb-0 text-dark serial-no">
-                            AAY6751
-                          </a>
-                        </td>
-                        <td>
-                          {/* MAKE + MODEL */}
-                          <div className="d-flex flex-column">
-                            <span className="acc-type-text">
-                              Make &amp; Model
-                            </span>
-                            <span>FEBCO - 6725s</span>
-                          </div>
-                        </td>
-                        <td>
-                          <p className="table-text">Kitchen</p>
-                        </td>
-                        <td>
-                          <p className="table-text">Sep 7, 2023 - 14:23</p>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <a
-                              href="#"
-                              className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
-                            >
-                              IMG4251424-1.png
-                            </a>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="badge bg-soft-danger rounded-pill status-badge">
-                            Failed
-                          </span>
-                        </td>
-                        {role === "admin" && (
                           <td>
-                            <a
-                              href="#"
-                              data-bs-toggle="modal"
-                              data-bs-target="#ofRep_updateTestModal"
-                              className="fs-6 text-uppercase me-1 text-gray-700"
-                            >
-                              Edit
-                            </a>
-                            <a
-                              href="#"
-                              className="fs-6 text-uppercase text-dark"
-                              data-bs-toggle="modal"
-                              data-bs-target="#of_deleteTestModal"
-                            >
-                              <i className="bi bi-x-circle-fill" />
-                            </a>
+                            {/* MAKE + MODEL */}
+                            <div className="d-flex flex-column">
+                              <span className="acc-type-text">
+                                Make &amp; Model
+                              </span>
+                              <span>{backflow.makeModel}</span>
+                            </div>
                           </td>
-                        )}
-                      </tr>
+                          <td>
+                            <p className="table-text">
+                              {backflow.deviceLocation}
+                            </p>
+                          </td>
+                          <td>
+                            <p className="table-text">
+                              {formatDateWithTime(backflow.updatedAt)}
+                            </p>
+                          </td>
+                          <td>
+                            <div className="d-flex flex-column">
+                              {backflow.snapshots?.map((snapshot) => (
+                                <Link
+                                  href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${snapshot}`}
+                                  key={snapshot}
+                                  className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
+                                >
+                                  {snapshot}
+                                </Link>
+                              ))}
+                            </div>
+                          </td>
+                          <td>
+                            <span
+                              className={clsx(
+                                "badge  rounded-pill status-badge",
+                                backflow.status === "passed"
+                                  ? "bg-soft-primary text-primary"
+                                  : "bg-soft-danger"
+                              )}
+                            >
+                              {backflow.status}
+                            </span>
+                          </td>
+                          {role === "admin" && (
+                            <td>
+                              <a
+                                href="#"
+                                data-bs-toggle="modal"
+                                data-bs-target="#ofRep_updateTestModal"
+                                className="fs-6 text-uppercase me-1 text-gray-700"
+                              >
+                                Edit
+                              </a>
+                              <a
+                                href="#"
+                                className="fs-6 text-uppercase text-dark"
+                                data-bs-toggle="modal"
+                                data-bs-target="#of_deleteTestModal"
+                              >
+                                <i className="bi bi-x-circle-fill" />
+                              </a>
+                            </td>
+                          )}
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
