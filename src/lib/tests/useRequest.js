@@ -35,9 +35,11 @@ const jobsiteSchema = z.object({
 });
 
 const schema = z.object({
-  stripe: z.object({
-    products: z.array(z.unknown()).default([]),
-  }),
+  stripe: z
+    .object({
+      products: z.array(z.unknown()).default([]),
+    })
+    .optional(),
   statusTracking: z.object({
     pending: statusSchema,
     scheduled: statusSchema,

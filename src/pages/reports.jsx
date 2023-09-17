@@ -133,6 +133,7 @@ export default function Reports() {
                 scheduled: "bg-soft-info",
                 repairsNeeded: "bg-soft-danger",
                 passed: "bg-soft-primary",
+                completed: "bg-sort-primary",
                 notAvailable: "bg-soft-danger",
               }[report.status] || "bg-soft-secondary"
             )}
@@ -219,6 +220,7 @@ export default function Reports() {
                 scheduled: "bg-soft-info",
                 repairsNeeded: "bg-soft-danger",
                 passed: "bg-soft-primary",
+                completed: "bg-sort-primary",
                 notAvailable: "bg-soft-danger",
               }[report.status] || "bg-soft-secondary"
             )}

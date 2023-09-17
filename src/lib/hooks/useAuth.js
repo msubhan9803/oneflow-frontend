@@ -28,7 +28,8 @@ export default function useAuth() {
       if (token && !UNPROTECTED_ROUTES.includes(router.pathname)) {
         const expiryDate = new Date(token.expires);
         if (expiryDate.getTime() > Date.now()) {
-          setStatus(AUTH_STATUS.authenticated);
+          status !== AUTH_STATUS.authenticated &&
+            setStatus(AUTH_STATUS.authenticated);
         } else {
           setStatus(AUTH_STATUS.unauthenticated);
           router.push(ROUTES.login);

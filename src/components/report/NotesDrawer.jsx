@@ -1,4 +1,15 @@
-export default function NotesDrawer() {
+import { useState } from "react";
+import useNotes from "@/lib/jobsite/useNotes";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
+import { formatDateWithTime } from "@/lib/utils";
+import useAuth from "@/lib/hooks/useAuth";
+import useDeleteNote from "@/lib/jobsite/useDeleteNote";
+
+export default function NotesDrawer({ jobsiteId }) {
+  const { data: notes, refetch } = useNotes(jobsiteId);
+
+  const [parent] = useAutoAnimate();
+
   return (
     <div
       className="offcanvas offcanvas-end reports-drawer"
@@ -21,44 +32,85 @@ export default function NotesDrawer() {
         />
       </div>
       <div className="offcanvas-body">
-        <div className="row mb-3">
-          <div className="col-12">
-            <div className="note-item border-bottom">
-              <div className="row d-flex justify-content-between">
-                <div className="col-sm-10 col-11">
-                  <div className="note-header d-flex flex-column mb-2">
-                    <span className="fs-4 fw-normal text-dark">
-                      Wed, Aug 8 2023 - 05:39PM
-                    </span>
-                  </div>
-                  <p className="note-text">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                    Perspiciatis error, qui reiciendis cumque dolor quam?
-                  </p>
-                </div>
-                <div className="col-auto col-1">
-                  <a href="#">
-                    <i className="bi bi-trash3 text-secondary" />
-                  </a>
-                </div>
-                <div className="p-3 d-flex align-items-center justify-content-between mt-3 text-intro text-dark badge bg-light">
-                  <span>Delete note?</span>
-                  <div>
-                    <a href="#" className="text-secondary me-3">
-                      <i className="bi bi-check-lg text-primary me-1" />
-                      YES
-                    </a>
-                    <a href="#" className="text-secondary">
-                      <i className="bi bi-x-lg text-danger me-1" />
-                      NO
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="row mb-3" ref={parent}>
+          {notes?.map((note) => (
+            <Note key={note.id} note={note} refetch={refetch} />
+          ))}
         </div>
       </div>
     </div>
   );
 }
+
+/**
+ * @typedef {Object} Note
+ * @property {string} noteText
+ * @property {string} jobsiteId
+ * @property {string} createdByUser
+ * @property {string} createdAt
+ * @property {string} updatedAt
+ * @property {string} id
+ */
+
+/**
+ * @param {object} props
+ * @param {Note} props.note
+ */
+const Note = ({ note, refetch }) => {
+  const [clickedDelete, setClickedDelete] = useState(false);
+  const [parent] = useAutoAnimate();
+  const { role } = useAuth();
+  const { mutate: deleteNote, isLoading } = useDeleteNote();
+
+  return (
+    <div className="col-12" style={{ opacity: isLoading ? 0.5 : 1 }}>
+      <div className="note-item border-bottom">
+        <div className="row d-flex justify-content-between">
+          <div className="col-sm-10 col-11">
+            <div className="note-header d-flex flex-column mb-2">
+              <span className="fs-4 fw-normal text-dark">
+                {formatDateWithTime(note?.updatedAt)}
+              </span>
+            </div>
+            <p className="note-text">{note?.noteText}</p>
+          </div>
+          {role === "admin" && (
+            <div className="col-auto col-1">
+              <span
+                className="cursor-pointer"
+                onClick={() => setClickedDelete(true)}
+              >
+                <i className="bi bi-trash3 text-secondary" />
+              </span>
+            </div>
+          )}
+          <div ref={parent}>
+            {clickedDelete && role === "admin" && (
+              <div className="p-3 d-flex align-items-center justify-content-between mt-3 text-intro text-dark badge bg-light">
+                <span>Delete note?</span>
+                <div>
+                  <span
+                    className="text-secondary me-3 cursor-pointer"
+                    onClick={() =>
+                      deleteNote(note?.id, { onSuccess: () => refetch() })
+                    }
+                  >
+                    <i className="bi bi-check-lg text-primary me-1" />
+                    YES
+                  </span>
+                  <span
+                    className="text-secondary cursor-pointer"
+                    onClick={() => setClickedDelete(false)}
+                  >
+                    <i className="bi bi-x-lg text-danger me-1" />
+                    NO
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

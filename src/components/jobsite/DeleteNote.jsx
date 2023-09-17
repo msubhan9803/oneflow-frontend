@@ -1,23 +1,9 @@
-import { useState } from "react";
-import { BACKEND_URL } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
-import axios from "axios";
-import { useMutation } from "react-query";
+import useDeleteNote from "@/lib/jobsite/useDeleteNote";
 
 export default function DeleteNote({ id, onSuccess }) {
   const authHeaders = useAuthHeaders();
-  const { mutate: deleteNote, isLoading } = useMutation(
-    () =>
-      axios.delete(`${BACKEND_URL}/v1/notes/deleteNote/${id}`, {
-        headers: authHeaders,
-      }),
-    {
-      onSuccess: () => {
-        document.querySelector("#cancelDeleteNote").click();
-        onSuccess();
-      },
-    }
-  );
+  const { mutate: deleteNote, isLoading } = useDeleteNote();
 
   return (
     <div
@@ -73,7 +59,14 @@ export default function DeleteNote({ id, onSuccess }) {
             <button
               type="button"
               className="btn btn-primary btn-sm of-br"
-              onClick={deleteNote}
+              onClick={() =>
+                deleteNote(id, {
+                  onSuccess: () => {
+                    document.querySelector("#cancelDeleteNote").click();
+                    onSuccess();
+                  },
+                })
+              }
               disabled={isLoading}
             >
               Yes, delete

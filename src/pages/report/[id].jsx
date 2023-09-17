@@ -6,14 +6,20 @@ import NotesDrawer from "@/components/report/NotesDrawer";
 import ShareReportModal from "@/components/report/ShareReportModal";
 import UpdateTestModal from "@/components/report/UpdateTestModal";
 import UpdateStatusModal from "@/components/request/UpdateStatusModal";
-import { ROUTES } from "@/lib/constants";
+import LoadingScreen from "@/components/shared/LoadingScreen";
+import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useReport from "@/lib/reports/useReport";
+import { formatDateWithTime, textOverflow } from "@/lib/utils";
+import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
 
 export default function ReportDetails() {
   const router = useRouter();
   const { role } = useAuth();
+
+  const { data: report, isLoading } = useReport(router.query?.id);
 
   return (
     <DashboardLayout title="Report Details - One Flow">
@@ -29,7 +35,7 @@ export default function ReportDetails() {
                 <i className="bi bi-chevron-left" />
               </button>
               <Link
-                href={ROUTES.check_status}
+                href={`${ROUTES.check_status}?id=${report?.scheduledTestRef?.serviceConfirmationNumber}`}
                 className="btn btn-soft-primary br-100"
               >
                 <i className="bi bi-info-circle me-1" />
@@ -41,15 +47,29 @@ export default function ReportDetails() {
                 <span className="text-intro text-uppercase text-dark">
                   Service details
                 </span>
-                <h1 className="display-3 text-dark fw-light">OF#87659876</h1>
+                <h1 className="display-3 text-dark fw-light">
+                  OF#{report?.scheduledTestRef?.serviceConfirmationNumber}
+                </h1>
                 <h3 className="display-5 mb-0 text-dark fw-light">
-                  3500 E Woodbine Rd, Orange CA 92867
+                  {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
                 </h3>
                 <p className="fs-4 fw-light text-secondary text-uppercase">
-                  Sep 5th, 2023 - 10:00AM
+                  {formatDateWithTime(report?.updatedAt)}
                 </p>
-                <span className="badge bg-soft-secondary rounded-pill status-badge">
-                  Pending
+                <span
+                  className={clsx(
+                    "badge bg-soft-secondary rounded-pill status-badge",
+                    {
+                      pending: "bg-soft-secondary",
+                      scheduled: "bg-soft-info",
+                      repairsNeeded: "bg-soft-danger",
+                      passed: "bg-soft-primary",
+                      completed: "bg-soft-primary",
+                      notAvailable: "bg-soft-danger",
+                    }[report?.status] || "bg-soft-secondary"
+                  )}
+                >
+                  {report?.status}
                 </span>
               </div>
               <div className="col-lg-6 col-sm-6 col-12 text-sm-end text-start">
@@ -57,14 +77,14 @@ export default function ReportDetails() {
                   {role === "admin" ? "Customer" : "Contact"} details
                 </span>
                 <h3 className="display-4 mb-0 text-dark fw-light">
-                  Charlie Harrell
+                  {report?.scheduledTestRef?.primaryContactName}
                 </h3>
                 <p>
                   <a
-                    href="#"
+                    href={`tel:${report?.jobsiteRef?.createdByUser?.phoneNumber}`}
                     className="fs-4 fw-light text-secondary text-uppercase"
                   >
-                    517-841-2911
+                    {report?.jobsiteRef?.createdByUser?.phoneNumber}
                   </a>
                 </p>
                 {role === "admin" && (
@@ -181,28 +201,26 @@ export default function ReportDetails() {
               <div className="col-lg-6 col-sm-4 col-12 text-lg-end text-sm-end text-start">
                 <h3 className="fs-3 mb-3 text-dark fw-light">Files</h3>
                 <div className="d-flex flex-column">
-                  <div>
-                    <a
-                      href="#"
-                      className="text-secondary fs-5 text-decoration-underline fw-light me-2"
-                    >
-                      1242 S Main...pdf
-                    </a>{" "}
-                    <a href="#">
-                      <i className="bi bi-x-lg text-danger" />
-                    </a>
-                  </div>
-                  <div>
-                    <a
-                      href="#"
-                      className="text-secondary fs-5 text-decoration-underline fw-light me-2"
-                    >
-                      1242 S Main (2)...pdf
-                    </a>{" "}
-                    <a href="#">
-                      <i className="bi bi-x-lg text-danger" />
-                    </a>
-                  </div>
+                  {report?.files?.map((file) => (
+                    <div key={file}>
+                      <a
+                        href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
+                        className="text-secondary fs-5 text-decoration-underline fw-light me-2"
+                      >
+                        {textOverflow(
+                          file.slice(0, file.lastIndexOf(".")),
+                          15
+                        ) +
+                          "." +
+                          file.split(".").at(-1)}
+                      </a>{" "}
+                      {role === "admin" && (
+                        <a href="#">
+                          <i className="bi bi-x-lg text-danger" />
+                        </a>
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -412,7 +430,9 @@ export default function ReportDetails() {
       <UpdateStatusModal />
       <AddNoteModal />
       <DeleteTestModal />
-      <NotesDrawer />
+      <NotesDrawer jobsiteId={report?.jobsiteRef?.id} />
+
+      <LoadingScreen show={isLoading} />
     </DashboardLayout>
   );
 }
