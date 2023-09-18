@@ -1,3 +1,4 @@
+// components
 import CreateNote from "@/components/jobsite/CreateNote";
 import DashboardLayout from "@/components/layout/dashboard";
 import AddTestModal from "@/components/report/AddTestModal";
@@ -7,16 +8,22 @@ import ShareReportModal from "@/components/report/ShareReportModal";
 import UpdateTestModal from "@/components/report/UpdateTestModal";
 import UpdateStatusModal from "@/components/request/UpdateStatusModal";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import Link from "next/link";
+
+// hooks
+import useReport from "@/lib/reports/useReport";
 import useBackflows from "@/lib/backflows/useBackflows";
-import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
-import useReport from "@/lib/reports/useReport";
-import { formatDateWithTime, textOverflow } from "@/lib/utils";
-import clsx from "clsx";
-import Link from "next/link";
 import { useRouter } from "next/router";
 import { useState } from "react";
+
+// utils
+import { formatDateWithTime, textOverflow } from "@/lib/utils";
+import clsx from "clsx";
+
+// constants
+import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 
 export default function ReportDetails() {
   const router = useRouter();
