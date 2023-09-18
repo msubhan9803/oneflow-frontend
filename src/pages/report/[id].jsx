@@ -1,6 +1,5 @@
 import CreateNote from "@/components/jobsite/CreateNote";
 import DashboardLayout from "@/components/layout/dashboard";
-import AddNoteModal from "@/components/report/AddNoteModal";
 import AddTestModal from "@/components/report/AddTestModal";
 import DeleteTestModal from "@/components/report/DeleteTestModal";
 import NotesDrawer from "@/components/report/NotesDrawer";
@@ -28,14 +27,42 @@ export default function ReportDetails() {
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
 
+  const [pageIndex, setPageIndex] = useState(1);
+
   const [status, setStatus] = useState("");
 
-  const { data: backflows } = useBackflows(router.query?.id, "report_id", {
+  const [sortBy, setSortBy] = useState({
+    field: "",
+    direction: "",
+  });
+
+  const [selectedBackflow, setSelectedBackflow] = useState();
+
+  const {
+    data: backflows,
+    isBackflowsLoading,
+    refetch,
+  } = useBackflows(router.query?.id, "report_id", {
     searchTerm: debouncedSearchTerm,
     filters: {
       status,
     },
+    pageIndex,
+    sortBy,
   });
+
+  const handleSortClick = (field) => {
+    const direction = sortBy.direction
+      ? sortBy.direction === "asc"
+        ? "desc"
+        : ""
+      : "asc";
+
+    setSortBy({
+      field,
+      direction: sortBy.field === field ? direction : "asc",
+    });
+  };
 
   return (
     <DashboardLayout title="Report Details - One Flow">
@@ -278,17 +305,20 @@ export default function ReportDetails() {
                     <thead className="thead-light">
                       <tr>
                         {[
-                          { header: "Serial no.", key: "" },
-                          { header: "Device info", key: "" },
-                          { header: "Location", key: "" },
-                          { header: "Created", key: "" },
-                          { header: "Snapshots", key: "" },
-                          { header: "Status", key: "" },
+                          { header: "Serial no.", key: "serialNumber" },
+                          { header: "Device info", key: "makeModel" },
+                          { header: "Location", key: "deviceLocation" },
+                          { header: "Created", key: "createdAt" },
+                          { header: "Snapshots", key: "snapshotsLength" },
+                          { header: "Status", key: "status" },
                           { header: "Actions", key: "" },
                         ]
                           .slice(0, 6 + +(role === "admin"))
                           .map((item) => (
-                            <th key={item.header}>
+                            <th
+                              key={item.header}
+                              onClick={() => handleSortClick(item.key)}
+                            >
                               {item.header}
                               {item.key && (
                                 <i className="bi bi-chevron-expand bi-rotate" />
@@ -299,7 +329,7 @@ export default function ReportDetails() {
                     </thead>
                     <tbody>
                       {backflows?.results?.map((backflow) => (
-                        <tr key={backflow.id}>
+                        <tr key={backflow._id}>
                           <td>
                             <a href="#" className="mb-0 text-dark serial-no">
                               {backflow.serialNumber}
@@ -321,20 +351,26 @@ export default function ReportDetails() {
                           </td>
                           <td>
                             <p className="table-text">
-                              {formatDateWithTime(backflow.updatedAt)}
+                              {formatDateWithTime(backflow.createdAt)}
                             </p>
                           </td>
                           <td>
                             <div className="d-flex flex-column">
-                              {backflow.snapshots?.map((snapshot) => (
-                                <Link
-                                  href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${snapshot}`}
-                                  key={snapshot}
-                                  className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
-                                >
-                                  {snapshot}
-                                </Link>
-                              ))}
+                              {backflow.snapshots?.length ? (
+                                backflow.snapshots?.map((snapshot) => (
+                                  <Link
+                                    href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${snapshot}`}
+                                    key={snapshot}
+                                    className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
+                                  >
+                                    {snapshot}
+                                  </Link>
+                                ))
+                              ) : (
+                                <span className="text-secondary fs-6 text-uppercase fw-light">
+                                  No snapshots
+                                </span>
+                              )}
                             </div>
                           </td>
                           <td>
@@ -364,6 +400,7 @@ export default function ReportDetails() {
                                 className="fs-6 text-uppercase text-dark"
                                 data-bs-toggle="modal"
                                 data-bs-target="#of_deleteTestModal"
+                                onClick={() => setSelectedBackflow(backflow)}
                               >
                                 <i className="bi bi-x-circle-fill" />
                               </a>
@@ -379,17 +416,44 @@ export default function ReportDetails() {
               {/* Footer */}
               <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
-                <p
-                  id="repAD_noResultsMsg"
-                  className="text-center mt-2 fw-light"
-                  style={{ display: "none" }}
+                <div
+                  id="noResultsMsg"
+                  className="text-center mt-2"
+                  style={{
+                    display: !backflows?.totalResults ? "block" : "none",
+                    position: "relative",
+                    paddingTop: isBackflowsLoading ? "4rem" : 0,
+                    transition: "all 0.35s ease",
+                  }}
                 >
-                  No tests yet for this report
-                </p>
-                <div className="d-flex justify-content-between pb-3">
-                  <span>Total Records: 20</span>
-                  <nav id="repAD_paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end"></ul>
+                  No results found
+                  <LoadingScreen show={isBackflowsLoading} absolute />
+                </div>
+                <div className="d-flex justify-content-between ">
+                  <span className="mb-2">
+                    Total Records: {JSON.stringify(backflows?.totalResults)}
+                  </span>
+                  <nav id="paginationNav" aria-label="Page navigation">
+                    <ul className="pagination justify-content-end">
+                      {Array.from({ length: backflows.totalPages }).map(
+                        (_, i) => (
+                          <li
+                            className={clsx(
+                              "page-item br-100",
+                              i + 1 === pageIndex && "active"
+                            )}
+                            key={`pagination${i}`}
+                          >
+                            <button
+                              className="page-link br-100"
+                              onClick={() => setPageIndex(i + 1)}
+                            >
+                              {i + 1}
+                            </button>
+                          </li>
+                        )
+                      )}
+                    </ul>
                   </nav>
                 </div>
                 {/* End Pagination */}
@@ -405,7 +469,10 @@ export default function ReportDetails() {
       <ShareReportModal />
       <UpdateStatusModal />
       <CreateNote id={report?.jobsiteRef?.id} />
-      <DeleteTestModal />
+      <DeleteTestModal
+        selectedBackflow={selectedBackflow}
+        onSuccess={refetch}
+      />
       <NotesDrawer jobsiteId={report?.jobsiteRef?.id} />
 
       <LoadingScreen show={isLoading} />

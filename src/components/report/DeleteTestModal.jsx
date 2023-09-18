@@ -1,4 +1,17 @@
-export default function DeleteTestModal() {
+import useDeleteBackflow from "@/lib/backflows/useDeleteBackflow";
+
+export default function DeleteTestModal({ selectedBackflow, onSuccess }) {
+  const { mutate: deleteBackflow, isLoading } = useDeleteBackflow();
+
+  const handleDelete = () => {
+    deleteBackflow(selectedBackflow._id, {
+      onSuccess: () => {
+        onSuccess && onSuccess();
+        document.querySelector("#delete-backflow-button").click();
+      },
+    });
+  };
+
   return (
     <div
       id="of_deleteTestModal"
@@ -24,6 +37,7 @@ export default function DeleteTestModal() {
               className="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              id="delete-backflow-button"
             />
           </div>
           <div className="pt-4">
@@ -53,7 +67,12 @@ export default function DeleteTestModal() {
             >
               No, cancel
             </button>
-            <button type="button" className="btn btn-primary btn-sm of-br">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm of-br"
+              onClick={handleDelete}
+              disabled={isLoading || !selectedBackflow?._id}
+            >
               Yes, delete
             </button>
           </div>
