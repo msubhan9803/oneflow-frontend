@@ -127,6 +127,7 @@ const schema = z.object({
 /**
  *
  * @param {string} id the id of the report
+ * @returns {import("react-query").UseQueryResult<z.infer<schema>, unknown>}
  */
 export default function useReport(id) {
   const authHeaders = useAuthHeaders();
@@ -139,7 +140,7 @@ export default function useReport(id) {
           `${BACKEND_URL}/v1/reports/getReportById/${encodeURIComponent(id)}`,
           { headers: authHeaders }
         )
-        .then((res) => schema.parse(res.data)),
+        .then((res) => res.data),
     {
       enabled: !!authHeaders.Authorization && !!id,
     }
