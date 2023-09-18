@@ -44,7 +44,7 @@ export default function useAddBackflow(options) {
 
       return axios.post(
         `${BACKEND_URL}/v1/backflows/createBackflowTest`,
-        data,
+        formData,
         {
           headers: { ...authHeaders, "Content-Type": "multipart/form-data" },
         }

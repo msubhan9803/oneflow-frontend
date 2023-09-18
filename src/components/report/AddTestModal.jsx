@@ -50,11 +50,11 @@ export default function AddTestModal({ reportId, onSuccess }) {
           files: values.snapshots,
         },
         {
-          // onSuccess: () => {
-          //   onSuccess && onSuccess();
-          //   formik.resetForm();
-          //   document.querySelector("#close-add-backflow-modal").click();
-          // },
+          onSuccess: () => {
+            onSuccess && onSuccess();
+            formik.resetForm();
+            document.querySelector("#close-add-backflow-modal").click();
+          },
         }
       );
     },
