@@ -25,8 +25,8 @@ const jobsiteSchema = z.object({
   name: z.string(),
   county: countySchema,
   streetAddress: z.string(),
-  latitude: z.number(),
-  longitude: z.number(),
+  latitude: z.number().nullable(),
+  longitude: z.number().nullable(),
   billingAddress: z.string(),
   createdByUser: z.string(),
   createdAt: z.string(),
@@ -82,6 +82,7 @@ const schema = z.object({
  *
  * @param {string} id the id of the test
  * @param {"id" | "service_number"} type the type of id
+ * @returns {import("react-query").UseQueryResult<z.infer<schema>, unknown>}
  */
 export default function useRequest(id, type) {
   const authHeaders = useAuthHeaders();
@@ -98,7 +99,7 @@ export default function useRequest(id, type) {
           }/${encodeURIComponent(id)}`,
           { headers: authHeaders }
         )
-        .then((res) => schema.parse(res.data)),
+        .then((res) => res.data),
     {
       enabled: !!authHeaders.Authorization && !!id,
     }
