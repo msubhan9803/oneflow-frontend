@@ -24,12 +24,17 @@ import clsx from "clsx";
 
 // constants
 import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
+import useDeleteFile from "@/lib/reports/useDeleteFile";
 
 export default function ReportDetails() {
   const router = useRouter();
   const { role } = useAuth();
 
-  const { data: report, isLoading } = useReport(router.query?.id);
+  const {
+    data: report,
+    isLoading,
+    refetch: refetchReport,
+  } = useReport(router.query?.id);
 
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
@@ -48,7 +53,7 @@ export default function ReportDetails() {
   const {
     data: backflows,
     isBackflowsLoading,
-    refetch,
+    refetch: refetchBackflows,
   } = useBackflows(router.query?.id, "report_id", {
     searchTerm: debouncedSearchTerm,
     filters: {
@@ -70,6 +75,10 @@ export default function ReportDetails() {
       direction: sortBy.field === field ? direction : "asc",
     });
   };
+
+  const { mutate: deleteFile } = useDeleteFile({
+    onSuccess: () => refetchReport(),
+  });
 
   return (
     <DashboardLayout title="Report Details - One Flow">
@@ -265,9 +274,12 @@ export default function ReportDetails() {
                           file.split(".").at(-1)}
                       </a>{" "}
                       {role === "admin" && (
-                        <a href="#">
+                        <span
+                          className="cursor-pointer"
+                          onClick={() => deleteFile([report.id, file])}
+                        >
                           <i className="bi bi-x-lg text-danger" />
-                        </a>
+                        </span>
                       )}
                     </div>
                   ))}
@@ -478,11 +490,11 @@ export default function ReportDetails() {
       <CreateNote id={report?.jobsiteRef?.id} />
       <DeleteTestModal
         selectedBackflow={selectedBackflow}
-        onSuccess={refetch}
+        onSuccess={refetchBackflows}
       />
       <NotesDrawer jobsiteId={report?.jobsiteRef?.id} />
 
-      <LoadingScreen show={isLoading} />
+      <LoadingScreen show={isLoading || !report} />
     </DashboardLayout>
   );
 }
