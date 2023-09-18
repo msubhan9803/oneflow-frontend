@@ -483,7 +483,7 @@ export default function ReportDetails() {
         </div>
       </div>
 
-      <AddTestModal />
+      <AddTestModal reportId={report?.id} />
       <UpdateTestModal />
       <ShareReportModal />
       <UpdateStatusModal />

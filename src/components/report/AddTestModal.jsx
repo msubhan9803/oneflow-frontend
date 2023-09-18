@@ -1,12 +1,22 @@
-import { slowDeepCopy } from "@/lib/utils";
+import { omit, slowDeepCopy } from "@/lib/utils";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { FileInput } from "../shared/form/FileInput";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import useAddBackflow from "@/lib/backflows/useAddBackflow";
 
-export default function AddTestModal() {
+/**
+ *
+ * @param {object} props
+ * @param {string | undefined} props.reportId
+ * @param {fuction | undefined} props.onSuccess
+ * @returns
+ */
+export default function AddTestModal({ reportId, onSuccess }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
+
+  const { mutate: addBackflow } = useAddBackflow();
 
   const formik = useFormik({
     initialValues: {
@@ -27,7 +37,27 @@ export default function AddTestModal() {
       details: Yup.string(),
       snapshots: Yup.array().max(2, "Max 2 snapshots"),
     }),
-    onSubmit: (values) => console.log(values),
+    onSubmit: (values) => {
+      addBackflow(
+        {
+          details: values.details,
+          make: values.make,
+          model: values.model,
+          serialNumber: values.serial_no,
+          deviceLocation: values.device_location,
+          reportRef: reportId,
+          status: values.test_status,
+          files: values.snapshots,
+        },
+        {
+          // onSuccess: () => {
+          //   onSuccess && onSuccess();
+          //   formik.resetForm();
+          //   document.querySelector("#close-add-backflow-modal").click();
+          // },
+        }
+      );
+    },
   });
 
   /**
@@ -61,6 +91,7 @@ export default function AddTestModal() {
               className="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              id="close-add-backflow-modal"
             />
           </div>
           <div className="modal-body">
@@ -153,8 +184,8 @@ export default function AddTestModal() {
                     <option disabled value="">
                       Select an option
                     </option>
-                    <option value="PASSED">PASSED</option>
-                    <option value="FAILED">FAILED</option>
+                    <option value="passed">PASSED</option>
+                    <option value="failed">FAILED</option>
                   </select>
                   <label htmlFor="rnt_testStatus">Test status</label>
                   <span className="invalid-feedback">

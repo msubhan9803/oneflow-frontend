@@ -133,3 +133,31 @@ export function formatDateToMMDDYYYY(inputDate) {
 
   return formattedDate;
 }
+
+/**
+ * @template T
+ * @param {T} obj
+ * @param {Array<keyof T>} omitKeys
+ * @returns {T}
+ */
+export function omit(obj, omitKeys) {
+  return Object.keys(obj)
+    .filter((key) => !omitKeys.includes(key))
+    .reduce((acc, key) => {
+      acc[key] = obj[key];
+      return acc;
+    }, {});
+}
+
+/**
+ * @template T
+ * @param {T} obj
+ * @param {Array<keyof T>} pickKeys
+ * @returns {T}
+ */
+export function pick(obj, pickKeys) {
+  return pickKeys.reduce((acc, key) => {
+    acc[key] = obj[key];
+    return acc;
+  }, {});
+}

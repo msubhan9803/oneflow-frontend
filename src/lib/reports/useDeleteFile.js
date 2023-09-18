@@ -4,7 +4,6 @@ import { BACKEND_URL } from "../constants";
 import axios from "axios";
 
 /**
- *
  * @param {Omit<import("react-query").UseMutationOptions<import("react-query").AxiosResponse<any, any>, unknown, string[], unknown>, "mutationFn">} options
  * @returns
  */
