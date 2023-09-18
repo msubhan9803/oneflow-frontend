@@ -44,6 +44,7 @@ import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -155,7 +156,9 @@ function ScheduleTestForm() {
 
       if (!user.isNetPaymentTermRequired) {
         requiredFields.forEach((field) => {
-          errors[field] = values[field] ? null : FIELD_REQUIRED_MESSAGE;
+          if (!values[field]) {
+            errors[field] = FIELD_REQUIRED_MESSAGE;
+          }
         });
       }
 
@@ -240,9 +243,12 @@ function ScheduleTestForm() {
             paymentIntentCurrency: paymentIntent?.currency,
           },
           {
-            onSuccess: () => {
+            onSuccess: (res) => {
               formik.resetForm();
-              router.push(ROUTES.requests);
+              router.push(
+                ROUTES.request_confirmation +
+                  `?id=${res?.data?.serviceConfirmationNumber}`
+              );
             },
           }
         );
@@ -948,6 +954,7 @@ function ScheduleTestForm() {
           </button>
         </div>
       </div>
+      <LoadingScreen show={isLoading || loading} />
       {/* SUBMIT BTN */}
     </form>
   );

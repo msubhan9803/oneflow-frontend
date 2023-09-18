@@ -41,9 +41,13 @@ export default function useScheduleTest() {
 
       Object.entries(data).map(([key, value]) => formData.append(key, value));
 
-      axios.post(`${BACKEND_URL}/v1/scheduledTests/scheduledATest`, data, {
-        headers: { ...authHeaders, "Content-Type": "multipart/form-data" },
-      });
+      return axios.post(
+        `${BACKEND_URL}/v1/scheduledTests/scheduledATest`,
+        data,
+        {
+          headers: { ...authHeaders, "Content-Type": "multipart/form-data" },
+        }
+      );
     }
   );
 }
