@@ -32,7 +32,7 @@ export default function JobsiteDetails({ id }) {
     <DashboardLayout title="Jobsite Details - One Flow">
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
-          <div className="col-12 col-lg-11">
+          <div className="col-12 col-lg-12">
             <div className="mb-5">
               <Link
                 href={ROUTES.jobsites}
@@ -43,7 +43,7 @@ export default function JobsiteDetails({ id }) {
             </div>
             {/* HEADER */}
             <div className="d-flex mb-5 align-items-center justify-content-between">
-              <div className="col-10">
+              <div className="col-12">
                 <h1 className="display-3 fw-normal">{jobsite?.name}</h1>
               </div>
               <div>
@@ -387,7 +387,7 @@ export default function JobsiteDetails({ id }) {
                                 key={note.id}
                               >
                                 <div className="row d-flex justify-content-between">
-                                  <div className="col-sm-10 col-11">
+                                  <div className="col-sm-12 col-12">
                                     <div className="note-header d-flex flex-column mb-2">
                                       <span className="fs-4 fw-normal text-dark">
                                         {formatDateWithTime(note.createdAt)}
