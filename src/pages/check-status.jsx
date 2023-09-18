@@ -84,7 +84,10 @@ export default function CheckStatus() {
         </div>
         <div className="col-sm-4 col-8">
           <p className="status-text">
-            {data?.statusTracking.scheduled.message}
+            {data?.statusTracking.repairsNeeded?.message}
+          </p>
+          <p className="status-text">
+            {data?.statusTracking.repairsNeeded?.details}
           </p>
         </div>
       </div>
