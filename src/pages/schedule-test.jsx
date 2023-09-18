@@ -53,7 +53,7 @@ export default function ScheduleTest() {
     <DashboardLayout title="Schedule Test - One Flow">
       <div className="content container">
         <div className="row justify-content-center">
-          <div className="col-lg-10 col-12">
+          <div className="col-lg-12 col-12">
             {/* HEADER */}
             <div className="d-flex mb-3 mb-sm-5 align-items-center justify-content-between">
               <div>

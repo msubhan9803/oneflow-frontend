@@ -181,7 +181,7 @@ export default function Reqeusts() {
     <DashboardLayout title="All requests - One Flow">
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
-          <div className="col-12 col-lg-10">
+          <div className="col-12 col-lg-12">
             {/* HEADER */}
             <div className="d-flex mb-5 align-items-center justify-content-between">
               <div>

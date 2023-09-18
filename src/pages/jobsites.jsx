@@ -72,7 +72,7 @@ export default function Jobsites() {
     <DashboardLayout title="Jobsites - One Flow">
       <div className="content container">
         <div className="row justify-content-center pt-3">
-          <div className="col-12 col-lg-11">
+          <div className="col-12 col-lg-12">
             {/* HEADER */}
             <div className="d-flex mb-5 align-items-center justify-content-between">
               <div>

@@ -17,7 +17,7 @@ export default function RequestConfirmation() {
     <DashboardLayout title="Request Confirmation - One Flow">
       <div className="content container mb-8">
         <div className="row justify-content-center">
-          <div className="col-lg-10 col-12">
+          <div className="col-lg-12 col-12">
             {/* HEADER */}
             <div className="d-flex mb-3 mb-sm-5 align-items-center justify-content-between">
               <div>
@@ -176,7 +176,7 @@ export default function RequestConfirmation() {
                     {/* COST SUMMARY DETAILS */}
                     <div className="d-flex align-items-center mb-4 mt-4">
                       <i className="bi bi-patch-check me-2 fs-2 text-primary" />
-                      <div className="col-10 col-sm-7">
+                      <div className="col-12 col-sm-7">
                         <p className="mb-0 fw-light lh-1">
                           Thank you for booking with us. A member of the One
                           Flow Back flow team will contact your shortly to
