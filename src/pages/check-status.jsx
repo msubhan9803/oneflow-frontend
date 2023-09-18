@@ -175,7 +175,12 @@ export default function CheckStatus() {
                 </form>
               </div>
             </div>
-            <div className="card">
+            <div
+              className="card"
+              style={{
+                display: data ? "block" : "none",
+              }}
+            >
               <div className="card-body pt-3">
                 <div className="row">
                   <div className="col-sm-4 col-12 mb-4">
