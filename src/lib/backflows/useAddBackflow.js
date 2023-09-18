@@ -40,8 +40,6 @@ export default function useAddBackflow(options) {
 
       Object.entries(data).map(appendToFormData);
 
-      console.log(formData);
-
       return axios.post(
         `${BACKEND_URL}/v1/backflows/createBackflowTest`,
         formData,
