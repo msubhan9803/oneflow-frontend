@@ -4,6 +4,7 @@ import LoadingScreen from "@/components/shared/LoadingScreen";
 import Tooltip from "@/components/shared/Tooltip";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useRequest from "@/lib/tests/useRequest";
+import { formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import { useRouter } from "next/router";
 import { useState, useEffect } from "react";
@@ -182,14 +183,16 @@ export default function CheckStatus() {
                       SERVICE REQUEST DATE
                     </span>
                     <h3 className="fs-2 mb-0 text-dark fw-normal">
-                      Aug 24, 2023
+                      {formatDate(data?.scheduledDate)}
                     </h3>
                   </div>
                   <div className="col-sm-4 col-12 mb-4">
                     <span className="text-small text-uppercase text-dark">
                       SERVICE REQUEST Time
                     </span>
-                    <h3 className="fs-2 mb-0 text-dark fw-normal">9:00am</h3>
+                    <h3 className="fs-2 mb-0 text-dark fw-normal">
+                      {data?.preferredScheduledTime}
+                    </h3>
                   </div>
                 </div>
 
