@@ -16,7 +16,7 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 /**
  * Custom hook to fetch notes by jobsite ID.
  *
- * @param {string} id - The ID of the jobsite to fetch notes for.
+ * @param {string | undefined} id - The ID of the jobsite to fetch notes for.
  * @returns {UseQueryResult<Note[], Error>} The query result containing notes data.
  */
 export default function useNotes(id) {
@@ -30,6 +30,6 @@ export default function useNotes(id) {
           headers: authHeaders,
         })
         .then((res) => res.data),
-    { enabled: !!authHeaders?.Authorization }
+    { enabled: !!authHeaders?.Authorization && !!id }
   );
 }

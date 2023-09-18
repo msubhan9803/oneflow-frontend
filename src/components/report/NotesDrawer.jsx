@@ -60,13 +60,16 @@ const Note = ({ note, refetch }) => {
   const [clickedDelete, setClickedDelete] = useState(false);
   const [parent] = useAutoAnimate();
   const { role } = useAuth();
-  const { mutate: deleteNote, isLoading } = useDeleteNote();
+  const { mutate: deleteNote, isLoading, isSuccess } = useDeleteNote();
 
   return (
-    <div className="col-12" style={{ opacity: isLoading ? 0.5 : 1 }}>
+    <div
+      className="col-12"
+      style={{ opacity: isLoading || isSuccess ? 0.5 : 1 }}
+    >
       <div className="note-item border-bottom">
         <div className="row d-flex justify-content-between">
-          <div className="col-sm-12 col-12">
+          <div className="col-sm-11 col-11">
             <div className="note-header d-flex flex-column mb-2">
               <span className="fs-4 fw-normal text-dark">
                 {formatDateWithTime(note?.updatedAt)}

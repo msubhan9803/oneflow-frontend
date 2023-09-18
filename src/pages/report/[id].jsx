@@ -1,3 +1,4 @@
+import CreateNote from "@/components/jobsite/CreateNote";
 import DashboardLayout from "@/components/layout/dashboard";
 import AddNoteModal from "@/components/report/AddNoteModal";
 import AddTestModal from "@/components/report/AddTestModal";
@@ -174,7 +175,7 @@ export default function ReportDetails() {
                       <a
                         href="#"
                         data-bs-toggle="modal"
-                        data-bs-target="#of_addNoteModalReports"
+                        data-bs-target="#of_addNoteModal"
                         className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
                       >
                         <i className="bi bi-journal-plus fs-2" />
@@ -403,7 +404,7 @@ export default function ReportDetails() {
       <UpdateTestModal />
       <ShareReportModal />
       <UpdateStatusModal />
-      <AddNoteModal />
+      <CreateNote id={report?.jobsiteRef?.id} />
       <DeleteTestModal />
       <NotesDrawer jobsiteId={report?.jobsiteRef?.id} />
 

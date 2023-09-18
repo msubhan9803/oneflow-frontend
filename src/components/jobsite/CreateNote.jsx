@@ -4,6 +4,13 @@ import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import axios from "axios";
 import { useMutation } from "react-query";
 
+/**
+ *
+ * @param {object} props
+ * @param {string} props.id
+ * @param {function | undefined} props.onSuccess
+ * @returns
+ */
 export default function CreateNote({ id, onSuccess }) {
   const authHeaders = useAuthHeaders();
   const { mutate: createNote, isLoading } = useMutation(
@@ -21,7 +28,7 @@ export default function CreateNote({ id, onSuccess }) {
     {
       onSuccess: () => {
         document.querySelector("#cancelAddNote").click();
-        onSuccess();
+        onSuccess && onSuccess();
       },
     }
   );
