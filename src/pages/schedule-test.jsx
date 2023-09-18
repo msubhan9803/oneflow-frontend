@@ -115,6 +115,9 @@ function ScheduleTestForm() {
       country: "",
       zip_code: "",
       name_on_card: "",
+      card_number: false,
+      expiry_date: false,
+      cvc: false,
       terms_and_conditions: false,
     },
     validationSchema: Yup.object().shape({
@@ -152,7 +155,14 @@ function ScheduleTestForm() {
     validate: async (values) => {
       let errors = {};
 
-      const requiredFields = ["name_on_card", "country", "zip_code"];
+      const requiredFields = [
+        "name_on_card",
+        "country",
+        "zip_code",
+        "card_number",
+        "expiry_date",
+        "cvc",
+      ];
 
       if (!user.isNetPaymentTermRequired) {
         requiredFields.forEach((field) => {
@@ -722,15 +732,59 @@ function ScheduleTestForm() {
                 </div>
                 <div className="col-sm-6 col-12 mb-4">
                   <label className="form-label">Card number</label>
-                  <CardNumberElement className="form-control py-3" />
+                  <CardNumberElement
+                    className={clsx(
+                      "form-control py-3",
+                      formik.errors.card_number &&
+                        formik.touched.card_number &&
+                        "is-invalid"
+                    )}
+                    onChange={(element) =>
+                      formik.setFieldValue(
+                        "card_number",
+                        !element.empty && element.complete
+                      )
+                    }
+                  />
+                  <span className="invalid-feedback">
+                    {formik.errors.card_number}
+                  </span>
                 </div>
                 <div className="col-sm-6 col-12 mb-4">
                   <label className="form-label">Expiry date</label>
-                  <CardExpiryElement className="form-control py-3" />
+                  <CardExpiryElement
+                    className={clsx(
+                      "form-control py-3",
+                      formik.errors.expiry_date &&
+                        formik.touched.expiry_date &&
+                        "is-invalid"
+                    )}
+                    onChange={(element) =>
+                      formik.setFieldValue(
+                        "expiry_date",
+                        !element.empty && element.complete
+                      )
+                    }
+                  />
+                  <span className="invalid-feedback">
+                    {formik.errors.expiry_date}
+                  </span>
                 </div>
                 <div className="col-sm-6 col-12 mb-4">
                   <label className="form-label">CVC</label>
-                  <CardCvcElement className="form-control py-3" />
+                  <CardCvcElement
+                    className={clsx(
+                      "form-control py-3",
+                      formik.errors.cvc && formik.touched.cvc && "is-invalid"
+                    )}
+                    onChange={(element) =>
+                      formik.setFieldValue(
+                        "cvc",
+                        !element.empty && element.complete
+                      )
+                    }
+                  />
+                  <span className="invalid-feedback">{formik.errors.cvc}</span>
                 </div>
                 <div className="col-sm-6 col-12 mb-4">
                   <div className="form-floating">
