@@ -96,6 +96,9 @@ export default function RescheduleTest({ message, id, refetch }) {
                 onChange={([date]) => {
                   formik.setFieldValue("date", date);
                 }}
+                options={{
+                  disableMobile: true,
+                }}
               />
               <span className="invalid-feedback">{formik.errors.date}</span>
             </div>

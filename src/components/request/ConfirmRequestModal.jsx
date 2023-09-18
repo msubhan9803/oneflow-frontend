@@ -181,6 +181,9 @@ export default function ConfirmRequestModal({ request }) {
                 onChange={([startDate]) => {
                   formik.setFieldValue("startDate", startDate);
                 }}
+                options={{
+                  disableMobile: true,
+                }}
               />
               <span className="invalid-feedback">
                 {formik.errors.startDate}
@@ -209,6 +212,9 @@ export default function ConfirmRequestModal({ request }) {
                 value={formik.values.endDate}
                 onChange={([endDate]) => {
                   formik.setFieldValue("endDate", endDate);
+                }}
+                options={{
+                  disableMobile: true,
                 }}
               />
             </div>

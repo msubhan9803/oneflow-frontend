@@ -450,6 +450,9 @@ function ScheduleTestForm() {
                   onChange={([date]) => {
                     formik.setFieldValue("date", date);
                   }}
+                  options={{
+                    disableMobile: true,
+                  }}
                 />
                 <span className="invalid-feedback">{formik.errors.date}</span>
               </div>
