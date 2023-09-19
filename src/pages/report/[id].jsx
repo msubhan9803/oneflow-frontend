@@ -265,6 +265,7 @@ export default function ReportDetails() {
                       <a
                         href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
                         className="text-secondary fs-5 text-decoration-underline fw-light me-2"
+                        target="_blank"
                       >
                         {textOverflow(
                           file.slice(0, file.lastIndexOf(".")),
@@ -381,6 +382,7 @@ export default function ReportDetails() {
                                     href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${snapshot}`}
                                     key={snapshot}
                                     className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
+                                    target="_blank"
                                   >
                                     {snapshot}
                                   </Link>
