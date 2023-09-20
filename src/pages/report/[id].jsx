@@ -6,7 +6,7 @@ import DeleteTestModal from "@/components/report/DeleteTestModal";
 import NotesDrawer from "@/components/report/NotesDrawer";
 import ShareReportModal from "@/components/report/ShareReportModal";
 import UpdateTestModal from "@/components/report/UpdateTestModal";
-import UpdateStatusModal from "@/components/request/UpdateStatusModal";
+import UpdateStatusModal from "@/components/report/UpdateStatusModal";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import Link from "next/link";
 
@@ -117,14 +117,10 @@ export default function ReportDetails() {
                 </p>
                 <span
                   className={clsx(
-                    "badge bg-soft-secondary rounded-pill status-badge",
+                    "badge rounded-pill status-badge",
                     {
                       pending: "bg-soft-secondary",
-                      scheduled: "bg-soft-info",
-                      repairsNeeded: "bg-soft-danger",
-                      passed: "bg-soft-primary",
                       completed: "bg-soft-primary",
-                      notAvailable: "bg-soft-danger",
                     }[report?.status] || "bg-soft-secondary"
                   )}
                 >
@@ -151,7 +147,7 @@ export default function ReportDetails() {
                     href="#"
                     className="btn btn-sm btn-soft-secondary br-100 text-uppercase"
                     data-bs-toggle="modal"
-                    data-bs-target="#repD_updateStatusModal"
+                    data-bs-target="#updateStatusModal"
                   >
                     Update Status <i className="bi bi-chevron-down ms-3" />
                   </a>
@@ -488,7 +484,7 @@ export default function ReportDetails() {
       <AddTestModal reportId={report?.id} />
       <UpdateTestModal />
       <ShareReportModal />
-      <UpdateStatusModal />
+      <UpdateStatusModal id={report?.id} onSuccess={refetchReport} />
       <CreateNote id={report?.jobsiteRef?.id} />
       <DeleteTestModal
         selectedBackflow={selectedBackflow}

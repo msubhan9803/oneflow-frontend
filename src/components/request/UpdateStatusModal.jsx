@@ -5,7 +5,7 @@ import { FIELD_REQUIRED_MESSAGE, TEST_STATUSES } from "@/lib/constants";
 import clsx from "clsx";
 import { camelCaseToRegularCase } from "@/lib/utils";
 
-export default function UpdateStatusModal({ refetchRequest, id }) {
+export default function UpdateStatusModal({ onSuccess, id }) {
   const formik = useFormik({
     initialValues: {
       status: "",
@@ -29,7 +29,7 @@ export default function UpdateStatusModal({ refetchRequest, id }) {
         onSuccess: () => {
           formik.resetForm();
           document.querySelector("#close-update-status-modal").click();
-          refetchRequest();
+          onSuccess && onSuccess();
         },
       });
     },

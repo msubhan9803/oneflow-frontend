@@ -3,7 +3,10 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 import { BACKEND_URL } from "../constants";
 import axios from "axios";
 
-export default function useUpdateStatus() {
+/**
+ * @param {Omit<import("react-query").UseMutationOptions<import("react-query").AxiosResponse<any, any>, unknown, string[], unknown>, "mutationFn">} options
+ */
+export default function useUpdateStatus(options) {
   const authHeaders = useAuthHeaders();
 
   return useMutation(
@@ -21,6 +24,7 @@ export default function useUpdateStatus() {
           headers: { ...authHeaders },
         }
       );
-    }
+    },
+    options
   );
 }

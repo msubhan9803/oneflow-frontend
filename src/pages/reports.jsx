@@ -127,7 +127,7 @@ export default function Reports() {
         <td>
           <span
             className={clsx(
-              "badge bg-soft-secondary rounded-pill status-badge",
+              "badge rounded-pill status-badge",
               {
                 pending: "bg-soft-secondary",
                 scheduled: "bg-soft-info",
