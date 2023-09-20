@@ -146,103 +146,6 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                 {/* Collapse */}
                 {showExtraLinks && (
                   <>
-                    <div className="nav-item">
-                      <a
-                        className={clsx(
-                          "nav-link dropdown-toggle",
-                          disable && "disabled"
-                        )}
-                        href="#Onboarding"
-                        role="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#Onboarding"
-                        aria-expanded="true"
-                        aria-controls="Onboarding"
-                      >
-                        <i className="bi bi-view-list me-3" />
-                        <span className="nav-link-title">Onboarding</span>
-                      </a>
-                      <div
-                        id="Onboarding"
-                        className="nav-collapse collapse"
-                        data-bs-parent="#navbarVerticalMenu"
-                      >
-                        <a className="nav-link" href={ROUTES.signup}>
-                          Sign up
-                        </a>
-                        <a className="nav-link" href={ROUTES.login}>
-                          Login
-                        </a>
-                        <a className="nav-link" href={ROUTES.net_terms}>
-                          Net terms Request
-                        </a>
-                        <a className="nav-link" href={ROUTES.forgot_password}>
-                          Forgot Passsword
-                        </a>
-                        <a className="nav-link" href={ROUTES.welcome}>
-                          Welcome - Normal
-                        </a>
-                      </div>
-                    </div>
-                    <div className="nav-item">
-                      <a
-                        className={clsx(
-                          "nav-link dropdown-toggle",
-                          disable && "disabled"
-                        )}
-                        href="#Screens"
-                        role="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#Screens"
-                        aria-expanded="true"
-                        aria-controls="Screens"
-                      >
-                        <i className="bi bi-view-list me-3" />
-                        <span className="nav-link-title">Screens</span>
-                      </a>
-                      <div
-                        id="Screens"
-                        className="nav-collapse collapse"
-                        data-bs-parent="#navbarVerticalMenu"
-                      >
-                        <Link className="nav-link" href={ROUTES.add_jobsite}>
-                          Add jobsite
-                        </Link>
-                        <Link className="nav-link" href={ROUTES.jobsites}>
-                          All jobsites
-                        </Link>
-                        {/* <a className="nav-link" href="/of-empty-requests.html">
-                    Requests - Empty
-                  </a> */}
-                        {/* <a className="nav-link" href="/of-empty-reports.html">
-                    Reports - Empty
-                  </a> */}
-                        <a className="nav-link" href={ROUTES.schedule_test}>
-                          Schedule tests
-                        </a>
-                        {/* <a className="nav-link" href="/of-schedule-test-net20.html">
-                    Schedule tests - Net20
-                  </a> */}
-                        <Link
-                          className="nav-link"
-                          href={ROUTES.request_confirmation + "?id=E144BE13"}
-                        >
-                          Request Confirmation
-                        </Link>
-                        <Link
-                          className="nav-link"
-                          href={ROUTES.check_status + "?id=E144BE13"}
-                        >
-                          Status Checker
-                        </Link>
-                        <a className="nav-link" href={ROUTES.requests}>
-                          All Requests
-                        </a>
-                        {/* <a className="nav-link" href="/of-request-details.html">
-                    Request details
-                  </a> */}
-                      </div>
-                    </div>
                     {role === "admin" && (
                       <div className="nav-item">
                         <a
@@ -268,9 +171,9 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                           <Link className="nav-link" href={ROUTES.customers}>
                             Customers
                           </Link>
-                          <Link className="nav-link" href={ROUTES.requests}>
+                          {/* <Link className="nav-link" href={ROUTES.requests}>
                             All Requests (A)
-                          </Link>
+                          </Link> */}
                           {/* <a
                           className="nav-link"
                           href="/of-request-details-admin.html"
