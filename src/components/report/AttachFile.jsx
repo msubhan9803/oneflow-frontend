@@ -3,6 +3,8 @@ import { BACKEND_URL } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import axios from "axios";
 import { useMutation } from "react-query";
+import { FileInput } from "../shared/form/FileInput";
+import { toast } from "react-toastify";
 
 /**
  *
@@ -32,6 +34,13 @@ export default function AttachFile({ id, onSuccess }) {
     e.stopPropagation();
 
     if (!file) return;
+
+    const maxSizeInBytes = 5 * 1024 * 1024;
+
+    if (file.size > maxSizeInBytes) {
+      toast.error("File size cannot be more than 5MB");
+      return;
+    }
 
     const formData = new FormData();
 
@@ -71,11 +80,13 @@ export default function AttachFile({ id, onSuccess }) {
                   File
                 </label>
               </div>
-              <input
-                onChange={(event) => setFile(event.target.files[0])}
+              <FileInput
+                fileList={file ? [file] : []}
+                onChange={(files) => setFile(files[0])}
                 id="file-input"
                 type="file"
                 className="form-control form-control-standard"
+                multiple={false}
               />
             </div>
             <div className="modal-footer justify-content-start p-3">

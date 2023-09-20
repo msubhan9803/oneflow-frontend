@@ -1,5 +1,12 @@
 import { useEffect, useRef } from "react";
 
+/**
+ *
+ * @param {import("react").HTMLAttributes<HTMLInputElement>} props
+ * @param {File[]} props.fileList
+ * @param {function} props.onChange
+ * @returns
+ */
 export const FileInput = ({ fileList = [], onChange, ...rest }) => {
   const inputRef = useRef(null);
 
@@ -15,11 +22,11 @@ export const FileInput = ({ fileList = [], onChange, ...rest }) => {
     <input
       type="file"
       ref={inputRef}
-      data-testid="uploader"
       multiple
       onChange={(e) => {
         onChange(e.target.files);
       }}
+      accept="image/*,.pdf"
       {...rest}
     />
   );
