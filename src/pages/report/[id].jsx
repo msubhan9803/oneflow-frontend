@@ -25,6 +25,8 @@ import clsx from "clsx";
 // constants
 import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 import useDeleteFile from "@/lib/reports/useDeleteFile";
+import Tooltip from "@/components/shared/Tooltip";
+import AttachFile from "@/components/report/AttachFile";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -170,6 +172,7 @@ export default function ReportDetails() {
                       Add test
                     </a>
                     {/* NEW TEST - MOBILE */}
+
                     <a
                       href="#"
                       data-bs-toggle="modal"
@@ -178,65 +181,58 @@ export default function ReportDetails() {
                     >
                       <i className="bi bi-plus-lg fs-2" />
                     </a>
+
                     {/* ATTACH FILE */}
-                    <a
-                      href="#"
-                      className="btn btn-icon btn-outline-primary rounded-pill fw-bold me-3"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="bottom"
-                      data-bs-title="Attach file"
-                    >
-                      <i className="bi bi-paperclip fs-2" />
-                    </a>
+                    <Tooltip text="Attach file">
+                      <a
+                        href="#"
+                        className="btn btn-icon btn-outline-primary rounded-pill fw-bold me-3"
+                        data-bs-toggle="modal"
+                        data-bs-target="#attach-file-modal"
+                      >
+                        <i className="bi bi-paperclip fs-2" />
+                      </a>
+                    </Tooltip>
                     {/* SHARE REPORT */}
-                    <div
-                      className="justify-content-center align-items-center me-3"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="bottom"
-                      data-bs-title="Share report"
-                    >
-                      <a
-                        href="#"
-                        data-bs-toggle="modal"
-                        data-bs-target="#ofRep_shareReportModal"
-                        className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
-                      >
-                        <i className="bi bi-envelope-check fs-2" />
-                      </a>
-                    </div>
+                    <Tooltip text="Share report">
+                      <div className="justify-content-center align-items-center me-3">
+                        <a
+                          href="#"
+                          data-bs-toggle="modal"
+                          data-bs-target="#ofRep_shareReportModal"
+                          className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
+                        >
+                          <i className="bi bi-envelope-check fs-2" />
+                        </a>
+                      </div>
+                    </Tooltip>
                     {/* ADD NOTE */}
-                    <div
-                      className="justify-content-center align-items-center me-3"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="bottom"
-                      data-bs-title="Add note"
-                    >
-                      <a
-                        href="#"
-                        data-bs-toggle="modal"
-                        data-bs-target="#of_addNoteModal"
-                        className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
-                      >
-                        <i className="bi bi-journal-plus fs-2" />
-                      </a>
-                    </div>
+                    <Tooltip text="Add note">
+                      <div className="justify-content-center align-items-center pe-3">
+                        <a
+                          href="#"
+                          data-bs-toggle="modal"
+                          data-bs-target="#of_addNoteModal"
+                          className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
+                        >
+                          <i className="bi bi-journal-plus fs-2" />
+                        </a>
+                      </div>
+                    </Tooltip>
                     {/* VIEW NOTES */}
-                    <div
-                      className="justify-content-center align-items-center"
-                      data-bs-toggle="tooltip"
-                      data-bs-placement="bottom"
-                      data-bs-title="View notes"
-                    >
-                      <a
-                        href="#"
-                        data-bs-toggle="offcanvas"
-                        data-bs-target="#reportNotes"
-                        aria-controls="reportNotes"
-                        className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
-                      >
-                        <i className="bi bi-chat-left-text-fill fs-2" />
-                      </a>
-                    </div>
+                    <Tooltip text="View notes">
+                      <div className="justify-content-center align-items-center">
+                        <a
+                          href="#"
+                          data-bs-toggle="offcanvas"
+                          data-bs-target="#reportNotes"
+                          aria-controls="reportNotes"
+                          className="btn btn-icon btn-outline-primary rounded-pill fw-bold"
+                        >
+                          <i className="bi bi-chat-left-text-fill fs-2" />
+                        </a>
+                      </div>
+                    </Tooltip>
                   </div>
                 ) : (
                   <div className="d-flex">
@@ -482,10 +478,14 @@ export default function ReportDetails() {
       </div>
 
       <AddTestModal reportId={report?.id} />
-      <UpdateTestModal />
+      <UpdateTestModal
+        selectedBackflow={selectedBackflow}
+        onSuccess={refetchBackflows}
+      />
       <ShareReportModal />
       <UpdateStatusModal id={report?.id} onSuccess={refetchReport} />
       <CreateNote id={report?.jobsiteRef?.id} />
+      <AttachFile id={report?.id} onSuccess={refetchReport} />
       <DeleteTestModal
         selectedBackflow={selectedBackflow}
         onSuccess={refetchBackflows}
