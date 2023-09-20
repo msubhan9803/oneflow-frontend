@@ -6,26 +6,17 @@ import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useRequest from "@/lib/tests/useRequest";
 import { formatDate } from "@/lib/utils";
 import clsx from "clsx";
-import { useRouter } from "next/router";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { string } from "yup";
 
-export default function CheckStatus() {
-  const [reqNum, setReqNum] = useState();
-  const [serviceNumber, setServiceNumber] = useState();
+export default function CheckStatus({ id }) {
+  const [reqNum, setReqNum] = useState(id);
+  const [serviceNumber, setServiceNumber] = useState(id);
   const [reqNumError, setReqNumError] = useState();
   const { data, isLoading, refetch } = useRequest(
     serviceNumber,
     "service_number"
   );
-
-  const router = useRouter();
-
-  useEffect(() => {
-    if (router.query.id) {
-      setReqNum(router.query.id);
-    }
-  }, [router?.query?.id]);
 
   const handleCheckSubmit = (event) => {
     event.preventDefault();
@@ -230,5 +221,15 @@ export default function CheckStatus() {
     </DashboardLayout>
   );
 }
+
+export const getServerSideProps = async (ctx) => {
+  const { id } = ctx.query;
+
+  return {
+    props: {
+      id,
+    },
+  };
+};
 
 CheckStatus.auth = true;
