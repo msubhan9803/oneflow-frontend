@@ -69,7 +69,7 @@ export default function App({ Component, pageProps }) {
         position="bottom-right"
         hideProgressBar
         closeButton={<button type="button" className="btn-close me-2 m-auto" />}
-        style={{
+        toastStyle={{
           borderRadius: "12px",
         }}
       />

@@ -39,7 +39,7 @@ export default function ReportDetails() {
     refetch: refetchReport,
   } = useReport(router.query?.id);
 
-  const { data: notes } = useNotes(router.query?.id);
+  const { data: notes, refetch: refetchNotes } = useNotes(router.query?.id);
 
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
@@ -211,7 +211,7 @@ export default function ReportDetails() {
                       </div>
                     </Tooltip>
                     {/* ADD NOTE */}
-                    <Tooltip text="Add note">
+                    <Tooltip text="Upload note">
                       <div className="justify-content-center align-items-center pe-3">
                         <a
                           href="#"
@@ -494,7 +494,7 @@ export default function ReportDetails() {
       />
       <ShareReportModal />
       <UpdateStatusModal id={report?.id} onSuccess={refetchReport} />
-      <CreateNote id={report?.jobsiteRef?.id} />
+      <CreateNote id={report?.jobsiteRef?.id} onSuccess={refetchNotes} />
       <AttachFile id={report?.id} onSuccess={refetchReport} />
       <DeleteTestModal
         selectedBackflow={selectedBackflow}
