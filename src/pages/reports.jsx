@@ -1,11 +1,6 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import {
-  BACKEND_URL,
-  MEDIA_ENDPOINT,
-  ROUTES,
-  TEST_STATUSES,
-} from "@/lib/constants";
+import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useReports, { reportSchema } from "@/lib/reports/useReports";
@@ -130,11 +125,7 @@ export default function Reports() {
               "badge rounded-pill status-badge",
               {
                 pending: "bg-soft-secondary",
-                scheduled: "bg-soft-info",
-                repairsNeeded: "bg-soft-danger",
-                passed: "bg-soft-primary",
-                completed: "bg-sort-primary",
-                notAvailable: "bg-soft-danger",
+                completed: "bg-soft-primary text-primary",
               }[report.status] || "bg-soft-secondary"
             )}
           >
@@ -214,14 +205,10 @@ export default function Reports() {
         <td>
           <span
             className={clsx(
-              "badge bg-soft-secondary rounded-pill status-badge",
+              "badge rounded-pill status-badge",
               {
                 pending: "bg-soft-secondary",
-                scheduled: "bg-soft-info",
-                repairsNeeded: "bg-soft-danger",
-                passed: "bg-soft-primary",
-                completed: "bg-sort-primary",
-                notAvailable: "bg-soft-danger",
+                completed: "bg-soft-primary text-primary",
               }[report.status] || "bg-soft-secondary"
             )}
           >
@@ -283,9 +270,7 @@ export default function Reports() {
                       value={status}
                       onChange={(event) => setStatus(event.target.value)}
                     >
-                      <option value="" disabled>
-                        Filter
-                      </option>
+                      <option value="">All reports</option>
                       {["pending", "completed"].map((status) => (
                         <option key={status} value={status}>
                           {capitalize(camelCaseToRegularCase(status))}

@@ -27,6 +27,7 @@ import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
 import useDeleteFile from "@/lib/reports/useDeleteFile";
 import Tooltip from "@/components/shared/Tooltip";
 import AttachFile from "@/components/report/AttachFile";
+import useNotes from "@/lib/jobsite/useNotes";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -37,6 +38,8 @@ export default function ReportDetails() {
     isLoading,
     refetch: refetchReport,
   } = useReport(router.query?.id);
+
+  const { data: notes } = useNotes(router.query?.id);
 
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
@@ -123,7 +126,7 @@ export default function ReportDetails() {
                     "badge rounded-pill status-badge",
                     {
                       pending: "bg-soft-secondary",
-                      completed: "bg-soft-primary",
+                      completed: "bg-soft-primary text-primary",
                     }[report?.status] || "bg-soft-secondary"
                   )}
                 >
@@ -245,7 +248,7 @@ export default function ReportDetails() {
                       className="btn btn-outline-primary br-100"
                     >
                       <i className="bi bi-chat-left-text-fill me-1" />
-                      View notes
+                      View notes ({notes?.length || 0})
                     </a>
                   </div>
                 )}
@@ -303,7 +306,7 @@ export default function ReportDetails() {
                       value={status}
                       onChange={(event) => setStatus(event.target.value)}
                     >
-                      <option value="">Filter</option>
+                      <option value="">All tests</option>
                       <option value="passed">Passed</option>
                       <option value="failed">Failed</option>
                     </select>
