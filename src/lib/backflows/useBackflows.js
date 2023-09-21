@@ -5,8 +5,8 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 
 /**
  * Represents an object containing results and metadata for a report.
- * @typedef {Object} ReportResults
- * @property {Array<ReportResult>} results - An array of report results.
+ * @typedef {Object} BackflowResults
+ * @property {Array<BackflowResult>} results - An array of report results.
  * @property {number} page - The current page of results.
  * @property {number} limit - The maximum number of results per page.
  * @property {number} recordsCount - The total count of records in the results.
@@ -16,7 +16,7 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 
 /**
  * Represents a report result.
- * @typedef {Object} ReportResult
+ * @typedef {Object} BackflowResult
  * @property {string} _id - The unique identifier for the report result.
  * @property {Array<string>} snapshots - An array of snapshot filenames.
  * @property {string} reportRef - The reference to the parent report.
@@ -38,7 +38,7 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 /**
  * @param {string} id ID
  * @param {"report_id" | "jobsite_id" | "test_id"} id_type
- * @returns {import("react-query").UseQueryResult<ReportResults, unknown>}
+ * @returns {import("react-query").UseQueryResult<BackflowResults, unknown>}
  */
 export default function useBackflows(
   id,

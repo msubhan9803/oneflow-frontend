@@ -413,6 +413,7 @@ export default function ReportDetails() {
                                 data-bs-toggle="modal"
                                 data-bs-target="#ofRep_updateTestModal"
                                 className="fs-6 text-uppercase me-1 text-gray-700"
+                                onClick={() => setSelectedBackflow(backflow)}
                               >
                                 Edit
                               </a>
