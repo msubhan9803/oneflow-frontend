@@ -41,7 +41,9 @@ export default function ReportDetails() {
     refetch: refetchReport,
   } = useReport(router.query?.id);
 
-  const { data: notes, refetch: refetchNotes } = useNotes(router.query?.id);
+  const { data: notes, refetch: refetchNotes } = useNotes(
+    report?.jobsiteRef?.id
+  );
 
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
