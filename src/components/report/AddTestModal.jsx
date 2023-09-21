@@ -16,7 +16,7 @@ import useAddBackflow from "@/lib/backflows/useAddBackflow";
 export default function AddTestModal({ reportId, onSuccess }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
 
-  const { mutate: addBackflow } = useAddBackflow();
+  const { mutate: addBackflow, isLoading } = useAddBackflow();
 
   const formik = useFormik({
     initialValues: {
@@ -265,6 +265,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
                 <button
                   type="submit"
                   className="btn btn-primary btn-lg fs-4 of-br"
+                  disabled={isLoading}
                 >
                   Add test <i className="bi-chevron-right button-icon" />
                 </button>

@@ -35,7 +35,7 @@ export default function Jobsites() {
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
   const [pageIndex, setPageIndex] = useState(1);
-  const { data, isFetching, refetch } = useJobsites({
+  const { data, isLoading, isFetching, refetch } = useJobsites({
     sortBy,
     searchTerm: debouncedSearchTerm,
     filters,
@@ -301,7 +301,9 @@ export default function Jobsites() {
                 {/* Pagination */}
                 {!data.totalResults ? (
                   <p id="noResultsMsg" className="text-center">
-                    {isFetching ? "Loading..." : "No results found"}
+                    {isFetching || isLoading
+                      ? "Loading..."
+                      : "No results found"}
                   </p>
                 ) : (
                   <div className="d-flex align-items-center justify-content-between pb-3">

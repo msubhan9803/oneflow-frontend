@@ -43,7 +43,7 @@ export default function Customers() {
     cardBrand: "",
   });
 
-  const { data, isLoading, refetch } = useUsers({
+  const { data, isLoading, refetch, isFetching } = useUsers({
     pageIndex,
     sortBy,
     searchTerm: debouncedSearchTerm,
@@ -389,9 +389,9 @@ export default function Customers() {
                 <p
                   id="cus_noResultsMsg"
                   className="text-center"
-                  style={{ display: !data && !isLoading ? "block" : "none" }}
+                  style={{ display: !data?.results?.length ? "block" : "none" }}
                 >
-                  No results found
+                  {isFetching || isLoading ? "Loading..." : "No results found"}
                 </p>
                 <div className="d-flex align-items-center justify-content-between pb-3">
                   <span>{data.totalResults} Customers</span>

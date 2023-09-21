@@ -36,7 +36,7 @@ export default function Reports() {
 
   const [status, setStatus] = useState("");
 
-  const { data, isLoading } = useReports({
+  const { data, isLoading, isFetching } = useReports({
     searchTerm: debouncedSearchTerm,
     pageIndex,
     sortBy,
@@ -372,14 +372,14 @@ export default function Reports() {
                   id="noResultsMsg"
                   className="text-center mt-2"
                   style={{
-                    display: !data?.totalResults ? "block" : "none",
+                    display: !data?.results?.length ? "block" : "none",
                     position: "relative",
-                    paddingTop: isLoading ? "4rem" : 0,
+                    paddingTop: isLoading || isFetching ? "4rem" : 0,
                     transition: "all 0.35s ease",
                   }}
                 >
                   No results found
-                  <LoadingScreen show={isLoading} absolute />
+                  <LoadingScreen show={isLoading || isFetching} absolute />
                 </div>
                 <div className="d-flex justify-content-between ">
                   <span className="mb-2">

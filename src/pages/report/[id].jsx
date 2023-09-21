@@ -54,7 +54,8 @@ export default function ReportDetails() {
 
   const {
     data: backflows,
-    isBackflowsLoading,
+    isLoading: isBackflowsLoading,
+    isFetching: isBackflowsFetching,
     refetch: refetchBackflows,
   } = useBackflows(router.query?.id, "report_id", {
     searchTerm: debouncedSearchTerm,
@@ -433,14 +434,20 @@ export default function ReportDetails() {
                   id="noResultsMsg"
                   className="text-center mt-2"
                   style={{
-                    display: !backflows?.totalResults ? "block" : "none",
+                    display: !backflows.results?.length ? "block" : "none",
                     position: "relative",
-                    paddingTop: isBackflowsLoading ? "4rem" : 0,
+                    paddingTop:
+                      isBackflowsLoading || isBackflowsFetching ? "4rem" : 0,
                     transition: "all 0.35s ease",
                   }}
                 >
-                  No results found
-                  <LoadingScreen show={isBackflowsLoading} absolute />
+                  {isBackflowsLoading || isBackflowsFetching
+                    ? "Loading..."
+                    : "No results found"}
+                  <LoadingScreen
+                    show={isBackflowsLoading || isBackflowsFetching}
+                    absolute
+                  />
                 </div>
                 <div className="d-flex justify-content-between ">
                   <span className="mb-2">
@@ -477,7 +484,7 @@ export default function ReportDetails() {
         </div>
       </div>
 
-      <AddTestModal reportId={report?.id} />
+      <AddTestModal reportId={report?.id} onSuccess={refetchBackflows} />
       <UpdateTestModal
         selectedBackflow={selectedBackflow}
         onSuccess={refetchBackflows}
