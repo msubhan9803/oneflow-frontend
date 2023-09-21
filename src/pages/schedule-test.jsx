@@ -45,6 +45,7 @@ import useJobsites from "@/lib/jobsite/useJobsites";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import useRequests from "@/lib/tests/useRequests";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -89,6 +90,8 @@ function ScheduleTestForm() {
   const { user } = useAuth();
   const { mutate: scheduleTest, isLoading } = useScheduleTest();
   const [loading, setLoading] = useState(false);
+
+  const { refetch: refetchRequests } = useRequests();
 
   const stripe = useStripe();
   const elements = useElements();
@@ -253,8 +256,10 @@ function ScheduleTestForm() {
             paymentIntentCurrency: paymentIntent?.currency,
           },
           {
-            onSuccess: (res) => {
+            onSuccess: async (res) => {
               formik.resetForm();
+              await refetchRequests();
+              setLoading(false);
               router.push(
                 ROUTES.request_confirmation +
                   `?id=${res?.data?.serviceConfirmationNumber}`
@@ -265,7 +270,6 @@ function ScheduleTestForm() {
       } catch (error) {
         console.log(error);
       } finally {
-        setLoading(false);
       }
     },
   });
