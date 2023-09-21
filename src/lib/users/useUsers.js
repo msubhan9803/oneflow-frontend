@@ -71,6 +71,10 @@ const schema = z.object({
   totalResults: z.number(),
 });
 
+/**
+ *
+ * @returns {import("react-query").UseQueryResult<z.infer<schema>, unknown>}
+ */
 export default function useUsers({
   sortBy = {
     field: "",
@@ -110,7 +114,7 @@ export default function useUsers({
             .join("&")}`,
           { headers }
         )
-        .then((res) => schema.parse(res.data)),
+        .then((res) => res.data),
     {
       initialData: {
         results: [],

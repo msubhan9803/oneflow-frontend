@@ -71,6 +71,7 @@ export default function App({ Component, pageProps }) {
         closeButton={<button type="button" className="btn-close me-2 m-auto" />}
         toastStyle={{
           borderRadius: "12px",
+          fontFamily: "Mundial, sans-sefif",
         }}
       />
     </QueryClientProvider>

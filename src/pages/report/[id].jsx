@@ -28,6 +28,8 @@ import useDeleteFile from "@/lib/reports/useDeleteFile";
 import Tooltip from "@/components/shared/Tooltip";
 import AttachFile from "@/components/report/AttachFile";
 import useNotes from "@/lib/jobsite/useNotes";
+import { useEffect } from "react";
+import { toast } from "react-toastify";
 
 export default function ReportDetails() {
   const router = useRouter();
