@@ -215,7 +215,7 @@ export default function ReportDetails() {
                       </div>
                     </Tooltip>
                     {/* ADD NOTE */}
-                    <Tooltip text="Upload note">
+                    <Tooltip text="Add note">
                       <div className="justify-content-center align-items-center pe-3">
                         <a
                           href="#"

@@ -55,7 +55,7 @@ export default function CreateNote({ id, onSuccess }) {
       <div className="modal-dialog modal-dialog-centered" role="document">
         <div className="modal-content">
           <div className="modal-header">
-            <h2 className="fs-1 fw-normal text-center">Upload note</h2>
+            <h2 className="fs-1 fw-normal text-center">Add note</h2>
             <button
               type="button"
               className="btn-close"
@@ -97,7 +97,7 @@ export default function CreateNote({ id, onSuccess }) {
                 className="btn btn-primary btn-sm of-br"
                 disabled={isLoading || !details}
               >
-                Upload note
+                Save
               </button>
             </div>
           </form>
