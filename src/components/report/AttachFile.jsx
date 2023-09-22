@@ -103,7 +103,7 @@ export default function AttachFile({ id, onSuccess }) {
                 className="btn btn-primary btn-sm of-br"
                 disabled={isLoading || !file}
               >
-                Add note
+                Upload
               </button>
             </div>
           </form>

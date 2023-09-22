@@ -322,7 +322,7 @@ export default function UpdateTestModal({ selectedBackflow, onSuccess }) {
                   className="btn btn-primary btn-lg fs-4 of-br"
                   disabled={isLoading}
                 >
-                  Add test <i className="bi-chevron-right button-icon" />
+                  Update test <i className="bi-chevron-right button-icon" />
                 </button>
               </div>
             </form>

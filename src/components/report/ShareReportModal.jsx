@@ -25,7 +25,6 @@ export default function ShareReportModal() {
               {/* DEVICE SERIAL NO. */}
               <div className="form-floating mb-4">
                 <input
-                  defaultValue
                   type="text"
                   name="Email subject"
                   className="form-control"
@@ -61,7 +60,7 @@ export default function ShareReportModal() {
               <div className="d-flex justify-content-between align-items-center mb-4">
                 <span className="text-dark text-uppercase">Attachments</span>
                 <a href="#" className="text-primary text-uppercase fs-6">
-                  <i className="bi bi-plus-circle" />
+                  <i className="bi bi-plus-circle me-2" />
                   Add file
                 </a>
               </div>
