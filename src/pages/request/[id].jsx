@@ -576,7 +576,7 @@ export default function RequestDetails({ id }) {
       {/* Modals */}
       {isAdmin && (
         <>
-          <UpdateStatusModal refetchRequest={refetchRequest} id={request?.id} />
+          <UpdateStatusModal onSuccess={refetchRequest} id={request?.id} />
           <ApplyTripFeeModal refetchRequest={refetchRequest} id={request?.id} />
           <AddTestsModal refetchRequest={refetchRequest} id={request?.id} />
           <ConfirmRequestModal
