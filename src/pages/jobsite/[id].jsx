@@ -73,7 +73,7 @@ export default function JobsiteDetails({ id }) {
             </div>
             <div className="card mb-8">
               <div className="row">
-                <Backflows />
+                <Backflows jobsiteId={id} />
                 <div className="col-lg-6">
                   <div className="card shadow-none border-0 mb-7">
                     {/* Header */}
