@@ -113,7 +113,7 @@ const jobsiteRefSchema = z.object({
   id: z.string(),
 });
 
-const schema = z.object({
+export const reportSchema = z.object({
   status: z.string(),
   files: z.array(z.string()),
   scheduledTestRef: scheduledTestRefSchema,
@@ -125,9 +125,13 @@ const schema = z.object({
 });
 
 /**
+ * @typedef {import("zod").infer<typeof reportSchema>} Report
+ */
+
+/**
  *
  * @param {string} id the id of the report
- * @returns {import("react-query").UseQueryResult<z.infer<schema>, unknown>}
+ * @returns {import("react-query").UseQueryResult<Report, unknown>}
  */
 export default function useReport(id) {
   const authHeaders = useAuthHeaders();

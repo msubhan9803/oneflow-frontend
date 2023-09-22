@@ -28,8 +28,6 @@ import useDeleteFile from "@/lib/reports/useDeleteFile";
 import Tooltip from "@/components/shared/Tooltip";
 import AttachFile from "@/components/report/AttachFile";
 import useNotes from "@/lib/jobsite/useNotes";
-import { useEffect } from "react";
-import { toast } from "react-toastify";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -494,10 +492,12 @@ export default function ReportDetails() {
 
       <AddTestModal reportId={report?.id} onSuccess={refetchBackflows} />
       <UpdateTestModal
-        selectedBackflow={selectedBackflow}
+        selectedBackflow={backflows?.results?.find(
+          (backflow) => backflow._id === selectedBackflow?._id
+        )}
         onSuccess={refetchBackflows}
       />
-      <ShareReportModal />
+      <ShareReportModal report={report} />
       <UpdateStatusModal id={report?.id} onSuccess={refetchReport} />
       <CreateNote id={report?.jobsiteRef?.id} onSuccess={refetchNotes} />
       <AttachFile id={report?.id} onSuccess={refetchReport} />

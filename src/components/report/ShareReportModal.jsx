@@ -1,4 +1,22 @@
-export default function ShareReportModal() {
+import { useFormik } from "formik";
+
+/**
+ *
+ * @param {object} props
+ * @param {import("@/lib/reports/useReport").Report} props.report
+ * @returns
+ */
+export default function ShareReportModal({ report }) {
+  const formik = useFormik({
+    initialValues: {
+      subject: "",
+      message: "",
+      sendTo: [],
+      files: [],
+    },
+    onSubmit: (values) => console.log(values),
+  });
+
   return (
     <div
       className="modal fade"
