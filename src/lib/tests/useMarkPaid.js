@@ -12,7 +12,7 @@ export default function useMarkPaid(options) {
   const authHeaders = useAuthHeaders();
 
   return useMutation(([id, newState]) => {
-    axios.post(
+    return axios.post(
       `${BACKEND_URL}/v1/scheduledTests/toggleScheduledTestPaidState?scheduledTestId=${id}&newState=${newState}`,
       null,
       {
