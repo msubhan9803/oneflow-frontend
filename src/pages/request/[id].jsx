@@ -84,7 +84,7 @@ export default function RequestDetails({ id }) {
                   </h1>
                   <span
                     className={clsx(
-                      "badge rounded-pill status-badge text-dark fw-normal",
+                      "badge rounded-pill status-badge fw-normal",
                       {
                         pending: "bg-soft-secondary",
                         scheduled: "bg-soft-info",
