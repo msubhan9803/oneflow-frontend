@@ -92,6 +92,7 @@ export default function Customers() {
 
   useEffect(() => {
     setPageIndex(1);
+    toast.success("Customers updated");
   }, [sortBy, filters, debouncedSearchTerm]);
 
   const { mutate: resendEmail } = useResendEmail();

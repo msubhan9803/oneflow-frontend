@@ -5,3 +5,7 @@
 .cursor-pointer {
   cursor: pointer;
 }
+
+.Toastify__toast-icon {
+  margin-inline-end: 5px !important;
+}

@@ -73,6 +73,7 @@ export default function App({ Component, pageProps }) {
           borderRadius: "12px",
           fontFamily: "Mundial, sans-sefif",
         }}
+        autoClose={false}
       />
     </QueryClientProvider>
   );
