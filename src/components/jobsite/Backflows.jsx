@@ -94,15 +94,15 @@ export default function Backflows({ jobsiteId }) {
                 {data?.results?.map((backflow) => (
                   <tr key={backflow._id}>
                     <td>
-                      <a
-                        href="#"
+                      <span
+                        // href="#"
                         className="mb-0 text-dark serial-no"
-                        data-bs-toggle="offcanvas"
-                        data-bs-target="#backflowReports"
-                        aria-controls="backflowReports"
+                        // data-bs-toggle="offcanvas"
+                        // data-bs-target="#backflowReports"
+                        // aria-controls="backflowReports"
                       >
                         {backflow.serialNumber}
-                      </a>
+                      </span>
                     </td>
                     <td>
                       {/* MAKE + MODEL */}

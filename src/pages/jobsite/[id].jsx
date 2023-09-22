@@ -47,7 +47,7 @@ export default function JobsiteDetails({ id }) {
               <div className="col-10">
                 <h1 className="display-3 fw-normal">{jobsite?.name}</h1>
               </div>
-              <div>
+              {/* <div>
                 <a
                   href="#"
                   className="btn btn-soft-primary br-100 d-none d-sm-block"
@@ -69,7 +69,7 @@ export default function JobsiteDetails({ id }) {
                     <i className="bi bi-file-check-fill" />
                   </a>
                 </div>
-              </div>
+              </div> */}
             </div>
             <div className="card mb-8">
               <div className="row">
