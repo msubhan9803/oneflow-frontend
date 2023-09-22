@@ -1,12 +1,34 @@
+import { useState } from "react";
 import useBackflows from "@/lib/backflows/useBackflows";
-import { formatDateToMMDDYYYY } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
+import useDebounce from "@/lib/hooks/useDebounce";
+import clsx from "clsx";
+import useSortBy from "@/lib/hooks/useSortBy";
 
 export default function Backflows({ jobsiteId }) {
-  const { data, isFetching, isLoading } = useBackflows(jobsiteId, "jobsite_id");
+  const [searchTerm, setSearchTerm] = useState("");
+  const debouncedSearchTerm = useDebounce(searchTerm, 500);
+
+  const [pageIndex, setPageIndex] = useState(1);
+
+  const { sortBy, handleSortClick } = useSortBy();
+
+  const { data, isFetching, isLoading } = useBackflows(
+    jobsiteId,
+    "jobsite_id",
+    {
+      searchTerm: debouncedSearchTerm,
+      pageIndex,
+      sortBy,
+    }
+  );
 
   return (
     <div className="col-lg-6 border-right">
-      <div className="card shadow-none border-0 mb-4">
+      <div
+        className="card shadow-none border-0 mb-4"
+        style={{ display: "flex", flexDirection: "column", height: "100%" }}
+      >
         {/* Header */}
         <div className="card-header px-4">
           <div className="d-flex justify-content-between align-items-center">
@@ -24,6 +46,8 @@ export default function Backflows({ jobsiteId }) {
                 className="form-control"
                 placeholder="Search..."
                 aria-label="Search users"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
           </div>
@@ -31,21 +55,34 @@ export default function Backflows({ jobsiteId }) {
             <table className="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
               <thead className="thead-light">
                 <tr>
-                  <th data-sort="text" data-sort-state={0}>
-                    Serial no.
-                    <i className="bi bi-chevron-expand bi-rotate" />
-                  </th>
-                  <th data-sort="text" data-sort-state={0}>
-                    Device info
-                    <i className="bi bi-chevron-expand bi-rotate" />
-                  </th>
-                  <th data-sort="text" data-sort-state={0}>
-                    Location
-                    <i className="bi bi-chevron-expand bi-rotate" />
-                  </th>
-                  <th data-sort="text" data-sort-state={0}>
-                    Last tested <i className="bi bi-chevron-expand bi-rotate" />
-                  </th>
+                  {[
+                    {
+                      header: "Serial no.",
+                      key: "serialNumber",
+                    },
+                    {
+                      header: "Device info",
+                      key: "makeModel",
+                    },
+                    {
+                      header: "Location",
+                      key: "deviceLocation",
+                    },
+                    {
+                      header: "Last tested",
+                      key: "updatedAt",
+                    },
+                  ].map((item) => (
+                    <th
+                      key={item.header}
+                      onClick={() => handleSortClick(item.key)}
+                    >
+                      {item.header + " "}
+                      {item.key && (
+                        <i className="bi bi-chevron-expand bi-rotate" />
+                      )}
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody>
@@ -74,7 +111,7 @@ export default function Backflows({ jobsiteId }) {
                     </td>
                     <td>
                       <p className="table-text">
-                        {formatDateToMMDDYYYY(backflow.updatedAt)}
+                        {formatDate(backflow.updatedAt)}
                       </p>
                     </td>
                   </tr>
@@ -85,7 +122,10 @@ export default function Backflows({ jobsiteId }) {
         </div>
         {/* End Table */}
         {/* Footer */}
-        <div className="card-footer mb-0 pb-0" style={{ marginTop: "auto" }}>
+        <div
+          className="card-footer mb-0 pb-0"
+          style={{ flexGrow: "1", display: "flex", flexDirection: "column" }}
+        >
           {/* Pagination */}
           <p
             id="noResultsMsg"
@@ -94,10 +134,30 @@ export default function Backflows({ jobsiteId }) {
           >
             {isFetching || isLoading ? "Loading..." : "No data..."}
           </p>
-          <div className="d-flex align-items-center justify-content-between">
-            <span>{data?.totalResults} Backflows</span>
+          <div
+            className="d-flex align-items-center justify-content-between"
+            style={{ marginTop: "auto" }}
+          >
+            <span className="mb-2">{data?.totalResults} Backflows</span>
             <nav id="paginationNav" aria-label="Page navigation">
-              <ul className="pagination justify-content-end"></ul>
+              <ul className="pagination justify-content-end">
+                {Array.from({ length: data?.totalPages }).map((_, i) => (
+                  <li
+                    className={clsx(
+                      "page-item br-100",
+                      i + 1 === pageIndex && "active"
+                    )}
+                    key={`pagination${i}`}
+                  >
+                    <button
+                      className="page-link br-100"
+                      onClick={() => setPageIndex(i + 1)}
+                    >
+                      {i + 1}
+                    </button>
+                  </li>
+                ))}
+              </ul>
             </nav>
           </div>
           {/* End Pagination */}
