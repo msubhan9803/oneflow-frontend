@@ -7,6 +7,7 @@ import {
   stripePublishableKey,
   BACKEND_URL,
 } from "@/lib/constants";
+import { toast } from "react-toastify";
 
 // stripe
 import { loadStripe } from "@stripe/stripe-js";
@@ -268,10 +269,15 @@ function ScheduleTestForm() {
                   `?id=${res?.data?.serviceConfirmationNumber}`
               );
             },
-          }
+            onError: (error) => {
+              toast.error(error.response.data.error);
+              setLoading(false);
+            },
+          },
         );
       } catch (error) {
         console.log(error);
+        debugger
       } finally {
       }
     },
