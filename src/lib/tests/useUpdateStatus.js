@@ -15,7 +15,7 @@ export default function useUpdateStatus(options) {
      * @param {string[]} params
      */
     ([id, newStatus, details]) => {
-      axios.post(
+      return axios.post(
         `${BACKEND_URL}/v1/scheduledTests/updateScheduleTestStatus?scheduledTestId=${id}&newStatus=${newStatus}${
           details ? `&details=${encodeURIComponent(details)}` : ""
         }`,
