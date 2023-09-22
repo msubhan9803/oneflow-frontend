@@ -89,7 +89,7 @@ export default function RequestDetails({ id }) {
                         pending: "bg-soft-secondary",
                         scheduled: "bg-soft-info",
                         repairsNeeded: "bg-soft-danger",
-                        passed: "bg-soft-primary",
+                        passed: "bg-soft-primary text-primary",
                         notAvailable: "bg-soft-danger",
                       }[request?.currentStatus] || "bg-soft-secondary"
                     )}
