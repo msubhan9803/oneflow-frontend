@@ -61,7 +61,6 @@ export default function UpdateTestModal({ selectedBackflow, onSuccess }) {
         {
           onSuccess: () => {
             onSuccess && onSuccess();
-            formik.resetForm();
             document.querySelector("#close-update-backflow-modal").click();
           },
         }
@@ -253,7 +252,9 @@ export default function UpdateTestModal({ selectedBackflow, onSuccess }) {
                 <div
                   className={clsx(
                     "d-flex flex-column mt-4",
-                    !formik.values.snapshots?.length && "d-none"
+                    !formik.values.snapshots?.length &&
+                      !formik.values.snapshots_o.length &&
+                      "d-none"
                   )}
                 >
                   {formik.values.snapshots?.map(

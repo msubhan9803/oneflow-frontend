@@ -40,7 +40,14 @@ export default function useUpdateBackflow(options) {
         } else formData.append(key, value);
       };
 
-      Object.entries(omit(data, "id")).map(appendToFormData);
+      Object.entries(omit(data, ["id", "deletedSnapshots"])).map(
+        appendToFormData
+      );
+
+      formData.append(
+        "deletedSnapshots",
+        JSON.stringify(data.deletedSnapshots)
+      );
 
       return axios.put(
         `${BACKEND_URL}/v1/backflows/updateBackflowTest/${data.id}`,
