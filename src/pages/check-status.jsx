@@ -177,7 +177,7 @@ export default function CheckStatus({ id }) {
             >
               <div className="card-body pt-3">
                 <div className="row">
-                  <div className="col-sm-4 col-12 mb-4">
+                  <div className="col-sm-6 col-12 mb-4">
                     <span className="text-small text-uppercase text-dark">
                       SERVICE REQUEST DATE
                     </span>
@@ -185,7 +185,7 @@ export default function CheckStatus({ id }) {
                       {formatDate(data?.scheduledDate)}
                     </h3>
                   </div>
-                  <div className="col-sm-4 col-12 mb-4">
+                  <div className="col-sm-6 col-12 mb-4">
                     <span className="text-small text-uppercase text-dark">
                       SERVICE REQUEST Time
                     </span>
