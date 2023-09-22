@@ -92,12 +92,12 @@ export default function Reqeusts() {
       <td>
         <span
           className={clsx(
-            "badge bg-soft-secondary rounded-pill status-badge",
+            "badge rounded-pill status-badge",
             {
               pending: "bg-soft-secondary",
               scheduled: "bg-soft-info",
               repairsNeeded: "bg-soft-danger",
-              passed: "bg-soft-primary",
+              passed: "bg-soft-primary text-primary",
               notAvailable: "bg-soft-danger",
             }[request.currentStatus] || "bg-soft-secondary"
           )}
@@ -166,12 +166,12 @@ export default function Reqeusts() {
       <td>
         <span
           className={clsx(
-            "badge bg-soft-secondary rounded-pill status-badge",
+            "badge rounded-pill status-badge",
             {
               pending: "bg-soft-secondary",
               scheduled: "bg-soft-info",
               repairsNeeded: "bg-soft-danger",
-              passed: "bg-soft-primary",
+              passed: "bg-soft-primary text-primary",
               notAvailable: "bg-soft-danger",
             }[request.currentStatus] || "bg-soft-secondary"
           )}
@@ -237,9 +237,7 @@ export default function Reqeusts() {
                       value={currentStatus}
                       onChange={(event) => setCurrentStatus(event.target.value)}
                     >
-                      <option value="" disabled>
-                        Filter
-                      </option>
+                      <option value="">All requests</option>
                       {TEST_STATUSES.map((status) => (
                         <option key={status} value={status}>
                           {capitalize(camelCaseToRegularCase(status))}
