@@ -4,10 +4,15 @@ import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useJobsites from "@/lib/jobsite/useJobsites";
-import { formatDate } from "@/lib/utils";
+import {
+  addDurationToDate,
+  camelCaseToRegularCase,
+  formatDate,
+} from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useState } from "react";
 import { useMutation, useQuery } from "react-query";
 
@@ -64,6 +69,25 @@ export default function Jobsites() {
         : ""
       : "asc";
     setSortBy((sort) => ({ ...sort, [field]: sortField }));
+  };
+
+  const router = useRouter();
+
+  /**
+   * @param {MouseEvent} event
+   * @param {import("@/lib/jobsite/useJobsite").Jobsite} jobsite
+   */
+  const navigateToDetails = (event, jobsite) => {
+    event.stopPropagation();
+
+    const clickableElements = ["A", "BUTTON", "INPUT"];
+    const isClickable = clickableElements.includes(event.target.tagName);
+
+    if (isClickable) {
+      return;
+    }
+
+    router.push(`${ROUTES.jobsite}/${jobsite.id}`);
   };
 
   const isAdmin = role === "admin";
@@ -152,7 +176,7 @@ export default function Jobsites() {
               {/* Table: PENDING */}
               <div>
                 <div className="table-responsive">
-                  <table className="js-table-u table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                  <table className="js-table-u table table-borderless table-thead-bordered table-nowrap table-hover table-align-middle card-table">
                     <thead className="thead-light">
                       <tr>
                         {Object.keys(sortBy).map((key, index) => (
@@ -176,7 +200,11 @@ export default function Jobsites() {
                     </thead>
                     <tbody>
                       {data.results.map((jobsite) => (
-                        <tr key={jobsite.id}>
+                        <tr
+                          key={jobsite.id}
+                          className="cursor-pointer"
+                          onClick={(event) => navigateToDetails(event, jobsite)}
+                        >
                           <td className="d-flex flex-column">
                             <Link
                               href={ROUTES.jobsite + "/" + jobsite.id}
@@ -228,21 +256,80 @@ export default function Jobsites() {
                               ).name
                             }
                           </td>
-                          <td>
-                            {user?.role === "admin" ? (
-                              <div className="d-flex justify-content-between">
-                                <span
-                                  className={clsx(
-                                    "badge fw-normal text-uppercase of-br",
-                                    jobsite.status ===
-                                      JOBSITE_STATUS_TYPES.in_use
-                                      ? "bg-soft-primary text-primary"
-                                      : "bg-soft-secondary text-dark"
+                          {!isAdmin && (
+                            <td>
+                              {jobsite.status ===
+                              JOBSITE_STATUS_TYPES.in_use ? (
+                                <>
+                                  <span
+                                    className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
+                                    style={{ width: "4rem" }}
+                                  >
+                                    IN USE
+                                  </span>
+                                  {jobsite.lastTestDate && (
+                                    <p className="table-text text-small text-uppercase mt-2">
+                                      VALID UNTIL:{" "}
+                                      {formatDate(
+                                        addDurationToDate(
+                                          jobsite.lastTestDate,
+                                          1,
+                                          "years"
+                                        )
+                                      )}
+                                    </p>
                                   )}
-                                  style={{ width: "4rSem" }}
-                                >
-                                  {jobsite.status}
-                                </span>
+                                </>
+                              ) : (
+                                <>
+                                  <a
+                                    href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                    className="fs-6 text-uppercase me-1 text-gray-700"
+                                  >
+                                    Edit
+                                  </a>
+                                  <a
+                                    href="#"
+                                    className="fs-6 text-uppercase text-dark"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#of_deleteJobsiteModal"
+                                    onClick={() => setDeleteId(jobsite.id)}
+                                  >
+                                    <i className="bi bi-x-circle-fill" />
+                                  </a>
+                                </>
+                              )}
+                            </td>
+                          )}
+                          {isAdmin && (
+                            <td>
+                              <div className="d-flex justify-content-between">
+                                <div>
+                                  <span
+                                    className={clsx(
+                                      "badge fw-normal text-uppercase of-br",
+                                      jobsite.status ===
+                                        JOBSITE_STATUS_TYPES.in_use
+                                        ? "bg-soft-primary text-primary"
+                                        : "bg-soft-secondary text-dark"
+                                    )}
+                                    style={{ width: "4rSem" }}
+                                  >
+                                    {camelCaseToRegularCase(jobsite.status)}
+                                  </span>
+                                  {jobsite.lastTestDate && (
+                                    <p className="table-text text-small text-uppercase mt-2">
+                                      VALID UNTIL:{" "}
+                                      {formatDate(
+                                        addDurationToDate(
+                                          jobsite.lastTestDate,
+                                          1,
+                                          "years"
+                                        )
+                                      )}
+                                    </p>
+                                  )}
+                                </div>
                                 <div>
                                   <Link
                                     href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
@@ -261,34 +348,8 @@ export default function Jobsites() {
                                   </a>
                                 </div>
                               </div>
-                            ) : jobsite.status ===
-                              JOBSITE_STATUS_TYPES.in_use ? (
-                              <span
-                                className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
-                                style={{ width: "4rem" }}
-                              >
-                                IN USE
-                              </span>
-                            ) : (
-                              <>
-                                <a
-                                  href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                  className="fs-6 text-uppercase me-1 text-gray-700"
-                                >
-                                  Edit
-                                </a>
-                                <a
-                                  href="#"
-                                  className="fs-6 text-uppercase text-dark"
-                                  data-bs-toggle="modal"
-                                  data-bs-target="#of_deleteJobsiteModal"
-                                  onClick={() => setDeleteId(jobsite.id)}
-                                >
-                                  <i className="bi bi-x-circle-fill" />
-                                </a>
-                              </>
-                            )}
-                          </td>
+                            </td>
+                          )}
                         </tr>
                       ))}
                     </tbody>

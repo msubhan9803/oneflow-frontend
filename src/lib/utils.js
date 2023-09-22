@@ -161,3 +161,28 @@ export function pick(obj, pickKeys) {
     return acc;
   }, {});
 }
+
+/**
+ *
+ * @param {Date | string} date base date
+ * @param {number} duration
+ * @param {"seconds" | "minutes" | "hours" | "days" | "weeks" | "months" | "years"} duration_type
+ * @returns
+ */
+export function addDurationToDate(date, duration, duration_type) {
+  date = new Date(date);
+
+  const DURATIONS_TYPES_VALUES = {
+    seconds: 1000,
+    minutes: 1000 * 60,
+    hours: 1000 * 60 * 60,
+    days: 1000 * 60 * 60 * 24,
+    weeks: 1000 * 60 * 60 * 24 * 7,
+    months: 1000 * 60 * 60 * 24 * 30,
+    years: 1000 * 60 * 60 * 24 * 365,
+  };
+
+  return new Date(
+    date.getTime() + DURATIONS_TYPES_VALUES[duration_type] * duration
+  );
+}
