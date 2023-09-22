@@ -3,7 +3,12 @@ import { useMutation } from "react-query";
 import { BACKEND_URL } from "../constants";
 import useAuthHeaders from "../hooks/useAuthHeaders";
 
-export default function useMarkPaid() {
+/**
+ *
+ * @param {import("react-query").UseMutationOptions<unknown, unknown, void, unknown>} options
+ * @returns
+ */
+export default function useMarkPaid(options) {
   const authHeaders = useAuthHeaders();
 
   return useMutation(([id, newState]) => {
@@ -12,7 +17,8 @@ export default function useMarkPaid() {
       null,
       {
         headers: authHeaders,
-      }
+      },
+      options
     );
   });
 }

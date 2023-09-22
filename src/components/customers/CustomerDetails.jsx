@@ -53,6 +53,7 @@ export default function CustomerDetails({ customer, refetch }) {
     markPaid([id, newState], {
       onSuccess: () => {
         refetchDetails();
+        refetch();
         // toast.update(toast_id, {
         //   isLoading: false,
         //   type: "success",
