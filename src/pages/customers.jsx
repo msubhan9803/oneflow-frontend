@@ -76,6 +76,10 @@ export default function Customers() {
   const navigateToDetails = (event, linkId) => {
     event.stopPropagation();
 
+    if (event.target.parentElement.href) {
+      return;
+    }
+
     const clickableElements = ["A", "BUTTON", "INPUT"];
     const isClickable = clickableElements.includes(event.target.tagName);
 
