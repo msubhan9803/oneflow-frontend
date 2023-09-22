@@ -105,17 +105,23 @@ export default function Reports() {
 
         <td>
           <div className="d-flex flex-column">
-            {report?.files?.map((file) => (
-              <a
-                key={file}
-                href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
-                className="text-secondary fs-6 text-decoration-underline fw-light"
-              >
-                {textOverflow(file.slice(0, file.lastIndexOf(".")), 15) +
-                  "." +
-                  file.split(".").at(-1)}
-              </a>
-            ))}
+            {report?.files?.length ? (
+              report.files.map((file) => (
+                <a
+                  key={file}
+                  href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
+                  className="text-secondary fs-6 text-decoration-underline fw-light"
+                >
+                  {textOverflow(file.slice(0, file.lastIndexOf(".")), 15) +
+                    "." +
+                    file.split(".").at(-1)}
+                </a>
+              ))
+            ) : (
+              <p>
+                <i className="bi bi-exclamation-circle me-1 text-dark"></i>N/A
+              </p>
+            )}
           </div>
         </td>
 
@@ -163,16 +169,9 @@ export default function Reports() {
         </td>
         <td>
           <div className="d-flex flex-column">
-            <Link
-              href={
-                ROUTES.request +
-                "/" +
-                report.scheduledTestRef?.serviceConfirmationNumber
-              }
-              className="fs-4 mb-0 text-dark text-uppercase"
-            >
+            <span className="fs-4 mb-0 text-dark text-uppercase">
               of#{report.scheduledTestRef?.serviceConfirmationNumber}
-            </Link>
+            </span>
             <p className="table-text text-secondary fs-6">
               <span>
                 {formatDateWithTime(report.scheduledTestRef?.updatedAt)}
@@ -189,17 +188,23 @@ export default function Reports() {
         </td>
         <td>
           <div className="d-flex flex-column">
-            {report?.files?.map((file) => (
-              <a
-                key={file}
-                href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
-                className="text-secondary fs-6 text-decoration-underline fw-light"
-              >
-                {textOverflow(file.slice(0, file.lastIndexOf(".")), 15) +
-                  "." +
-                  file.split(".").at(-1)}
-              </a>
-            ))}
+            {report?.files?.length ? (
+              report.files.map((file) => (
+                <a
+                  key={file}
+                  href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${file}`}
+                  className="text-secondary fs-6 text-decoration-underline fw-light"
+                >
+                  {textOverflow(file.slice(0, file.lastIndexOf(".")), 15) +
+                    "." +
+                    file.split(".").at(-1)}
+                </a>
+              ))
+            ) : (
+              <p>
+                <i className="bi bi-exclamation-circle me-1 text-dark"></i>N/A
+              </p>
+            )}
           </div>
         </td>
         <td>
