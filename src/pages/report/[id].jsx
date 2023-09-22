@@ -28,6 +28,7 @@ import useDeleteFile from "@/lib/reports/useDeleteFile";
 import Tooltip from "@/components/shared/Tooltip";
 import AttachFile from "@/components/report/AttachFile";
 import useNotes from "@/lib/jobsite/useNotes";
+import { useEffect } from "react";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -87,6 +88,10 @@ export default function ReportDetails() {
   const { mutate: deleteFile } = useDeleteFile({
     onSuccess: () => refetchReport(),
   });
+
+  useEffect(() => {
+    setPageIndex(1);
+  }, [status, debouncedSearchTerm, sortBy]);
 
   return (
     <DashboardLayout title="Report Details - One Flow">

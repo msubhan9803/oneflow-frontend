@@ -13,6 +13,7 @@ import { camelCaseToRegularCase, capitalize, formatDate } from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 import { useState } from "react";
 
 export default function Reqeusts() {
@@ -65,6 +66,10 @@ export default function Reqeusts() {
 
     router.push(ROUTES.request + "/" + request.serviceConfirmationNumber);
   };
+
+  useEffect(() => {
+    setPageIndex(1);
+  }, [currentStatus, debouncedSearchTerm, sortBy]);
 
   const UserTableRow = ({ request }) => (
     <tr

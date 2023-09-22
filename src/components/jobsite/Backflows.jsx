@@ -4,6 +4,7 @@ import { formatDate } from "@/lib/utils";
 import useDebounce from "@/lib/hooks/useDebounce";
 import clsx from "clsx";
 import useSortBy from "@/lib/hooks/useSortBy";
+import { useEffect } from "react";
 
 export default function Backflows({ jobsiteId }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -22,6 +23,10 @@ export default function Backflows({ jobsiteId }) {
       sortBy,
     }
   );
+
+  useEffect(() => {
+    setPageIndex(1);
+  }, [debouncedSearchTerm, sortBy]);
 
   return (
     <div className="col-lg-6 border-right">

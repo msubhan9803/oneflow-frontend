@@ -13,10 +13,13 @@ import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 import { useState } from "react";
 import { useMutation, useQuery } from "react-query";
 
 export default function Jobsites() {
+  const router = useRouter();
+
   const authHeaders = useAuthHeaders();
   const { user, role } = useAuth();
   const { data: counties } = useQuery(["counties"], () =>
@@ -71,7 +74,9 @@ export default function Jobsites() {
     setSortBy((sort) => ({ ...sort, [field]: sortField }));
   };
 
-  const router = useRouter();
+  useEffect(() => {
+    setPageIndex(1);
+  }, [filters, debouncedSearchTerm, sortBy]);
 
   /**
    * @param {MouseEvent} event

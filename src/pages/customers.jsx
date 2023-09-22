@@ -18,12 +18,11 @@ import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
 
 export default function Customers() {
-  const router = useRouter();
-
   const [pageIndex, setPageIndex] = useState(1);
   const [selectedCustomerId, setSelectedCustomerId] = useState();
   const [selectedCustomer, setSelectedCustomer] = useState({});
@@ -86,6 +85,10 @@ export default function Customers() {
 
     document.querySelector("#" + linkId).click();
   };
+
+  useEffect(() => {
+    setPageIndex(1);
+  }, [sortBy, filters, debouncedSearchTerm]);
 
   const { mutate: resendEmail } = useResendEmail();
   const { mutate: verifyUser, isLoading: verfiying } = useVerifyUser();

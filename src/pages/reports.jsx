@@ -13,6 +13,7 @@ import {
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
+import { useEffect } from "react";
 import { useState } from "react";
 import { z } from "zod";
 
@@ -54,6 +55,10 @@ export default function Reports() {
       direction: sortBy.field === field ? direction : "asc",
     });
   };
+
+  useEffect(() => {
+    setPageIndex(1);
+  }, [status, debouncedSearchTerm, sortBy]);
 
   /**
    * @param {MouseEvent} event

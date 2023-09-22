@@ -148,6 +148,15 @@ const schema = z.object({
   totalResults: z.number().int(),
 });
 
+/**
+ * @typedef {z.infer<schema>} ReportsResults
+ */
+
+/**
+ *
+ * @returns {import("react-query").UseQueryResult<ReportsResults>}
+ */
+
 export default function useReports({
   sortBy = {
     field: "",
@@ -192,7 +201,7 @@ export default function useReports({
             .join("&")}`,
           { headers }
         )
-        .then((res) => schema.parse(res.data)),
+        .then((res) => res.data),
     {
       initialData: {
         results: [],
