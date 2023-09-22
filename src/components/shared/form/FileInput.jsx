@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 
 /**
  *
- * @param {import("react").HTMLAttributes<HTMLInputElement>} props
+ * @param {import("react").ReactComponentElement<HTMLInputElement>} props
  * @param {File[]} props.fileList
  * @param {function} props.onChange
  * @returns
