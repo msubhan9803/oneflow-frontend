@@ -102,7 +102,8 @@ export default function UpdateStatusModal({ onSuccess, id }) {
                       formik.touched.details &&
                       "is-invalid"
                   )}
-                  autoComplete="off"
+                  autoComplete={false}
+                  style={{ height: "80px" }}
                   {...formik.getFieldProps("details")}
                 ></textarea>
                 <label htmlFor="st_selectJobsite">Details</label>
