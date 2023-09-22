@@ -78,7 +78,10 @@ export default function Reports() {
    */
   const UserTableRow = ({ report }) => {
     return (
-      <tr>
+      <tr
+        className="cursor-pointer"
+        onClick={(event) => navigateToDetails(event, report)}
+      >
         <td>
           <div className="d-flex flex-column">
             <a
