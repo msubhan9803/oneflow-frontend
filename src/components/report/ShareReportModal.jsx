@@ -27,13 +27,6 @@ export default function ShareReportModal({ report }) {
       subject: Yup.string().required(FIELD_REQUIRED_MESSAGE),
       message: Yup.string().required(FIELD_REQUIRED_MESSAGE),
       sendTo: Yup.array()
-        .of(
-          Yup.object().shape({
-            value: Yup.string()
-              .email("Invalid email")
-              .required(FIELD_REQUIRED_MESSAGE),
-          })
-        )
         .required(FIELD_REQUIRED_MESSAGE)
         .min(1, FIELD_REQUIRED_MESSAGE),
       files: Yup.array()
