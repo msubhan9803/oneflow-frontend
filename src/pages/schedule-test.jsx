@@ -24,6 +24,7 @@ import Link from "next/link";
 import Flatpickr from "react-flatpickr";
 import ReactInputMask from "react-input-mask";
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 
 // lib
 import axios from "axios";
@@ -36,7 +37,7 @@ import clsx from "clsx";
 // hooks
 import { useState } from "react";
 import { useFormik } from "formik";
-import useCountries from "@/lib/settings/useCountries";
+// import useCountries from "@/lib/settings/useCountries";
 import useAuth from "@/lib/hooks/useAuth";
 import { useRouter } from "next/router";
 import useScheduleTest from "@/lib/tests/useScheduleATest";
@@ -44,7 +45,6 @@ import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
-import LoadingScreen from "@/components/shared/LoadingScreen";
 import useRequests from "@/lib/tests/useRequests";
 
 const stripePromise = loadStripe(stripePublishableKey);
@@ -89,7 +89,7 @@ function ScheduleTestForm() {
   });
   const { data: timeSlots } = useTimeSlots();
   const { data: settings } = useAllSettings();
-  const { data: countries } = useCountries();
+  // const { data: countries } = useCountries();
   const { user } = useAuth();
   const { mutate: scheduleTest, isLoading } = useScheduleTest();
   const [loading, setLoading] = useState(false);
@@ -163,8 +163,8 @@ function ScheduleTestForm() {
 
       const requiredFields = [
         "name_on_card",
-        "country",
-        "zip_code",
+        // "country",
+        // "zip_code",
         "card_number",
         "expiry_date",
         "cvc",
@@ -246,8 +246,8 @@ function ScheduleTestForm() {
             additionalInstructions: values.additional_instructions,
             file: values.report,
             total,
-            country: values.country,
-            zipCode: values.zip_code,
+            // country: values.country,
+            // zipCode: values.zip_code,
             stripeCustomerId: data?.stripeCustomerId,
             paymentMethodId: paymentMethod?.id,
             cardBrand: paymentMethod?.card.brand,
@@ -796,7 +796,7 @@ function ScheduleTestForm() {
                   />
                   <span className="invalid-feedback">{formik.errors.cvc}</span>
                 </div>
-                <div className="col-sm-6 col-12 mb-4">
+                {/* <div className="col-sm-6 col-12 mb-4">
                   <div className="form-floating">
                     <select
                       type="text"
@@ -844,7 +844,7 @@ function ScheduleTestForm() {
                       {formik.errors.zip_code}
                     </span>
                   </div>
-                </div>
+                </div> */}
               </div>
             )}
             <span className="divider-start text-dark h3 fw-light mb-4 py-3">
