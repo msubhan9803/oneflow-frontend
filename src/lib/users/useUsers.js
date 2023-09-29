@@ -84,7 +84,7 @@ export default function useUsers({
   filters = {},
   pageIndex = 1,
   config = {},
-  limit = 5,
+  limit = 10,
   populate = "currentSubscriptionPlan",
 } = {}) {
   const headers = useAuthHeaders();

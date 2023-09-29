@@ -43,7 +43,7 @@ export default function useJobsites({
   filters = {},
   pageIndex = 1,
   config = {},
-  limit = 5,
+  limit = 10,
   populate = "createdByUser",
 } = {}) {
   const headers = useAuthHeaders();

@@ -129,7 +129,7 @@ export default function useRequests({
   filters = {},
   pageIndex = 1,
   config = {},
-  limit = 5,
+  limit = 10,
   populate = "createdByUser,jobsiteId",
   id,
 } = {}) {

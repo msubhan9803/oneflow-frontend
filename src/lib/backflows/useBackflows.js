@@ -52,7 +52,7 @@ export default function useBackflows(
     filters = {},
     pageIndex = 1,
     config = {},
-    limit = 5,
+    limit = 10,
     populate = "createdByUser,jobsiteRef,scheduledTestRef",
   } = {}
 ) {

@@ -1,4 +1,5 @@
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import { BACKEND_URL, JOBSITE_STATUS_TYPES, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
@@ -366,28 +367,37 @@ export default function Jobsites() {
               <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
                 {!data.totalResults ? (
-                  <p id="noResultsMsg" className="text-center">
-                    {isFetching || isLoading
-                      ? "Loading..."
-                      : "No results found"}
-                  </p>
+                  <div
+                    id="noResultsMsg"
+                    className="text-center mt-2"
+                    style={{
+                      display: !data?.results?.length ? "block" : "none",
+                      position: "relative",
+                      paddingTop: isLoading || isFetching ? "4rem" : 0,
+                      paddingBottom: !isLoading && !isFetching ? "2rem" : 0,
+                      transition: "all 0.35s ease",
+                    }}
+                  >
+                    No results found
+                    <LoadingScreen show={isLoading || isFetching} absolute />
+                  </div>
                 ) : (
                   <div className="d-flex align-items-center justify-content-between pb-3">
                     <div>
                       {user?.role !== "admin" && (
                         <p className="mb-0 text-uppercase fs-6">
-                          Jobsites in use:{" "}
+                          Total Jobsites:{" "}
                           <span className="text-dark fs-5">
                             {data?.inUseJobCount}/{data?.userPlanMaxJobsites}
                           </span>{" "}
                         </p>
                       )}
-                      <p className="mb-0 text-uppercase fs-6">
-                        Total Jobsites:{" "}
+                      {/* <p className="mb-0 text-uppercase fs-6">
+                        :{" "}
                         <span className="text-dark fs-5">
                           {data?.totalResults}
                         </span>{" "}
-                      </p>
+                      </p> */}
                     </div>
                     <nav id="paginationNav" aria-label="Page navigation">
                       <ul className="pagination justify-content-end">
@@ -554,7 +564,7 @@ export default function Jobsites() {
               </select>
             </div>
             {/*  STATUS FILTER */}
-            <div className="mb-3">
+            {/* <div className="mb-3">
               <label htmlFor="statusFilter" className="form-label">
                 Status
               </label>
@@ -569,7 +579,7 @@ export default function Jobsites() {
                 <option value="">All</option>
                 <option value={JOBSITE_STATUS_TYPES.in_use}>In Use</option>
               </select>
-            </div>
+            </div> */}
             <div>
               <button
                 id="resetFiltersBtn"
