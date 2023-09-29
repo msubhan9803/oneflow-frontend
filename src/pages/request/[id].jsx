@@ -23,11 +23,15 @@ import useRequestLogs from "@/lib/tests/useRequestLogs";
 import ConfirmRequestModal from "@/components/request/ConfirmRequestModal";
 import ApplyTripFeeModal from "@/components/request/ApplyTripFeeModal";
 import AddTestsModal from "@/components/request/AddTestsModal";
+import ConfirmModal from "@/components/shared/ConfirmModal";
+import { useRouter } from "next/router";
 
 export default function RequestDetails({ id }) {
   const { user, role } = useAuth();
 
   const isAdmin = role === "admin";
+
+  const router = useRouter();
 
   const {
     data: request,
@@ -147,6 +151,15 @@ export default function RequestDetails({ id }) {
                           >
                             <i className="bi-plus-lg dropdown-item-icon" /> Add
                             extra tests
+                          </a>
+                          <a
+                            className="dropdown-item"
+                            href="#"
+                            data-bs-toggle="modal"
+                            data-bs-target="#rd_deleteTestModal"
+                          >
+                            <i className="bi-trash3 dropdown-item-icon" />{" "}
+                            Delete reqeust
                           </a>
                         </div>
                       </div>
@@ -582,6 +595,22 @@ export default function RequestDetails({ id }) {
           <ConfirmRequestModal
             refetchRequest={refetchRequest}
             request={request}
+          />
+          <ConfirmModal
+            id="rd_deleteTestModal"
+            title="Delete Test?"
+            message="Are you sure you want to delete this test?"
+            onConfirm={() =>
+              deleteTest(request?.id, {
+                onSuccess: () => {
+                  document
+                    .querySelector("#rd_deleteTestModal" + "-closer")
+                    .click();
+                  router.push(ROUTES.requests);
+                },
+              })
+            }
+            isLoading={isLoading}
           />
         </>
       )}

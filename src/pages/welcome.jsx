@@ -26,13 +26,9 @@ export default function Welcome() {
             </div>
             {/* WELCOME BANNER: EMPTY STATE */}
             <div className="d-flex flex-column align-items-center">
-              <div className="zi-3 pb-4">
-                <span className="avatar avatar-xxl avatar-circle">
-                  <img
-                    className="avatar-img"
-                    src="../assets/img/160x160/img6.jpg"
-                    alt="Image Description"
-                  />
+              <div className="zi-3 pb-6">
+                <span className="avatar avatar-xxl bg-light">
+                  <img className="avatar-img" src="/img/welcome.png" alt="" />
                 </span>
               </div>
               <div className="col-md-5 col-lg-4">
@@ -49,7 +45,7 @@ export default function Welcome() {
                   </p>
                   <Link
                     href={ROUTES.add_jobsite}
-                    className="btn btn-sm btn-soft-primary of-br fs-4"
+                    className="btn btn-sm btn-primary of-br fs-4"
                   >
                     <i className="bi bi-plus-circle-fill me-2" />
                     Add a jobsite
