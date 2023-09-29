@@ -2,7 +2,9 @@ import DashboardLayout from "@/components/layout/dashboard";
 import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import createJobsite from "@/lib/jobsite/createJobsite";
+import useCounties from "@/lib/jobsite/useCounties";
 import useJobsites from "@/lib/jobsite/useJobsites";
+import { omit } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
@@ -10,35 +12,27 @@ import { useRouter } from "next/router";
 import { useMutation, useQuery } from "react-query";
 import * as Yup from "yup";
 
-export default function JobsiteFormPage({ isEditMode }) {
+export default function JobsiteFormPage({ isEditMode = false }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
   const router = useRouter();
   const authHeaders = useAuthHeaders();
-  const { data: counties } = useQuery(
-    ["counties"],
-    () =>
-      axios
-        .get(`${BACKEND_URL}/v1/counties/getAllCounties`, {
-          headers: authHeaders,
-        })
-        .then((res) => res.data),
-    {
-      initialData: [],
-    }
-  );
+  const { data: counties } = useCounties();
   const { mutate, isLoading, error } = useMutation(
     (values) =>
       createJobsite(
-        {
-          ...initialData,
-          name: values.jobsite_name,
-          county: values.county,
-          streetAddress: values.street_address,
-          latitude: values.lat,
-          longitude: values.long,
-          billingAddress: values.billing_address,
-          autoTestAnnually: values.auto_test,
-        },
+        omit(
+          {
+            ...initialData,
+            name: values.jobsite_name,
+            county: values.county,
+            streetAddress: values.street_address,
+            latitude: values.lat,
+            longitude: values.long,
+            billingAddress: values.billing_address,
+            autoTestAnnually: values.auto_test,
+          },
+          values.street_address ? ["latitude", "longitude"] : [""]
+        ),
         authHeaders,
         isEditMode
       ),
@@ -193,54 +187,58 @@ export default function JobsiteFormPage({ isEditMode }) {
                     <label htmlFor="nj_JobsiteAddress">Street address</label>
                     <span className="invalid-feedback">Field required</span>
                   </div>
-                  <span className="divider-center text-gray-700 mb-4">
-                    OR COORDINATES (OPTIONAL)
-                  </span>
-                  {/* COORDINATES */}
-                  <div className="row">
-                    <div className="col-sm-6">
-                      <div className="form-floating mb-4">
-                        <input
-                          type="text"
-                          name="Latitude"
-                          className={clsx(
-                            "form-control",
-                            formik.errors.lat &&
-                              formik.touched.lat &&
-                              "is-invalid"
-                          )}
-                          id="nj_Latitude"
-                          placeholder="Latitude"
-                          {...formik.getFieldProps("lat")}
-                        />
-                        <label htmlFor="nj_Latitude">Latitude</label>
-                        <span className="invalid-feedback">
-                          {formik.errors.lat}
-                        </span>
+                  {!formik.values.street_address && (
+                    <>
+                      <span className="divider-center text-gray-700 mb-4">
+                        OR COORDINATES (OPTIONAL)
+                      </span>
+                      {/* COORDINATES */}
+                      <div className="row">
+                        <div className="col-sm-6">
+                          <div className="form-floating mb-4">
+                            <input
+                              type="text"
+                              name="Latitude"
+                              className={clsx(
+                                "form-control",
+                                formik.errors.lat &&
+                                  formik.touched.lat &&
+                                  "is-invalid"
+                              )}
+                              id="nj_Latitude"
+                              placeholder="Latitude"
+                              {...formik.getFieldProps("lat")}
+                            />
+                            <label htmlFor="nj_Latitude">Latitude</label>
+                            <span className="invalid-feedback">
+                              {formik.errors.lat}
+                            </span>
+                          </div>
+                        </div>
+                        <div className="col-sm-6">
+                          <div className="form-floating mb-4">
+                            <input
+                              type="text"
+                              name="Longitude"
+                              className={clsx(
+                                "form-control",
+                                formik.errors.long &&
+                                  formik.touched.long &&
+                                  "is-invalid"
+                              )}
+                              id="nj_Longitude"
+                              placeholder="Longitude"
+                              {...formik.getFieldProps("long")}
+                            />
+                            <label htmlFor="nj_Longitude">Longitude</label>
+                            <span className="invalid-feedback">
+                              {formik.errors.long}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <div className="col-sm-6">
-                      <div className="form-floating mb-4">
-                        <input
-                          type="text"
-                          name="Longitude"
-                          className={clsx(
-                            "form-control",
-                            formik.errors.long &&
-                              formik.touched.long &&
-                              "is-invalid"
-                          )}
-                          id="nj_Longitude"
-                          placeholder="Longitude"
-                          {...formik.getFieldProps("long")}
-                        />
-                        <label htmlFor="nj_Longitude">Longitude</label>
-                        <span className="invalid-feedback">
-                          {formik.errors.long}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                    </>
+                  )}
                   {/* BILLING ADDRESS */}
                   <div className="form-floating mb-4">
                     <input
