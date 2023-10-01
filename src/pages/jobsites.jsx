@@ -4,6 +4,7 @@ import { BACKEND_URL, JOBSITE_STATUS_TYPES, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useDebounce from "@/lib/hooks/useDebounce";
+import useCounties from "@/lib/jobsite/useCounties";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import {
   addDurationToDate,
@@ -23,13 +24,7 @@ export default function Jobsites() {
 
   const authHeaders = useAuthHeaders();
   const { user, role } = useAuth();
-  const { data: counties } = useQuery(["counties"], () =>
-    axios
-      .get(`${BACKEND_URL}/v1/counties/getAllCounties`, {
-        headers: authHeaders,
-      })
-      .then((res) => res.data)
-  );
+  const { data: counties } = useCounties();
   const [sortBy, setSortBy] = useState({
     name: "",
     streetAddress: "",

@@ -84,9 +84,6 @@ function ScheduleTestForm() {
   const { data: jobsites } = useJobsites({
     limit: 20,
     populate: "county",
-    filters: {
-      status: "unassigned",
-    },
   });
   const { data: timeSlots } = useTimeSlots();
   const { data: settings } = useAllSettings();
