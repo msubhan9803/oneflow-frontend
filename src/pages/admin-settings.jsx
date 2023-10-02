@@ -2,8 +2,20 @@ import AddCountyModal from "@/components/admin-settings/AddCountyModal";
 import AddOrganizationModal from "@/components/admin-settings/AddOrganizationModal";
 import AddTechnicianModal from "@/components/admin-settings/AddTechnicianModal";
 import DashboardLayout from "@/components/layout/dashboard";
+import useCounties from "@/lib/jobsite/useCounties";
+import { slugify } from "@/lib/utils";
+import { useAutoAnimate } from "@formkit/auto-animate/react";
+import clsx from "clsx";
+import { useState } from "react";
 
 export default function AdminSettings() {
+  const { data: counties } = useCounties();
+  const [tabIndex, setTabIndex] = useState(0);
+
+  const selectedCounty = counties[tabIndex] || {};
+
+  const [parent] = useAutoAnimate();
+
   return (
     <DashboardLayout title="Settings - One Flow">
       <div className="content container mb-8">
@@ -69,39 +81,40 @@ export default function AdminSettings() {
                           role="tablist"
                           aria-orientation="vertical"
                         >
-                          <button
-                            className="nav-link active text-start mb-2"
-                            id="orange-tab"
-                            data-bs-toggle="pill"
-                            data-bs-target="#orange"
-                            type="button"
-                            role="tab"
-                            aria-controls="orange"
-                            aria-selected="true"
-                          >
-                            Orange
-                          </button>
-                          <button
-                            className="nav-link text-start mb-2"
-                            id="los-angeles-tab"
-                            data-bs-toggle="pill"
-                            data-bs-target="#los-angeles"
-                            type="button"
-                            role="tab"
-                            aria-controls="los-angeles"
-                            aria-selected="false"
-                          >
-                            Los Angeles
-                          </button>
+                          {counties?.map((county, index) => (
+                            <button
+                              key={"tab" + county.id}
+                              className={clsx(
+                                "nav-link text-start mb-2",
+                                tabIndex === index && "active"
+                              )}
+                              id={slugify(county.name) + "-tab"}
+                              // data-bs-toggle="pill"
+                              // data-bs-target={"#" + slugify(county.name)}
+                              type="button"
+                              role="tab"
+                              aria-controls={slugify(county.name)}
+                              onClick={() => setTabIndex(index)}
+                            >
+                              {county.name}
+                            </button>
+                          ))}
                         </div>
                       </div>
                       <div className="col-sm-9 col-12">
-                        <div className="tab-content" id="v-pills-tabContent">
+                        <div
+                          className="tab-content"
+                          id="v-pills-tabContent"
+                          ref={parent}
+                        >
                           <div
+                            key={selectedCounty.id}
                             className="tab-pane fade show active"
-                            id="orange"
+                            id={slugify(selectedCounty.name)}
                             role="tabpanel"
-                            aria-labelledby="orange-tab"
+                            aria-labelledby={
+                              slugify(selectedCounty.name) + "-tab"
+                            }
                           >
                             <div className="card shadow-none p-4 bg-light w-100">
                               <div className="row">
@@ -128,150 +141,32 @@ export default function AdminSettings() {
                                         </tr>
                                       </thead>
                                       <tbody>
-                                        <tr>
-                                          <th scope="row">1</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={99}
-                                                type="number"
-                                                name="1 bf-orc-com"
-                                                className="form-control"
-                                                id="1bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">2</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={89}
-                                                type="number"
-                                                name="2 bf-orc-com"
-                                                className="form-control"
-                                                id="2bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">3</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={84}
-                                                type="number"
-                                                name="3 bf-orc-com"
-                                                className="form-control"
-                                                id="3bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">4</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={79}
-                                                type="number"
-                                                name="4 bf-orc-com"
-                                                className="form-control"
-                                                id="4bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">5</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={74}
-                                                type="number"
-                                                name="5 bf-orc-com"
-                                                className="form-control"
-                                                id="5bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">6</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={69}
-                                                type="number"
-                                                name="6 bf-orc-com"
-                                                className="form-control"
-                                                id="6bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">7</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={64}
-                                                type="number"
-                                                name="7 bf-orc-com"
-                                                className="form-control"
-                                                id="7bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">8</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={59}
-                                                type="number"
-                                                name="8 bf-orc-com"
-                                                className="form-control"
-                                                id="8bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">9+</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={54}
-                                                type="number"
-                                                name="9 bf-orc-com"
-                                                className="form-control"
-                                                id="9bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
+                                        {selectedCounty.commercialRateList?.map(
+                                          (rate, index, { length }) => (
+                                            <tr key={"commercial-rate" + index}>
+                                              <th scope="row">
+                                                {index +
+                                                  1 +
+                                                  (length === index + 1
+                                                    ? "+"
+                                                    : "")}
+                                              </th>
+                                              <td>
+                                                <div>
+                                                  <input
+                                                    type="number"
+                                                    name="1 bf-orc-com"
+                                                    className="form-control"
+                                                    id="1bf-orc-com"
+                                                    placeholder="Set price"
+                                                    style={{ width: 80 }}
+                                                    value={rate}
+                                                  />
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )
+                                        )}
                                       </tbody>
                                     </table>
                                   </form>
@@ -299,443 +194,40 @@ export default function AdminSettings() {
                                         </tr>
                                       </thead>
                                       <tbody>
-                                        <tr>
-                                          <th scope="row">1</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={89}
-                                                type="number"
-                                                name="1 bf-orc-res"
-                                                className="form-control"
-                                                id="1bf-orc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">2</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={84}
-                                                type="number"
-                                                name="2 bf-orc-res"
-                                                className="form-control "
-                                                id="2bf-orc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">3</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={79}
-                                                type="number"
-                                                name="3 bf-orc-res"
-                                                className="form-control "
-                                                id="3bf-orc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">4</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={74}
-                                                type="number"
-                                                name="4 bf-orc-res"
-                                                className="form-control "
-                                                id="4bf-orc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">5</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={69}
-                                                type="number"
-                                                name="5 bf-orc-res"
-                                                className="form-control "
-                                                id="5bf-orc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">6+</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={64}
-                                                type="number"
-                                                name="6 bf-orc-res"
-                                                className="form-control "
-                                                id="6bf-orc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
+                                        {selectedCounty.residentialRateList?.map(
+                                          (rate, index, { length }) => (
+                                            <tr
+                                              key={"residential-rate" + index}
+                                            >
+                                              <th scope="row">
+                                                {index +
+                                                  1 +
+                                                  (length === index + 1
+                                                    ? "+"
+                                                    : "")}
+                                              </th>
+                                              <td>
+                                                <div>
+                                                  <input
+                                                    type="number"
+                                                    name="1 bf-orc-com"
+                                                    className="form-control"
+                                                    id="1bf-orc-com"
+                                                    placeholder="Set price"
+                                                    style={{ width: 80 }}
+                                                    value={rate}
+                                                  />
+                                                </div>
+                                              </td>
+                                            </tr>
+                                          )
+                                        )}
                                       </tbody>
                                     </table>
                                   </form>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                          <div
-                            className="tab-pane fade"
-                            id="los-angeles"
-                            role="tabpanel"
-                            aria-labelledby="los-angeles-tab"
-                          >
-                            <div className="card shadow-none p-4 bg-light w-100">
-                              <div className="row">
-                                <div className="col-sm-6 col-12 mb-5 mb-sm-0">
-                                  <h4 className="fw-normal fs-4">
-                                    <i className="bi bi-building me-1" />
-                                    Commercial
-                                  </h4>
-                                  <form action>
-                                    <table className="table table-borderless align-middle">
-                                      <thead>
-                                        <tr>
-                                          <th
-                                            className="text-dark ps-0"
-                                            scope="col"
-                                            style={{ width: 80 }}
-                                          >
-                                            Tests
-                                          </th>
-                                          <th className="text-dark" scope="col">
-                                            Price
-                                          </th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        <tr>
-                                          <th scope="row">1</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={129}
-                                                type="number"
-                                                name="1 bf-otc-com"
-                                                className="form-control"
-                                                id="1bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">2</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={119}
-                                                type="number"
-                                                name="2 bf-otc-com"
-                                                className="form-control"
-                                                id="2bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">3</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={109}
-                                                type="number"
-                                                name="3 bf-otc-com"
-                                                className="form-control"
-                                                id="3bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">4</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={99}
-                                                type="number"
-                                                name="4 bf-otc-com"
-                                                className="form-control"
-                                                id="4bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">5</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={94}
-                                                type="number"
-                                                name="5 bf-otc-com"
-                                                className="form-control"
-                                                id="5bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">6</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={89}
-                                                type="number"
-                                                name="6 bf-otc-com"
-                                                className="form-control"
-                                                id="6bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">7</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={84}
-                                                type="number"
-                                                name="7 bf-otc-com"
-                                                className="form-control"
-                                                id="7bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">8</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={79}
-                                                type="number"
-                                                name="8 bf-otc-com"
-                                                className="form-control"
-                                                id="8bf-orc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">9</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={74}
-                                                type="number"
-                                                name="9 bf-otc-com"
-                                                className="form-control"
-                                                id="9bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">10+</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={69}
-                                                type="number"
-                                                name="10 bf-otc-com"
-                                                className="form-control"
-                                                id="10bf-otc-com"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                  </form>
-                                </div>
-                                <div className="col-sm-6 col-12">
-                                  <h4 className="fw-normal fs-4">
-                                    <i className="bi bi-house me-1" />{" "}
-                                    Residential
-                                  </h4>
-                                  <form action>
-                                    <table className="table table-borderless align-middle">
-                                      <thead>
-                                        <tr>
-                                          <th
-                                            className="text-dark ps-0"
-                                            scope="col"
-                                            style={{ width: 80 }}
-                                          >
-                                            Tests
-                                          </th>
-                                          <th className="text-dark" scope="col">
-                                            Price
-                                          </th>
-                                        </tr>
-                                      </thead>
-                                      <tbody>
-                                        <tr>
-                                          <th scope="row">1</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={109}
-                                                type="number"
-                                                name="1 bf-otc-res"
-                                                className="form-control"
-                                                id="1bf-otc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">2</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={99}
-                                                type="number"
-                                                name="2 bf-otc-res"
-                                                className="form-control"
-                                                id="2bf-otc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">3</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={94}
-                                                type="number"
-                                                name="3 bf-otc-res"
-                                                className="form-control"
-                                                id="3bf-otc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">4</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={89}
-                                                type="number"
-                                                name="4 bf-otc-res"
-                                                className="form-control"
-                                                id="4bf-otc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">5</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={84}
-                                                type="number"
-                                                name="5 bf-otc-res"
-                                                className="form-control"
-                                                id="5bf-otc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                        <tr>
-                                          <th scope="row">6+</th>
-                                          <td>
-                                            <div>
-                                              <input
-                                                defaultValue={79}
-                                                type="number"
-                                                name="6 bf-otc-res"
-                                                className="form-control"
-                                                id="6bf-otc-res"
-                                                placeholder="Set price"
-                                                style={{ width: 80 }}
-                                              />
-                                            </div>
-                                          </td>
-                                        </tr>
-                                      </tbody>
-                                    </table>
-                                  </form>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          <div
-                            className="tab-pane fade"
-                            id="v-pills-messages"
-                            role="tabpanel"
-                            aria-labelledby="v-pills-messages-tab"
-                          >
-                            ...
-                          </div>
-                          <div
-                            className="tab-pane fade"
-                            id="v-pills-settings"
-                            role="tabpanel"
-                            aria-labelledby="v-pills-settings-tab"
-                          >
-                            ...
                           </div>
                         </div>
                       </div>

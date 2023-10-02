@@ -186,3 +186,10 @@ export function addDurationToDate(date, duration, duration_type) {
     date.getTime() + DURATIONS_TYPES_VALUES[duration_type] * duration
   );
 }
+
+export function slugify(str) {
+  return str
+    .toLowerCase()
+    .replace(/[^\w ]+/g, "")
+    .replace(/ +/g, "-");
+}
