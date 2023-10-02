@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="./assets/css/theme.min.css">
 
   <script>
-        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css","assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js","node_modules/chartjs-plugin-datalabels/dist/chartjs-plugin-datalabels.min.js"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
+        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
         window.hs_config.gulpRGBA = (p1) => {
   const options = p1.split(',')
   const hex = options[0].toString()
@@ -115,37 +115,23 @@
       <!-- Logo -->
 
       <a class="navbar-brand" href="./index.html" aria-label="Front">
-        <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 12rem;">
+        <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
 
       </a>
       <!-- End Logo -->
-
-      <div class="navbar-nav-wrap-content-start">
-        <!-- Navbar Vertical Toggle -->
-        <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
-          <i class="bi-arrow-bar-left navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
-          <i class="bi-arrow-bar-right navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
-        </button>
-
-        <!-- End Navbar Vertical Toggle -->
-
-        <!-- Search Form -->
-
-        <!-- End Search Form -->
-      </div>
 
       <div class="navbar-nav-wrap-content-end">
         <!-- Navbar -->
         <ul class="navbar-nav">
           <li class="nav-item">
             <!-- Notification -->
-            <div class="dropdown">
-              <button type="button" class="btn btn-ghost-secondary btn-icon rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+            <div class="dropdown d-none d-sm-block">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
                 <i class="bi-bell"></i>
                 <span class="btn-status btn-sm-status btn-status-danger"></span>
               </button>
 
-              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 25rem;">
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 18rem;">
                 <div class="card">
                   <!-- Header -->
                   <div class="card-header card-header-content-between">
@@ -160,39 +146,33 @@
                     <ul class="list-group list-group-flush navbar-card-list-group">
                       <!-- Item -->
                       <li class="list-group-item">
-                        <div class="row">
-
-                          <div class="col ms-n2">
-                            <h5 class="mb-1 fw-normal">Reminder</h5>
-                            <p class="text-body fw-light">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                        <a href="#">
+                          <div class="row">
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Reminder</h5>
+                              <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
                           </div>
-                          <!-- End Col -->
 
-                          <small class="col-auto text-muted">2hr</small>
-                          <!-- End Col -->
-                        </div>
-                        <!-- End Row -->
-
-                        <a class="stretched-link" href="#"></a>
+                        </a>
                       </li>
                       <!-- End Item -->
 
                       <!-- Item -->
                       <li class="list-group-item">
-                        <div class="row">
 
-                          <div class="col ms-n2">
-                            <h5 class="mb-1 fw-normal">Payment</h5>
-                            <p class="text-body fw-light">Your payment is due in 5 days</p>
+                        <a href="#">
+                          <div class="row">
+
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Payment</h5>
+                              <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+
                           </div>
-                          <!-- End Col -->
-
-                          <small class="col-auto text-muted">2hr</small>
-                          <!-- End Col -->
-                        </div>
-                        <!-- End Row -->
-
-                        <a class="stretched-link" href="#"></a>
+                        </a>
                       </li>
                       <!-- End Item -->
 
@@ -203,6 +183,63 @@
                 </div>
               </div>
             </div>
+
+            <!-- Mobile Drawer -->
+            <div class="d-block d-sm-none">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" data-bs-toggle="offcanvas" data-bs-target="#notificationsDrawer">
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+            </div>
+
+            <!-- OFFCANVAS: FILTER BAR -->
+            <div class="offcanvas offcanvas-end d-block d-sm-none" datas-bs-backdrop="false" tabindex="-1" id="notificationsDrawer" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header">
+                <h1 id="offcanvasRightLabel" class="fw-normal">Notifications</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-bodys">
+
+                <div>
+                  <!-- Tab Content -->
+                  <ul class="list-group list-group-flush navbar-card-list-group">
+                    <!-- Item -->
+                    <li class="list-group-item">
+                      <a href="#">
+                        <div class="row">
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+                        </div>
+
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                    <!-- Item -->
+                    <li class="list-group-item">
+
+                      <a href="#">
+                        <div class="row">
+
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+
+                        </div>
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
             <!-- End Notification -->
           </li>
 
@@ -210,19 +247,15 @@
             <!-- Account -->
             <div class="dropdown">
               <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
-                <div class="avatar avatar-sm avatar-circle">
-                  <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
-                  <span class="avatar-status avatar-sm-status avatar-status-success"></span>
-                </div>
+                <span class="avatar avatar-sm avatar-soft-primary avatar-circle">
+                  <span class="avatar-initials">CH</span>
+                </span>
               </a>
 
               <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
                 <div class="dropdown-item-text">
                   <div class="d-flex align-items-center">
-                    <div class="avatar avatar-sm avatar-circle">
-                      <img class="avatar-img" src="./assets/img/160x160/img6.jpg" alt="Image Description">
-                    </div>
-                    <div class="flex-grow-1 ms-3">
+                    <div class="flex-grow-1">
                       <h5 class="mb-0">Charlie Harrell</h5>
                       <p class="card-text text-body">PRO</p>
                     </div>
@@ -240,6 +273,17 @@
             </div>
             <!-- End Account -->
           </li>
+          <li class="nav-item">
+            <!-- <div class="navbar-nasv-wrap-content-start"> -->
+            <!-- Navbar Vertical Toggle -->
+            <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+              <i class="bi bi-x-lg navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+              <i class="bi bi-list navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+            </button>
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- </div> -->
+          </li>
         </ul>
         <!-- End Navbar -->
       </div>
@@ -255,7 +299,7 @@
         <div class="navbar-vertical-footer-offset">
 
           <a class="navbar-brand" href="./of-welcome.html">
-            <img class="navbar-brand-logo" src="./assets/img/main/of_logo.svg" alt="One Flow Logo">
+            <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
 
           </a>
           <!-- End Logo --->
@@ -325,7 +369,7 @@
               </div>
 
               <div class="nav-item">
-                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-expanded="true" aria-controls="Screens">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-controls="Screens">
                   <i class="bi bi-view-list me-3"></i>
                   <span class="nav-link-title">Screens</span>
                 </a>
@@ -342,8 +386,8 @@
                     jobsites</a>
                   <a class="nav-link" href="./of-jobsite-details.html">
                     Jobsite details</a>
-                  <a class="nav-link" href="./of-empty-requests.html">
-                    Requests - Empty</a>
+                  <a class="nav-link" href="./of-requests-net.html">
+                    Requests - OB Net Terms</a>
                   <a class="nav-link" href="./of-empty-reports.html">
                     Reports - Empty</a>
                   <a class="nav-link" href="./of-schedule-test.html">
@@ -358,11 +402,20 @@
                     All Requests</a>
                   <a class="nav-link" href="./of-request-details.html">
                     Request details</a>
+                  <a class="nav-link" href="./of-reports.html">
+                    Reports</a>
+
+                  <a class="nav-link" href="./of-report-details.html">
+                    Report details</a>
+                  <a class="nav-link" href="./of-upgrade-plan.html">
+                    Upgrade plan</a>
+                  <a class="nav-link" href="./of-account-settings.html">
+                    Account settings</a>
                 </div>
               </div>
 
               <div class="nav-item">
-                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-expanded="true" aria-controls="Admin">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-controls="Admin">
                   <i class="bi bi-view-list me-3"></i>
                   <span class="nav-link-title">Admin</span>
                 </a>
@@ -380,6 +433,15 @@
 
                   <a class="nav-link" href="./of-admin-jobsite-details.html">
                     Jobsites details (A)</a>
+
+                  <a class="nav-link" href="./of-reports-admin.html">
+                    Reports (A)</a>
+
+                  <a class="nav-link" href="./of-report-details-admin.html">
+                    Report details (A)</a>
+
+                  <a class="nav-link" href="./of-admin-settings.html">
+                    Admin settings</a>
                 </div>
               </div>
 
@@ -425,17 +487,17 @@
           </div>
 
           <!-- ACTIVE TABLE -->
-          <div class="card mb-7">
+          <div class="card mb-5">
             <!-- Header -->
             <div class="card-header">
               <div class="justify-content-between align-items-center d-flex gap-2">
                 <div class="col-sm-4 col-6">
 
-                  <input id="searchInput" type="text" class="form-control" placeholder="Search..." aria-label="Search users">
+                  <input id="cus_searchInput" type="text" class="form-control" placeholder="Search..." aria-label="Search users">
                 </div>
 
                 <div class="d-flex col-sm-2 col-6 justify-content-end">
-                  <a href="#" id="resetBtnTable" class="btn btn-icon btn-soft-danger br-100 me-3"><i class="bi bi-x-lg"></i></a>
+                  <a href="#" id="cus_resetBtnTable" class="btn btn-icon btn-soft-danger br-100 me-3"><i class="bi bi-x-lg"></i></a>
                   <a href="#" class="btn btn-soft-primary btn-icon btn-sm rounded-pill d-flex" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
                     <i class="bi bi-filter fs-1"></i>
                   </a>
@@ -449,7 +511,7 @@
             <!-- Table: PENDING -->
             <div>
               <div class="table-responsive">
-                <table class="js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
+                <table class="cus_js-table table table-borderless table-thead-bordered table-nowrap table-align-middle card-table">
                   <thead class="thead-light">
                     <tr>
                       <th data-sort="text" data-sort-state="0">Primary contact <i class="bi bi-chevron-expand bi-rotate"></i>
@@ -457,68 +519,24 @@
                       <th data-sort="text" data-sort-state="0">Contact details <i class="bi bi-chevron-expand bi-rotate"></i>
                       </th>
 
-                      <th data-sort="text" data-sort-state="0">Payment method <i class="bi bi-chevron-expand bi-rotate"></i>
+                      <th data-sort="text" data-sort-state="0">Plan <i class="bi bi-chevron-expand bi-rotate"></i>
                       </th>
-                      <th data-sort="text" data-sort-state="0">Plan <i class="bi bi-chevron-expand bi-rotate"></i></th>
-                      <th data-sort="text" data-sort-state="0">Acc. Status <i class="bi bi-chevron-expand bi-rotate"></i></th>
+                      <th data-sort="text" data-sort-state="0">Payment method <i class="bi bi-chevron-expand bi-rotate"></i></th>
+                      <th data-sort="text" data-sort-state="0">Account Status <i class="bi bi-chevron-expand bi-rotate"></i></th>
+
+                      <th>Actions</th>
 
                     </tr>
                   </thead>
 
                   <tbody>
 
-                    <!-- Normal User -->
-                    <tr>
-
-                      <td>
-                        <div class="d-flex flex-column">
-                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#customerDetails" aria-controls="customerDetails">Charlie Harrell
-                          </a>
-
-                          <span class="acc-type-text">Home owner/tenant</span>
-                        </div>
-
-                      </td>
-
-                      <td>
-                        <div class="d-flex flex-column">
-
-                          <span><a class="contact-link" href="tel:+15186151812">(518) 615-1812</a></span>
-                          <span><a class="contact-link" href="mailto:charlieh@gmail.com">charlieh@gmail.com</a></span>
-                        </div>
-                      </td>
-
-                      <td>
-
-                        <div class="d-flex flex-column">
-
-                          <span class="fs-4 mb-0 text-dark">Visa
-                          </span>
-
-                          <span class="acc-type-text">Expires: 09/23</span>
-                        </div>
-
-                      </td>
-
-                      <td>
-                        <a href="#"><span class="badge bg-soft-secondary rounded-pill status-badge">FREE</span></a>
-
-                      </td>
-
-                      <td>
-                        <div class="form-check form-switch">
-                          <input type="checkbox" class="form-check-input" checked>
-                        </div>
-                      </td>
-
-                    </tr>
-
                     <!-- Commercial User -->
                     <tr>
 
                       <td>
                         <div class="d-flex flex-column">
-                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#customerDetails" aria-controls="customerDetails">Jimmy Jenkins
+                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#reg_customerDetails" aria-controls="customerDetails">Jimmy Jenkins
                           </a>
 
                           <span class="acc-type-text">Commercial</span>
@@ -535,6 +553,63 @@
                       </td>
 
                       <td>
+                        <a href="#"><span class="badge bg-soft-secondary rounded-pill status-badge">FREE</span></a>
+
+                      </td>
+
+                      <td>
+
+                        <div class="d-flex flex-column">
+                          <span class="fs-4 mb-0 text-dark">None
+                          </span>
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <p class="table-text"><i class="bi bi-exclamation-circle"></i> Pending</p>
+                        <p class="table-text"><a href="#" class="text-secondary fs-6 text-decoration-underline">Resend</a>
+                          ⁃ <a href="#" class="fs-6 text-secondary text-decoration-underline">Verify</a></p>
+                      </td>
+
+                      <td>
+                        <div class="d-flex">
+                          <div class="form-check form-switch mb-0">
+                            <input type="checkbox" class="form-check-input">
+                          </div>
+                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#anc_deleteCustomerModal"><i class="bi bi-x-circle-fill"></i></a>
+                        </div>
+                      </td>
+
+                    </tr>
+
+                    <!-- Normal User -->
+                    <tr>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#reg_customerDetails" aria-controls="customerDetails">Charlie Harrell
+                          </a>
+
+                          <span class="acc-type-text">Home owner/tenant</span>
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+
+                          <span><a class="contact-link" href="tel:+15186151812">(518) 615-1812</a></span>
+                          <span><a class="contact-link" href="mailto:charlieh@gmail.com">charlieh@gmail.com</a></span>
+                        </div>
+                      </td>
+
+                      <td>
+                        <a href="#"><span class="badge bg-soft-secondary rounded-pill status-badge">PRO</span></a>
+
+                      </td>
+
+                      <td>
 
                         <div class="d-flex flex-column">
 
@@ -547,12 +622,15 @@
                       </td>
 
                       <td>
-                        <a href="#"><span class="badge bg-soft-secondary rounded-pill status-badge">PRO</span></a>
-
+                        <p class="table-text"><i class="bi bi-patch-check-fill text-primary"></i> Verified</p>
                       </td>
+
                       <td>
-                        <div class="form-check form-switch">
-                          <input type="checkbox" class="form-check-input" checked>
+                        <div class=" d-flex">
+                          <div class="form-check form-switch mb-0">
+                            <input type="checkbox" class="form-check-input" checked>
+                          </div>
+                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#anc_deleteCustomerModal"><i class="bi bi-x-circle-fill"></i></a>
                         </div>
                       </td>
 
@@ -563,7 +641,7 @@
 
                       <td>
                         <div class="d-flex flex-column">
-                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#customerDetails" aria-controls="customerDetails">Carlos Schinner
+                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#net_customerDetails" aria-controls="customerDetails">Carlos Schinner
                           </a>
 
                           <span class="acc-type-text">Commercial - net</span>
@@ -580,6 +658,11 @@
                       </td>
 
                       <td>
+                        <a href="#"><span class="badge bg-soft-secondary rounded-pill status-badge">PRO PLUS</span></a>
+
+                      </td>
+
+                      <td>
 
                         <div class="d-flex flex-column">
 
@@ -592,12 +675,70 @@
                       </td>
 
                       <td>
+                        <p class="table-text"><i class="bi bi-patch-check-fill text-primary"></i> Verified</p>
+                        <p class="table-text"><i class="bi bi-exclamation-circle"></i> Net terms required</p>
+                      </td>
+
+                      <td>
+                        <div class="d-flex">
+                          <div class="form-check form-switch mb-0">
+                            <input type="checkbox" class="form-check-input" checked>
+                          </div>
+                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#anc_deleteCustomerModal"><i class="bi bi-x-circle-fill"></i></a>
+                        </div>
+                      </td>
+
+                    </tr>
+
+                    <!-- Commercial User - Net -->
+                    <tr>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <a href="#" class="fs-4 mb-0 text-dark" data-bs-toggle="offcanvas" data-bs-target="#net_customerDetails" aria-controls="customerDetails">Bill Wosniak
+                          </a>
+
+                          <span class="acc-type-text">Commercial - net</span>
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+
+                          <span><a class="contact-link" href="tel:+15186151812">(346) 509-6409</a></span>
+                          <span><a class="contact-link" href="mailto:charlieh@gmail.com">carlos.s@outlook.com</a></span>
+                        </div>
+                      </td>
+
+                      <td>
                         <a href="#"><span class="badge bg-soft-secondary rounded-pill status-badge">PRO PLUS</span></a>
 
                       </td>
+
                       <td>
-                        <div class="form-check form-switch">
-                          <input type="checkbox" class="form-check-input" checked>
+
+                        <div class="d-flex flex-column">
+
+                          <span class="fs-4 mb-0 text-dark">Amex
+                          </span>
+
+                          <span class="acc-type-text">Expires: 11/28</span>
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <p class="table-text"><i class="bi bi-patch-check-fill text-primary"></i> Verified</p>
+                        <p class="table-text"><i class="bi bi-exclamation-circle"></i> Net terms required</p>
+                      </td>
+
+                      <td>
+                        <div class="d-flex">
+                          <div class="form-check form-switch mb-0">
+                            <input type="checkbox" class="form-check-input" checked>
+                          </div>
+                          <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#anc_deleteCustomerModal"><i class="bi bi-x-circle-fill"></i></a>
                         </div>
                       </td>
 
@@ -613,12 +754,12 @@
             <div class="card-footer mb-0 pb-0">
               <!-- Pagination -->
 
-              <p id="noResultsMsg" class="text-center" style="display: none;">No results found</p>
+              <p id="cus_noResultsMsg" class="text-center" style="display: none;">No results found</p>
 
               <div class="d-flex align-items-center justify-content-between pb-3">
 
                 <span>202 Customers</span>
-                <nav id="paginationNav" aria-label="Page navigation">
+                <nav id="cus_paginationNav" aria-label="Page navigation">
                   <ul class="pagination justify-content-end">
 
                   </ul>
@@ -628,6 +769,33 @@
               <!-- End Pagination -->
             </div>
             <!-- End Footer -->
+
+          </div>
+
+          <div class="d-flex justify-content-md-end justify-content-center">
+
+            <!-- Verification email toast -->
+            <div class="toast align-items-center fade show" style="box-shadow: none;" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body fw-light">
+                  <i class="bi bi-check-circle me-2 text-primary"></i>Sent verification email.
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+            <!-- End Toast -->
+
+            <!-- Verified account toast -->
+            <div class="toast align-items-center fade show" style="box-shadow: none;" role="alert" aria-live="assertive" aria-atomic="true">
+              <div class="d-flex">
+                <div class="toast-body fw-light">
+                  <i class="bi bi-shield-check me-2 text-primary"></i>Verified account
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+              </div>
+            </div>
+            <!-- Sent verification toast -->
+
           </div>
 
         </div>
@@ -669,8 +837,33 @@
   </main>
   <!-- ========== END MAIN CONTENT ========== -->
 
+  <!-- DELETE CUSTOMER MODAL -->
+  <div id="anc_deleteCustomerModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="anc_deleteCustomerModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 20rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center" id="exampleModalCenterTitle">Delete Customer?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-normal">Are you sure you want to delete this customer? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- End Modal -->
+
   <!-- OFFCANVAS NEW CUSTOMER -->
-  <div class="offcanvas offcanvas-end customer-drawer" datas-bs-backdrop="false" tabinsdex="-1" id="newCustomer" aria-labelledby="newCustomer" aria-hidden="true">
+  <div class="offcanvas offcanvas-end add-customer-drawer" datas-bs-backdrop="false" tabinsdex="-1" id="newCustomer" aria-labelledby="newCustomer" aria-hidden="true">
 
     <div class="offcanvas-header">
       <div>
@@ -684,17 +877,13 @@
       <form id="newCustomerForm" class="js-validate needs-validation" novalidate>
 
         <div class="form-floating mb-4">
-          <select class="form-select account-type js-select" id="of_accountType" aria-label="Account type" autocomplete="off" of_required data-hs-tom-select-options='{
-            "placeholder": "<div><i class=\"bi-person-check me-1\"></i> Select type</div>",
-            "hideSearch": true,
-            "width": "100%"
-          }'>
+          <select class="form-select account-type" id="anc_accountType" aria-label="Account type">
             <option selected disabled value="">Select type</option>
             <option value="COMMERCIAL">Commercial</option>
             <option value="HOME OWNER/TENANT">Home Owner/Tenant</option>
 
           </select>
-          <label for="of_accountType">Account type</label>
+          <label for="anc_accountType">Account type</label>
         </div>
 
         <!-- FULL NAME -->
@@ -703,8 +892,8 @@
           <div class="col-sm-6">
 
             <div class="form-floating mb-4">
-              <input type="text" name="First name" class="form-control" id="of_firstName" placeholder="First name" of_required>
-              <label for="of_firstName">First name</label>
+              <input type="text" name="First name" class="form-control" id="anc_firstName" placeholder="First name">
+              <label for="anc_firstName">First name</label>
               <span class="invalid-feedback">Field required.</span>
             </div>
 
@@ -713,8 +902,8 @@
           <div class="col-sm-6">
 
             <div class="form-floating mb-4">
-              <input type="text" name="Last name" class="form-control" id="of_lastName" placeholder="Last name" of_required>
-              <label for="of_lastName">Last name</label>
+              <input type="text" name="Last name" class="form-control" id="anc_lastName" placeholder="Last name">
+              <label for="anc_lastName">Last name</label>
               <span class="invalid-feedback">Field required.</span>
             </div>
 
@@ -725,8 +914,8 @@
         <div class="company-details-field" style="display: none;">
 
           <div class="form-floating mb-4">
-            <input type="text" name="Company name" class="form-control" id="of_company" placeholder="Company name" of_required>
-            <label for="of_company">Company name</label>
+            <input type="text" name="Company name" class="form-control" id="anc_company" placeholder="Company name">
+            <label for="anc_company">Company name</label>
             <span class="invalid-feedback">Field required.</span>
           </div>
 
@@ -745,32 +934,28 @@
         <div class="net-details-field" style="display: none;">
           <!-- FULL NAME -->
           <div class="form-floating mb-4">
-            <input value="" type="text" name="Full name" class="form-control" id="of_reqNetName" placeholder="Full name" required>
-            <label for="of_reqNetName">Full name</label>
+            <input value="" type="text" name="Full name" class="form-control" id="anc_reqNetName" placeholder="Full name" required>
+            <label for="anc_reqNetName">Full name</label>
             <span class="invalid-feedback">Name required</span>
           </div>
 
           <!-- Job Title -->
           <div class="form-floating mb-4">
-            <input value="" type="text" name="Job title" class="form-control" id="of_reqNetRole" placeholder="Job title" required>
-            <label for="of_reqNetRole">Role/Job title</label>
+            <input value="" type="text" name="Job title" class="form-control" id="anc_reqNetRole" placeholder="Job title" required>
+            <label for="anc_reqNetRole">Role/Job title</label>
             <span class="invalid-feedback">Role/Job title required</span>
           </div>
 
           <!-- PAYMENT TERMS -->
           <div class="form-floating mb-4">
-            <select class="form-select account-type js-select" id="of_netPeriod" aria-label="Net Period" autocomplete="off" of_required data-hs-tom-select-options='{
-            "placeholder": "<div><i class=\"bi-clock-history me-1\"></i> Select term</div>",
-            "hideSearch": true,
-            "width": "100%"
-          }'>
+            <select class="form-select account-type js-select" id="anc_netPeriod" aria-label="Net Period" autocomplete="off">
               <option selected disabled value="">Select term</option>
               <option value="NET-20">NET 20</option>
               <option value="NET-30">NET 30</option>
               <option value="NET-45">NET 45</option>
 
             </select>
-            <label for="of_netPeriod">Payment terms</label>
+            <label for="anc_netPeriod">Payment terms</label>
           </div>
         </div>
 
@@ -780,10 +965,10 @@
           <div class="col-sm-6">
 
             <div class="form-floating mb-4">
-              <input type="text" name="Phone" class="form-control js-input-mask" id="of_phone" placeholder="Phone" of_required data-hs-mask-options='{
+              <input type="text" name="Phone" class="form-control js-input-mask" id="anc_phone" placeholder="Phone" data-hs-mask-options='{
                 "mask": "(000) 000-0000"
               }'>
-              <label for="of_phone">Phone</label>
+              <label for="anc_phone">Phone</label>
               <span class="invalid-feedback">Field required.</span>
             </div>
 
@@ -792,8 +977,8 @@
           <div class="col-sm-6">
 
             <div class="form-floating mb-4">
-              <input type="text" name="Email" class="form-control" id="of_email" placeholder="Email Address" of_required>
-              <label for="of_email">Email address</label>
+              <input type="text" name="Email" class="form-control" id="anc_email" placeholder="Email Address">
+              <label for="anc_email">Email address</label>
               <span class="invalid-feedback">Field required.</span>
             </div>
 
@@ -810,7 +995,7 @@
 
             <div class="input-group input-group-merge" data-hs-validation-validate-class>
               <div class="form-floating">
-                <input type="password" placeholder="Password" class="toggle-password form-control form-control-lg" name="password" id="signupPassword" aria-label="8+ characters of_required" of_required minlength="8" data-hs-toggle-password-options='{
+                <input type="password" placeholder="Password" class="toggle-password form-control form-control-lg" name="password" id="signupPassword" aria-label="8+ characters " minlength="8" data-hs-toggle-password-options='{
                          "target": [".password-target", ".confirm-password-target"],
                          "defaultClass": "bi-eye-slash",
                          "showClass": "bi-eye",
@@ -832,7 +1017,7 @@
 
             <div class="input-group input-group-merge" data-hs-validation-validate-class>
               <div class="form-floating">
-                <input type="password" placeholder="Confirm password" class="toggle-password form-control form-control-lg" name="Confirm password" id="signupConfirmPassword" aria-label="8+ characters of_required" of_required minlength="8" data-hs-toggle-password-options='{
+                <input type="password" placeholder="Confirm password" class="toggle-password form-control form-control-lg" name="Confirm password" id="signupConfirmPassword" aria-label="8+ characters " minlength="8" data-hs-toggle-password-options='{
                          "target": [".password-target", ".confirm-password-target"],
                          "defaultClass": "bi-eye-slash",
                          "showClass": "bi-eye",
@@ -858,8 +1043,132 @@
     </div>
   </div>
 
-  <!-- OFFCANVAS CUSTOMER DETAILS -->
-  <div class="offcanvas offcanvas-end customer-drawer" datas-bs-backdrop="false" tabindex="-1" id="customerDetails" aria-labelledby="customerDetailsLabel">
+  <!-- OFFCANVAS CUSTOMER - REGULAR USER DETAILS -->
+  <div class="offcanvas offcanvas-end customer-details-drawer" datas-bs-backdrop="false" tabindex="-1" id="reg_customerDetails" aria-labelledby="customerDetailsLabel">
+    <div class="offcanvas-header">
+      <div>
+        <h1 id="offcanvasRightLabel" class="fw-normal mb-1">Customer details</h1>
+      </div>
+
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+
+      <div class="row mb-3">
+        <div class="col-sm-6 col-6">
+          <p class="mb-0">First name</p>
+          <p class="fs-3 mb-0 text-dark">Carlos</p>
+        </div>
+        <div class="col-sm-6 col-6">
+          <p class="mb-0">Last name</p>
+          <p class="fs-3 mb-0 text-dark">Schinner</p>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-6 col-6">
+          <p class="mb-0">Phone</p>
+          <p class="mb-0 text-dark"><a class="customer-link text-dark" href="tel:+15186151812">(346) 509-6409</a></p>
+        </div>
+        <div class="col-sm-6 col-6">
+          <p class="mb-0">Email</p>
+          <p class="mb-0 text-dark"><a class="customer-link text-dark" href="mailto:charlieh@gmail.com">carlos.s@outlook.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-sm-6 col-6">
+          <p class="mb-0">Company name</p>
+          <p class="mb-0 text-dark">Schinner & Co, LLC</p>
+        </div>
+        <div class="col-sm-6 col-6">
+          <p class="mb-0">Account type</p>
+          <p class="mb-0 text-dark">Commercial</p>
+        </div>
+
+      </div>
+      <div class="row mb-3">
+        <div class="col-sm-6 col-6">
+          <p class="mb-1">Plan</p>
+          <a href="#"><span class="badge bg-soft-secondary py-1 rounded-pill status-badge">Free</span></a>
+        </div>
+      </div>
+
+      <div>
+        <span class="divider-start text-dark h3 fw-light mb-4 pt-4">Scheduled requests</span>
+
+        <div class="row mb-3">
+          <div class="col-sm-6 col-6">
+            <p class="mb-0">Total</p>
+            <p class="fs-3 mb-0 text-dark">$765.00</p>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-12">
+            <div>
+              <div class="table-responsive">
+                <table class="table table-bordered table-nowrap">
+                  <thead>
+                    <tr>
+                      <th>Request details</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th><a href="./of-request-details.html" class="order-no-text">of#23145678
+                        </a>
+                        <p class="table-text">825 S Hill St Los Angeles California 90014</p>
+                      </th>
+
+                      <td>
+                        <p class="table-text text-dark">$345.00</p>
+                      </td>
+
+                    </tr>
+
+                    <tr>
+                      <th><a href="./of-request-details.html" class="order-no-text">of#23145678
+                        </a>
+                        <p class="table-text">1234 Elm Street, Sacramento, CA 95814</p>
+
+                      </th>
+                      <td>
+                        <p class="table-text text-dark">$420.00</p>
+
+                      </td>
+
+                    </tr>
+
+                    <tr>
+                      <th><a href="./of-request-details.html" class="order-no-text">of#23145678
+                        </a>
+                        <p class="table-text">13579 Cedar Road, San Jose, CA 95110</p>
+                      </th>
+
+                      <td>
+                        <p class="table-text text-dark">$345.00</p>
+                      </td>
+
+                    </tr>
+
+                  </tbody>
+                </table>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- OFFCANVAS CUSTOMER - NET USER DETAILS -->
+  <div class="offcanvas offcanvas-end customer-details-drawer" datas-bs-backdrop="false" tabindex="-1" id="net_customerDetails" aria-labelledby="customerDetailsLabel">
     <div class="offcanvas-header">
       <div>
         <h1 id="offcanvasRightLabel" class="fw-normal mb-1">Customer details</h1>
@@ -905,10 +1214,6 @@
       </div>
       <div class="row mb-3">
         <div class="col-sm-6 col-6">
-          <p class="mb-0">Billing address</p>
-          <p class="mb-0 text-dark">150 Baker St. E. Costa Mesa, CA 92626</p>
-        </div>
-        <div class="col-sm-6 col-6">
           <p class="mb-1">Plan</p>
           <a href="#"><span class="badge bg-soft-secondary py-1 rounded-pill status-badge">PRO PLUS</span></a>
         </div>
@@ -917,53 +1222,134 @@
       <!-- SHOW ONLY FOR COMMERCIAL- NET ACCOUNTS -->
       <div>
 
-        <span class="divider-start text-dark h3 fw-light mb-4 pt-4">Account details</span>
+        <span class="divider-start text-dark h3 fw-light mb-4 pt-4">Net details</span>
 
         <div class="row mb-3">
           <div class="col-sm-6 col-6">
-            <p class="mb-0">Amount owed</p>
-            <p class="fs-3 mb-0 text-dark">$978.00</p>
+            <p class="mb-0">Full name</p>
+            <p class="fs-3 mb-0 text-dark">Alaos Ltd</p>
+          </div>
+        </div>
+
+        <!-- Role & Phone -->
+        <div class="row mb-3">
+          <div class="col-sm-6 col-6">
+            <p class="mb-0">Role / Job title</p>
+            <p class="mb-0 text-dark">Contractor</p>
           </div>
           <div class="col-sm-6 col-6">
-            <p class="mb-0">Due in</p>
-            <p class="fs-3 mb-0 text-dark">7d 56m</p>
+            <p class="mb-0">Phone</p>
+            <p class="mb-0 text-dark"><a class="customer-link text-dark" href="tel:+15186151812">(346) 509-6409</a></p>
+          </div>
+        </div>
+
+        <!-- Email & Net Terms -->
+        <div class="row mb-3">
+          <div class="col-sm-6 col-6">
+            <p class="mb-0">Email</p>
+            <p class="mb-0 text-dark"><a class="customer-link text-dark" href="mailto:">billing@alaos.com</a></p>
+          </div>
+          <div class="col-sm-6 col-6">
+            <p class="mb-0">Terms</p>
+            <p class="mb-0 text-dark">net20
+            </p>
+          </div>
+        </div>
+
+        <!-- Confirm-->
+        <div class="row mb-3 mt-5">
+          <div class="col-sm-6 col-6">
+            <a href="#" class="br-100 btn btn-soft-primary btn-sm"><i class="bi bi-check2-circle me-1"></i> Approve
+              net terms</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+
+        <span class="divider-start text-dark h3 fw-light mb-4 pt-4">Scheduled requests</span>
+
+        <div class="row mb-3">
+          <div class="col-sm-6 col-6">
+            <p class="mb-0">Total owed</p>
+            <p class="fs-3 mb-0 text-dark">$765.00</p>
           </div>
         </div>
 
         <div class="row mb-3">
           <div class="col-12">
-            <!-- <p class="mb-0">Cost breakdown</p> -->
 
             <div>
               <div class="table-responsive">
                 <table class="table table-bordered table-nowrap">
                   <thead>
                     <tr>
-                      <th>OF#</th>
-                      <th>Jobsite</th>
-                      <th>Amount</th>
+                      <th>Request details</th>
+                      <th>Billing Details</th>
+                      <th>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr>
                       <th><a href="./of-request-details.html" class="order-no-text">of#23145678
-                        </a></th>
-                      <td>825 S Hill St Los Angeles California 90014</td>
-                      <td>$345.00</td>
+                        </a>
+                        <p class="table-text">825 S Hill St Los Angeles California 90014</p>
+                        <p class="text-uppercase fs-6 fw-normal text-dark">UNPAID</p>
+                      </th>
+
+                      <td>
+                        <p class="table-text text-dark">$345.00</p>
+                        <p class="table-text">Due in: 15d 16h</p>
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-6"> <a href="#" class="text-decoration-underline text-secondary">Mark
+                            paid</a></p>
+                        <p class="table-text fs-6"> <a href="#" class="text-decoration-underline text-secondary">Mark
+                            unpaid</a></p>
+                      </td>
 
                     </tr>
+
                     <tr>
-                      <th><a href="./of-request-details.html" class="order-no-text">of#12459001
-                        </a></th>
-                      <td>1234 Elm Street, Sacramento, CA 95814</td>
-                      <td>$420.00</td>
+                      <th><a href="./of-request-details.html" class="order-no-text">of#23145678
+                        </a>
+                        <p class="table-text">1234 Elm Street, Sacramento, CA 95814</p>
+                        <p class="text-uppercase fs-6 fw-normal text-dark">UNPAID</p>
+                      </th>
+                      <td>
+                        <p class="table-text text-dark">$420.00</p>
+                        <p class="table-text">Due in: 12d 22h</p>
+
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-6"> <a href="#" class="text-decoration-underline text-secondary">Mark
+                            paid</a></p>
+                        <p class="table-text fs-6"> <a href="#" class="text-decoration-underline text-secondary">Mark
+                            unpaid</a></p>
+                      </td>
 
                     </tr>
+
                     <tr>
-                      <th><a href="./of-request-details.html" class="order-no-text">OF#33459001
-                        </a></th>
-                      <td>13579 Cedar Road, San Jose, CA 95110</td>
-                      <td>$213.00</td>
+                      <th><a href="./of-request-details.html" class="order-no-text">of#23145678
+                        </a>
+                        <p class="table-text">13579 Cedar Road, San Jose, CA 95110</p>
+                        <p class="text-uppercase fs-6 fw-normal text-success">PAID</p>
+                      </th>
+
+                      <td>
+                        <p class="table-text text-dark">$0.00</p>
+                        <p class="table-text">Due in: 0d 0h</p>
+                      </td>
+
+                      <td>
+                        <p class="table-text fs-6"> <a href="#" class="text-decoration-underline text-secondary">Mark
+                            paid</a></p>
+                        <p class="table-text fs-6"> <a href="#" class="text-decoration-underline text-secondary">Mark
+                            unpaid</a></p>
+                      </td>
 
                     </tr>
 
@@ -989,8 +1375,8 @@
     <div class="offcanvas-body">
 
       <div class="mb-3">
-        <label for="accountTypeFilter" class="form-label">Account type</label>
-        <select id="accountTypeFilter" class="form-select js-selsect">
+        <label for="cus_accountTypeFilter" class="form-label">Account type</label>
+        <select id="cus_accountTypeFilter" class="form-select">
           <option value="">All</option>
           <option value="Home owner/tenant">Home owner/tenant</option>
           <option value="Commercial">Commercial</option>
@@ -999,8 +1385,8 @@
       </div>
 
       <div class="mb-3">
-        <label for="planTypeFilter" class="form-label">Plan type</label>
-        <select id="planTypeFilter" class="form-select js-selsect">
+        <label for="cus_planTypeFilter" class="form-label">Plan type</label>
+        <select id="cus_planTypeFilter" class="form-select">
           <option value="">All</option>
           <option value="FREE">FREE</option>
           <option value="PRO">PRO</option>
@@ -1010,726 +1396,33 @@
       </div>
 
       <div class="mb-3">
-        <label for="paymentMethodFilter" class="form-label">Payment method</label>
-        <select id="paymentMethodFilter" class="form-select js-selesct">
+        <label for="cus_paymentMethodFilter" class="form-label">Payment method</label>
+        <select id="cus_paymentMethodFilter" class="form-select">
           <option value="">All</option>
+          <option value="None">None</option>
           <option value="Visa">Visa</option>
           <option value="Mastercard">Mastercard</option>
-          <!-- Add other payment methods if needed -->
+          <option value="Amex">Amex</option>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="cus_accountStatusFilter" class="form-label">Account status</label>
+        <select id="cus_accountStatusFilter" class="form-select">
+          <option value="">All</option>
+          <option value="Pending">Pending</option>
+          <option value="Verified">Verified</option>
+          <option value="Net terms">Net terms</option>
         </select>
       </div>
 
       <div>
-        <a href="#" id="resetFiltersBtn" class="btn btn-soft-primary br-100"><i class="bi bi-x-circle-fill me-2"></i>Reset
+        <a href="#" id="cus_resetFiltersBtn" class="btn btn-soft-primary br-100"><i class="bi bi-x-circle-fill me-2"></i>Reset
           filters</a>
       </div>
 
     </div>
   </div>
-
-  <!-- ========== SECONDARY CONTENTS ========== -->
-  <!-- Keyboard Shortcuts -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasKeyboardShortcuts" aria-labelledby="offcanvasKeyboardShortcutsLabel">
-    <div class="offcanvas-header">
-      <h4 id="offcanvasKeyboardShortcutsLabel" class="mb-0">Keyboard shortcuts</h4>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <div class="list-group list-group-sm list-group-flush list-group-no-gutters mb-5">
-        <div class="list-group-item">
-          <h5 class="mb-1">Formatting</h5>
-        </div>
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span class="fw-semibold">Bold</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">b</kbd>
-            </div>
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <em>italic</em>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">i</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <u>Underline</u>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">u</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <s>Strikethrough</s>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Alt</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">s</kbd>
-              <!-- End Col -->
-            </div>
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span class="small">Small text</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">s</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <mark>Highlight</mark>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">e</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-      </div>
-
-      <div class="list-group list-group-sm list-group-flush list-group-no-gutters mb-5">
-        <div class="list-group-item">
-          <h5 class="mb-1">Insert</h5>
-        </div>
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Mention person <a href="#">(@Brian)</a></span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">@</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Link to doc <a href="#">(+Meeting notes)</a></span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">+</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <a href="#">#hashtag</a>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">#hashtag</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Date</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">/date</kbd>
-              <kbd class="d-inline-block mb-1">Space</kbd>
-              <kbd class="d-inline-block mb-1">/datetime</kbd>
-              <kbd class="d-inline-block mb-1">/datetime</kbd>
-              <kbd class="d-inline-block mb-1">Space</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Time</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">/time</kbd>
-              <kbd class="d-inline-block mb-1">Space</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Note box</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">/note</kbd>
-              <kbd class="d-inline-block mb-1">Enter</kbd>
-              <kbd class="d-inline-block mb-1">/note red</kbd>
-              <kbd class="d-inline-block mb-1">/note red</kbd>
-              <kbd class="d-inline-block mb-1">Enter</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-      </div>
-
-      <div class="list-group list-group-sm list-group-flush list-group-no-gutters mb-5">
-        <div class="list-group-item">
-          <h5 class="mb-1">Editing</h5>
-        </div>
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Find and replace</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">r</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Find next</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">n</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Find previous</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">p</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Indent</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Tab</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Un-indent</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Tab</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Move line up</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1"><i class="bi-arrow-up-short"></i></kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Move line down</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1"><i class="bi-arrow-down-short fs-5"></i></kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Add a comment</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Alt</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">m</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Undo</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">z</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Redo</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">y</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-      </div>
-
-      <div class="list-group list-group-sm list-group-flush list-group-no-gutters">
-        <div class="list-group-item">
-          <h5 class="mb-1">Application</h5>
-        </div>
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Create new doc</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Alt</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">n</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Present</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">p</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Share</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">s</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Search docs</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">o</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-        <div class="list-group-item">
-          <div class="row align-items-center">
-            <div class="col-5">
-              <span>Keyboard shortcuts</span>
-            </div>
-            <!-- End Col -->
-
-            <div class="col-7 text-end">
-              <kbd class="d-inline-block mb-1">Ctrl</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">Shift</kbd> <span class="text-muted small">+</span> <kbd class="d-inline-block mb-1">/</kbd>
-            </div>
-            <!-- End Col -->
-          </div>
-          <!-- End Row -->
-        </div>
-
-      </div>
-    </div>
-  </div>
-  <!-- End Keyboard Shortcuts -->
-
-  <!-- Activity -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasActivityStream" aria-labelledby="offcanvasActivityStreamLabel">
-    <div class="offcanvas-header">
-      <h4 id="offcanvasActivityStreamLabel" class="mb-0">Activity stream</h4>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <!-- Step -->
-      <ul class="step step-icon-sm step-avatar-sm">
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <div class="step-avatar">
-              <img class="step-avatar" src="./assets/img/160x160/img9.jpg" alt="Image Description">
-            </div>
-
-            <div class="step-content">
-              <h5 class="mb-1">Iana Robinson</h5>
-
-              <p class="fs-5 mb-1">Added 2 files to task <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fd-7</a></p>
-
-              <ul class="list-group list-group-sm">
-                <!-- List Item -->
-                <li class="list-group-item list-group-item-light">
-                  <div class="row gx-1">
-                    <div class="col-6">
-                      <!-- Media -->
-                      <div class="d-flex">
-                        <div class="flex-shrink-0">
-                          <img class="avatar avatar-xs" src="./assets/svg/brands/excel-icon.svg" alt="Image Description">
-                        </div>
-                        <div class="flex-grow-1 text-truncate ms-2">
-                          <span class="d-block fs-6 text-dark text-truncate" title="weekly-reports.xls">weekly-reports.xls</span>
-                          <span class="d-block small text-muted">12kb</span>
-                        </div>
-                      </div>
-                      <!-- End Media -->
-                    </div>
-                    <!-- End Col -->
-
-                    <div class="col-6">
-                      <!-- Media -->
-                      <div class="d-flex">
-                        <div class="flex-shrink-0">
-                          <img class="avatar avatar-xs" src="./assets/svg/brands/word-icon.svg" alt="Image Description">
-                        </div>
-                        <div class="flex-grow-1 text-truncate ms-2">
-                          <span class="d-block fs-6 text-dark text-truncate" title="weekly-reports.xls">weekly-reports.xls</span>
-                          <span class="d-block small text-muted">4kb</span>
-                        </div>
-                      </div>
-                      <!-- End Media -->
-                    </div>
-                    <!-- End Col -->
-                  </div>
-                  <!-- End Row -->
-                </li>
-                <!-- End List Item -->
-              </ul>
-
-              <span class="small text-muted text-uppercase">Now</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <span class="step-icon step-icon-soft-dark">B</span>
-
-            <div class="step-content">
-              <h5 class="mb-1">Bob Dean</h5>
-
-              <p class="fs-5 mb-1">Marked <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fr-6</a> as <span class="badge bg-soft-success text-success rounded-pill"><span class="legend-indicator bg-success"></span>"Completed"</span></p>
-
-              <span class="small text-muted text-uppercase">Today</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <div class="step-avatar">
-              <img class="step-avatar-img" src="./assets/img/160x160/img3.jpg" alt="Image Description">
-            </div>
-
-            <div class="step-content">
-              <h5 class="h5 mb-1">Crane</h5>
-
-              <p class="fs-5 mb-1">Added 5 card to <a href="#">Payments</a></p>
-
-              <ul class="list-group list-group-sm">
-                <li class="list-group-item list-group-item-light">
-                  <div class="row gx-1">
-                    <div class="col">
-                      <img class="img-fluid rounded" src="./assets/svg/components/card-1.svg" alt="Image Description">
-                    </div>
-                    <div class="col">
-                      <img class="img-fluid rounded" src="./assets/svg/components/card-2.svg" alt="Image Description">
-                    </div>
-                    <div class="col">
-                      <img class="img-fluid rounded" src="./assets/svg/components/card-3.svg" alt="Image Description">
-                    </div>
-                    <div class="col-auto align-self-center">
-                      <div class="text-center">
-                        <a href="#">+2</a>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-              </ul>
-
-              <span class="small text-muted text-uppercase">May 12</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <span class="step-icon step-icon-soft-info">D</span>
-
-            <div class="step-content">
-              <h5 class="mb-1">David Lidell</h5>
-
-              <p class="fs-5 mb-1">Added a new member to Front Dashboard</p>
-
-              <span class="small text-muted text-uppercase">May 15</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <div class="step-avatar">
-              <img class="step-avatar-img" src="./assets/img/160x160/img7.jpg" alt="Image Description">
-            </div>
-
-            <div class="step-content">
-              <h5 class="mb-1">Rachel King</h5>
-
-              <p class="fs-5 mb-1">Marked <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fr-3</a> as <span class="badge bg-soft-success text-success rounded-pill"><span class="legend-indicator bg-success"></span>"Completed"</span></p>
-
-              <span class="small text-muted text-uppercase">Apr 29</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <div class="step-avatar">
-              <img class="step-avatar-img" src="./assets/img/160x160/img5.jpg" alt="Image Description">
-            </div>
-
-            <div class="step-content">
-              <h5 class="mb-1">Finch Hoot</h5>
-
-              <p class="fs-5 mb-1">Earned a "Top endorsed" <i class="bi-patch-check-fill text-primary"></i> badge</p>
-
-              <span class="small text-muted text-uppercase">Apr 06</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-
-        <!-- Step Item -->
-        <li class="step-item">
-          <div class="step-content-wrapper">
-            <span class="step-icon step-icon-soft-primary">
-              <i class="bi-person-fill"></i>
-            </span>
-
-            <div class="step-content">
-              <h5 class="mb-1">Project status updated</h5>
-
-              <p class="fs-5 mb-1">Marked <a class="text-uppercase" href="#"><i class="bi-journal-bookmark-fill"></i> Fr-3</a> as <span class="badge bg-soft-primary text-primary rounded-pill"><span class="legend-indicator bg-primary"></span>"In progress"</span></p>
-
-              <span class="small text-muted text-uppercase">Feb 10</span>
-            </div>
-          </div>
-        </li>
-        <!-- End Step Item -->
-      </ul>
-      <!-- End Step -->
-
-      <div class="d-grid">
-        <a class="btn btn-white" href="javascript:;">View all <i class="bi-chevron-right"></i></a>
-      </div>
-    </div>
-  </div>
-  <!-- End Activity -->
-
-  <!-- Welcome Message -->
-  <div class="modal fade" id="welcomeMessageModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <!-- Header -->
-        <div class="modal-close">
-          <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm" data-bs-dismiss="modal" aria-label="Close">
-            <i class="bi-x-lg"></i>
-          </button>
-        </div>
-        <!-- End Header -->
-
-        <!-- Body -->
-        <div class="modal-body p-sm-5">
-          <div class="text-center">
-            <div class="w-75 w-sm-50 mx-auto mb-4">
-              <img class="img-fluid" src="./assets/svg/illustrations/oc-collaboration.svg" alt="Image Description" data-hs-theme-appearance="default">
-              <img class="img-fluid" src="./assets/svg/illustrations-light/oc-collaboration.svg" alt="Image Description" data-hs-theme-appearance="dark">
-            </div>
-
-            <h4 class="h1">Welcome to Front</h4>
-
-            <p>We're happy to see you in our community.</p>
-          </div>
-        </div>
-        <!-- End Body -->
-
-        <!-- Footer -->
-        <div class="modal-footer d-block text-center py-sm-5">
-          <small class="text-cap text-muted">Trusted by the world's best teams</small>
-
-          <div class="w-85 mx-auto">
-            <div class="row justify-content-between">
-              <div class="col">
-                <img class="img-fluid" src="./assets/svg/brands/gitlab-gray.svg" alt="Image Description">
-              </div>
-              <div class="col">
-                <img class="img-fluid" src="./assets/svg/brands/fitbit-gray.svg" alt="Image Description">
-              </div>
-              <div class="col">
-                <img class="img-fluid" src="./assets/svg/brands/flow-xo-gray.svg" alt="Image Description">
-              </div>
-              <div class="col">
-                <img class="img-fluid" src="./assets/svg/brands/layar-gray.svg" alt="Image Description">
-              </div>
-            </div>
-          </div>
-        </div>
-        <!-- End Footer -->
-      </div>
-    </div>
-  </div>
-
-  <!-- End Welcome Message -->
-  <!-- ========== END SECONDARY CONTENTS ========== -->
 
   <!-- JS Implementing Plugins -->
   <script src="./assets/js/vendor.min.js"></script>
@@ -1741,25 +1434,10 @@
   <script>
     (function () {
 
-      // INITIALIZATION OF BOOTSTRAP VALIDATION
-      HSBsValidation.init('.js-validate', {
-        onSubmit: data => {
-          data.event.preventDefault();
-
-
-        }
-      });
-
-
-      // INITIALIZATION OF FORM SEARCH
-      new HSFormSearch('.js-form-search');
 
 
       // INITIALIZATION OF NAVBAR VERTICAL ASIDE
       new HSSideNav('.js-navbar-vertical-aside').init();
-
-      // INITIALIZATION OF BOOTSTRAP DROPDOWN
-      HSBsDropdown.init();
 
 
       // INITIALIZATION OF TOGGLE PASSWORD
@@ -1770,14 +1448,11 @@
       // =======================================================
       HSCore.components.HSMask.init('.js-input-mask');
 
-      // INITIALIZATION OF SELECT
-      // =======================================================
-      HSCore.components.HSTomSelect.init('.js-select');
 
       // SHOW/HIDE COMPANY FIELD
-      $('#of_accountType').on('change', function () {
+      $('#anc_accountType').on('change', function () {
 
-        let selectedOption = $('#of_accountType').val();
+        let selectedOption = $('#anc_accountType').val();
         let companyDetails = $('.company-details-field');
 
         if (selectedOption === 'COMMERCIAL') {
@@ -1796,8 +1471,6 @@
           $('.net-details-field').hide(); // Hide the div with class '.class-xyz'
         }
       });
-
-
 
 
     })()

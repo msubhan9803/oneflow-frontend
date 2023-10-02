@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>Settings - One Flow</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/css/vendor.min.css">
+
+  <!-- CSS Front Template -->
+  <link rel="stylesheet" href="./assets/css/theme.min.css?v=1.0">
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+  <script>
+        window.hs_config = {"autopath":"@@autopath","deleteLine":"hs-builder:delete","deleteLine:build":"hs-builder:build-delete","deleteLine:dist":"hs-builder:dist-delete","previewMode":false,"startPath":"/index.html","vars":{"themeFont":"https://use.typekit.net/lzx3nfa.css","version":"?v=1.0"},"layoutBuilder":{"extend":{"switcherSupport":true},"header":{"layoutMode":"default","containerMode":"container-fluid"},"sidebarLayout":"default"},"themeAppearance":{"layoutSkin":"default","sidebarSkin":"default","styles":{"colors":{"primary":"#377dff","transparent":"transparent","white":"#fff","dark":"132144","gray":{"100":"#f9fafc","900":"#1e2022"}},"font":"Inter"}},"languageDirection":{"lang":"en"},"skipFilesFromBundle":{"dist":["assets/js/hs.theme-appearance.js","assets/js/hs.theme-appearance-charts.js"],"build":["assets/css/theme.css","assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js","assets/js/demo.js","assets/css/theme-dark.css","assets/css/docs.css","assets/vendor/icon-set/style.css"]},"minifyCSSFiles":["assets/css/theme.css","assets/css/theme-dark.css"],"copyDependencies":{"dist":{"*assets/js/theme-custom.js":""},"build":{"*assets/js/theme-custom.js":"","node_modules/bootstrap-icons/font/*fonts/**":"assets/css"}},"buildFolder":"","replacePathsToCDN":{},"directoryNames":{"src":"./src","dist":"./dist","build":"./build"},"fileNames":{"dist":{"js":"theme.min.js","css":"theme.min.css"},"build":{"css":"theme.min.css","js":"theme.min.js","vendorCSS":"vendor.min.css","vendorJS":"vendor.min.js"}},"fileTypes":"jpg|png|svg|mp4|webm|ogv|json"}
+        window.hs_config.gulpRGBA = (p1) => {
+  const options = p1.split(',')
+  const hex = options[0].toString()
+  const transparent = options[1].toString()
+
+  var c;
+  if(/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)){
+    c= hex.substring(1).split('');
+    if(c.length== 3){
+      c= [c[0], c[0], c[1], c[1], c[2], c[2]];
+    }
+    c= '0x'+c.join('');
+    return 'rgba('+[(c>>16)&255, (c>>8)&255, c&255].join(',')+',' + transparent + ')';
+  }
+  throw new Error('Bad Hex');
+}
+        window.hs_config.gulpDarken = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = -parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        window.hs_config.gulpLighten = (p1) => {
+  const options = p1.split(',')
+
+  let col = options[0].toString()
+  let amt = parseInt(options[1])
+  var usePound = false
+
+  if (col[0] == "#") {
+    col = col.slice(1)
+    usePound = true
+  }
+  var num = parseInt(col, 16)
+  var r = (num >> 16) + amt
+  if (r > 255) {
+    r = 255
+  } else if (r < 0) {
+    r = 0
+  }
+  var b = ((num >> 8) & 0x00FF) + amt
+  if (b > 255) {
+    b = 255
+  } else if (b < 0) {
+    b = 0
+  }
+  var g = (num & 0x0000FF) + amt
+  if (g > 255) {
+    g = 255
+  } else if (g < 0) {
+    g = 0
+  }
+  return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16)
+}
+        </script>
+</head>
+
+<body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl">
+
+  <!-- ========== HEADER ========== -->
+  <header id="header" class="navbar navbar-expand-lg navbar-fixed navbar-height navbar-container navbar-bordered bg-light">
+    <div class="navbar-nav-wrap">
+      <!-- Logo -->
+
+      <a class="navbar-brand" href="./index.html" aria-label="Front">
+        <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
+
+      </a>
+      <!-- End Logo -->
+
+      <div class="navbar-nav-wrap-content-end">
+        <!-- Navbar -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <!-- Notification -->
+            <div class="dropdown d-none d-sm-block">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" id="navbarNotificationsDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+
+              <div class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless" aria-labelledby="navbarNotificationsDropdown" style="width: 18rem;">
+                <div class="card">
+                  <!-- Header -->
+                  <div class="card-header card-header-content-between">
+                    <h4 class="card-title mb-0 fw-normal">Notifications</h4>
+
+                  </div>
+                  <!-- End Header -->
+
+                  <!-- Body -->
+                  <div>
+                    <!-- Tab Content -->
+                    <ul class="list-group list-group-flush navbar-card-list-group">
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <a href="#">
+                          <div class="row">
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Reminder</h5>
+                              <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+                          </div>
+
+                        </a>
+                      </li>
+                      <!-- End Item -->
+
+                      <!-- Item -->
+                      <li class="list-group-item">
+
+                        <a href="#">
+                          <div class="row">
+
+                            <div class="col ms-n2">
+                              <h5 class="mb-1 fw-normal">Payment</h5>
+                              <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                              <small class="col-auto text-muted">2hr</small>
+                            </div>
+
+                          </div>
+                        </a>
+                      </li>
+                      <!-- End Item -->
+
+                    </ul>
+                  </div>
+                  <!-- End Body -->
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div class="d-block d-sm-none">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle" data-bs-toggle="offcanvas" data-bs-target="#notificationsDrawer">
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+            </div>
+
+            <!-- OFFCANVAS: FILTER BAR -->
+            <div class="offcanvas offcanvas-end d-block d-sm-none" datas-bs-backdrop="false" tabindex="-1" id="notificationsDrawer" aria-labelledby="offcanvasRightLabel">
+              <div class="offcanvas-header">
+                <h1 id="offcanvasRightLabel" class="fw-normal">Notifications</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-bodys">
+
+                <div>
+                  <!-- Tab Content -->
+                  <ul class="list-group list-group-flush navbar-card-list-group">
+                    <!-- Item -->
+                    <li class="list-group-item">
+                      <a href="#">
+                        <div class="row">
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Reminder</h5>
+                            <p class="text-body fw-light mb-0">Test 'Tasty Donuts' backflows by Aug 23, 2024</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+                        </div>
+
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                    <!-- Item -->
+                    <li class="list-group-item">
+
+                      <a href="#">
+                        <div class="row">
+
+                          <div class="col">
+                            <h5 class="mb-1 fw-normal">Payment</h5>
+                            <p class="text-body fw-light mb-0">Your payment is due in 5 days</p>
+                            <small class="col-auto text-muted">2hr ago</small>
+                          </div>
+
+                        </div>
+                      </a>
+                    </li>
+                    <!-- End Item -->
+
+                  </ul>
+                </div>
+
+              </div>
+            </div>
+            <!-- End Notification -->
+          </li>
+
+          <li class="nav-item">
+            <!-- Account -->
+            <div class="dropdown">
+              <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <span class="avatar avatar-sm avatar-soft-primary avatar-circle">
+                  <span class="avatar-initials">CH</span>
+                </span>
+              </a>
+
+              <div class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account" aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
+                <div class="dropdown-item-text">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                      <h5 class="mb-0">Charlie Harrell</h5>
+                      <p class="card-text text-body">PRO</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">My account</a>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">Sign out</a>
+              </div>
+            </div>
+            <!-- End Account -->
+          </li>
+          <li class="nav-item">
+            <!-- <div class="navbar-nasv-wrap-content-start"> -->
+            <!-- Navbar Vertical Toggle -->
+            <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+              <i class="bi bi-x-lg navbar-toggler-short-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+              <i class="bi bi-list navbar-toggler-full-align" data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>' data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+            </button>
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- </div> -->
+          </li>
+        </ul>
+        <!-- End Navbar -->
+      </div>
+    </div>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main" class="main">
+    <!-- Navbar Vertical -->
+    <aside class="js-navbar-vertical-aside navbar navbar-vertical-aside navbar-vertical navbar-vertical-fixed navbar-expand-xl navbar-bordered bg-light  ">
+      <div class="navbar-vertical-container">
+        <div class="navbar-vertical-footer-offset">
+
+          <a class="navbar-brand" href="./of-welcome.html">
+            <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
+
+          </a>
+          <!-- End Logo --->
+
+          <!-- Navbar Vertical Toggle -->
+
+          <!-- End Navbar Vertical Toggle -->
+
+          <!-- Content -->
+          <div class="navbar-vertical-content">
+            <div id="navbarVerticalMenu" class="nav nav-pills nav-vertical card-navbar-nav">
+
+              <div class="nav-item my-5">
+
+                <a href="#" class="btn btn-sm btn-primary of-br fs-4 w-100"><i class="bi bi-check-circle-fill me-2"></i>
+                  Schedule
+                  test</a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./of-jobsites.html">
+
+                  <img class="me-2 opacity-50" src="./assets/img/icons/job-sites.svg" style="width: 2rem;">
+
+                  <span class="nav-link-title fs-4">Job sites</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/requests.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Requests</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="#l">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/reports.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Reports</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./documentation/typography.html" data-placement="left">
+                  <img class="me-2 opacity-50" src="./assets/img/icons/settings.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Settings</span>
+                </a>
+              </div>
+
+              <!-- Collapse -->
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Onboarding" role="button" data-bs-toggle="collapse" data-bs-target="#Onboarding" aria-expanded="true" aria-controls="Onboarding">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Onboarding</span>
+                </a>
+
+                <div id="Onboarding" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+                  <a class="nav-link" href="./of-signup.html">Sign up</a>
+                  <a class="nav-link" href="./of-login.html">Login</a>
+                  <a class="nav-link" href="./of-net-terms.html">Net terms Request</a>
+                  <a class="nav-link" href="./of-forgot-password.html">Forgot Passsword</a>
+                  <a class="nav-link" href="./of-reset-password.html">Reset Passsword</a>
+                  <a class="nav-link" href="./of-account-verification.html">Acc. Verification</a>
+                  <a class="nav-link" href="./of-welcome.html">Welcome - Normal</a>
+                  <a class="nav-link" href="./of-welcome-net.html">Welcome - Net</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse" data-bs-target="#Screens" aria-controls="Screens">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Screens</span>
+                </a>
+
+                <div id="Screens" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-add-jobsite-ob.html">Add
+                    jobsite (OB)</a>
+                  <a class="nav-link" href="./of-add-jobsite.html">Add
+                    jobsite</a>
+                  <a class="nav-link" href="./of-edit-jobsite.html">Edit
+                    jobsite</a>
+                  <a class="nav-link" href="./of-jobsites.html">All
+                    jobsites</a>
+                  <a class="nav-link" href="./of-jobsite-details.html">
+                    Jobsite details</a>
+                  <a class="nav-link" href="./of-requests-net.html">
+                    Requests - OB Net Terms</a>
+                  <a class="nav-link" href="./of-empty-reports.html">
+                    Reports - Empty</a>
+                  <a class="nav-link" href="./of-schedule-test.html">
+                    Schedule tests</a>
+                  <a class="nav-link" href="./of-schedule-test-net20.html">
+                    Schedule tests - Net20</a>
+                  <a class="nav-link" href="./of-request-confirmation.html">
+                    Request Confirmation</a>
+                  <a class="nav-link" href="./of-check-status.html">
+                    Status Checker</a>
+                  <a class="nav-link" href="./of-requests.html">
+                    All Requests</a>
+                  <a class="nav-link" href="./of-request-details.html">
+                    Request details</a>
+                  <a class="nav-link" href="./of-reports.html">
+                    Reports</a>
+
+                  <a class="nav-link" href="./of-report-details.html">
+                    Report details</a>
+                  <a class="nav-link" href="./of-upgrade-plan.html">
+                    Upgrade plan</a>
+                  <a class="nav-link" href="./of-account-settings.html">
+                    Account settings</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse" data-bs-target="#Admin" aria-controls="Admin">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Admin</span>
+                </a>
+
+                <div id="Admin" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-admin-customers.html">
+                    Customers</a>
+                  <a class="nav-link" href="./of-requests-admin.html">
+                    All Requests (A)</a>
+                  <a class="nav-link" href="./of-request-details-admin.html">
+                    Requests details (A)</a>
+                  <a class="nav-link" href="./of-admin-jobsites.html">
+                    Jobsites (A)</a>
+
+                  <a class="nav-link" href="./of-admin-jobsite-details.html">
+                    Jobsites details (A)</a>
+
+                  <a class="nav-link" href="./of-reports-admin.html">
+                    Reports (A)</a>
+
+                  <a class="nav-link" href="./of-report-details-admin.html">
+                    Report details (A)</a>
+
+                  <a class="nav-link" href="./of-admin-settings.html">
+                    Admin settings</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- End Content -->
+
+          <!-- Footer -->
+
+        </div>
+      </div>
+    </aside>
+    <!-- End Navbar Vertical -->
+
+    <!-- Content -->
+    <div class="content container mb-8">
+      <div class="row justify-content-center pt-3 d-nones">
+        <div class="col-12 col-sm-12 col-lg-12">
+
+          <!-- HEADER -->
+          <div class="d-flex mb-5 align-items-center justify-content-between">
+
+            <div>
+              <h1 class="display-3 me-2 fw-normal">Settings</h1>
+            </div>
+
+          </div>
+
+          <!--  1 RATES & FEES -->
+          <div class="col-12 mb-5">
+            <div class="card of-br">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <div class="d-flex align-items-center">
+                    <span class="rd-number me-3 bg-soft-primary p-0">1</span>
+                    <span class="fs-2 text-dark">Rates & Fees</span>
+                  </div>
+
+                  <div class="d-flex align-items-center">
+                    <a href="./of-schedule-test.html" data-bs-toggle="modal" data-bs-target="#as_addCountyModal" class="btn btn-sm btn-outline-primary br-100 fs-4 me-3 d-none d-sm-block"><i class="bi bi-plus-lg me-1"></i>
+                      Add county</a>
+
+                    <a href="#" class="btn btn-sm btn-soft-primary br-100 fs-4 d-none d-sm-block"><i class="bi bi-check-lg me-1"></i>
+                      Save rates</a>
+
+                    <!-- MOBILE ONLY - ADD COUNTY -->
+                    <a data-bs-toggle="modal" data-bs-target="#as_addCountyModal" class="btn btn-outline-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2">
+                      <i class="bi bi-plus-lg"></i>
+                    </a>
+
+                    <!-- MOBILE ONLY - SAVE FEES -->
+                    <a class="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex">
+                      <i class="bi bi-check-lg"></i>
+                    </a>
+
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Header -->
+              <div class="card-body">
+
+                <div class="row">
+
+                  <div class="d-flex align-items-start flex-sm-row flex-lg-row flex-column">
+                    <div class="col-sm-3 col-12 mb-4 mb-sm-0">
+                      <div class="nav flex-column nav-pills me-3 fs-4" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                        <button class="nav-link active text-start mb-2" id="orange-tab" data-bs-toggle="pill" data-bs-target="#orange" type="button" role="tab" aria-controls="orange" aria-selected="true">Orange</button>
+                        <button class="nav-link text-start mb-2" id="los-angeles-tab" data-bs-toggle="pill" data-bs-target="#los-angeles" type="button" role="tab" aria-controls="los-angeles" aria-selected="false">Los Angeles</button>
+                      </div>
+
+                    </div>
+
+                    <div class="col-sm-9 col-12">
+                      <div class="tab-content" id="v-pills-tabContent">
+                        <div class="tab-pane fade show active" id="orange" role="tabpanel" aria-labelledby="orange-tab">
+
+                          <div class="card shadow-none p-4 bg-light w-100">
+
+                            <div class="row">
+                              <!-- Orange County - Commercial -->
+                              <div class="col-sm-6 col-12 mb-5 mb-sm-0">
+
+                                <h4 class="fw-normal fs-4"><i class="bi bi-building me-1"></i>
+                                  Commercial
+                                </h4>
+
+                                <form action="">
+                                  <table class="table table-borderless align-middle">
+                                    <thead>
+                                      <tr>
+                                        <th class="text-dark ps-0" scope="col" style="width: 80px;">Tests</th>
+                                        <th class="text-dark" scope="col">Price</th>
+                                      </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                      <tr>
+                                        <th scope="row">1</th>
+                                        <td>
+                                          <div>
+                                            <input value="99" type="number" name="1 bf-orc-com" class="form-control" id="1bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">2</th>
+                                        <td>
+                                          <div>
+                                            <input value="89" type="number" name="2 bf-orc-com" class="form-control" id="2bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">3</th>
+                                        <td>
+                                          <div>
+                                            <input value="84" type="number" name="3 bf-orc-com" class="form-control" id="3bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">4</th>
+                                        <td>
+                                          <div>
+                                            <input value="79" type="number" name="4 bf-orc-com" class="form-control" id="4bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">5</th>
+                                        <td>
+                                          <div>
+                                            <input value="74" type="number" name="5 bf-orc-com" class="form-control" id="5bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">6</th>
+                                        <td>
+                                          <div>
+
+                                            <input value="69" type="number" name="6 bf-orc-com" class="form-control" id="6bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">7</th>
+                                        <td>
+                                          <div>
+                                            <input value="64" type="number" name="7 bf-orc-com" class="form-control" id="7bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">8</th>
+                                        <td>
+                                          <div>
+                                            <input value="59" type="number" name="8 bf-orc-com" class="form-control" id="8bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">9+</th>
+                                        <td>
+                                          <div>
+                                            <input value="54" type="number" name="9 bf-orc-com" class="form-control" id="9bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                    </tbody>
+                                  </table>
+                                </form>
+                              </div>
+                              <div class="col-sm-6 col-12">
+                                <!-- Orange County - Residential -->
+                                <h4 class="fw-normal fs-4"><i class="bi bi-house me-1"></i> Residential
+                                </h4>
+
+                                <form action="">
+                                  <table class="table table-borderless align-middle">
+                                    <thead>
+                                      <tr>
+                                        <th class="text-dark ps-0" scope="col" style="width: 80px;">Tests</th>
+                                        <th class="text-dark" scope="col">Price</th>
+                                      </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                      <tr>
+                                        <th scope="row">1</th>
+                                        <td>
+                                          <div>
+                                            <input value="89" type="number" name="1 bf-orc-res" class="form-control" id="1bf-orc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">2</th>
+                                        <td>
+                                          <div>
+                                            <input value="84" type="number" name="2 bf-orc-res" class="form-control " id="2bf-orc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">3</th>
+                                        <td>
+                                          <div>
+                                            <input value="79" type="number" name="3 bf-orc-res" class="form-control " id="3bf-orc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">4</th>
+                                        <td>
+                                          <div>
+                                            <input value="74" type="number" name="4 bf-orc-res" class="form-control " id="4bf-orc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">5</th>
+                                        <td>
+                                          <div>
+                                            <input value="69" type="number" name="5 bf-orc-res" class="form-control " id="5bf-orc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">6+</th>
+                                        <td>
+                                          <div>
+
+                                            <input value="64" type="number" name="6 bf-orc-res" class="form-control " id="6bf-orc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                    </tbody>
+                                  </table>
+
+                                </form>
+                              </div>
+                            </div>
+
+                          </div>
+
+                        </div>
+                        <div class="tab-pane fade" id="los-angeles" role="tabpanel" aria-labelledby="los-angeles-tab">
+
+                          <div class="card shadow-none p-4 bg-light w-100">
+                            <div class="row">
+
+                              <div class="col-sm-6 col-12 mb-5 mb-sm-0">
+                                <h4 class="fw-normal fs-4"><i class="bi bi-building me-1"></i>
+                                  Commercial
+                                </h4>
+                                <form action="">
+                                  <table class="table table-borderless align-middle">
+                                    <thead>
+                                      <tr>
+                                        <th class="text-dark ps-0" scope="col" style="width: 80px;">Tests</th>
+                                        <th class="text-dark" scope="col">Price</th>
+                                      </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                      <tr>
+                                        <th scope="row">1</th>
+                                        <td>
+                                          <div>
+                                            <input value="129" type="number" name="1 bf-otc-com" class="form-control" id="1bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">2</th>
+                                        <td>
+                                          <div>
+                                            <input value="119" type="number" name="2 bf-otc-com" class="form-control" id="2bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">3</th>
+                                        <td>
+                                          <div>
+                                            <input value="109" type="number" name="3 bf-otc-com" class="form-control" id="3bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">4</th>
+                                        <td>
+                                          <div>
+                                            <input value="99" type="number" name="4 bf-otc-com" class="form-control" id="4bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">5</th>
+                                        <td>
+                                          <div>
+                                            <input value="94" type="number" name="5 bf-otc-com" class="form-control" id="5bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">6</th>
+                                        <td>
+                                          <div>
+
+                                            <input value="89" type="number" name="6 bf-otc-com" class="form-control" id="6bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">7</th>
+                                        <td>
+                                          <div>
+                                            <input value="84" type="number" name="7 bf-otc-com" class="form-control" id="7bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">8</th>
+                                        <td>
+                                          <div>
+                                            <input value="79" type="number" name="8 bf-otc-com" class="form-control" id="8bf-orc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">9</th>
+                                        <td>
+                                          <div>
+                                            <input value="74" type="number" name="9 bf-otc-com" class="form-control" id="9bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">10+</th>
+                                        <td>
+                                          <div>
+                                            <input value="69" type="number" name="10 bf-otc-com" class="form-control" id="10bf-otc-com" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                    </tbody>
+                                  </table>
+
+                                </form>
+                              </div>
+
+                              <div class="col-sm-6 col-12">
+
+                                <h4 class="fw-normal fs-4"><i class="bi bi-house me-1"></i> Residential
+                                </h4>
+                                <form action="">
+                                  <table class="table table-borderless align-middle">
+                                    <thead>
+                                      <tr>
+                                        <th class="text-dark ps-0" scope="col" style="width: 80px;">Tests</th>
+                                        <th class="text-dark" scope="col">Price</th>
+                                      </tr>
+                                    </thead>
+
+                                    <tbody>
+
+                                      <tr>
+                                        <th scope="row">1</th>
+                                        <td>
+                                          <div>
+                                            <input value="109" type="number" name="1 bf-otc-res" class="form-control" id="1bf-otc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">2</th>
+                                        <td>
+                                          <div>
+                                            <input value="99" type="number" name="2 bf-otc-res" class="form-control" id="2bf-otc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">3</th>
+                                        <td>
+                                          <div>
+                                            <input value="94" type="number" name="3 bf-otc-res" class="form-control" id="3bf-otc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">4</th>
+                                        <td>
+                                          <div>
+                                            <input value="89" type="number" name="4 bf-otc-res" class="form-control" id="4bf-otc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+                                      <tr>
+                                        <th scope="row">5</th>
+                                        <td>
+                                          <div>
+                                            <input value="84" type="number" name="5 bf-otc-res" class="form-control" id="5bf-otc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                      <tr>
+                                        <th scope="row">6+</th>
+                                        <td>
+                                          <div>
+
+                                            <input value="79" type="number" name="6 bf-otc-res" class="form-control" id="6bf-otc-res" placeholder="Set price" style="width: 80px;">
+                                          </div>
+                                        </td>
+                                      </tr>
+
+                                    </tbody>
+                                  </table>
+
+                                </form>
+                              </div>
+                            </div>
+
+                          </div>
+
+                        </div>
+                        <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">...</div>
+                        <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">...</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <span class="divider-start fs-3 text-dark mt-4 mb-4">Other fees</span>
+
+                <div class="row">
+                  <div class="col-sm-4 col-12">
+
+                    <!-- RUSH FEE -->
+                    <div class="form-floating mb-4">
+
+                      <input value="90" type="text" name="Rush fee" class="form-control" id="as_rushFee" placeholder="Rush/Emergency fee">
+                      <label for="as_rushFee">Rush/Emergency fee</label>
+                      <span class="invalid-feedback">Field required</span>
+                    </div>
+
+                  </div>
+
+                  <div class="col-sm-4 col-12">
+                    <!-- TAX FEE -->
+                    <div class="form-floating mb-4">
+
+                      <input value="3.5" type="text" name="Taxes" class="form-control" id="as_taxFee" placeholder="Rush/Emergency fee">
+                      <label for="as_taxFee">Tax (%)</label>
+                      <span class="invalid-feedback">Field required</span>
+                    </div>
+                  </div>
+
+                  <div class="col-sm-4 col-12">
+                    <!-- SERVICE FEE -->
+                    <div class="form-floating mb-4">
+
+                      <input value="5" type="text" name="Service fee" class="form-control" id="as_serviceFee" placeholder="Service fee">
+                      <label for="as_serviceFee">Service fee (%)</label>
+                      <span class="invalid-feedback">Field required</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- End Header -->
+
+            </div>
+          </div>
+
+          <!--  2 ORGANIZATIONS -->
+          <div class="col-12 mb-5">
+            <div class="card of-br">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <div class="d-flex align-items-center">
+                    <span class="rd-number me-3 bg-soft-primary p-0">2</span>
+                    <span class="fs-2 text-dark">Organizations</span>
+                  </div>
+
+                  <a data-bs-toggle="modal" data-bs-target="#as_addOrgModal" class="btn btn-sm btn-outline-primary br-100 fs-4 d-none d-sm-block"><i class="bi bi-plus-lg me-1"></i>
+                    Add organization</a>
+
+                  <a data-bs-toggle="modal" data-bs-target="#as_addOrgModal" class="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex">
+                    <i class="bi bi-plus-lg"></i>
+                  </a>
+
+                </div>
+              </div>
+
+              <!-- Header -->
+              <div class="card-body table-responsive">
+
+                <table class="table table-borderless table-nowrap table-align-middle cards-table">
+                  <thead>
+                    <tr>
+
+                      <th>Name & Address
+                      </th>
+                      <th>Contact Info
+                      </th>
+
+                      <th>Actions
+                      </th>
+
+                    </tr>
+                  </thead>
+
+                  <tbody>
+
+                    <tr>
+                      <td>
+                        <div class="d-flex flex-column">
+                          <p class="fs-4 mb-0 text-dark">Mesa Water
+                            District</p>
+                          <p class="table-text text-secondary fs-5"><span>1965 Placentia Ave. Costa Mesa, CA
+                              92678</span></p>
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <a href="#" class="fs-4 mb-0 text-dark text-uppercase">(423) 167-6512</a>
+
+                          <p class="table-text text-secondary fs-5"><span>gvertani@mesawater.org</span></p>
+                        </div>
+                      </td>
+
+                      <td>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#as_editOrgModal" class="fs-6 text-uppercase me-1 text-gray-700">Edit</a>
+                        <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#as_deleteOrgModal"><i class="bi bi-x-circle-fill"></i></a>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+
+              </div>
+
+              <!-- End Header -->
+
+            </div>
+          </div>
+
+          <!--  3 TECHNICIANS -->
+          <div class="col-12 mb-5">
+            <div class="card of-br">
+              <div class="card-header">
+                <div class="d-flex align-items-center justify-content-between">
+
+                  <div class="d-flex align-items-center">
+                    <span class="rd-number me-3 bg-soft-primary p-0">3</span>
+                    <span class="fs-2 text-dark">Technicians</span>
+                  </div>
+
+                  <a data-bs-toggle="modal" data-bs-target="#as_addTechModal" class="btn btn-sm btn-outline-primary br-100 fs-4 d-none d-sm-block"><i class="bi bi-plus-lg me-1"></i>
+                    Add technician</a>
+
+                  <a data-bs-toggle="modal" data-bs-target="#as_addTechModal" class="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex">
+                    <i class="bi bi-plus-lg"></i>
+                  </a>
+
+                </div>
+              </div>
+
+              <!-- Header -->
+              <div class="card-body table-responsive">
+
+                <table class="table table-borderless table-nowrap table-align-middle cards-table">
+                  <thead>
+                    <tr>
+
+                      <th>Name
+                      </th>
+                      <th>Phone
+                      </th>
+
+                      <th>Actions
+                      </th>
+
+                    </tr>
+                  </thead>
+
+                  <tbody>
+
+                    <tr>
+                      <td>
+                        <div class="d-flex flex-column">
+                          <p class="fs-4 mb-0 text-dark">Luze Garcia</p>
+
+                        </div>
+
+                      </td>
+
+                      <td>
+                        <div class="d-flex flex-column">
+                          <a href="#" class="fs-4 mb-0 text-dark text-uppercase">(423) 167-6512</a>
+                        </div>
+                      </td>
+
+                      <td>
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#as_editTechModal" class="fs-6 text-uppercase me-1 text-gray-700">Edit</a>
+                        <a href="#" class="fs-6 text-uppercase text-dark" data-bs-toggle="modal" data-bs-target="#as_deleteTechModal"><i class="bi bi-x-circle-fill"></i></a>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+
+              </div>
+
+              <!-- End Header -->
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <!-- End Row -->
+
+    </div>
+    <!-- End Content -->
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="row justify-content-between align-items-center">
+        <div class="col">
+          <p class="fs-6 mb-0">&copy; 2023 One Flow Backflow, ltd</p>
+        </div>
+        <!-- End Col -->
+
+        <div class="col-auto">
+          <div class="d-flex justify-content-end">
+
+            <ul class="list-inline list-separator">
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">FAQ</a>
+              </li>
+
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">Contact</a>
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+        <!-- End Col -->
+      </div>
+      <!-- End Row -->
+    </div>
+    <!-- End Footer -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- ADD COUNTY MODAL -->
+  <div class="modal fade" id="as_addCountyModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="as_addCountyModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add county</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addCountyForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="County name" class="form-control" id="as_countyName" placeholder="Serial no.">
+              <label for="as_countyName">County name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br me-1">Save <i class="bi-chevron-right button-icon"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD ORGANIZATION MODAL -->
+  <div class="modal fade" id="as_addOrgModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="as_addOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add organization</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addOrgForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="Organization name" class="form-control" id="as_orgName" placeholder="Name">
+              <label for="as_orgName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Organization address" class="form-control" id="as_orgAddress" placeholder="Address">
+              <label for="as_orgAddress">Address</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="email" name="Organization email" class="form-control" id="as_orgEmail" placeholder="Email">
+              <label for="as_orgEmail">Email</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Organization phone" class="form-control org-phone-js" id="as_orgPhone" placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_orgPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save organization<i class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT ORGANIZATION MODAL -->
+  <div class="modal fade" id="as_editOrgModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="as_editOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Edit organization</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editOrgForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="Mesa Water District" type="text" name="Organization name" class="form-control" id="as_orgName" placeholder="Name">
+              <label for="as_orgName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="1965 Placenbtia Ave, Cosa Mesa CA 922524" type="text" name="Organization address" class="form-control" id="as_orgAddress" placeholder="Address">
+              <label for="as_orgAddress">Address</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="info@mesawater.org" type="email" name="Organization email" class="form-control" id="as_orgEmail" placeholder="Email">
+              <label for="as_orgEmail">Email</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="(949) 574-1000" type="text" name="Organization phone" class="form-control org-phone-js" id="as_orgPhone" placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_orgPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save changes<i class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE ORGANIZATION MODAL -->
+  <div id="as_deleteOrgModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="as_deleteOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 23rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center">Delete organization?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-light">Are you sure you want to delete this organization? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TECHNICIAN MODAL -->
+  <div class="modal fade" id="as_addTechModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="as_addTechModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add technician</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addTechForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="Technician name" class="form-control" id="as_techName" placeholder="Name">
+              <label for="as_techName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Technician phone" class="form-control tech-phone-js" id="as_techPhone" placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_techPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save technician<i class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT TECHNICIAN  MODAL -->
+  <div class="modal fade" id="as_editTechModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="as_editTechModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Edit technician</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editTechForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="Luze Garcia" type="text" name="Technician name" class="form-control" id="as_editTechName" placeholder="Name">
+              <label for="as_editTechName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="(234) 672-9901" type="text" name="Technician phone" class="form-control tech-phone-js" id="as_editTechPhone" placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_editTechPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save changes<i class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE TECHNICIAN  MODAL -->
+  <div id="as_deleteTechModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="as_deleteOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 23rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center">Delete technician?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-light">Are you sure you want to delete this technician? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Implementing Plugins -->
+  <script src="./assets/js/vendor.min.js"></script>
+
+  <!-- JS Front -->
+  <script src="./assets/js/theme.min.js"></script>
+
+  <!-- JS Plugins Init. -->
+  <script>
+    (function () {
+      // INITIALIZATION OF NAVBAR VERTICAL ASIDE
+      new HSSideNav('.js-navbar-vertical-aside').init()
+
+      // INITIALIZATION OF INPUT MASK
+      HSCore.components.HSMask.init('.org-phone-js');
+      HSCore.components.HSMask.init('.tech-phone-js');
+
+    })()
+  </script>
+
+</body>
+
+</html>

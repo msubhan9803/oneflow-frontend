@@ -58,11 +58,11 @@ export default function App({ Component, pageProps }) {
     <QueryClientProvider client={queryClient}>
       <Component {...pageProps} />
       <Script
-        src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/vendor.min.js"
+        src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/vendor.min-v8.js"
         defer
       />
       <Script
-        src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/theme.min.js"
+        src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/theme.min-v8.js"
         defer
       />
       <ToastContainer
