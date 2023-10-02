@@ -21,6 +21,7 @@ export const ROUTES = Object.freeze({
   customers: "/customers",
   reports: "/reports",
   report: "/report",
+  admin_settings: "/admin-settings",
 });
 
 export const UNPROTECTED_ROUTES = [
@@ -33,7 +34,7 @@ export const UNPROTECTED_ROUTES = [
   ROUTES.account_verfication,
 ];
 
-export const ADMIN_ONLY_ROUTES = [ROUTES.customers];
+export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 

@@ -126,12 +126,12 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </Link>
                 </div>
                 <div className="nav-item">
-                  <a
+                  <Link
                     className={clsx(
                       "nav-link align-items-center",
                       disable && "disabled"
                     )}
-                    href="#"
+                    href={ROUTES.admin_settings}
                     data-placement="left"
                   >
                     <img
@@ -141,7 +141,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                       alt=""
                     />
                     <span className="nav-link-title fs-4">Settings</span>
-                  </a>
+                  </Link>
                 </div>
                 {/* Collapse */}
                 {showExtraLinks && (
