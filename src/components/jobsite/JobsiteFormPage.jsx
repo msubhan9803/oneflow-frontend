@@ -274,8 +274,8 @@ export default function JobsiteFormPage({ isEditMode = false }) {
                       Auto-test annually
                     </label>
                     <div className="text-small-cap">
-                      Automatically schedule and bill me for testing this
-                      jobsite before the due date.
+                      AUTOMATICALLY SCHEDULE AND BILL ME FOR TESTING ALL DEVICES
+                      CREATED UNDER THIS JOBSITE BEFORE THE DUE DATE
                     </div>
                   </div>
                   <div className="d-grid gap-2">

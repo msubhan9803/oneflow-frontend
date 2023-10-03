@@ -27,6 +27,10 @@ const schema = z.object({
   id: z.string(),
 });
 
+/**
+ *
+ * @returns {import("react-query").UseQueryResult<z.infer<schema>}
+ */
 export default function useAllSettings() {
   const authHeaders = useAuthHeaders();
   return useQuery(
@@ -36,7 +40,7 @@ export default function useAllSettings() {
         .get(`${BACKEND_URL}/v1/settings/getAllAdminSettings`, {
           headers: authHeaders,
         })
-        .then((res) => schema.parse(res.data)),
+        .then((res) => res.data),
     {
       enabled: !!authHeaders.Authorization,
     }

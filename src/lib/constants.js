@@ -10,7 +10,7 @@ export const ROUTES = Object.freeze({
   add_jobsite: "/add-jobsite",
   edit_jobsite: "/edit-jobsite",
   jobsites: "/jobsites",
-  upgrade_plan: "#",
+  upgrade_plan: "/upgrade-plan",
   jobsite: "/jobsite",
   schedule_test: "/schedule-test",
   check_status: "/check-status",
@@ -22,6 +22,7 @@ export const ROUTES = Object.freeze({
   reports: "/reports",
   report: "/report",
   admin_settings: "/admin-settings",
+  account: "/account",
 });
 
 export const UNPROTECTED_ROUTES = [
@@ -94,4 +95,30 @@ export const SUBSCRIPTION_TYPES = {
   free: "free",
   pro: "pro",
   proPlus: "proPlus",
+};
+
+export const PLANS_FEATURES = {
+  free: [
+    "3 Jobsites Per Year",
+    "Copies of All Backflow Reports",
+    "Status & Notes on All Backflows",
+    "Appointment Tracking",
+    "Auto Annual Testing",
+  ],
+  pro: [
+    "10 Jobsites Per Year",
+    "Copies of All Backflow Reports",
+    "Status & Notes on All Backflows",
+    "Appointment Tracking",
+    "Auto Annual Testing",
+  ],
+  proPlus: [
+    "Unlimited Jobsites",
+    "Copies of All Backflow Reports",
+    "Status & Notes on All Backflows",
+    "Appointment Tracking",
+    "Auto Annual Testing",
+    "Priority Booking",
+    "Online Scheduling",
+  ],
 };

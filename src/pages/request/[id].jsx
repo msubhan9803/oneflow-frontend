@@ -25,6 +25,7 @@ import ApplyTripFeeModal from "@/components/request/ApplyTripFeeModal";
 import AddTestsModal from "@/components/request/AddTestsModal";
 import ConfirmModal from "@/components/shared/ConfirmModal";
 import { useRouter } from "next/router";
+import useDeleteTest from "@/lib/tests/useDeleteTest";
 
 export default function RequestDetails({ id }) {
   const { user, role } = useAuth();
@@ -40,6 +41,8 @@ export default function RequestDetails({ id }) {
   } = useRequest(id, "service_number");
 
   const { data: logs } = useRequestLogs(request?.id, "id");
+
+  const { mutate: deleteTest } = useDeleteTest();
 
   return (
     <DashboardLayout title="Request Details - One Flow">

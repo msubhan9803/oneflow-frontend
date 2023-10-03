@@ -2,17 +2,21 @@ import AddCountyModal from "@/components/admin-settings/AddCountyModal";
 import AddOrganizationModal from "@/components/admin-settings/AddOrganizationModal";
 import AddTechnicianModal from "@/components/admin-settings/AddTechnicianModal";
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import useCounties from "@/lib/jobsite/useCounties";
+import useAllSettings from "@/lib/settings/useAllSettings";
 import { slugify } from "@/lib/utils";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import clsx from "clsx";
 import { useState } from "react";
 
 export default function AdminSettings() {
-  const { data: counties } = useCounties();
+  const { data: counties, isLoading: countiesLoading } = useCounties();
   const [tabIndex, setTabIndex] = useState(0);
 
   const selectedCounty = counties[tabIndex] || {};
+
+  const { data: settings, isLoading: settingsLoading } = useAllSettings();
 
   const [parent] = useAutoAnimate();
 
@@ -241,12 +245,12 @@ export default function AdminSettings() {
                       {/* RUSH FEE */}
                       <div className="form-floating mb-4">
                         <input
-                          defaultValue={90}
                           type="text"
                           name="Rush fee"
                           className="form-control"
                           id="as_rushFee"
                           placeholder="Rush/Emergency fee"
+                          value={settings?.rushFee}
                         />
                         <label htmlFor="as_rushFee">Rush/Emergency fee</label>
                         <span className="invalid-feedback">Field required</span>
@@ -256,12 +260,12 @@ export default function AdminSettings() {
                       {/* TAX FEE */}
                       <div className="form-floating mb-4">
                         <input
-                          defaultValue="3.5"
                           type="text"
                           name="Taxes"
                           className="form-control"
                           id="as_taxFee"
                           placeholder="Rush/Emergency fee"
+                          value={settings?.tax}
                         />
                         <label htmlFor="as_taxFee">Tax (%)</label>
                         <span className="invalid-feedback">Field required</span>
@@ -271,12 +275,12 @@ export default function AdminSettings() {
                       {/* SERVICE FEE */}
                       <div className="form-floating mb-4">
                         <input
-                          defaultValue={5}
                           type="text"
                           name="Service fee"
                           className="form-control"
                           id="as_serviceFee"
                           placeholder="Service fee"
+                          value={settings?.serviceFee}
                         />
                         <label htmlFor="as_serviceFee">Service fee (%)</label>
                         <span className="invalid-feedback">Field required</span>
@@ -326,51 +330,51 @@ export default function AdminSettings() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <p className="fs-4 mb-0 text-dark">
-                              Mesa Water District
-                            </p>
-                            <p className="table-text text-secondary fs-5">
-                              <span>
-                                1965 Placentia Ave. Costa Mesa, CA 92678
-                              </span>
-                            </p>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
+                      {settings?.organizationsList?.map((organization) => (
+                        <tr key={organization._id}>
+                          <td>
+                            <div className="d-flex flex-column">
+                              <p className="fs-4 mb-0 text-dark">
+                                {organization.nameOfOrganization}
+                              </p>
+                              <p className="table-text text-secondary fs-5">
+                                <span>{organization.organizationAddress}</span>
+                              </p>
+                            </div>
+                          </td>
+                          <td>
+                            <div className="d-flex flex-column">
+                              <a
+                                href={`tel:${organization.organizationPhone}`}
+                                className="fs-4 mb-0 text-dark text-uppercase"
+                              >
+                                {organization.organizationPhone}
+                              </a>
+                              <p className="table-text text-secondary fs-5">
+                                <span>{organization.organizationEmail}</span>
+                              </p>
+                            </div>
+                          </td>
+                          <td>
                             <a
                               href="#"
-                              className="fs-4 mb-0 text-dark text-uppercase"
+                              data-bs-toggle="modal"
+                              data-bs-target="#as_editOrgModal"
+                              className="fs-6 text-uppercase me-2 text-gray-700"
                             >
-                              (423) 167-6512
+                              Edit
                             </a>
-                            <p className="table-text text-secondary fs-5">
-                              <span>gvertani@mesawater.org</span>
-                            </p>
-                          </div>
-                        </td>
-                        <td>
-                          <a
-                            href="#"
-                            data-bs-toggle="modal"
-                            data-bs-target="#as_editOrgModal"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#as_deleteOrgModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
+                            <a
+                              href="#"
+                              className="fs-6 text-uppercase text-dark"
+                              data-bs-toggle="modal"
+                              data-bs-target="#as_deleteOrgModal"
+                            >
+                              <i className="bi bi-x-circle-fill" />
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
@@ -378,7 +382,7 @@ export default function AdminSettings() {
               </div>
             </div>
             {/*  3 TECHNICIANS */}
-            <div className="col-12 mb-5">
+            <section className="col-12 mb-5" id="add-technician">
               <div className="card of-br">
                 <div className="card-header">
                   <div className="d-flex align-items-center justify-content-between">
@@ -416,51 +420,57 @@ export default function AdminSettings() {
                       </tr>
                     </thead>
                     <tbody>
-                      <tr>
-                        <td>
-                          <div className="d-flex flex-column">
-                            <p className="fs-4 mb-0 text-dark">Luze Garcia</p>
-                          </div>
-                        </td>
-                        <td>
-                          <div className="d-flex flex-column">
+                      {settings?.techniciansList?.map((technician) => (
+                        <tr key={technician._id}>
+                          <td>
+                            <div className="d-flex flex-column">
+                              <p className="fs-4 mb-0 text-dark">
+                                {technician.technicianName}
+                              </p>
+                            </div>
+                          </td>
+                          <td>
+                            <div className="d-flex flex-column">
+                              <a
+                                href={`tel:${technician.technicianPhone}`}
+                                className="fs-4 mb-0 text-dark text-uppercase"
+                              >
+                                {technician.technicianPhone}
+                              </a>
+                            </div>
+                          </td>
+                          <td>
                             <a
                               href="#"
-                              className="fs-4 mb-0 text-dark text-uppercase"
+                              data-bs-toggle="modal"
+                              data-bs-target="#as_editTechModal"
+                              className="fs-6 text-uppercase me-2 text-gray-700"
                             >
-                              (423) 167-6512
+                              Edit
                             </a>
-                          </div>
-                        </td>
-                        <td>
-                          <a
-                            href="#"
-                            data-bs-toggle="modal"
-                            data-bs-target="#as_editTechModal"
-                            className="fs-6 text-uppercase me-1 text-gray-700"
-                          >
-                            Edit
-                          </a>
-                          <a
-                            href="#"
-                            className="fs-6 text-uppercase text-dark"
-                            data-bs-toggle="modal"
-                            data-bs-target="#as_deleteTechModal"
-                          >
-                            <i className="bi bi-x-circle-fill" />
-                          </a>
-                        </td>
-                      </tr>
+                            <a
+                              href="#"
+                              className="fs-6 text-uppercase text-dark"
+                              data-bs-toggle="modal"
+                              data-bs-target="#as_deleteTechModal"
+                            >
+                              <i className="bi bi-x-circle-fill" />
+                            </a>
+                          </td>
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>
                 {/* End Header */}
               </div>
-            </div>
+            </section>
           </div>
         </div>
         {/* End Row */}
       </div>
+
+      <LoadingScreen show={countiesLoading || settingsLoading} />
 
       {/* Modals */}
       <AddCountyModal />

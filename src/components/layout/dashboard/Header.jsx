@@ -218,9 +218,9 @@ export default function Header({ setIsOpen, isOpen, isMobile }) {
                     </div>
                   </div>
                   <div className="dropdown-divider" />
-                  <a className="dropdown-item" href="#">
+                  <Link className="dropdown-item" href={ROUTES.account}>
                     My account
-                  </a>
+                  </Link>
                   <div className="dropdown-divider" />
                   <button className="dropdown-item" onClick={signout}>
                     Sign out

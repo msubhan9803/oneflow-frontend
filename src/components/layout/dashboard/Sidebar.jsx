@@ -2,12 +2,9 @@ import clsx from "clsx";
 import styles from "./index.module.scss";
 import { IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES, ROUTES } from "@/lib/constants";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import useAuth from "@/lib/hooks/useAuth";
 
 export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
-  const router = useRouter();
-
   const { user, role } = useAuth();
 
   const showExtraLinks = !disable;
@@ -125,24 +122,26 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                     <span className="nav-link-title fs-4">Reports</span>
                   </Link>
                 </div>
-                <div className="nav-item">
-                  <Link
-                    className={clsx(
-                      "nav-link align-items-center",
-                      disable && "disabled"
-                    )}
-                    href={ROUTES.admin_settings}
-                    data-placement="left"
-                  >
-                    <img
-                      className={clsx("me-2", disable && "opacity-50")}
-                      src="/assets/img/icons/settings.svg"
-                      style={{ width: "2rem" }}
-                      alt=""
-                    />
-                    <span className="nav-link-title fs-4">Settings</span>
-                  </Link>
-                </div>
+                {role === "admin" && (
+                  <div className="nav-item">
+                    <Link
+                      className={clsx(
+                        "nav-link align-items-center",
+                        disable && "disabled"
+                      )}
+                      href={ROUTES.admin_settings}
+                      data-placement="left"
+                    >
+                      <img
+                        className={clsx("me-2", disable && "opacity-50")}
+                        src="/assets/img/icons/settings.svg"
+                        style={{ width: "2rem" }}
+                        alt=""
+                      />
+                      <span className="nav-link-title fs-4">Settings</span>
+                    </Link>
+                  </div>
+                )}
                 {/* Collapse */}
                 {showExtraLinks && (
                   <>

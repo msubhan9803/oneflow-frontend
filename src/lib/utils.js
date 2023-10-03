@@ -189,7 +189,7 @@ export function addDurationToDate(date, duration, duration_type) {
 
 export function slugify(str) {
   return str
-    .toLowerCase()
+    ?.toLowerCase()
     .replace(/[^\w ]+/g, "")
     .replace(/ +/g, "-");
 }

@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <!-- Required Meta Tags Always Come First -->
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <!-- Title -->
+    <title>My Account - One Flow</title>
+
+    <!-- Favicon -->
+    <link
+      rel="shortcut icon"
+      href="https://oneflow.thoughtfulx.com/favicon.ico"
+    />
+
+    <!-- Font -->
+    <link href="of-account-settings_files/lzx3nfa.css" rel="stylesheet" />
+
+    <!-- CSS Implementing Plugins -->
+    <link rel="stylesheet" href="of-account-settings_files/vendor.min.css" />
+
+    <!-- CSS Front Template -->
+    <link rel="stylesheet" href="of-account-settings_files/theme.min_002.css" />
+    <link rel="stylesheet" href="of-account-settings_files/theme.min.css" />
+
+    <script>
+      window.hs_config = {
+        autopath: "@@autopath",
+        deleteLine: "hs-builder:delete",
+        "deleteLine:build": "hs-builder:build-delete",
+        "deleteLine:dist": "hs-builder:dist-delete",
+        previewMode: false,
+        startPath: "/index.html",
+        vars: {
+          themeFont: "https://use.typekit.net/lzx3nfa.css",
+          version: "?v=1.0",
+        },
+        layoutBuilder: {
+          extend: { switcherSupport: true },
+          header: { layoutMode: "default", containerMode: "container-fluid" },
+          sidebarLayout: "default",
+        },
+        themeAppearance: {
+          layoutSkin: "default",
+          sidebarSkin: "default",
+          styles: {
+            colors: {
+              primary: "#377dff",
+              transparent: "transparent",
+              white: "#fff",
+              dark: "132144",
+              gray: { 100: "#f9fafc", 900: "#1e2022" },
+            },
+            font: "Inter",
+          },
+        },
+        languageDirection: { lang: "en" },
+        skipFilesFromBundle: {
+          dist: [
+            "assets/js/hs.theme-appearance.js",
+            "assets/js/hs.theme-appearance-charts.js",
+          ],
+          build: [
+            "assets/css/theme.css",
+            "assets/vendor/hs-navbar-vertical-aside/dist/hs-navbar-vertical-aside-mini-cache.js",
+            "assets/js/demo.js",
+            "assets/css/theme-dark.css",
+            "assets/css/docs.css",
+            "assets/vendor/icon-set/style.css",
+          ],
+        },
+        minifyCSSFiles: ["assets/css/theme.css", "assets/css/theme-dark.css"],
+        copyDependencies: {
+          dist: { "*assets/js/theme-custom.js": "" },
+          build: {
+            "*assets/js/theme-custom.js": "",
+            "node_modules/bootstrap-icons/font/*fonts/**": "assets/css",
+          },
+        },
+        buildFolder: "",
+        replacePathsToCDN: {},
+        directoryNames: { src: "./src", dist: "./dist", build: "./build" },
+        fileNames: {
+          dist: { js: "theme.min.js", css: "theme.min.css" },
+          build: {
+            css: "theme.min.css",
+            js: "theme.min.js",
+            vendorCSS: "vendor.min.css",
+            vendorJS: "vendor.min.js",
+          },
+        },
+        fileTypes: "jpg|png|svg|mp4|webm|ogv|json",
+      };
+      window.hs_config.gulpRGBA = (p1) => {
+        const options = p1.split(",");
+        const hex = options[0].toString();
+        const transparent = options[1].toString();
+
+        var c;
+        if (/^#([A-Fa-f0-9]{3}){1,2}$/.test(hex)) {
+          c = hex.substring(1).split("");
+          if (c.length == 3) {
+            c = [c[0], c[0], c[1], c[1], c[2], c[2]];
+          }
+          c = "0x" + c.join("");
+          return (
+            "rgba(" +
+            [(c >> 16) & 255, (c >> 8) & 255, c & 255].join(",") +
+            "," +
+            transparent +
+            ")"
+          );
+        }
+        throw new Error("Bad Hex");
+      };
+      window.hs_config.gulpDarken = (p1) => {
+        const options = p1.split(",");
+
+        let col = options[0].toString();
+        let amt = -parseInt(options[1]);
+        var usePound = false;
+
+        if (col[0] == "#") {
+          col = col.slice(1);
+          usePound = true;
+        }
+        var num = parseInt(col, 16);
+        var r = (num >> 16) + amt;
+        if (r > 255) {
+          r = 255;
+        } else if (r < 0) {
+          r = 0;
+        }
+        var b = ((num >> 8) & 0x00ff) + amt;
+        if (b > 255) {
+          b = 255;
+        } else if (b < 0) {
+          b = 0;
+        }
+        var g = (num & 0x0000ff) + amt;
+        if (g > 255) {
+          g = 255;
+        } else if (g < 0) {
+          g = 0;
+        }
+        return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16);
+      };
+      window.hs_config.gulpLighten = (p1) => {
+        const options = p1.split(",");
+
+        let col = options[0].toString();
+        let amt = parseInt(options[1]);
+        var usePound = false;
+
+        if (col[0] == "#") {
+          col = col.slice(1);
+          usePound = true;
+        }
+        var num = parseInt(col, 16);
+        var r = (num >> 16) + amt;
+        if (r > 255) {
+          r = 255;
+        } else if (r < 0) {
+          r = 0;
+        }
+        var b = ((num >> 8) & 0x00ff) + amt;
+        if (b > 255) {
+          b = 255;
+        } else if (b < 0) {
+          b = 0;
+        }
+        var g = (num & 0x0000ff) + amt;
+        if (g > 255) {
+          g = 255;
+        } else if (g < 0) {
+          g = 0;
+        }
+        return (usePound ? "#" : "") + (g | (b << 8) | (r << 16)).toString(16);
+      };
+    </script>
+  </head>
+
+  <body
+    class="has-navbar-vertical-aside navbar-vertical-aside-show-xl __bm__extension"
+  >
+    <!-- ========== HEADER ========== -->
+    <header
+      id="header"
+      class="navbar navbar-expand-lg navbar-fixed navbar-height navbar-container navbar-bordered bg-light"
+    >
+      <div class="navbar-nav-wrap">
+        <!-- Logo -->
+
+        <a
+          class="navbar-brand"
+          href="https://oneflow.thoughtfulx.com/index.html"
+          aria-label="Front"
+        >
+          <img
+            class="navbar-brand-logos"
+            src="of-account-settings_files/of_logo.svg"
+            alt="One Flow Logo"
+            style="width: 9rem"
+          />
+        </a>
+        <!-- End Logo -->
+
+        <div class="navbar-nav-wrap-content-end">
+          <!-- Navbar -->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <!-- Notification -->
+              <div class="dropdown d-none d-sm-block">
+                <button
+                  type="button"
+                  class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle"
+                  id="navbarNotificationsDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  data-bs-auto-close="outside"
+                  data-bs-dropdown-animation=""
+                >
+                  <i class="bi-bell"></i>
+                  <span
+                    class="btn-status btn-sm-status btn-status-danger"
+                  ></span>
+                </button>
+
+                <div
+                  class="dropdown-menu dropdown-menu-end dropdown-card navbar-dropdown-menu navbar-dropdown-menu-borderless"
+                  aria-labelledby="navbarNotificationsDropdown"
+                  style="width: 18rem"
+                >
+                  <div class="card">
+                    <!-- Header -->
+                    <div class="card-header card-header-content-between">
+                      <h4 class="card-title mb-0 fw-normal">Notifications</h4>
+                    </div>
+                    <!-- End Header -->
+
+                    <!-- Body -->
+                    <div>
+                      <!-- Tab Content -->
+                      <ul
+                        class="list-group list-group-flush navbar-card-list-group"
+                      >
+                        <!-- Item -->
+                        <li class="list-group-item">
+                          <a href="#">
+                            <div class="row">
+                              <div class="col ms-n2">
+                                <h5 class="mb-1 fw-normal">Reminder</h5>
+                                <p class="text-body fw-light mb-0">
+                                  Test 'Tasty Donuts' backflows by Aug 23, 2024
+                                </p>
+                                <small class="col-auto text-muted">2hr</small>
+                              </div>
+                            </div>
+                          </a>
+                        </li>
+                        <!-- End Item -->
+
+                        <!-- Item -->
+                        <li class="list-group-item">
+                          <a href="#">
+                            <div class="row">
+                              <div class="col ms-n2">
+                                <h5 class="mb-1 fw-normal">Payment</h5>
+                                <p class="text-body fw-light mb-0">
+                                  Your payment is due in 5 days
+                                </p>
+                                <small class="col-auto text-muted">2hr</small>
+                              </div>
+                            </div>
+                          </a>
+                        </li>
+                        <!-- End Item -->
+                      </ul>
+                    </div>
+                    <!-- End Body -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mobile Drawer -->
+              <div class="d-block d-sm-none">
+                <button
+                  type="button"
+                  class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#notificationsDrawer"
+                >
+                  <i class="bi-bell"></i>
+                  <span
+                    class="btn-status btn-sm-status btn-status-danger"
+                  ></span>
+                </button>
+              </div>
+
+              <!-- OFFCANVAS: FILTER BAR -->
+              <div
+                class="offcanvas offcanvas-end d-block d-sm-none"
+                datas-bs-backdrop="false"
+                tabindex="-1"
+                id="notificationsDrawer"
+                aria-labelledby="offcanvasRightLabel"
+              >
+                <div class="offcanvas-header">
+                  <h1 id="offcanvasRightLabel" class="fw-normal">
+                    Notifications
+                  </h1>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="offcanvas-bodys">
+                  <div>
+                    <!-- Tab Content -->
+                    <ul
+                      class="list-group list-group-flush navbar-card-list-group"
+                    >
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <a href="#">
+                          <div class="row">
+                            <div class="col">
+                              <h5 class="mb-1 fw-normal">Reminder</h5>
+                              <p class="text-body fw-light mb-0">
+                                Test 'Tasty Donuts' backflows by Aug 23, 2024
+                              </p>
+                              <small class="col-auto text-muted">2hr ago</small>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                      <!-- End Item -->
+
+                      <!-- Item -->
+                      <li class="list-group-item">
+                        <a href="#">
+                          <div class="row">
+                            <div class="col">
+                              <h5 class="mb-1 fw-normal">Payment</h5>
+                              <p class="text-body fw-light mb-0">
+                                Your payment is due in 5 days
+                              </p>
+                              <small class="col-auto text-muted">2hr ago</small>
+                            </div>
+                          </div>
+                        </a>
+                      </li>
+                      <!-- End Item -->
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <!-- End Notification -->
+            </li>
+
+            <li class="nav-item">
+              <!-- Account -->
+              <div class="dropdown">
+                <a
+                  class="navbar-dropdown-account-wrapper"
+                  href="javascript:;"
+                  id="accountNavbarDropdown"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                  data-bs-auto-close="outside"
+                  data-bs-dropdown-animation=""
+                >
+                  <span
+                    class="avatar avatar-sm avatar-soft-primary avatar-circle"
+                  >
+                    <span class="avatar-initials">CH</span>
+                  </span>
+                </a>
+
+                <div
+                  class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account"
+                  aria-labelledby="accountNavbarDropdown"
+                  style="width: 16rem"
+                >
+                  <div class="dropdown-item-text">
+                    <div class="d-flex align-items-center">
+                      <div class="flex-grow-1">
+                        <h5 class="mb-0">Charlie Harrell</h5>
+                        <p class="card-text text-body">PRO</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dropdown-divider"></div>
+
+                  <a class="dropdown-item" href="#">My account</a>
+
+                  <div class="dropdown-divider"></div>
+
+                  <a class="dropdown-item" href="#">Sign out</a>
+                </div>
+              </div>
+              <!-- End Account -->
+            </li>
+            <li class="nav-item">
+              <!-- <div class="navbar-nasv-wrap-content-start"> -->
+              <!-- Navbar Vertical Toggle -->
+              <button
+                type="button"
+                class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler"
+                style="opacity: 1"
+              >
+                <i
+                  class="bi bi-x-lg navbar-toggler-short-align"
+                  data-bs-template='&lt;div class="tooltip d-none d-md-block" role="tooltip"&gt;&lt;div class="arrow"&gt;&lt;/div&gt;&lt;div class="tooltip-inner"&gt;&lt;/div&gt;&lt;/div&gt;'
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="right"
+                  aria-label="Collapse"
+                  data-bs-original-title="Collapse"
+                ></i>
+                <i
+                  class="bi bi-list navbar-toggler-full-align"
+                  data-bs-template='&lt;div class="tooltip d-none d-md-block" role="tooltip"&gt;&lt;div class="arrow"&gt;&lt;/div&gt;&lt;div class="tooltip-inner"&gt;&lt;/div&gt;&lt;/div&gt;'
+                  data-bs-toggle="tooltip"
+                  data-bs-placement="right"
+                  aria-label="Expand"
+                  data-bs-original-title="Expand"
+                ></i>
+              </button>
+              <!-- End Navbar Vertical Toggle -->
+
+              <!-- </div> -->
+            </li>
+          </ul>
+          <!-- End Navbar -->
+        </div>
+      </div>
+    </header>
+    <!-- ========== END HEADER ========== -->
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main id="content" role="main" class="main">
+      <!-- Navbar Vertical -->
+      <aside
+        class="js-navbar-vertical-aside navbar navbar-vertical-aside navbar-vertical navbar-vertical-fixed navbar-expand-xl navbar-bordered bg-light navbar-vertical-aside-initialized"
+      >
+        <div class="navbar-vertical-container">
+          <div class="navbar-vertical-footer-offset">
+            <a
+              class="navbar-brand"
+              href="https://oneflow.thoughtfulx.com/of-welcome.html"
+            >
+              <img
+                class="navbar-brand-logos"
+                src="of-account-settings_files/of_logo.svg"
+                alt="One Flow Logo"
+                style="width: 9rem"
+              />
+            </a>
+            <!-- End Logo --->
+
+            <!-- Navbar Vertical Toggle -->
+
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- Content -->
+            <div class="navbar-vertical-content">
+              <div
+                id="navbarVerticalMenu"
+                class="nav nav-pills nav-vertical card-navbar-nav"
+              >
+                <div class="nav-item my-5">
+                  <a href="#" class="btn btn-sm btn-primary of-br fs-4 w-100"
+                    ><i class="bi bi-check-circle-fill me-2"></i> Schedule
+                    test</a
+                  >
+                </div>
+
+                <div class="nav-item">
+                  <a
+                    class="nav-link align-items-center"
+                    href="https://oneflow.thoughtfulx.com/of-jobsites.html"
+                  >
+                    <img
+                      class="me-2 opacity-50"
+                      src="of-account-settings_files/job-sites.svg"
+                      style="width: 2rem"
+                    />
+
+                    <span class="nav-link-title fs-4">Job sites</span>
+                  </a>
+                </div>
+
+                <div class="nav-item">
+                  <a class="nav-link align-items-center" href="#">
+                    <img
+                      class="me-2 opacity-50"
+                      src="of-account-settings_files/requests.svg"
+                      style="width: 2rem"
+                    />
+                    <span class="nav-link-title fs-4">Requests</span>
+                  </a>
+                </div>
+
+                <div class="nav-item">
+                  <a class="nav-link align-items-center" href="#l">
+                    <img
+                      class="me-2 opacity-50"
+                      src="of-account-settings_files/reports.svg"
+                      style="width: 2rem"
+                    />
+                    <span class="nav-link-title fs-4">Reports</span>
+                  </a>
+                </div>
+
+                <div class="nav-item">
+                  <a
+                    class="nav-link align-items-center"
+                    href="https://oneflow.thoughtfulx.com/documentation/typography.html"
+                    data-placement="left"
+                  >
+                    <img
+                      class="me-2 opacity-50"
+                      src="of-account-settings_files/settings.svg"
+                      style="width: 2rem"
+                    />
+                    <span class="nav-link-title fs-4">Settings</span>
+                  </a>
+                </div>
+
+                <!-- Collapse -->
+                <div class="nav-item">
+                  <a
+                    class="nav-link dropdown-toggle collapsed"
+                    href="#Onboarding"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#Onboarding"
+                    aria-expanded="false"
+                    aria-controls="Onboarding"
+                  >
+                    <i class="bi bi-view-list me-3"></i>
+                    <span class="nav-link-title">Onboarding</span>
+                  </a>
+
+                  <div
+                    id="Onboarding"
+                    class="nav-collapse collapse"
+                    data-bs-parent="#navbarVerticalMenu"
+                    hs-parent-area="#navbarVerticalMenu"
+                  >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-signup.html"
+                      >Sign up</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-login.html"
+                      >Login</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-net-terms.html"
+                      >Net terms Request</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-forgot-password.html"
+                      >Forgot Passsword</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-reset-password.html"
+                      >Reset Passsword</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-account-verification.html"
+                      >Acc. Verification</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-welcome.html"
+                      >Welcome - Normal</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-welcome-net.html"
+                      >Welcome - Net</a
+                    >
+                  </div>
+                </div>
+
+                <div class="nav-item">
+                  <a
+                    class="nav-link dropdown-toggle"
+                    href="#Screens"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#Screens"
+                    aria-controls="Screens"
+                    aria-expanded="true"
+                  >
+                    <i class="bi bi-view-list me-3"></i>
+                    <span class="nav-link-title">Screens</span>
+                  </a>
+
+                  <div
+                    id="Screens"
+                    class="nav-collapse collapse show"
+                    data-bs-parent="#navbarVerticalMenu"
+                    hs-parent-area="#navbarVerticalMenu"
+                    style=""
+                  >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-add-jobsite-ob.html"
+                      >Add jobsite (OB)</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-add-jobsite.html"
+                      >Add jobsite</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-edit-jobsite.html"
+                      >Edit jobsite</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-jobsites.html"
+                      >All jobsites</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-jobsite-details.html"
+                    >
+                      Jobsite details</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-requests-net.html"
+                    >
+                      Requests - OB Net Terms</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-empty-reports.html"
+                    >
+                      Reports - Empty</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
+                    >
+                      Schedule tests</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-schedule-test-net20.html"
+                    >
+                      Schedule tests - Net20</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-request-confirmation.html"
+                    >
+                      Request Confirmation</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-check-status.html"
+                    >
+                      Status Checker</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-requests.html"
+                    >
+                      All Requests</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-request-details.html"
+                    >
+                      Request details</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-reports.html"
+                    >
+                      Reports</a
+                    >
+
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-report-details.html"
+                    >
+                      Report details</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-upgrade-plan.html"
+                    >
+                      Upgrade plan</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-account-settings.html"
+                    >
+                      Account settings</a
+                    >
+                  </div>
+                </div>
+
+                <div class="nav-item">
+                  <a
+                    class="nav-link dropdown-toggle collapsed"
+                    href="#Admin"
+                    role="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#Admin"
+                    aria-controls="Admin"
+                    aria-expanded="false"
+                  >
+                    <i class="bi bi-view-list me-3"></i>
+                    <span class="nav-link-title">Admin</span>
+                  </a>
+
+                  <div
+                    id="Admin"
+                    class="nav-collapse collapse"
+                    data-bs-parent="#navbarVerticalMenu"
+                    hs-parent-area="#navbarVerticalMenu"
+                    style=""
+                  >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-admin-customers.html"
+                    >
+                      Customers</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-requests-admin.html"
+                    >
+                      All Requests (A)</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-request-details-admin.html"
+                    >
+                      Requests details (A)</a
+                    >
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-admin-jobsites.html"
+                    >
+                      Jobsites (A)</a
+                    >
+
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-admin-jobsite-details.html"
+                    >
+                      Jobsites details (A)</a
+                    >
+
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-reports-admin.html"
+                    >
+                      Reports (A)</a
+                    >
+
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-report-details-admin.html"
+                    >
+                      Report details (A)</a
+                    >
+
+                    <a
+                      class="nav-link"
+                      href="https://oneflow.thoughtfulx.com/of-admin-settings.html"
+                    >
+                      Admin settings</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- End Content -->
+
+            <!-- Footer -->
+          </div>
+        </div>
+      </aside>
+      <!-- End Navbar Vertical -->
+
+      <!-- Content -->
+      <div class="content container mb-8">
+        <div class="row justify-content-center pt-3 d-nones">
+          <div class="col-12 col-sm-12 col-lg-12">
+            <!-- HEADER -->
+            <div class="d-flex mb-5 align-items-center justify-content-between">
+              <div>
+                <h1 class="display-3 me-2 fw-normal">My account</h1>
+              </div>
+
+              <span class="badge bg-soft-secondary rounded-pill status-badge"
+                >Home Owner</span
+              >
+            </div>
+
+            <div class="row mb-5">
+              <div class="col-sm-4 col-6 mb-lg-0 mb-4">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-people me-3 text-primary display-3"></i>
+                  <div>
+                    <p class="text-intro text-uppercase text-dark mb-0">
+                      Total Customers
+                    </p>
+
+                    <p class="mb-0 display-4 fw-normal text-dark">202</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-4 col-6 mb-lg-0 mb-4">
+                <div class="d-flex align-items-center">
+                  <i class="bi bi-coin me-3 text-primary display-3"></i>
+                  <div>
+                    <p class="text-intro text-uppercase text-dark mb-0">
+                      Total Revenue
+                    </p>
+
+                    <p class="mb-0 display-4 fw-normal text-dark">$25,938</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-sm-4 col-6">
+                <div class="d-flex align-items-center">
+                  <i
+                    class="bi bi-check2-square me-2 text-primary display-3"
+                  ></i>
+                  <div>
+                    <p class="text-intro text-uppercase text-dark mb-0">
+                      Total Tests Issued
+                    </p>
+
+                    <p class="mb-0 fs-1 text-dark">652</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!--  1 CONTACT DETAILS C0MMERCIAL -->
+            <div class="col-12 mb-5">
+              <div class="card of-br">
+                <div class="card-header">
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <div class="d-flex align-items-center">
+                      <span class="rd-number me-3 bg-soft-primary p-0">1</span>
+                      <span class="fs-2 text-dark">Contact information</span>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                      <a
+                        href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
+                        class="btn btn-sm btn-soft-primary br-100 fs-4 d-none d-sm-block"
+                        ><i class="bi bi-check-lg me-1"></i> Save</a
+                      >
+
+                      <a
+                        href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
+                        class="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
+                      >
+                        <i class="bi bi-check-lg"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Header -->
+                <div class="card-body">
+                  <!-- CONTACT DETAILS -->
+                  <div class="row mb-2">
+                    <!-- FIRST NAME -->
+                    <div class="col-sm-6 col-12 mb-4">
+                      <div class="form-floating">
+                        <input
+                          value="Charlie"
+                          type="text"
+                          name="First name"
+                          class="form-control"
+                          id="ma_firstName"
+                          placeholder="First name"
+                        />
+                        <label for="ma_firstName">First name</label>
+                      </div>
+                    </div>
+
+                    <!-- LAST NAME -->
+                    <div class="col-sm-6 col-12 mb-4">
+                      <div class="form-floating">
+                        <input
+                          value="Harell"
+                          type="text"
+                          name="Last name"
+                          class="form-control"
+                          id="ma_lastName"
+                          placeholder="Last name"
+                        />
+                        <label for="ma_lastName">Last name</label>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-6 col-12 mb-4">
+                      <div class="form-floating">
+                        <input
+                          value="charlieh@gmail.com"
+                          type="text"
+                          name="Email address"
+                          class="form-control"
+                          id="ma_email"
+                          placeholder="Email address"
+                        />
+                        <label for="ma_email">Email address</label>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-6 col-12 mb-4">
+                      <div class="form-floating">
+                        <input
+                          value="(346) 456-1231"
+                          type="text"
+                          name="Phone"
+                          class="form-control ma-phone-js"
+                          id="ma_phoneNo"
+                          placeholder="Phone"
+                          data-hs-mask-options='{
+                          "mask": "(000) 000-0000"
+                        }'
+                        />
+                        <label for="ma_phoneNo">Phone</label>
+                      </div>
+                    </div>
+
+                    <div class="col-sm-6 col-12 mb-4">
+                      <div class="form-floating">
+                        <input
+                          value="Acme Inc"
+                          type="text"
+                          name="Company"
+                          class="form-control"
+                          id="ma_company"
+                          placeholder="Company"
+                        />
+                        <label for="ma_company">Company</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- End Header -->
+              </div>
+            </div>
+
+            <!--  2 CHANGE PASSWORD -->
+            <div class="col-12 mb-5">
+              <div class="card of-br">
+                <div class="card-header">
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <div class="d-flex align-items-center">
+                      <span class="rd-number me-3 bg-soft-primary p-0">2</span>
+                      <span class="fs-2 text-dark">Change password</span>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                      <a
+                        href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
+                        class="btn btn-sm btn-soft-primary br-100 fs-4 d-none d-sm-block"
+                        ><i class="bi bi-check-lg me-1"></i> Update password</a
+                      >
+
+                      <a
+                        href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
+                        class="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
+                      >
+                        <i class="bi bi-check-lg"></i>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Header -->
+                <div class="card-body">
+                  <!-- CONTACT DETAILS -->
+                  <div class="row mb-2">
+                    <!-- Current Password -->
+                    <div class="col-sm-6 col-12 mb-4">
+                      <div
+                        class="input-group input-group-merge mb-3"
+                        data-hs-validation-validate-class=""
+                      >
+                        <div class="form-floating">
+                          <input
+                            type="password"
+                            placeholder="Password"
+                            class="acc-toggle-password form-control form-control-lg"
+                            name="Confirm password"
+                            id="ma_currentPassword"
+                            aria-label="8+ characters required"
+                            required=""
+                            minlength="8"
+                            data-hs-toggle-password-options='{
+                                   "target": [".ma-current-password-target"],
+                                   "defaultClass": "bi-eye-slash",
+                                   "showClass": "bi-eye",
+                                   "classChangeTarget": ".ma-current-password-show-icon"
+                                 }'
+                          />
+
+                          <label for="ma_currentPassword"
+                            >Current password</label
+                          >
+                          <a
+                            class="ma-current-password-target input-group-append input-group-text"
+                            href="javascript:;"
+                          >
+                            <i
+                              class="ma-current-password-show-icon bi-eye-slash"
+                            ></i>
+                          </a>
+                        </div>
+                      </div>
+
+                      <div
+                        class="input-group input-group-merge mb-3"
+                        data-hs-validation-validate-class=""
+                      >
+                        <div class="form-floating">
+                          <input
+                            type="password"
+                            placeholder="Password"
+                            class="acc-toggle-password form-control form-control-lg"
+                            name="password"
+                            id="ma_newPassword"
+                            aria-label="8+ characters required"
+                            required=""
+                            minlength="8"
+                            data-hs-toggle-password-options='{
+                                   "target": [".ma-password-target"],
+                                   "defaultClass": "bi-eye-slash",
+                                   "showClass": "bi-eye",
+                                   "classChangeTarget": ".ma-password-show-icon"
+                                 }'
+                          />
+
+                          <label for="ma_newPassword">New password</label>
+                          <a
+                            class="ma-password-target input-group-append input-group-text"
+                            href="javascript:;"
+                          >
+                            <i class="ma-password-show-icon bi-eye-slash"></i>
+                          </a>
+                        </div>
+                      </div>
+
+                      <div
+                        class="input-group input-group-merge"
+                        data-hs-validation-validate-class=""
+                      >
+                        <div class="form-floating">
+                          <input
+                            type="password"
+                            placeholder="Password"
+                            class="acc-toggle-password form-control form-control-lg"
+                            name="Confirm password"
+                            id="ma_confirmPassword"
+                            aria-label="8+ characters required"
+                            required=""
+                            minlength="8"
+                            data-hs-toggle-password-options='{
+                                   "target": [".ma-confirm-password-target"],
+                                   "defaultClass": "bi-eye-slash",
+                                   "showClass": "bi-eye",
+                                   "classChangeTarget": ".ma-confirm-password-show-icon"
+                                 }'
+                          />
+
+                          <label for="ma_confirmPassword"
+                            >Confirm password</label
+                          >
+                          <a
+                            class="ma-confirm-password-target input-group-append input-group-text"
+                            href="javascript:;"
+                          >
+                            <i
+                              class="ma-confirm-password-show-icon bi-eye-slash"
+                            ></i>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Confirm New Password -->
+                    <div class="col-sm-6 col-12"></div>
+                  </div>
+                </div>
+
+                <!-- End Header -->
+              </div>
+            </div>
+
+            <!--  3 BILLING & MANAGE PLAN -->
+            <div class="col-12 mb-5">
+              <div class="card of-br">
+                <div class="card-header">
+                  <div
+                    class="d-flex align-items-center justify-content-between"
+                  >
+                    <div class="d-flex align-items-center">
+                      <span class="rd-number me-3 bg-soft-primary p-0">3</span>
+                      <span class="fs-2 text-dark">Manage plan</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                  <p class="text-dark fs-3">Current plan</p>
+
+                  <!-- Free Plan -->
+                  <div class="card shadow-none bg-light border p-3">
+                    <div class="row mb-3">
+                      <div class="col-sm-6">
+                        <h4 class="fs-4 fw-normal">Essential</h4>
+                        <p class="fw-light">
+                          <span class="display-4 fw-normal text-dark">$0 </span>
+                          per year
+                        </p>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <p class="fw-normal text-dark fs-5">Included in plan</p>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">3 Jobsites Per Year</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light"
+                            >Copies of All Backflow Reports</span
+                          >
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light"
+                            >Status &amp; Notes on All Backflows</span
+                          >
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Appointment Tracking</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Auto Annual Testing</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex mb-2 pt-4 border-top">
+                      <a href="#" class="btn btn-sm btn-dark me-3"
+                        >Change plan</a
+                      >
+                      <a href="#" class="btn btn-sm btn-white me-3"
+                        >Cancel plan</a
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Pro Plan -->
+                  <div class="card shadow-none bg-light p-3">
+                    <div class="row mb-3">
+                      <div class="col-sm-6">
+                        <h4 class="fs-4 fw-normal">Pro</h4>
+                        <p class="fw-light">
+                          <span class="display-4 fw-normal text-dark"
+                            >$125
+                          </span>
+                          per year
+                        </p>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <p class="fw-normal text-dark fs-5">Included in plan</p>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">10 Jobsites Per Year</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light"
+                            >Copies of All Backflow Reports</span
+                          >
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light"
+                            >Status &amp; Notes on All Backflows</span
+                          >
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Appointment Tracking</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Auto Annual Testing</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex mb-2 pt-4 border-top">
+                      <a href="#" class="btn btn-sm btn-dark me-3 btn-block"
+                        >Change plan</a
+                      >
+                      <a href="#" class="btn btn-sm btn-white me-3"
+                        >Cancel plan</a
+                      >
+                    </div>
+                  </div>
+
+                  <!-- Pro Plus Plan -->
+
+                  <div class="card shadow-none bg-light p-3">
+                    <div class="row mb-3">
+                      <div class="col-sm-6">
+                        <h4 class="fs-4 fw-normal">Pro</h4>
+                        <p class="fw-light">
+                          <span class="display-4 fw-normal text-dark"
+                            >$250
+                          </span>
+                          per year
+                        </p>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <p class="fw-normal text-dark fs-5">Included in plan</p>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Unlimited Jobsites</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light"
+                            >Copies of All Backflow Reports</span
+                          >
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light"
+                            >Status &amp; Notes on All Backflows</span
+                          >
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Appointment Tracking</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Auto Annual Testing</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Priority Booking</span>
+                        </div>
+                        <div class="d-flex mb-2">
+                          <i class="bi bi-check-circle me-2 text-primary"></i>
+                          <span class="fw-light">Online Scheduling</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="d-flex mb-2 pt-4 border-top">
+                      <a href="#" class="btn btn-sm btn-dark me-3"
+                        >Change plan</a
+                      >
+                      <a href="#" class="btn btn-sm btn-white me-3"
+                        >Cancel plan</a
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                  <p class="text-dark fs-3">Billing</p>
+                  <p class="fw-light">
+                    Manage your billing email address, payment method and view
+                    invoices.
+                  </p>
+
+                  <div class="d-flex mb-2 pt-4 border-top">
+                    <a href="#" class="btn btn-sm btn-dark me-3"
+                      >Manage Billing</a
+                    >
+                  </div>
+                </div>
+
+                <!-- End Header -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Row -->
+      </div>
+      <!-- End Content -->
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="row justify-content-between align-items-center">
+          <div class="col">
+            <p class="fs-6 mb-0">© 2023 One Flow Backflow, ltd</p>
+          </div>
+          <!-- End Col -->
+
+          <div class="col-auto">
+            <div class="d-flex justify-content-end">
+              <ul class="list-inline list-separator">
+                <li class="list-inline-item">
+                  <a class="list-separator-link fs-6" href="#">FAQ</a>
+                </li>
+
+                <li class="list-inline-item">
+                  <a class="list-separator-link fs-6" href="#">Contact</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <!-- End Col -->
+        </div>
+        <!-- End Row -->
+      </div>
+      <!-- End Footer -->
+    </main>
+    <!-- ========== END MAIN CONTENT ========== -->
+
+    <!-- JS Implementing Plugins -->
+    <script src="of-account-settings_files/vendor.min.js"></script>
+
+    <!-- JS Front -->
+    <script src="of-account-settings_files/theme.min.js"></script>
+
+    <!-- JS Plugins Init. -->
+    <script>
+      (function () {
+        // INITIALIZATION OF NAVBAR VERTICAL ASIDE
+        new HSSideNav(".js-navbar-vertical-aside").init();
+
+        // INITIALIZATION OF TOGGLE PASSWORD
+        new HSTogglePassword(".acc-toggle-password");
+
+        // INITIALIZATION OF INPUT MASK
+        HSCore.components.HSMask.init(".ma-phone-js");
+      })();
+    </script>
+    <div
+      class="js-navbar-vertical-aside-toggle-invoker navbar-vertical-aside-mobile-overlay"
+      style="opacity: 1"
+    ></div>
+  </body>
+</html>

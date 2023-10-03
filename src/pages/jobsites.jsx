@@ -17,7 +17,7 @@ import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useState } from "react";
-import { useMutation, useQuery } from "react-query";
+import { useMutation } from "react-query";
 
 export default function Jobsites() {
   const router = useRouter();
@@ -106,7 +106,13 @@ export default function Jobsites() {
               <div>
                 <div className="d-flex align-items-center">
                   <Link
-                    href={ROUTES.add_jobsite}
+                    href={
+                      isAdmin
+                        ? ROUTES.add_jobsite
+                        : data?.totalResults >= data?.userPlanMaxJobsites
+                        ? ROUTES.upgrade_plan
+                        : ROUTES.add_jobsite
+                    }
                     className="btn btn-sm btn-soft-primary br-100 fs-4 me-2 d-none d-sm-block"
                   >
                     <i className="bi bi-plus-circle-fill me-2" />
@@ -193,10 +199,11 @@ export default function Jobsites() {
                             <i className="bi bi-chevron-expand bi-rotate" />
                           </th>
                         ))}
-                        <th data-sort="text" data-sort-state={0}>
+                        {/* <th data-sort="text" data-sort-state={0}>
                           Status{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
-                        </th>
+                        </th> */}
+                        {isAdmin && <th></th>}
                       </tr>
                     </thead>
                     <tbody>
@@ -228,7 +235,7 @@ export default function Jobsites() {
                             <p className="table-text">
                               {jobsite.streetAddress.slice(0, 37)}
                             </p>
-                            <p class="table-text">
+                            <p className="table-text">
                               Lat:{" "}
                               {typeof jobsite.latitude !== "undefined"
                                 ? jobsite.latitude
@@ -257,7 +264,7 @@ export default function Jobsites() {
                               ).name
                             }
                           </td>
-                          {!isAdmin && (
+                          {/* {!isAdmin && (
                             <td>
                               {jobsite.status ===
                               JOBSITE_STATUS_TYPES.in_use ? (
@@ -301,11 +308,11 @@ export default function Jobsites() {
                                 </>
                               )}
                             </td>
-                          )}
+                          )} */}
                           {isAdmin && (
                             <td>
                               <div className="d-flex justify-content-between">
-                                <div>
+                                {/* <div>
                                   <span
                                     className={clsx(
                                       "badge fw-normal text-uppercase of-br",
@@ -330,7 +337,7 @@ export default function Jobsites() {
                                       )}
                                     </p>
                                   )}
-                                </div>
+                                </div> */}
                                 <div>
                                   <Link
                                     href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
@@ -379,20 +386,24 @@ export default function Jobsites() {
                 ) : (
                   <div className="d-flex align-items-center justify-content-between pb-3">
                     <div>
-                      {user?.role !== "admin" && (
+                      {user?.role !== "admin" ? (
                         <p className="mb-0 text-uppercase fs-6">
                           Total Jobsites:{" "}
                           <span className="text-dark fs-5">
-                            {data?.inUseJobCount}/{data?.userPlanMaxJobsites}
+                            {data?.inUseJobCount}/
+                            {data?.userPlanMaxJobsites !== -1
+                              ? data?.userPlanMaxJobsites
+                              : "∞"}
+                          </span>{" "}
+                        </p>
+                      ) : (
+                        <p className="mb-0 text-uppercase fs-6">
+                          Total Jobsites:{" "}
+                          <span className="text-dark fs-5">
+                            {data?.totalResults}
                           </span>{" "}
                         </p>
                       )}
-                      {/* <p className="mb-0 text-uppercase fs-6">
-                        :{" "}
-                        <span className="text-dark fs-5">
-                          {data?.totalResults}
-                        </span>{" "}
-                      </p> */}
                     </div>
                     <nav id="paginationNav" aria-label="Page navigation">
                       <ul className="pagination justify-content-end">
@@ -470,9 +481,8 @@ export default function Jobsites() {
                   className="mb-4 w-25"
                   alt="alert"
                 />
-                <p className="fw-normal">
-                  {`Are you sure you want to delete this jobsite? This action
-                  can't be undone.`}
+                <p className="fw-light">
+                  {`Are you sure you want to delete this jobsite? This action can't be undone and you will lose all scheduled tests and reports for this jobsite.`}
                 </p>
               </div>
               <div className="modal-footer justify-content-center p-3">

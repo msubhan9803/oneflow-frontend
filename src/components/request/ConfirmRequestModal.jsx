@@ -1,4 +1,4 @@
-import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import { FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { useEffect } from "react";
@@ -8,6 +8,7 @@ import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useConfirmRequest from "@/lib/tests/useConfirmRequest";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import { formatDateToMMDDYYYY } from "@/lib/utils";
+import Link from "next/link";
 
 export default function ConfirmRequestModal({ request }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
@@ -327,9 +328,12 @@ export default function ConfirmRequestModal({ request }) {
                 {formik.errors.technician}
               </span>
             </div>
-            <a href="#" className="text-uppercase fs-6">
+            <Link
+              href={`${ROUTES.admin_settings}#add-technician`}
+              className="text-uppercase fs-6"
+            >
               <i className="bi bi-plus-circle-fill me-1" /> Add a technician
-            </a>
+            </Link>
           </div>
 
           <button type="submit" className="btn btn-large btn-primary br-100">
