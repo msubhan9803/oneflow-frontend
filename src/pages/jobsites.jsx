@@ -390,7 +390,7 @@ export default function Jobsites() {
                         <p className="mb-0 text-uppercase fs-6">
                           Total Jobsites:{" "}
                           <span className="text-dark fs-5">
-                            {data?.inUseJobCount}/
+                            {data?.totalResults}/
                             {data?.userPlanMaxJobsites !== -1
                               ? data?.userPlanMaxJobsites
                               : "∞"}
