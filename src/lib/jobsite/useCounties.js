@@ -4,16 +4,20 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 import { BACKEND_URL } from "../constants";
 import { z } from "zod";
 
-const schema = z.array(
-  z.object({
-    commercialRateList: z.array(z.number()),
-    residentialRateList: z.array(z.number()),
-    name: z.string(),
-    createdAt: z.string(),
-    updatedAt: z.string(),
-    id: z.string(),
-  })
-);
+const countySchema = z.object({
+  commercialRateList: z.array(z.number()),
+  residentialRateList: z.array(z.number()),
+  name: z.string(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  id: z.string(),
+});
+
+const schema = z.array(countySchema);
+
+/**
+ * @typedef {z.infer<countySchema>} County
+ */
 
 /**
   @returns {import("react-query").UseQueryResult<z.infer<schema>>}

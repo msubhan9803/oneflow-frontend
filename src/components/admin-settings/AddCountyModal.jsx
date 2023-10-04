@@ -1,4 +1,40 @@
+import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import useAddCounty from "@/lib/jobsite/useAddCounty";
+import useCounties from "@/lib/jobsite/useCounties";
+import clsx from "clsx";
+import { useState } from "react";
+
 export default function AddCountyModal() {
+  const { mutate: addCounty, isLoading } = useAddCounty();
+  const { refetch } = useCounties();
+
+  const [name, setName] = useState("");
+  const [error, setError] = useState("");
+
+  /**
+   *
+   * @param {import("react").FormEvent} event
+   */
+  const handleAddCounty = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    if (!name) {
+      setError(FIELD_REQUIRED_MESSAGE);
+      return;
+    }
+
+    setError("");
+
+    addCounty(name, {
+      onSuccess: () => {
+        setName("");
+        refetch();
+        document.querySelector("#close-add-county-modal").click();
+      },
+    });
+  };
+
   return (
     <div
       className="modal fade"
@@ -18,26 +54,29 @@ export default function AddCountyModal() {
               className="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              id="close-add-county-modal"
             />
           </div>
           <div className="modal-body">
-            <form id="addCountyForm">
+            <form id="addCountyForm" onSubmit={handleAddCounty}>
               <div className="form-floating mb-4">
                 <input
-                  defaultValue
                   type="text"
                   name="County name"
-                  className="form-control"
+                  className={clsx("form-control", error && "is-invalid")}
                   id="as_countyName"
                   placeholder="Serial no."
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
                 <label htmlFor="as_countyName">County name</label>
-                <span className="invalid-feedback">Field required</span>
+                <span className="invalid-feedback">{error}</span>
               </div>
               <div className="d-grid gap-2">
                 <button
                   type="submit"
                   className="btn btn-primary btn-lg fs-4 of-br me-1"
+                  disabled={isLoading}
                 >
                   Save <i className="bi-chevron-right button-icon" />
                 </button>
