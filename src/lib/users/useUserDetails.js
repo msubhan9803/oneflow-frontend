@@ -1,0 +1,78 @@
+import axios from "axios";
+import { useQuery } from "react-query";
+import { BACKEND_URL } from "../constants";
+import useAuthHeaders from "../hooks/useAuthHeaders";
+import { z } from "zod";
+
+const userSchema = z.object({
+  netPaymentTerm: z.object({
+    fullName: z.string(),
+    roleOrJobTitle: z.string(),
+    phoneNumber: z.string(),
+    email: z.string(),
+    paymentTerms: z.string(),
+  }),
+  role: z.string(),
+  isEmailVerified: z.boolean(),
+  isAccountEnabled: z.boolean(),
+  isAccountDeleted: z.boolean(),
+  isNetPaymentTermRequired: z.boolean(),
+  accountType: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  email: z.string(),
+  phoneNumber: z.string(),
+  companyName: z.string().optional().nullable(),
+  isTermsAndConditionsAccepted: z.boolean(),
+  currentSubscriptionPlan: z
+    .object({
+      name: z.string(),
+      maxJobsites: z.number(),
+      price: z.number(),
+      createdAt: z.string(),
+      updatedAt: z.string(),
+      id: z.string(),
+    })
+    .optional()
+    .nullable(),
+  subscriptionsTracking: z.array(
+    z.object({
+      _id: z.string(),
+      subscribedPlan: z.string(),
+      subscriptionStartedDate: z.string(),
+    })
+  ),
+  isNetTermsApprovedByAdmin: z.string().optional().nullable(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  fullName: z.string(),
+  id: z.string(),
+});
+
+/**
+ * @typedef {z.infer<userSchema>} User
+ */
+
+/**
+ *
+ * @param {string} id
+ * @param {ReturnType<typeof useAuthHeaders>} authHeaders
+ * @param {import("react-query").QueryOptions<User>} options
+ * @returns {import("react-query").UseQueryResult<User>}
+ */
+export default function useUserDetails(id, authHeaders, options = {}) {
+  return useQuery(
+    ["user-details", authHeaders],
+    () =>
+      axios
+        .get(`${BACKEND_URL}/v1/users/getUserById/${id}`, {
+          headers: authHeaders,
+        })
+        .then((res) => res.data),
+    {
+      enabled: !!id && !!authHeaders.Authorization,
+      staleTime: Infinity,
+      ...options,
+    }
+  );
+}

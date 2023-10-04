@@ -18,6 +18,14 @@ import { ToastContainer } from "react-toastify";
 const queryClient = new QueryClient();
 
 export default function App({ Component, pageProps }) {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Inner Component={Component} pageProps={pageProps} />
+    </QueryClientProvider>
+  );
+}
+
+function Inner({ Component, pageProps }) {
   const router = useRouter();
   const { status, token } = useAuth();
 
@@ -55,7 +63,7 @@ export default function App({ Component, pageProps }) {
     );
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <>
       <Component {...pageProps} />
       <Script
         src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/vendor.min-v8.js"
@@ -74,6 +82,6 @@ export default function App({ Component, pageProps }) {
           fontFamily: "Mundial, sans-sefif",
         }}
       />
-    </QueryClientProvider>
+    </>
   );
 }

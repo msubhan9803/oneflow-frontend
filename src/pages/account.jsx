@@ -1,3 +1,4 @@
+import UserContactDetails from "@/components/account/UserContactDetails";
 import DashboardLayout from "@/components/layout/dashboard";
 import { PLANS_FEATURES, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
@@ -71,113 +72,7 @@ export default function AccountSettings() {
               </div>
             )}
             {/*  1 CONTACT DETAILS C0MMERCIAL */}
-            <div className="col-12 mb-5">
-              <div className="card of-br">
-                <div className="card-header">
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div className="d-flex align-items-center">
-                      <span className="rd-number me-3 bg-soft-primary p-0">
-                        1
-                      </span>
-                      <span className="fs-2 text-dark">
-                        Contact information
-                      </span>
-                    </div>
-                    <div className="d-flex align-items-center">
-                      <a
-                        href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
-                        className="btn btn-sm btn-soft-primary br-100 fs-4 d-none d-sm-block"
-                      >
-                        <i className="bi bi-check-lg me-1" /> Save
-                      </a>
-                      <a
-                        href="https://oneflow.thoughtfulx.com/of-schedule-test.html"
-                        className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
-                      >
-                        <i className="bi bi-check-lg" />
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {/* Header */}
-                <div className="card-body">
-                  {/* CONTACT DETAILS */}
-                  <div className="row mb-2">
-                    {/* FIRST NAME */}
-                    <div className="col-sm-6 col-12 mb-4">
-                      <div className="form-floating">
-                        <input
-                          defaultValue="Charlie"
-                          type="text"
-                          name="First name"
-                          className="form-control"
-                          id="ma_firstName"
-                          placeholder="First name"
-                        />
-                        <label htmlFor="ma_firstName">First name</label>
-                      </div>
-                    </div>
-                    {/* LAST NAME */}
-                    <div className="col-sm-6 col-12 mb-4">
-                      <div className="form-floating">
-                        <input
-                          defaultValue="Harell"
-                          type="text"
-                          name="Last name"
-                          className="form-control"
-                          id="ma_lastName"
-                          placeholder="Last name"
-                        />
-                        <label htmlFor="ma_lastName">Last name</label>
-                      </div>
-                    </div>
-                    <div className="col-sm-6 col-12 mb-4">
-                      <div className="form-floating">
-                        <input
-                          defaultValue="charlieh@gmail.com"
-                          type="text"
-                          name="Email address"
-                          className="form-control"
-                          id="ma_email"
-                          placeholder="Email address"
-                        />
-                        <label htmlFor="ma_email">Email address</label>
-                      </div>
-                    </div>
-                    <div className="col-sm-6 col-12 mb-4">
-                      <div className="form-floating">
-                        <input
-                          defaultValue="(346) 456-1231"
-                          type="text"
-                          name="Phone"
-                          className="form-control ma-phone-js"
-                          id="ma_phoneNo"
-                          placeholder="Phone"
-                          data-hs-mask-options='{
-                    "mask": "(000) 000-0000"
-                  }'
-                        />
-                        <label htmlFor="ma_phoneNo">Phone</label>
-                      </div>
-                    </div>
-                    <div className="col-sm-6 col-12 mb-4">
-                      <div className="form-floating">
-                        <input
-                          defaultValue="Acme Inc"
-                          type="text"
-                          name="Company"
-                          className="form-control"
-                          id="ma_company"
-                          placeholder="Company"
-                        />
-                        <label htmlFor="ma_company">Company</label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                {/* End Header */}
-              </div>
-            </div>
+            <UserContactDetails />
             {/*  2 CHANGE PASSWORD */}
             <div className="col-12 mb-5">
               <div className="card of-br">
@@ -315,87 +210,89 @@ export default function AccountSettings() {
             </div>
             {/*  3 BILLING & MANAGE PLAN */}
 
-            <div className="col-12 mb-5">
-              <div className="card of-br">
-                <div className="card-header">
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div className="d-flex align-items-center">
-                      <span className="rd-number me-3 bg-soft-primary p-0">
-                        3
-                      </span>
-                      <span className="fs-2 text-dark">Manage plan</span>
+            {user.role !== "admin" && (
+              <div className="col-12 mb-5">
+                <div className="card of-br">
+                  <div className="card-header">
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div className="d-flex align-items-center">
+                        <span className="rd-number me-3 bg-soft-primary p-0">
+                          3
+                        </span>
+                        <span className="fs-2 text-dark">Manage plan</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                <div className="card-body">
-                  {subscriptions?.map((subscription, index, { length }) => (
-                    <>
-                      {user?.currentSubscriptionPlan?.id ===
-                        subscription.id && (
-                        <p className="text-dark fs-3">Current plan</p>
-                      )}
-                      <div
-                        className={clsx(
-                          "card shadow-none bg-light border p-3",
-                          index < length - 1 && "mb-4"
+                  <div className="card-body">
+                    {subscriptions?.map((subscription, index, { length }) => (
+                      <>
+                        {user?.currentSubscriptionPlan?.id ===
+                          subscription.id && (
+                          <p className="text-dark fs-3">Current plan</p>
                         )}
-                        key={subscription.id}
-                      >
-                        <div className="row mb-3">
-                          <div className="col-sm-6">
-                            <h4 className="fs-4 fw-normal">
-                              {capitalize(
-                                camelCaseToRegularCase(subscription.name)
+                        <div
+                          className={clsx(
+                            "card shadow-none bg-light border p-3",
+                            index < length - 1 && "mb-4"
+                          )}
+                          key={subscription.id}
+                        >
+                          <div className="row mb-3">
+                            <div className="col-sm-6">
+                              <h4 className="fs-4 fw-normal">
+                                {capitalize(
+                                  camelCaseToRegularCase(subscription.name)
+                                )}
+                              </h4>
+                              <p className="fw-light">
+                                <span className="display-4 fw-normal text-dark">
+                                  ${subscription.price}{" "}
+                                </span>
+                                per year
+                              </p>
+                            </div>
+                            <div className="col-sm-6">
+                              <p className="fw-normal text-dark fs-5">
+                                Included in plan
+                              </p>
+                              {PLANS_FEATURES[subscription.name].map(
+                                (feature) => (
+                                  <div className="d-flex mb-2" key={feature}>
+                                    <i className="bi bi-check-circle me-2 text-primary" />
+                                    <span className="fw-light">{feature}</span>
+                                  </div>
+                                )
                               )}
-                            </h4>
-                            <p className="fw-light">
-                              <span className="display-4 fw-normal text-dark">
-                                ${subscription.price}{" "}
-                              </span>
-                              per year
-                            </p>
+                            </div>
                           </div>
-                          <div className="col-sm-6">
-                            <p className="fw-normal text-dark fs-5">
-                              Included in plan
-                            </p>
-                            {PLANS_FEATURES[subscription.name].map(
-                              (feature) => (
-                                <div className="d-flex mb-2" key={feature}>
-                                  <i className="bi bi-check-circle me-2 text-primary" />
-                                  <span className="fw-light">{feature}</span>
-                                </div>
-                              )
-                            )}
+                          <div className="d-flex mb-2 pt-4 border-top">
+                            <Link
+                              href={ROUTES.upgrade_plan}
+                              className="btn btn-sm btn-dark me-3"
+                            >
+                              Change plan
+                            </Link>
                           </div>
                         </div>
-                        <div className="d-flex mb-2 pt-4 border-top">
-                          <Link
-                            href={ROUTES.upgrade_plan}
-                            className="btn btn-sm btn-dark me-3"
-                          >
-                            Change plan
-                          </Link>
-                        </div>
-                      </div>
-                    </>
-                  ))}
-                </div>
-                <div className="card-body">
-                  <p className="text-dark fs-3">Billing</p>
-                  <p className="fw-light">
-                    Manage your billing email address, payment method and view
-                    invoices.
-                  </p>
-                  <div className="d-flex mb-2 pt-4 border-top">
-                    <a href="#" className="btn btn-sm btn-dark me-3">
-                      Manage Billing
-                    </a>
+                      </>
+                    ))}
                   </div>
+                  <div className="card-body">
+                    <p className="text-dark fs-3">Billing</p>
+                    <p className="fw-light">
+                      Manage your billing email address, payment method and view
+                      invoices.
+                    </p>
+                    <div className="d-flex mb-2 pt-4 border-top">
+                      <a href="#" className="btn btn-sm btn-dark me-3">
+                        Manage Billing
+                      </a>
+                    </div>
+                  </div>
+                  {/* End Header */}
                 </div>
-                {/* End Header */}
               </div>
-            </div>
+            )}
           </div>
         </div>
         {/* End Row */}

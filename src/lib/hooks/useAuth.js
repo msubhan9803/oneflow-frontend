@@ -2,22 +2,34 @@ import { useEffect, useState } from "react";
 import useUserStore from "../store/useUserStore";
 import { AUTH_STATUS, ROUTES, UNPROTECTED_ROUTES } from "../constants";
 import { useRouter } from "next/router";
+import useUserDetails from "@/lib/users/useUserDetails";
+
+/**
+ * @typedef {Object} AuthReturnType
+ * @prop {import("../users/useUserDetails").User} user
+ * @prop {string} status
+ * @prop {string} token
+ * @prop {"admin" | "user" | undefined} role
+ * @prop {() => void} signout
+ * @prop {() => void} refetchUserDetails
+ */
 
 /**
  * Custom hook for managing authentication status and user information.
  *
- * @returns {{
- *   user: Object,
- *   status: string,
- *   token: string | undefined,
- *   role: "admin" | "user" | undefined,
- *   signout: () => void
- * }}
+ * @returns {AuthReturnType}
  */
 export default function useAuth() {
-  const { user, status, token, setStatus, clearAll } = useUserStore();
+  const { user, status, token, setStatus, setUser, clearAll } = useUserStore();
   const [isFirstRender, setIsFirstRender] = useState(true);
   const router = useRouter();
+
+  const { data: userDetails, refetch: refetchUserDetails } = useUserDetails(
+    user?.id,
+    {
+      Authorization: token?.token && `Bearer ${token.token}`,
+    }
+  );
 
   useEffect(() => {
     if (isFirstRender) {
@@ -46,9 +58,15 @@ export default function useAuth() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
+  useEffect(() => {
+    if (userDetails && userDetails !== user) setUser(userDetails);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userDetails]);
+
   if (isFirstRender) {
     return {
-      user: "",
+      user: {},
       status: AUTH_STATUS.loading,
       token: undefined,
       signout: () => {},
@@ -61,5 +79,6 @@ export default function useAuth() {
     token,
     role: user?.role,
     signout: clearAll,
+    // refetchUserDetails,
   };
 }
