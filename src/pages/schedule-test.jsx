@@ -47,6 +47,7 @@ import useJobsites from "@/lib/jobsite/useJobsites";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
+import useBackendCalculations from "@/lib/tests/useBackendCalculations";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -270,21 +271,25 @@ function ScheduleTestForm() {
               toast.error(error.response.data.error);
               setLoading(false);
             },
-          },
+          }
         );
       } catch (error) {
         console.log(error);
-        debugger
+        debugger;
       } finally {
       }
     },
   });
 
+  const {
+    data: backendCalculations,
+    isLoading: isLoadingBackendCalculations,
+    isFetching: isFetchingBackendCalculations,
+  } = useBackendCalculations(formik.values.jobsite, formik.values.quantity);
+
   const cost_summary = {
     backflowTestFee:
-      (jobsites?.results?.filter(
-        (jobsite) => jobsite.id === formik.values.jobsite
-      )[0]?.county.rateForCounty || 0) * formik.values.quantity,
+      (backendCalculations?.ratePerBackflowTest || 0) * formik.values.quantity,
     rushFee: isWithin48Hours(
       formik.values.date || new Date(Date.now() + 100000000000)
     )
@@ -869,7 +874,10 @@ function ScheduleTestForm() {
                 {/* Right: Fees */}
                 <div>
                   <span className="fs-3 text-dark fee">
-                    ${cost_summary.backflowTestFee.toFixed(2)}
+                    {isLoadingBackendCalculations ||
+                    isFetchingBackendCalculations
+                      ? "__.__"
+                      : "$" + cost_summary.backflowTestFee.toFixed(2)}
                   </span>
                 </div>
               </div>
