@@ -79,6 +79,6 @@ export default function useAuth() {
     token,
     role: user?.role,
     signout: clearAll,
-    // refetchUserDetails,
+    refetchUserDetails,
   };
 }

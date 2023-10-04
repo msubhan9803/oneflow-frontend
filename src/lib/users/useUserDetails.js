@@ -71,7 +71,6 @@ export default function useUserDetails(id, authHeaders, options = {}) {
         .then((res) => res.data),
     {
       enabled: !!id && !!authHeaders.Authorization,
-      staleTime: Infinity,
       ...options,
     }
   );

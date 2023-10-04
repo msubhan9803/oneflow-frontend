@@ -73,7 +73,7 @@ export default function UserContactDetails() {
   }, [user]);
 
   return (
-    <div className="col-12 mb-5">
+    <form className="col-12 mb-5" onSubmit={formik.handleSubmit}>
       <div className="card of-br">
         <div className="card-header">
           <div className="d-flex align-items-center justify-content-between">
@@ -84,16 +84,14 @@ export default function UserContactDetails() {
             <div className="d-flex align-items-center">
               <button
                 className="btn btn-sm btn-soft-primary br-100 fs-4 d-none d-sm-block"
-                type="button"
-                onClick={formik.handleSubmit}
+                type="submit"
                 disabled={isLoading}
               >
                 <i className="bi bi-check-lg me-1" /> Save
               </button>
               <button
                 className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
-                type="button"
-                onClick={formik.handleSubmit}
+                type="submit"
                 disabled={isLoading}
               >
                 <i className="bi bi-check-lg" />
@@ -220,6 +218,6 @@ export default function UserContactDetails() {
         </div>
         {/* End Header */}
       </div>
-    </div>
+    </form>
   );
 }
