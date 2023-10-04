@@ -203,7 +203,7 @@ export default function Jobsites() {
                           Status{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th> */}
-                        {isAdmin && <th></th>}
+                        {isAdmin ? <th></th> : <th>Actions</th>}
                       </tr>
                     </thead>
                     <tbody>
@@ -264,51 +264,51 @@ export default function Jobsites() {
                               ).name
                             }
                           </td>
-                          {/* {!isAdmin && (
+                          {!isAdmin && (
                             <td>
-                              {jobsite.status ===
-                              JOBSITE_STATUS_TYPES.in_use ? (
-                                <>
-                                  <span
-                                    className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
-                                    style={{ width: "4rem" }}
-                                  >
-                                    IN USE
-                                  </span>
-                                  {jobsite.lastTestDate && (
-                                    <p className="table-text text-small text-uppercase mt-2">
-                                      VALID UNTIL:{" "}
-                                      {formatDate(
-                                        addDurationToDate(
-                                          jobsite.lastTestDate,
-                                          1,
-                                          "years"
-                                        )
-                                      )}
-                                    </p>
-                                  )}
-                                </>
-                              ) : (
-                                <>
-                                  <a
-                                    href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                    className="fs-6 text-uppercase me-1 text-gray-700"
-                                  >
-                                    Edit
-                                  </a>
-                                  <a
-                                    href="#"
-                                    className="fs-6 text-uppercase text-dark"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#of_deleteJobsiteModal"
-                                    onClick={() => setDeleteId(jobsite.id)}
-                                  >
-                                    <i className="bi bi-x-circle-fill" />
-                                  </a>
-                                </>
-                              )}
+                              {/* {jobsite.status ===
+                               JOBSITE_STATUS_TYPES.in_use ? (
+                                 <>
+                                   <span
+                                     className="badge bg-soft-primary text-primary fw-normal text-uppercase of-br"
+                                     style={{ width: "4rem" }}
+                                   >
+                                     IN USE
+                                   </span>
+                                   {jobsite.lastTestDate && (
+                                     <p className="table-text text-small text-uppercase mt-2">
+                                       VALID UNTIL:{" "}
+                                       {formatDate(
+                                         addDurationToDate(
+                                           jobsite.lastTestDate,
+                                           1,
+                                           "years"
+                                         )
+                                       )}
+                                     </p>
+                                   )}
+                                 </>
+                               ) : ( */}
+                              <>
+                                <a
+                                  href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                  className="fs-6 text-uppercase me-1 text-gray-700"
+                                >
+                                  Edit
+                                </a>
+                                <a
+                                  href="#"
+                                  className="fs-6 text-uppercase text-dark"
+                                  data-bs-toggle="modal"
+                                  data-bs-target="#of_deleteJobsiteModal"
+                                  onClick={() => setDeleteId(jobsite.id)}
+                                >
+                                  <i className="bi bi-x-circle-fill" />
+                                </a>
+                              </>
+                              {/* )} */}
                             </td>
-                          )} */}
+                          )}
                           {isAdmin && (
                             <td>
                               <div className="d-flex justify-content-between">
