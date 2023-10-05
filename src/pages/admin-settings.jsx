@@ -22,26 +22,6 @@ export default function AdminSettings() {
   const [selectedOrganization, setSelectedOrganization] = useState({});
   const [selectedTechnician, setSelectedTechnician] = useState({});
 
-  /**
- * Mesa Water District
-
-Steet 1, Lane 1, Address
-	
-949-432-1000
-
-gesa@mesawater.com
- */
-
-  /**
- * Luze Garcia
-	
-239-352-4400
-
-Jimmy Jenkins
-	
-441-352-4400
- */
-
   return (
     <DashboardLayout title="Settings - One Flow">
       <div className="content container mb-8">

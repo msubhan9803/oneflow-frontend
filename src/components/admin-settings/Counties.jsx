@@ -10,6 +10,7 @@ import { useFormik } from "formik";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useUpdateCounty from "@/lib/jobsite/useUpdateCounty";
 import { toast } from "react-toastify";
+import OtherFees from "./OtherFees";
 
 export default function Counties() {
   const {
@@ -332,56 +333,7 @@ export default function Counties() {
               </div>
             </div>
           </div>
-          <span className="divider-start fs-3 text-dark mt-4 mb-4">
-            Other fees
-          </span>
-          <div className="row">
-            <div className="col-sm-4 col-12">
-              {/* RUSH FEE */}
-              <div className="form-floating mb-4">
-                <input
-                  type="text"
-                  name="Rush fee"
-                  className="form-control"
-                  id="as_rushFee"
-                  placeholder="Rush/Emergency fee"
-                  value={settings?.rushFee}
-                />
-                <label htmlFor="as_rushFee">Rush/Emergency fee</label>
-                <span className="invalid-feedback">Field required</span>
-              </div>
-            </div>
-            <div className="col-sm-4 col-12">
-              {/* TAX FEE */}
-              <div className="form-floating mb-4">
-                <input
-                  type="text"
-                  name="Taxes"
-                  className="form-control"
-                  id="as_taxFee"
-                  placeholder="Rush/Emergency fee"
-                  value={settings?.tax}
-                />
-                <label htmlFor="as_taxFee">Tax (%)</label>
-                <span className="invalid-feedback">Field required</span>
-              </div>
-            </div>
-            <div className="col-sm-4 col-12">
-              {/* SERVICE FEE */}
-              <div className="form-floating mb-4">
-                <input
-                  type="text"
-                  name="Service fee"
-                  className="form-control"
-                  id="as_serviceFee"
-                  placeholder="Service fee"
-                  value={settings?.serviceFee}
-                />
-                <label htmlFor="as_serviceFee">Service fee (%)</label>
-                <span className="invalid-feedback">Field required</span>
-              </div>
-            </div>
-          </div>
+          <OtherFees />
         </div>
         {/* End Header */}
       </div>
