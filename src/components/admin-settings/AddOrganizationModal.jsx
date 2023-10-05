@@ -80,7 +80,9 @@ export default function AddOrganizationModal({
       <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div className="modal-content">
           <div className="modal-header">
-            <h1 className="fs-1 fw-normal text-center">Add organization</h1>
+            <h1 className="fs-1 fw-normal text-center">
+              {formik.values._id ? "Edit" : "Add"} organization
+            </h1>
             <button
               type="button"
               className="btn-close"

@@ -274,7 +274,10 @@ Jimmy Jenkins
         }}
         isLoading={updatingSettings}
       />
-      <AddTechnicianModal />
+      <AddTechnicianModal
+        selectedTechnician={selectedTechnician}
+        setSelectedTechnician={setSelectedTechnician}
+      />
       {/* TODO: Add one here for Edit technician */}
       <ConfirmModal
         message={`Are you sure you want to delete this technician? This action can't be undone.`}
