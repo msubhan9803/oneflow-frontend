@@ -1,13 +1,46 @@
+import { toast } from "react-toastify";
 import AddCountyModal from "@/components/admin-settings/AddCountyModal";
 import AddOrganizationModal from "@/components/admin-settings/AddOrganizationModal";
 import AddTechnicianModal from "@/components/admin-settings/AddTechnicianModal";
 import Counties from "@/components/admin-settings/Counties";
 import DashboardLayout from "@/components/layout/dashboard";
+import ConfirmModal from "@/components/shared/ConfirmModal";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import useAllSettings from "@/lib/settings/useAllSettings";
+import useUpdateSettings from "@/lib/settings/useUpdateSettings";
+import { useState } from "react";
 
 export default function AdminSettings() {
-  const { data: settings, isLoading: settingsLoading } = useAllSettings();
+  const {
+    data: settings,
+    isLoading: settingsLoading,
+    refetch: refetchSettings,
+  } = useAllSettings();
+  const { mutate: updateSettings, isLoading: updatingSettings } =
+    useUpdateSettings();
+
+  const [selectedOrganization, setSelectedOrganization] = useState({});
+  const [selectedTechnician, setSelectedTechnician] = useState({});
+
+  /**
+ * Mesa Water District
+
+Steet 1, Lane 1, Address
+	
+949-432-1000
+
+gesa@mesawater.com
+ */
+
+  /**
+ * Luze Garcia
+	
+239-352-4400
+
+Jimmy Jenkins
+	
+441-352-4400
+ */
 
   return (
     <DashboardLayout title="Settings - One Flow">
@@ -90,8 +123,11 @@ export default function AdminSettings() {
                             <a
                               href="#"
                               data-bs-toggle="modal"
-                              data-bs-target="#as_editOrgModal"
+                              data-bs-target="#update-org-modal"
                               className="fs-6 text-uppercase me-2 text-gray-700"
+                              onClick={() =>
+                                setSelectedOrganization(organization)
+                              }
                             >
                               Edit
                             </a>
@@ -99,7 +135,10 @@ export default function AdminSettings() {
                               href="#"
                               className="fs-6 text-uppercase text-dark"
                               data-bs-toggle="modal"
-                              data-bs-target="#as_deleteOrgModal"
+                              data-bs-target="#delete-org-modal"
+                              onClick={() =>
+                                setSelectedOrganization(organization)
+                              }
                             >
                               <i className="bi bi-x-circle-fill" />
                             </a>
@@ -183,7 +222,8 @@ export default function AdminSettings() {
                               href="#"
                               className="fs-6 text-uppercase text-dark"
                               data-bs-toggle="modal"
-                              data-bs-target="#as_deleteTechModal"
+                              data-bs-target="#delete-tech-modal"
+                              onClick={() => setSelectedTechnician(technician)}
                             >
                               <i className="bi bi-x-circle-fill" />
                             </a>
@@ -205,12 +245,61 @@ export default function AdminSettings() {
 
       {/* Modals */}
       <AddCountyModal />
-      <AddOrganizationModal />
+      <AddOrganizationModal
+        selectedOrganization={selectedOrganization}
+        setSelectedOrganization={setSelectedOrganization}
+      />
       {/* TODO: Add one here for Edit organization */}
-      {/* TODO: Add one here for delete organization */}
+      <ConfirmModal
+        message={`Are you sure you want to delete this organization? This action can't be undone.`}
+        id="delete-org-modal"
+        title="Delete organization?"
+        onConfirm={() => {
+          updateSettings(
+            {
+              ...settings,
+              organizationsList: settings.organizationsList.filter(
+                (org) => org._id !== selectedOrganization._id
+              ),
+            },
+            {
+              onSuccess: () => {
+                toast.success("Deleted organization successfully");
+                document.querySelector("#delete-org-modal-closer").click();
+                refetchSettings();
+                setSelectedOrganization({});
+              },
+            }
+          );
+        }}
+        isLoading={updatingSettings}
+      />
       <AddTechnicianModal />
       {/* TODO: Add one here for Edit technician */}
-      {/* TODO: Add one here for delete technician */}
+      <ConfirmModal
+        message={`Are you sure you want to delete this technician? This action can't be undone.`}
+        id="delete-tech-modal"
+        title="Delete technician?"
+        onConfirm={() => {
+          updateSettings(
+            {
+              ...settings,
+              techniciansList: settings.techniciansList.filter(
+                (tech) => tech._id !== selectedTechnician._id
+              ),
+            },
+            {
+              onSuccess: () => {
+                toast.success("Deleted technician successfully");
+                document.querySelector("#delete-tech-modal-closer").click();
+                refetchSettings();
+                setSelectedTechnician({});
+              },
+            }
+          );
+        }}
+        isLoading={updatingSettings}
+      />
     </DashboardLayout>
   );
 }
