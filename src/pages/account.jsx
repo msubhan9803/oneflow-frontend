@@ -1,7 +1,7 @@
 import UpdatePassword from "@/components/account/UpdatePassword";
 import UserContactDetails from "@/components/account/UserContactDetails";
 import DashboardLayout from "@/components/layout/dashboard";
-import { PLANS_FEATURES, ROUTES } from "@/lib/constants";
+import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useStats from "@/lib/settings/useStats";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
@@ -125,14 +125,12 @@ export default function AccountSettings() {
                               <p className="fw-normal text-dark fs-5">
                                 Included in plan
                               </p>
-                              {PLANS_FEATURES[subscription.name].map(
-                                (feature) => (
-                                  <div className="d-flex mb-2" key={feature}>
-                                    <i className="bi bi-check-circle me-2 text-primary" />
-                                    <span className="fw-light">{feature}</span>
-                                  </div>
-                                )
-                              )}
+                              {subscription.featuresList?.map((feature) => (
+                                <div className="d-flex mb-2" key={feature}>
+                                  <i className="bi bi-check-circle me-2 text-primary" />
+                                  <span className="fw-light">{feature}</span>
+                                </div>
+                              ))}
                             </div>
                           </div>
                           <div className="d-flex mb-2 pt-4 border-top">

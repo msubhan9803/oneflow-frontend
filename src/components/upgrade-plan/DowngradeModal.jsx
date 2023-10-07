@@ -1,4 +1,25 @@
-export default function DowngradeModal() {
+import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
+import useUserDetails from "@/lib/users/useUserDetails";
+import { toast } from "react-toastify";
+
+export default function DowngradeModal({ selectedPlan }) {
+  const { refetch } = useUserDetails();
+
+  const { mutate: downgrade } = useDowngradePlan();
+
+  const handleDowngrade = () => {
+    downgrade(selectedPlan?.id, {
+      onSuccess: (data) => {
+        toast.success(data.message);
+        refetch();
+        document.querySelector("#close-downgrade-modal").click();
+      },
+      onError: (error) => {
+        if (typeof error === "string") toast.error(error);
+      },
+    });
+  };
+
   return (
     <div
       id="up_downgradePlanModal"
@@ -24,6 +45,7 @@ export default function DowngradeModal() {
               className="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
+              id="close-downgrade-modal"
             />
           </div>
           <div className="pt-4">
@@ -48,7 +70,11 @@ export default function DowngradeModal() {
             >
               Keep plan
             </button>
-            <button type="button" className="btn btn-primary btn-sm of-br">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm of-br"
+              onClick={handleDowngrade}
+            >
               Continue
             </button>
           </div>

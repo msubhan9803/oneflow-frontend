@@ -4,16 +4,19 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 import { BACKEND_URL } from "../constants";
 import { z } from "zod";
 
-const pricingSchema = z.array(
-  z.object({
-    name: z.string(),
-    maxJobsites: z.number(),
-    price: z.number(),
-    createdAt: z.string(), // You can use a more specific date schema if needed
-    updatedAt: z.string(), // You can use a more specific date schema if needed
-    id: z.string(),
-  })
-);
+const planSchema = z.object({
+  name: z.string(),
+  maxJobsites: z.number(),
+  price: z.number(),
+  featuresList: z.array(z.string()),
+  dueToday: z.number(),
+  tax: z.number(),
+  createdAt: z.string(),
+  updatedAt: z.string(),
+  id: z.string(),
+});
+
+const pricingSchema = z.array(planSchema);
 
 /**
   @returns {import("react-query").UseQueryResult<z.infer<pricingSchema>>}

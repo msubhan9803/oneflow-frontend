@@ -96,29 +96,3 @@ export const SUBSCRIPTION_TYPES = {
   pro: "pro",
   proPlus: "proPlus",
 };
-
-export const PLANS_FEATURES = {
-  free: [
-    "3 Jobsites Per Year",
-    "Copies of All Backflow Reports",
-    "Status & Notes on All Backflows",
-    "Appointment Tracking",
-    "Auto Annual Testing",
-  ],
-  pro: [
-    "10 Jobsites Per Year",
-    "Copies of All Backflow Reports",
-    "Status & Notes on All Backflows",
-    "Appointment Tracking",
-    "Auto Annual Testing",
-  ],
-  proPlus: [
-    "Unlimited Jobsites",
-    "Copies of All Backflow Reports",
-    "Status & Notes on All Backflows",
-    "Appointment Tracking",
-    "Auto Annual Testing",
-    "Priority Booking",
-    "Online Scheduling",
-  ],
-};

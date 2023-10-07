@@ -2,14 +2,17 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import DowngradeModal from "@/components/upgrade-plan/DowngradeModal";
 import UpgradeModal from "@/components/upgrade-plan/UpgradeModal";
-import { PLANS_FEATURES, SUBSCRIPTION_TYPES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import { SUBSCRIPTION_TYPES } from "@/lib/constants";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
 import { useRouter } from "next/router";
+import { useState } from "react";
 
 export default function UpgradePlan() {
   const router = useRouter();
+
+  const [selectedPlan, setSelectedPlan] = useState();
 
   const { data: subscriptions, isLoading: subscriptionsLoading } =
     useSubscriptions();
@@ -108,6 +111,7 @@ export default function UpgradePlan() {
                           data-bs-target="#up_downgradePlanModal"
                           href="#"
                           className="btn btn-sm btn-soft-dark me-3 br-100"
+                          onClick={() => setSelectedPlan(subscription)}
                         >
                           Downgrade to{" "}
                           {capitalize(
@@ -120,17 +124,15 @@ export default function UpgradePlan() {
                       <p className="fw-normal text-dark fs-5">
                         Included in plan
                       </p>
-                      {PLANS_FEATURES[subscription.name]?.map(
-                        (feature, index) => (
-                          <div
-                            className="d-flex mb-2"
-                            key={`features-${subscription.name}-${index}`}
-                          >
-                            <i className="bi bi-check-circle me-2 text-primary" />{" "}
-                            <span className="fw-light">{feature}</span>
-                          </div>
-                        )
-                      )}
+                      {subscription.featuresList?.map((feature, index) => (
+                        <div
+                          className="d-flex mb-2"
+                          key={`features-${subscription.name}-${index}`}
+                        >
+                          <i className="bi bi-check-circle me-2 text-primary" />{" "}
+                          <span className="fw-light">{feature}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -141,7 +143,7 @@ export default function UpgradePlan() {
       </div>
 
       {/* Modals */}
-      <DowngradeModal />
+      <DowngradeModal selectedPlan={selectedPlan} />
       <UpgradeModal />
 
       <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
