@@ -22,7 +22,7 @@ export default function useStats(options = {}) {
     ["stats", authHeaders?.Authorization, role],
     () =>
       axios
-        .post(`${BACKEND_URL}/v1/settings/getStatsForAdmin`, null, {
+        .get(`${BACKEND_URL}/v1/settings/getStatsForAdmin`, {
           headers: authHeaders,
         })
         .then((res) => res.data),
