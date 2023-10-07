@@ -81,7 +81,11 @@ export default function UpgradePlan() {
                           ? "Free forever"
                           : "per year"}
                       </p>
-                      {index < plans.length - 1 && (
+                      {index >
+                        plans.findIndex(
+                          (plan) =>
+                            plan.id === user?.currentSubscriptionPlan?.id
+                        ) && (
                         <a
                           data-bs-toggle="modal"
                           data-bs-target="#up_upgradePlanModal"
@@ -90,11 +94,15 @@ export default function UpgradePlan() {
                         >
                           Upgrade to{" "}
                           {capitalize(
-                            camelCaseToRegularCase(plans[index + 1].name)
+                            camelCaseToRegularCase(subscription.name)
                           )}
                         </a>
                       )}
-                      {index > 0 && (
+                      {index <
+                        plans.findIndex(
+                          (plan) =>
+                            plan.id === user?.currentSubscriptionPlan?.id
+                        ) && (
                         <a
                           data-bs-toggle="modal"
                           data-bs-target="#up_downgradePlanModal"
@@ -103,7 +111,7 @@ export default function UpgradePlan() {
                         >
                           Downgrade to{" "}
                           {capitalize(
-                            camelCaseToRegularCase(plans[index - 1].name)
+                            camelCaseToRegularCase(subscription.name)
                           )}
                         </a>
                       )}
