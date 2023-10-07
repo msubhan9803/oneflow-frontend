@@ -31,7 +31,7 @@ export default function AccountSettings() {
                   : camelCaseToRegularCase(user?.accountType)}
               </span>
             </div>
-            {role === "admin" && stats && (
+            {role === "admin" && (
               <div className="row mb-5">
                 <div className="col-sm-4 col-6 mb-lg-0 mb-4">
                   <div className="d-flex align-items-center">
@@ -41,7 +41,7 @@ export default function AccountSettings() {
                         Total Customers
                       </p>
                       <p className="mb-0 display-4 fw-normal text-dark">
-                        {stats?.totalCustomersCount}
+                        {stats?.totalCustomersCount || "_"}
                       </p>
                     </div>
                   </div>
@@ -54,7 +54,7 @@ export default function AccountSettings() {
                         Total Revenue
                       </p>
                       <p className="mb-0 display-4 fw-normal text-dark">
-                        ${stats?.totalRevenue.toLocaleString()}
+                        ${stats?.totalRevenue.toLocaleString() || "_,___"}
                       </p>
                     </div>
                   </div>
@@ -66,7 +66,9 @@ export default function AccountSettings() {
                       <p className="text-intro text-uppercase text-dark mb-0">
                         Total Tests Issued
                       </p>
-                      <p className="mb-0 fs-1 text-dark">{stats?.totalTests}</p>
+                      <p className="mb-0 fs-1 text-dark">
+                        {stats?.totalTests || "_"}
+                      </p>
                     </div>
                   </div>
                 </div>
