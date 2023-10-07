@@ -13,7 +13,7 @@ import useDebounce from "@/lib/hooks/useDebounce";
 import useResendEmail from "@/lib/users/useResendEmail";
 import useUsers from "@/lib/users/useUsers";
 import useVerifyUser from "@/lib/users/useVerifyUser";
-import { capitalize } from "@/lib/utils";
+import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
@@ -264,7 +264,9 @@ export default function Customers() {
                           <td>
                             <a href="#">
                               <span className="badge bg-soft-secondary rounded-pill status-badge">
-                                {customer.currentSubscriptionPlan.name}
+                                {camelCaseToRegularCase(
+                                  customer.currentSubscriptionPlan.name
+                                )}
                               </span>
                             </a>
                           </td>
