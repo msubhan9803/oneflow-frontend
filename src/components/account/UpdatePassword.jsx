@@ -16,8 +16,6 @@ export default function UpdatePassword() {
     error,
   } = useChangePassword();
 
-  console.log(data, error);
-
   const formik = useFormik({
     initialValues: {
       currentPassword: "",
