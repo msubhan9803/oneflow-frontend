@@ -4,7 +4,7 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
 import { BACKEND_URL } from "../constants";
 import { z } from "zod";
 
-const planSchema = z.object({
+export const planSchema = z.object({
   name: z.string(),
   maxJobsites: z.number(),
   price: z.number(),

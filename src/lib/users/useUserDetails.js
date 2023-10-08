@@ -3,6 +3,7 @@ import { useQuery } from "react-query";
 import { BACKEND_URL } from "../constants";
 import useAuthHeaders from "../hooks/useAuthHeaders";
 import { z } from "zod";
+import { planSchema } from "../subscription/useSubscriptions";
 
 const userSchema = z.object({
   netPaymentTerm: z.object({
@@ -12,6 +13,16 @@ const userSchema = z.object({
     email: z.string(),
     paymentTerms: z.string(),
   }),
+  stripe: {
+    cardBrand: z.string(),
+    cardExpMonth: z.string(),
+    cardExpYear: z.string(),
+    cardLast4: z.string(),
+    country: z.string(),
+    paymentMethodId: z.string(),
+    stripeCustomerId: z.string(),
+    zipCode: z.string(),
+  },
   role: z.string(),
   isEmailVerified: z.boolean(),
   isAccountEnabled: z.boolean(),
@@ -24,24 +35,7 @@ const userSchema = z.object({
   phoneNumber: z.string(),
   companyName: z.string().optional().nullable(),
   isTermsAndConditionsAccepted: z.boolean(),
-  currentSubscriptionPlan: z
-    .object({
-      name: z.string(),
-      maxJobsites: z.number(),
-      price: z.number(),
-      createdAt: z.string(),
-      updatedAt: z.string(),
-      id: z.string(),
-    })
-    .optional()
-    .nullable(),
-  subscriptionsTracking: z.array(
-    z.object({
-      _id: z.string(),
-      subscribedPlan: z.string(),
-      subscriptionStartedDate: z.string(),
-    })
-  ),
+  currentSubscriptionPlan: planSchema,
   isNetTermsApprovedByAdmin: z.string().optional().nullable(),
   createdAt: z.string(),
   updatedAt: z.string(),

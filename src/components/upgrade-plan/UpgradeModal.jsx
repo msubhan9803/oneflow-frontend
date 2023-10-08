@@ -1,4 +1,8 @@
-export default function UpgradeModal() {
+import useAuth from "@/lib/hooks/useAuth";
+
+export default function UpgradeModal({ selectedPlan }) {
+  const { user } = useAuth();
+
   return (
     <div
       id="up_upgradePlanModal"
@@ -41,13 +45,19 @@ export default function UpgradeModal() {
                 <br /> Next payment 27 September, 2024
               </p>
             </div>
-            <div className="pt-3">
-              <p className="mb-0 text-intro fs-5">Payment Method</p>
-              <div className="d-flex align-items-center justify-content-between">
-                <p className="fw-light text-dark mb-0">Visa ****7621</p>
-                <a href="#">Change</a>
+            {user?.stripe?.cardBrand ? (
+              <div className="pt-3">
+                <p className="mb-0 text-intro fs-5">Payment Method</p>
+                <div className="d-flex align-items-center justify-content-between">
+                  <p className="fw-light text-dark mb-0">
+                    {user.stripe.cardBrand} ****7621
+                  </p>
+                  <a href="#">Change</a>
+                </div>
               </div>
-            </div>
+            ) : (
+              <div></div>
+            )}
           </div>
           <div className="modal-footer justify-content-center p-3">
             <button

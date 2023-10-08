@@ -94,6 +94,7 @@ export default function UpgradePlan() {
                           data-bs-target="#up_upgradePlanModal"
                           href="#"
                           className="btn btn-sm btn-soft-primary me-3 br-100"
+                          onClick={() => setSelectedPlan(subscription)}
                         >
                           Upgrade to{" "}
                           {capitalize(
@@ -144,7 +145,7 @@ export default function UpgradePlan() {
 
       {/* Modals */}
       <DowngradeModal selectedPlan={selectedPlan} />
-      <UpgradeModal />
+      <UpgradeModal selectedPlan={selectedPlan} />
 
       <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
     </DashboardLayout>

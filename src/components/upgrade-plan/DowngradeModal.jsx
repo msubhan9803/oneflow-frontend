@@ -1,9 +1,9 @@
+import useAuth from "@/lib/hooks/useAuth";
 import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
-import useUserDetails from "@/lib/users/useUserDetails";
 import { toast } from "react-toastify";
 
 export default function DowngradeModal({ selectedPlan }) {
-  const { refetch } = useUserDetails();
+  const { refetchUserDetails } = useAuth();
 
   const { mutate: downgrade } = useDowngradePlan();
 
@@ -11,7 +11,7 @@ export default function DowngradeModal({ selectedPlan }) {
     downgrade(selectedPlan?.id, {
       onSuccess: (data) => {
         toast.success(data.message);
-        refetch();
+        refetchUserDetails();
         document.querySelector("#close-downgrade-modal").click();
       },
       onError: (error) => {
