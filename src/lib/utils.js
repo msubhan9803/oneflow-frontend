@@ -194,3 +194,22 @@ export function slugify(str) {
     .replace(/[^\w ]+/g, "")
     .replace(/ +/g, "-");
 }
+
+/**
+ * Removes falsy keys from an object and returns a new object with truthy keys.
+ *
+ * @param {Object} obj - The input object from which to remove falsy keys.
+ * @returns {Object} A new object with only the truthy keys from the input object.
+ */
+export function removeFalsyKeys(obj) {
+  // Use Object.keys() to get an array of keys
+  const keys = Object.keys(obj);
+
+  // Filter out keys with falsy values (false, undefined, null, "", 0, NaN)
+  const truthyKeys = keys.filter((key) => (obj[key] ? key : false));
+
+  // Create a new object with truthy keys using Object.fromEntries()
+  const result = Object.fromEntries(truthyKeys.map((key) => [key, obj[key]]));
+
+  return result;
+}

@@ -1,8 +1,13 @@
-import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import { BACKEND_URL, FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUpgradePlan from "@/lib/subscription/useUpgradePlan";
 import useUpdateContactDetails from "@/lib/users/useUpdateContactDetails";
-import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
+import {
+  camelCaseToRegularCase,
+  capitalize,
+  removeFalsyKeys,
+} from "@/lib/utils";
 import { useStripe } from "@stripe/react-stripe-js";
 import { CardCvcElement } from "@stripe/react-stripe-js";
 import { CardExpiryElement } from "@stripe/react-stripe-js";
@@ -27,6 +32,7 @@ export default function UpgradeModal({ selectedPlan }) {
 
   const elements = useElements();
   const stripe = useStripe();
+  const authHeaders = useAuthHeaders();
 
   const handleUpgradePlan = () => {
     upgradePlan(selectedPlan?.id, {
@@ -51,12 +57,14 @@ export default function UpgradeModal({ selectedPlan }) {
     validate: (values) =>
       user?.stripe?.cardBrand
         ? {}
-        : Object.entries(values).reduce(
-            (errors, [key, value]) => ({
-              ...errors,
-              [key]: !value && FIELD_REQUIRED_MESSAGE,
-            }),
-            {}
+        : removeFalsyKeys(
+            Object.entries(values).reduce(
+              (errors, [key, value]) => ({
+                ...errors,
+                [key]: !value && FIELD_REQUIRED_MESSAGE,
+              }),
+              {}
+            )
           ),
     onSubmit: async () => {
       if (user?.stripe?.cardBrand) {
@@ -71,41 +79,36 @@ export default function UpgradeModal({ selectedPlan }) {
       }
 
       try {
-        let paymentMethod, paymentIntent, data;
+        const data = (
+          await axios.post(
+            `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${encodeURIComponent(
+              selectedPlan.dueToday + selectedPlan.tax
+            )}`,
+            null,
+            {
+              headers: authHeaders,
+            }
+          )
+        ).data;
 
-        if (!user.isNetPaymentTermRequired) {
-          data = (
-            await axios.post(
-              `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${encodeURIComponent(
-                selectedPlan.dueToday + selectedPlan.tax
-              )}`,
-              null,
-              {
-                headers: authHeaders,
-              }
-            )
-          ).data;
+        debugger;
 
-          paymentMethod = (
-            await stripe.createPaymentMethod({
-              type: "card",
-              card: cardNumberElement,
-            })
-          ).paymentMethod;
+        const paymentMethod = (
+          await stripe.createPaymentMethod({
+            type: "card",
+            card: cardNumberElement,
+          })
+        ).paymentMethod;
 
-          const { paymentIntent: intent, error } =
-            await stripe.confirmCardPayment(data.clientSecret, {
-              payment_method: { card: cardNumberElement },
-            });
+        const { error } = await stripe.confirmCardPayment(data.clientSecret, {
+          payment_method: { card: cardNumberElement },
+        });
 
-          paymentIntent = intent;
-
-          if (error) {
-            throw error;
-          }
+        if (error) {
+          throw error;
         }
 
-        updateUserDetails(
+        await updateUserDetails(
           {
             stripe: {
               cardBrand: paymentMethod?.card.brand,
@@ -131,6 +134,7 @@ export default function UpgradeModal({ selectedPlan }) {
         console.log(error);
 
         if (error?.response?.data.error) toast.error(error.response.data.error);
+        if (error?.message) toast.error(error.message);
       }
     },
   });
