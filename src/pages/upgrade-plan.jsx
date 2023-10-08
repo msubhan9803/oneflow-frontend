@@ -2,12 +2,16 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import DowngradeModal from "@/components/upgrade-plan/DowngradeModal";
 import UpgradeModal from "@/components/upgrade-plan/UpgradeModal";
+import { SUBSCRIPTION_TYPES, stripePublishableKey } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
-import { SUBSCRIPTION_TYPES } from "@/lib/constants";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
+import { Elements } from "@stripe/react-stripe-js";
+import { loadStripe } from "@stripe/stripe-js";
 import { useRouter } from "next/router";
 import { useState } from "react";
+
+const stripePromise = loadStripe(stripePublishableKey);
 
 export default function UpgradePlan() {
   const router = useRouter();
@@ -145,7 +149,9 @@ export default function UpgradePlan() {
 
       {/* Modals */}
       <DowngradeModal selectedPlan={selectedPlan} />
-      <UpgradeModal selectedPlan={selectedPlan} />
+      <Elements stripe={stripePromise}>
+        <UpgradeModal selectedPlan={selectedPlan} />
+      </Elements>
 
       <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
     </DashboardLayout>

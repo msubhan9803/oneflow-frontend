@@ -16,6 +16,10 @@ export const planSchema = z.object({
   id: z.string(),
 });
 
+/**
+ * @typedef {z.infer<planSchema>} Plan
+ */
+
 const pricingSchema = z.array(planSchema);
 
 /**

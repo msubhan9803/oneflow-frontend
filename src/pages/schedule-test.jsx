@@ -275,7 +275,6 @@ function ScheduleTestForm() {
         );
       } catch (error) {
         console.log(error);
-        debugger;
       } finally {
       }
     },

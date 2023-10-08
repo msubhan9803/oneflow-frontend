@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 export default function DowngradeModal({ selectedPlan }) {
   const { refetchUserDetails } = useAuth();
 
-  const { mutate: downgrade } = useDowngradePlan();
+  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
 
   const handleDowngrade = () => {
     downgrade(selectedPlan?.id, {
@@ -74,6 +74,7 @@ export default function DowngradeModal({ selectedPlan }) {
               type="button"
               className="btn btn-primary btn-sm of-br"
               onClick={handleDowngrade}
+              disabled={downgrading}
             >
               Continue
             </button>

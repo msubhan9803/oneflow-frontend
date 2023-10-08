@@ -66,7 +66,8 @@ export function isWithin48Hours(date) {
  * @param {string} str
  * @returns {string}
  */
-export const capitalize = (str) => str[0].toUpperCase().concat(str.slice(1));
+export const capitalize = (str) =>
+  str?.[0]?.toUpperCase().concat(str?.slice(1));
 
 /**
  *

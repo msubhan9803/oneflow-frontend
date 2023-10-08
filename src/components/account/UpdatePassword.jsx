@@ -83,7 +83,7 @@ export default function UpdatePassword() {
           <div className="row mb-2">
             {/* Current Password */}
             <div className="col-sm-6 col-12 mb-4">
-              <div className="mb-1">
+              <div className="mb-3">
                 <div className="input-group input-group-merge">
                   <div className="form-floating">
                     <input
