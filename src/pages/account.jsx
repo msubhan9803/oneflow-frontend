@@ -94,56 +94,47 @@ export default function AccountSettings() {
                     </div>
                   </div>
                   <div className="card-body">
-                    {subscriptions?.map((subscription, index, { length }) => (
-                      <>
-                        {user?.currentSubscriptionPlan?.id ===
-                          subscription.id && (
-                          <p className="text-dark fs-3">Current plan</p>
-                        )}
-                        <div
-                          className={clsx(
-                            "card shadow-none bg-light border p-3",
-                            index < length - 1 && "mb-4"
-                          )}
-                          key={subscription.id}
-                        >
-                          <div className="row mb-3">
-                            <div className="col-sm-6">
-                              <h4 className="fs-4 fw-normal">
-                                {capitalize(
-                                  camelCaseToRegularCase(subscription.name)
-                                )}
-                              </h4>
-                              <p className="fw-light">
-                                <span className="display-4 fw-normal text-dark">
-                                  ${subscription.price}{" "}
-                                </span>
-                                per year
-                              </p>
-                            </div>
-                            <div className="col-sm-6">
-                              <p className="fw-normal text-dark fs-5">
-                                Included in plan
-                              </p>
-                              {subscription.featuresList?.map((feature) => (
-                                <div className="d-flex mb-2" key={feature}>
-                                  <i className="bi bi-check-circle me-2 text-primary" />
-                                  <span className="fw-light">{feature}</span>
-                                </div>
-                              ))}
-                            </div>
-                          </div>
-                          <div className="d-flex mb-2 pt-4 border-top">
-                            <Link
-                              href={ROUTES.upgrade_plan}
-                              className="btn btn-sm btn-dark me-3"
-                            >
-                              Change plan
-                            </Link>
-                          </div>
+                    <p className="text-dark fs-3">Current plan</p>
+                    <div className="card shadow-none bg-light border p-3">
+                      <div className="row mb-3">
+                        <div className="col-sm-6">
+                          <h4 className="fs-4 fw-normal">
+                            {capitalize(
+                              camelCaseToRegularCase(
+                                user?.currentSubscriptionPlan?.name
+                              )
+                            )}
+                          </h4>
+                          <p className="fw-light">
+                            <span className="display-4 fw-normal text-dark">
+                              ${user?.currentSubscriptionPlan?.price}{" "}
+                            </span>
+                            per year
+                          </p>
                         </div>
-                      </>
-                    ))}
+                        <div className="col-sm-6">
+                          <p className="fw-normal text-dark fs-5">
+                            Included in plan
+                          </p>
+                          {user?.currentSubscriptionPlan?.featuresList?.map(
+                            (feature) => (
+                              <div className="d-flex mb-2" key={feature}>
+                                <i className="bi bi-check-circle me-2 text-primary" />
+                                <span className="fw-light">{feature}</span>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </div>
+                      <div className="d-flex mb-2 pt-4 border-top">
+                        <Link
+                          href={ROUTES.upgrade_plan}
+                          className="btn btn-sm btn-dark me-3"
+                        >
+                          Change plan
+                        </Link>
+                      </div>
+                    </div>
                   </div>
                   <div className="card-body">
                     <p className="text-dark fs-3">Billing</p>

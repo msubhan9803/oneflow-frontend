@@ -46,10 +46,14 @@ export default function AddOrganizationModal({
         },
         {
           onSuccess: () => {
+            toast.success(
+              selectedOrganization.nameOfOrganization
+                ? "Updated organization"
+                : "Organization saved"
+            );
             refetchSettings();
             setSelectedOrganization({});
             formik.resetForm();
-            toast.success("Organization saved successfully");
             document.querySelector("#close-update-org-modal").click();
           },
         }
@@ -89,6 +93,7 @@ export default function AddOrganizationModal({
               data-bs-dismiss="modal"
               aria-label="Close"
               id="close-update-org-modal"
+              onClick={() => setSelectedOrganization({})}
             />
           </div>
           <div className="modal-body">

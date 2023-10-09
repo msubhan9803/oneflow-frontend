@@ -41,10 +41,14 @@ export default function AddTechnicianModal({
         },
         {
           onSuccess: () => {
+            toast.success(
+              selectedTechnician.technicianName
+                ? "Changes saved"
+                : "Technician saved"
+            );
             refetchSettings();
             setSelectedTechnician({});
             formik.resetForm();
-            toast.success("Technician saved successfully");
             document.querySelector("#close-update-tech-modal").click();
           },
         }
@@ -84,6 +88,7 @@ export default function AddTechnicianModal({
               data-bs-dismiss="modal"
               aria-label="Close"
               id="close-update-tech-modal"
+              onClick={() => setSelectedTechnician({})}
             />
           </div>
           <div className="modal-body">

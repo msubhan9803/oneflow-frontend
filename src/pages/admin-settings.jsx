@@ -48,7 +48,7 @@ export default function AdminSettings() {
                     </div>
                     <a
                       data-bs-toggle="modal"
-                      data-bs-target="#as_addOrgModal"
+                      data-bs-target="#update-org-modal"
                       className="btn btn-sm btn-outline-primary br-100 fs-4 d-none d-sm-block"
                     >
                       <i className="bi bi-plus-lg me-1" />
@@ -56,7 +56,7 @@ export default function AdminSettings() {
                     </a>
                     <a
                       data-bs-toggle="modal"
-                      data-bs-target="#as_addOrgModal"
+                      data-bs-target="#update-org-modal"
                       className="btn btn-primary btn-icon btn-sm d-sm-none rounded-pill d-flex"
                     >
                       <i className="bi bi-plus-lg" />
@@ -193,8 +193,9 @@ export default function AdminSettings() {
                             <a
                               href="#"
                               data-bs-toggle="modal"
-                              data-bs-target="#as_editTechModal"
+                              data-bs-target="#as_addTechModal"
                               className="fs-6 text-uppercase me-2 text-gray-700"
+                              onClick={() => setSelectedTechnician(technician)}
                             >
                               Edit
                             </a>
@@ -244,7 +245,7 @@ export default function AdminSettings() {
             },
             {
               onSuccess: () => {
-                toast.success("Deleted organization successfully");
+                toast.success("Deleted organization");
                 document.querySelector("#delete-org-modal-closer").click();
                 refetchSettings();
                 setSelectedOrganization({});
@@ -273,7 +274,7 @@ export default function AdminSettings() {
             },
             {
               onSuccess: () => {
-                toast.success("Deleted technician successfully");
+                toast.success("Deleted technician");
                 document.querySelector("#delete-tech-modal-closer").click();
                 refetchSettings();
                 setSelectedTechnician({});
