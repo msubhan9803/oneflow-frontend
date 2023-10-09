@@ -32,7 +32,7 @@ export default function useUpdateContactDetails() {
      * @returns
      */
     (data) =>
-      axios.post(`${BACKEND_URL}/v1/users/updateContactInfo`, data, {
+      axios.post(`${BACKEND_URL}/v1/users/updateStripeAndAttatchStripeCustomerIdAndPmId`, data, {
         headers: authHeaders,
       })
   );

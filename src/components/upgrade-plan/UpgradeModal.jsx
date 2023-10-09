@@ -73,7 +73,7 @@ export default function UpgradeModal({ selectedPlan }) {
       }
 
       const cardNumberElement = elements.getElement(CardNumberElement);
-
+      
       if (!stripe || !elements) {
         return;
       }
@@ -91,8 +91,6 @@ export default function UpgradeModal({ selectedPlan }) {
           )
         ).data;
 
-        debugger;
-
         const paymentMethod = (
           await stripe.createPaymentMethod({
             type: "card",
@@ -108,7 +106,7 @@ export default function UpgradeModal({ selectedPlan }) {
           throw error;
         }
 
-        await updateUserDetails(
+        updateUserDetails(
           {
             stripe: {
               cardBrand: paymentMethod?.card.brand,
