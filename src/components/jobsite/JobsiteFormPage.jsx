@@ -31,7 +31,7 @@ export default function JobsiteFormPage({ isEditMode = false }) {
             billingAddress: values.billing_address,
             autoTestAnnually: values.auto_test,
           },
-          values.street_address ? ["latitude", "longitude"] : [""]
+          values.street_address ? ["latitude", "longitude"] : ["streetAddress"]
         ),
         authHeaders,
         isEditMode
@@ -55,12 +55,19 @@ export default function JobsiteFormPage({ isEditMode = false }) {
     validationSchema: Yup.object().shape({
       jobsite_name: requiredStringSchema,
       county: requiredStringSchema,
-      street_address: requiredStringSchema,
+      street_address: Yup.string(),
       lat: Yup.number(),
       long: Yup.number(),
       billing_address: requiredStringSchema,
       auto_test: Yup.bool(),
     }),
+    validate: (values) => {
+      if (!values.street_address && (!values.lat || !values.long)) {
+        return {
+          street_address: FIELD_REQUIRED_MESSAGE,
+        };
+      }
+    },
     onSubmit: mutate,
   });
 
