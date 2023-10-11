@@ -7,7 +7,8 @@ import useAuth from "@/lib/hooks/useAuth";
 export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
   const { user, role } = useAuth();
 
-  const showExtraLinks = !disable;
+  // const showExtraLinks = !disable;
+  const showExtraLinks = false;
   const showFooter = false;
   const isScheduleTestShown =
     !user?.isNetPaymentTermRequired ||
@@ -81,11 +82,11 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   >
                     <img
                       className={clsx("me-2", disable && "opacity-50")}
-                      src="/assets/img/icons/job-sites.svg"
+                      src="/assets/img/icons/jobsites.svg"
                       style={{ width: "2rem" }}
                       alt=""
                     />
-                    <span className="nav-link-title fs-4">Job sites</span>
+                    <span className="nav-link-title fs-4">Jobsites</span>
                   </a>
                 </div>
                 <div className="nav-item">
@@ -123,24 +124,44 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   </Link>
                 </div>
                 {role === "admin" && (
-                  <div className="nav-item">
-                    <Link
-                      className={clsx(
-                        "nav-link align-items-center",
-                        disable && "disabled"
-                      )}
-                      href={ROUTES.admin_settings}
-                      data-placement="left"
-                    >
-                      <img
-                        className={clsx("me-2", disable && "opacity-50")}
-                        src="/assets/img/icons/settings.svg"
-                        style={{ width: "2rem" }}
-                        alt=""
-                      />
-                      <span className="nav-link-title fs-4">Settings</span>
-                    </Link>
-                  </div>
+                  <>
+                    <div className="nav-item">
+                      <Link
+                        className={clsx(
+                          "nav-link align-items-center",
+                          disable && "disabled"
+                        )}
+                        href={ROUTES.customers}
+                        data-placement="left"
+                      >
+                        <img
+                          className={clsx("me-2", disable && "opacity-50")}
+                          src="/assets/img/icons/customers.svg"
+                          style={{ width: "2rem" }}
+                          alt=""
+                        />
+                        <span className="nav-link-title fs-4">Customers</span>
+                      </Link>
+                    </div>
+                    <div className="nav-item">
+                      <Link
+                        className={clsx(
+                          "nav-link align-items-center",
+                          disable && "disabled"
+                        )}
+                        href={ROUTES.admin_settings}
+                        data-placement="left"
+                      >
+                        <img
+                          className={clsx("me-2", disable && "opacity-50")}
+                          src="/assets/img/icons/settings.svg"
+                          style={{ width: "2rem" }}
+                          alt=""
+                        />
+                        <span className="nav-link-title fs-4">Settings</span>
+                      </Link>
+                    </div>
+                  </>
                 )}
                 {/* Collapse */}
                 {showExtraLinks && (
