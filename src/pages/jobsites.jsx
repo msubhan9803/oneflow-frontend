@@ -456,17 +456,6 @@ export default function Jobsites() {
             style={{ width: "20rem" }}
           >
             <div className="modal-content text-center">
-              <div
-                className="position-absolute"
-                style={{ right: "1.5rem", top: "1.5rem" }}
-              >
-                <button
-                  type="button"
-                  className="btn-close"
-                  data-bs-dismiss="modal"
-                  aria-label="Close"
-                />
-              </div>
               <div className="pt-4">
                 <h2
                   className="fs-1 fw-normal text-center"
