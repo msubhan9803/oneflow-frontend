@@ -80,7 +80,7 @@ export default function Customers() {
       return;
     }
 
-    const clickableElements = ["A", "BUTTON", "INPUT"];
+    const clickableElements = ["A", "BUTTON", "INPUT", "I", "SVG", "PATH"];
     const isClickable = clickableElements.includes(event.target.tagName);
 
     if (isClickable) {

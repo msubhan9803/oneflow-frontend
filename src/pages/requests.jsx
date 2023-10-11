@@ -57,7 +57,7 @@ export default function Reqeusts() {
   const navigateToDetails = (event, request) => {
     event.stopPropagation();
 
-    const clickableElements = ["A", "BUTTON", "INPUT"];
+    const clickableElements = ["A", "BUTTON", "INPUT", "I", "SVG", "PATH"];
     const isClickable = clickableElements.includes(event.target.tagName);
 
     if (isClickable) {
