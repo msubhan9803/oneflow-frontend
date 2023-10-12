@@ -53,7 +53,7 @@ const stripePromise = loadStripe(stripePublishableKey);
 
 export default function ScheduleTest() {
   return (
-    <DashboardLayout title="Schedule Test - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center">
           <div className="col-lg-12 col-12">
@@ -72,7 +72,7 @@ export default function ScheduleTest() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </>
   );
 }
 
@@ -1089,4 +1089,6 @@ function Question({ label, valueKey, formik }) {
   );
 }
 
-ScheduleTest.auth = true;
+ScheduleTest.getLayout = (page) => (
+  <DashboardLayout title="Schedule Test - One Flow">{page}</DashboardLayout>
+);

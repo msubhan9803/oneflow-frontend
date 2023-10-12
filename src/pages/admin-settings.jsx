@@ -23,7 +23,7 @@ export default function AdminSettings() {
   const [selectedTechnician, setSelectedTechnician] = useState({});
 
   return (
-    <DashboardLayout title="Settings - One Flow">
+    <>
       <div className="content container mb-8">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-sm-12 col-lg-12">
@@ -284,6 +284,10 @@ export default function AdminSettings() {
         }}
         isLoading={updatingSettings}
       />
-    </DashboardLayout>
+    </>
   );
 }
+
+AdminSettings.getLayout = (page) => (
+  <DashboardLayout title="Settings - One Flow">{page}</DashboardLayout>
+);

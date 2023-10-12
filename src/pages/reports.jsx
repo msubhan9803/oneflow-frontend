@@ -233,7 +233,7 @@ export default function Reports() {
   };
 
   return (
-    <DashboardLayout title="All Reports - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-sm-12 col-lg-12">
@@ -412,6 +412,10 @@ export default function Reports() {
         </div>
         {/* End Row */}
       </div>
-    </DashboardLayout>
+    </>
   );
 }
+
+Reports.getLayout = (page) => (
+  <DashboardLayout title="All Reports - One Flow">{page}</DashboardLayout>
+);

@@ -106,7 +106,7 @@ export default function CheckStatus({ id }) {
   };
 
   return (
-    <DashboardLayout title="Check Status - One Flow">
+    <>
       <div className="content container mb-10">
         <div className="row justify-content-center pt-3">
           <div className="col-lg-6 col-12">
@@ -218,7 +218,7 @@ export default function CheckStatus({ id }) {
         </div>
         {/* End Row */}
       </div>
-    </DashboardLayout>
+    </>
   );
 }
 
@@ -232,4 +232,6 @@ export const getServerSideProps = async (ctx) => {
   };
 };
 
-CheckStatus.auth = true;
+CheckStatus.getLayout = (page) => (
+  <DashboardLayout title="Check Status - One Flow">{page}</DashboardLayout>
+);

@@ -45,7 +45,7 @@ export default function RequestDetails({ id }) {
   const { mutate: deleteTest } = useDeleteTest();
 
   return (
-    <DashboardLayout title="Request Details - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center">
           <div className="col-lg-12 col-12">
@@ -620,7 +620,7 @@ export default function RequestDetails({ id }) {
 
       {/* Loading Screen */}
       <LoadingScreen show={isLoading || !request} />
-    </DashboardLayout>
+    </>
   );
 }
 
@@ -630,4 +630,6 @@ export const getServerSideProps = (ctx) => ({
   },
 });
 
-RequestDetails.auth = true;
+RequestDetails.getLayout = (page) => (
+  <DashboardLayout title="Request Details - One Flow">{page}</DashboardLayout>
+);

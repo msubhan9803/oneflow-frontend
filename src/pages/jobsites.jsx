@@ -1,16 +1,12 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import { BACKEND_URL, JOBSITE_STATUS_TYPES, ROUTES } from "@/lib/constants";
+import { BACKEND_URL, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useCounties from "@/lib/jobsite/useCounties";
 import useJobsites from "@/lib/jobsite/useJobsites";
-import {
-  addDurationToDate,
-  camelCaseToRegularCase,
-  formatDate,
-} from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import Link from "next/link";
@@ -94,7 +90,7 @@ export default function Jobsites() {
   const isAdmin = role === "admin";
 
   return (
-    <DashboardLayout title="Jobsites - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center pt-3">
           <div className="col-12 col-lg-12">
@@ -593,8 +589,10 @@ export default function Jobsites() {
           </div>
         </div>
       </div>
-    </DashboardLayout>
+    </>
   );
 }
 
-Jobsites.auth = true;
+Jobsites.getLayout = (page) => (
+  <DashboardLayout title="Jobsites - One Flow">{page}</DashboardLayout>
+);

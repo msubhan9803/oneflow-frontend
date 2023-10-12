@@ -25,7 +25,7 @@ export default function UpgradePlan() {
 
   return (
     <Elements stripe={stripePromise}>
-      <DashboardLayout title="Upgrade Plan - One Flow">
+      <>
         <div className="content container mb-8">
           <div className="row justify-content-center">
             <div className="col-lg-12 col-12">
@@ -153,7 +153,11 @@ export default function UpgradePlan() {
         <UpgradeModal selectedPlan={selectedPlan} />
 
         <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
-      </DashboardLayout>
+      </>
     </Elements>
   );
 }
+
+UpgradePlan.getLayout = (page) => (
+  <DashboardLayout title="Upgrade Plan - One Flow">{page}</DashboardLayout>
+);

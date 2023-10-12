@@ -5,21 +5,26 @@ import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 import { useState } from "react";
 import useWindowWidth from "@/lib/hooks/useWindowWidth";
+import useJobsites from "@/lib/jobsite/useJobsites";
 
 export default function DashboardLayout({ title, children, disableSidebar }) {
   const [isOpen, setIsOpen] = useState(false);
   const windowWidth = useWindowWidth(640);
   const isMobile = windowWidth < 1024;
+  const { data: jobsites } = useJobsites();
+  const hasJobsites = jobsites.totalResults > 0;
 
   return (
     <>
-      <Head>
-        <title>{title}</title>
-      </Head>
+      {title && (
+        <Head>
+          <title>{title}</title>
+        </Head>
+      )}
       <Header setIsOpen={setIsOpen} isOpen={isOpen} isMobile={isMobile} />
       <main id="content" role="main" className="main">
         <Sidebar
-          disable={disableSidebar}
+          disable={disableSidebar || !hasJobsites}
           isOpen={windowWidth >= 1024 || isOpen}
           isMobile={isMobile}
           setIsOpen={setIsOpen}

@@ -98,7 +98,7 @@ export default function Customers() {
   const { mutate: verifyUser, isLoading: verfiying } = useVerifyUser();
 
   return (
-    <DashboardLayout title="Customers - One Flow">
+    <>
       <div className="content container mb-6">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-lg-12">
@@ -439,9 +439,10 @@ export default function Customers() {
       <NewCustomer refetch={refetch} />
       <CustomerDetails customer={selectedCustomer} refetch={refetch} />
       <FilterBar filters={filters} setFilters={setFilters} />
-    </DashboardLayout>
+    </>
   );
 }
 
-Customers.auth = true;
-Customers.adminOnly = true;
+Customers.getLayout = (page) => (
+  <DashboardLayout title="Customers - One Flow">{page}</DashboardLayout>
+);

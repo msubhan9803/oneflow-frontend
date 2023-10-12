@@ -8,6 +8,7 @@ import { omit } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
+import Head from "next/head";
 import { useRouter } from "next/router";
 import { useMutation, useQuery } from "react-query";
 import * as Yup from "yup";
@@ -96,10 +97,7 @@ export default function JobsiteFormPage({ isEditMode = false }) {
   const { data: jobsites } = useJobsites();
 
   return (
-    <DashboardLayout
-      title={isEditMode ? "Edit Jobsite - One Flow" : "Add Jobsite - One Flow"}
-      disableSidebar={jobsites.totalResults < 1}
-    >
+    <>
       <div className="content container mb-10">
         <div className="row justify-content-center pt-3">
           <div className="col-lg-6 col-12">
@@ -311,6 +309,6 @@ export default function JobsiteFormPage({ isEditMode = false }) {
         </div>
         {/* End Row */}
       </div>
-    </DashboardLayout>
+    </>
   );
 }

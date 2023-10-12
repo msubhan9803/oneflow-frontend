@@ -183,7 +183,7 @@ export default function Reqeusts() {
   );
 
   return (
-    <DashboardLayout title="All requests - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-lg-12">
@@ -372,8 +372,10 @@ export default function Reqeusts() {
         </div>
         {/* End Row */}
       </div>
-    </DashboardLayout>
+    </>
   );
 }
 
-Reqeusts.auth = true;
+Requests.getLayout = (page) => (
+  <DashboardLayout title="All requests - One Flow">{page}</DashboardLayout>
+);

@@ -94,7 +94,7 @@ export default function ReportDetails() {
   }, [status, debouncedSearchTerm, sortBy]);
 
   return (
-    <DashboardLayout title="Report Details - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center">
           <div className="col-lg-12 col-12">
@@ -513,6 +513,10 @@ export default function ReportDetails() {
       <NotesDrawer jobsiteId={report?.jobsiteRef?.id} />
 
       <LoadingScreen show={isLoading || !report} />
-    </DashboardLayout>
+    </>
   );
 }
+
+ReportDetails.getLayout = (page) => (
+  <DashboardLayout title="Report Details - One Flow">{page}</DashboardLayout>
+);

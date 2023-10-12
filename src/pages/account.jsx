@@ -16,7 +16,7 @@ export default function AccountSettings() {
   const { role, user } = useAuth();
 
   return (
-    <DashboardLayout title="My Account - One Flow">
+    <>
       <div className="content container mb-8">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-sm-12 col-lg-12">
@@ -156,6 +156,10 @@ export default function AccountSettings() {
         </div>
         {/* End Row */}
       </div>
-    </DashboardLayout>
+    </>
   );
 }
+
+AccountSettings.getLayout = (page) => (
+  <DashboardLayout title="My Account - One Flow">{page}</DashboardLayout>
+);

@@ -2,6 +2,7 @@ import Backflows from "@/components/jobsite/Backflows";
 import CreateNote from "@/components/jobsite/CreateNote";
 import DeleteNote from "@/components/jobsite/DeleteNote";
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useJobsite from "@/lib/jobsite/useJobsite";
@@ -18,19 +19,11 @@ export default function JobsiteDetails({ id }) {
   const { user } = useAuth();
 
   if (isLoading) {
-    return (
-      <DashboardLayout title="Jobsite Details - One Flow">
-        <div class="d-flex vh-100 justify-content-center align-items-center">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
-        </div>
-      </DashboardLayout>
-    );
+    return <LoadingScreen show={true} />;
   }
 
   return (
-    <DashboardLayout title="Jobsite Details - One Flow">
+    <>
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-lg-12">
@@ -221,10 +214,12 @@ export default function JobsiteDetails({ id }) {
         {/* DELETE NOTE MODAL */}
         <DeleteNote id={noteId} onSuccess={refetchNotes} />
       </div>
-    </DashboardLayout>
+    </>
   );
 }
 
 export const getServerSideProps = (ctx) => ({ props: { id: ctx.params.id } });
 
-JobsiteDetails.auth = true;
+JobsiteDetails.getLayout = (page) => (
+  <DashboardLayout title="Jobsite Details - One Flow">{page}</DashboardLayout>
+);

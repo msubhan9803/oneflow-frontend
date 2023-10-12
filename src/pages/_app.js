@@ -62,9 +62,11 @@ function Inner({ Component, pageProps }) {
       />
     );
 
+  const getLayout = Component.getLayout || ((page) => page);
+
   return (
     <>
-      <Component {...pageProps} />
+      {getLayout(<Component {...pageProps} />)}
       <Script
         src="https://one-flow-bucket.s3.us-east-2.amazonaws.com/code/js/vendor.min-v8.js"
         defer

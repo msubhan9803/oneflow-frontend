@@ -14,7 +14,7 @@ export default function RequestConfirmation() {
   const { data, isLoading } = useRequest(router.query.id, "service_number");
 
   return (
-    <DashboardLayout title="Request Confirmation - One Flow">
+    <>
       <div className="content container mb-8">
         <div className="row justify-content-center">
           <div className="col-lg-12 col-12">
@@ -206,8 +206,12 @@ export default function RequestConfirmation() {
       </div>
 
       <LoadingScreen show={isLoading || !data} />
-    </DashboardLayout>
+    </>
   );
 }
 
-RequestConfirmation.auth = true;
+RequestConfirmation.getLayout = (page) => (
+  <DashboardLayout title="Request Confirmation - One Flow">
+    {page}
+  </DashboardLayout>
+);
