@@ -40,7 +40,10 @@ export default function RequestDetails({ id }) {
     refetch: refetchRequest,
   } = useRequest(id, "service_number");
 
-  const { data: logs } = useRequestLogs(request?.id, "id");
+  const { data: logs, refetch: refetchLogs } = useRequestLogs(
+    request?.id,
+    "id"
+  );
 
   const { mutate: deleteTest } = useDeleteTest();
 
@@ -566,14 +569,32 @@ export default function RequestDetails({ id }) {
       {/* Modals */}
       {isAdmin && (
         <>
-          <UpdateStatusModal onSuccess={refetchRequest} id={request?.id} />
+          <UpdateStatusModal
+            onSuccess={() => {
+              refetchRequest();
+              refetchLogs();
+            }}
+            id={request?.id}
+          />
           <ApplyTripFeeModal
-            refetchRequest={refetchRequest}
+            refetchRequest={() => {
+              refetchRequest();
+              refetchLogs();
+            }}
             request={request}
           />
-          <AddTestsModal refetchRequest={refetchRequest} id={request?.id} />
+          <AddTestsModal
+            refetchRequest={() => {
+              refetchRequest();
+              refetchLogs();
+            }}
+            id={request?.id}
+          />
           <ConfirmRequestModal
-            refetchRequest={refetchRequest}
+            refetchRequest={() => {
+              refetchRequest();
+              refetchLogs();
+            }}
             request={request}
           />
           <ConfirmModal
