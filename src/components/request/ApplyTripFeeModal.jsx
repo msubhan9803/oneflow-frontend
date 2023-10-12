@@ -1,12 +1,18 @@
 import useApplyTripFee from "@/lib/tests/useApplyTripFee";
+import useBackendCalculations from "@/lib/tests/useBackendCalculations";
 
-export default function ApplyTripFeeModal({ refetchRequest, id }) {
+export default function ApplyTripFeeModal({ refetchRequest, request }) {
   const { mutate: applyTripFee } = useApplyTripFee();
 
+  const { data: backendCalculations } = useBackendCalculations(
+    request?.jobsiteId?.id,
+    1
+  );
+
   const handleClick = () => {
-    applyTripFee(id, {
+    applyTripFee(request?.id, {
       onSuccess: () => {
-        document.querySelector("#close-modal").click();
+        document.querySelector("#close-trip-modal").click();
         refetchRequest();
       },
     });
@@ -27,17 +33,6 @@ export default function ApplyTripFeeModal({ refetchRequest, id }) {
         role="document"
       >
         <div className="modal-content text-center">
-          <div
-            className="position-absolute"
-            style={{ right: "1.5rem", top: "1.5rem" }}
-          >
-            <button
-              type="button"
-              className="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            />
-          </div>
           <div className="pt-4">
             <h2 className="fs-1 fw-normal text-center">Apply a trip fee</h2>
           </div>
@@ -48,7 +43,8 @@ export default function ApplyTripFeeModal({ refetchRequest, id }) {
               alt=""
             />
             <p className="fw-normal">
-              Charge Charlie Harrell a trip fee of $50.00?
+              Charge {request?.createdByUser?.fullName} a trip fee of $
+              {backendCalculations?.ratePerBackflowTest.toFixed(2)}?
             </p>
           </div>
           <div className="modal-footer justify-content-center p-3">
@@ -56,7 +52,7 @@ export default function ApplyTripFeeModal({ refetchRequest, id }) {
               type="button"
               className="btn btn-soft-secondary btn-sm br-100"
               data-bs-dismiss="modal"
-              id="close-modal"
+              id="close-trip-modal"
             >
               No, cancel
             </button>

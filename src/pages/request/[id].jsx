@@ -567,7 +567,10 @@ export default function RequestDetails({ id }) {
       {isAdmin && (
         <>
           <UpdateStatusModal onSuccess={refetchRequest} id={request?.id} />
-          <ApplyTripFeeModal refetchRequest={refetchRequest} id={request?.id} />
+          <ApplyTripFeeModal
+            refetchRequest={refetchRequest}
+            request={request}
+          />
           <AddTestsModal refetchRequest={refetchRequest} id={request?.id} />
           <ConfirmRequestModal
             refetchRequest={refetchRequest}
