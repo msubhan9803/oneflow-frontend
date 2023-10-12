@@ -18,7 +18,7 @@ import { useState } from "react";
 import { z } from "zod";
 
 export default function Reports() {
-  const { role, user } = useAuth();
+  const { role } = useAuth();
   const router = useRouter();
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -270,7 +270,11 @@ export default function Reports() {
                       id="repU_searchInput"
                       type="text"
                       className="form-control"
-                      placeholder="Search..."
+                      placeholder={
+                        role === "admin"
+                          ? "Search name or request no."
+                          : "Search request no."
+                      }
                       aria-label="Search users"
                       value={searchTerm}
                       onChange={(event) => setSearchTerm(event.target.value)}
