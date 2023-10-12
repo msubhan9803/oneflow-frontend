@@ -213,3 +213,14 @@ export function removeFalsyKeys(obj) {
 
   return result;
 }
+
+export function formatISODateToMMDDYY(isoDateString) {
+  if (!isoDateString) return "N/A";
+
+  const date = new Date(isoDateString);
+  const year = date.getFullYear() % 100; // Get the last two digits of the year
+  const month = (date.getMonth() + 1).toString().padStart(2, "0"); // Month is 0-indexed
+  const day = date.getDate().toString().padStart(2, "0");
+
+  return `${month}/${day}/${year}`;
+}

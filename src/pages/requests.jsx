@@ -9,7 +9,12 @@ import {
 import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useRequests from "@/lib/tests/useRequests";
-import { camelCaseToRegularCase, capitalize, formatDate } from "@/lib/utils";
+import {
+  camelCaseToRegularCase,
+  capitalize,
+  formatDate,
+  formatISODateToMMDDYY,
+} from "@/lib/utils";
 import clsx from "clsx";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -104,6 +109,9 @@ export default function Requests() {
         >
           {camelCaseToRegularCase(request.currentStatus)}
         </span>
+        <p className="text-small text-dark text-uppercase mb-0 mt-1">
+          VALID UNTIL: {formatISODateToMMDDYY(request.validUntilDate)}
+        </p>
       </td>
     </tr>
   );
