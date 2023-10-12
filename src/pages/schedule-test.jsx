@@ -304,8 +304,8 @@ function ScheduleTestForm() {
     )
       ? settings?.rushFee
       : 0,
-    tax: settings?.tax || 0,
-    serviceFee: settings?.serviceFee || 0,
+    tax: 0,
+    serviceFee: 0,
   };
 
   const getTotalCost = () =>
@@ -909,32 +909,6 @@ function ScheduleTestForm() {
                 <div>
                   <span className="fs-3 text-dark fee">
                     ${cost_summary.rushFee.toFixed(2)}
-                  </span>
-                </div>
-              </div>
-              {/* TAXES */}
-              <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                {/* Left: Fee desciption */}
-                <div className="text-dark">
-                  <span>Taxes</span>
-                </div>
-                {/* Right: Fees */}
-                <div>
-                  <span className="fs-3 text-dark fee">
-                    ${cost_summary?.tax.toFixed(2)}
-                  </span>
-                </div>
-              </div>
-              {/* SERVICE FEE */}
-              <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                {/* Left: Fee desciption */}
-                <div className="text-dark">
-                  <span>Service fee</span>
-                </div>
-                {/* Right: Fees */}
-                <div>
-                  <span className="fs-3 text-dark fee">
-                    ${cost_summary.serviceFee.toFixed(2)}
                   </span>
                 </div>
               </div>
