@@ -96,3 +96,5 @@ export const SUBSCRIPTION_TYPES = {
   pro: "pro",
   proPlus: "proPlus",
 };
+
+export const MAX_BACKFLOWS = 99;

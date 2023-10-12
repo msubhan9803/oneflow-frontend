@@ -6,6 +6,7 @@ import {
   YES_NO_ANSWERS,
   stripePublishableKey,
   BACKEND_URL,
+  MAX_BACKFLOWS,
 } from "@/lib/constants";
 import { toast } from "react-toastify";
 
@@ -140,7 +141,7 @@ function ScheduleTestForm() {
       time: requiredStringSchema,
       quantity: Yup.number()
         .min(1, "Quantity must be at least 1.")
-        .max(5, "Quantity must be less than 5.")
+        .max(MAX_BACKFLOWS, `Quantity must be less than ${MAX_BACKFLOWS + 1}.`)
         .required(FIELD_REQUIRED_MESSAGE),
       // report: Yup.mixed().required(FIELD_REQUIRED_MESSAGE),
       new_installation: requiredStringSchema.oneOf(
@@ -537,7 +538,10 @@ function ScheduleTestForm() {
                         onClick={() =>
                           formik.setFieldValue(
                             "quantity",
-                            Math.min((formik.values.quantity || 0) + 1, 5)
+                            Math.min(
+                              (formik.values.quantity || 0) + 1,
+                              MAX_BACKFLOWS
+                            )
                           )
                         }
                         type="button"
