@@ -300,7 +300,7 @@ export default function ReportDetails() {
                       id="repAD_searchInput"
                       type="text"
                       className="form-control"
-                      placeholder="Search..."
+                      placeholder="Search serial no."
                       aria-label="Search users"
                       value={searchTerm}
                       onChange={(event) => setSearchTerm(event.target.value)}
@@ -454,7 +454,7 @@ export default function ReportDetails() {
                 >
                   {isBackflowsLoading || isBackflowsFetching
                     ? "Loading..."
-                    : "No results found"}
+                    : "No reports found"}
                   <LoadingScreen
                     show={isBackflowsLoading || isBackflowsFetching}
                     absolute
