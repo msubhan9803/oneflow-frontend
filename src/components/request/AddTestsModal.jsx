@@ -1,20 +1,22 @@
 import useAddExtraTests from "@/lib/tests/useAddExtraTests";
 import { useState } from "react";
 
+const MAX_TESTS = 50;
+
 export default function AddTestsModal({ refetchRequest, id }) {
   const { mutate: addExtraTests, isLoading } = useAddExtraTests();
 
   const [number, setNumber] = useState(1);
 
   const increaseNumber = () => {
-    setNumber((n) => Math.min(n + 1, 5));
+    setNumber((n) => Math.min(n + 1, MAX_TESTS));
   };
   const decreaseNumber = () => {
     setNumber((n) => Math.max(n - 1, 1));
   };
 
   const handleClick = () => {
-    addExtraTests([id, Math.max(1, Math.min(5, number))], {
+    addExtraTests([id, Math.max(1, Math.min(MAX_TESTS, number))], {
       onSuccess: () => {
         document.querySelector("button#close-add-test-modal").click();
         setNumber(1);
@@ -38,17 +40,6 @@ export default function AddTestsModal({ refetchRequest, id }) {
         role="document"
       >
         <div className="modal-content text-center">
-          <div
-            className="position-absolute"
-            style={{ right: "1.5rem", top: "1.5rem" }}
-          >
-            <button
-              type="button"
-              className="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            />
-          </div>
           <div className="pt-4">
             <h2 className="fs-1 fw-normal text-center">Additional tests</h2>
             <p>Enter the amount below</p>
@@ -61,7 +52,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
                   <input
                     className="js-result form-control form-control-quantity-counter"
                     min={1}
-                    max={5}
+                    max={MAX_TESTS}
                     type="number"
                     value={number}
                     onChange={(event) => setNumber(+event.target.value)}
