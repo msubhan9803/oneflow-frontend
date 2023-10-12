@@ -39,12 +39,12 @@ export default function CheckStatus({ id }) {
     pending: (
       <div id="status-pending" className="d-flex flex-column">
         <div className="d-flex align-items-center mb-3">
-          <span className="status-icon me-3 bg-secondary p-3">
+          <span className="status-icon me-2 bg-secondary p-3">
             <i className="bi bi-question-lg" />
           </span>
           <p className="mb-0 fs-3 text-dark">Pending</p>
         </div>
-        <div className="col-sm-4 col-8">
+        <div className="col-sm-6 col-8">
           <p className="status-text">{data?.statusTracking.pending.message}</p>
         </div>
       </div>
@@ -52,12 +52,12 @@ export default function CheckStatus({ id }) {
     scheduled: (
       <div id="status-scheduled" className="d-flex flex-column">
         <div className="d-flex align-items-center mb-3">
-          <span className="status-icon me-3 bg-info p-3">
+          <span className="status-icon me-2 bg-info p-3">
             <i className="bi bi-clipboard2-check-fill" />
           </span>
           <p className="mb-0 fs-3 text-dark">Scheduled</p>
         </div>
-        <div className="col-sm-4 col-8">
+        <div className="col-sm-6 col-8">
           <p className="status-text">
             {data?.statusTracking.scheduled.message}
           </p>
@@ -67,12 +67,12 @@ export default function CheckStatus({ id }) {
     repairsNeeded: (
       <div id="status-failed" className="d-flex flex-column">
         <div className="d-flex align-items-center mb-3">
-          <span className="status-icon me-3 bg-danger p-3">
+          <span className="status-icon me-2 bg-danger p-3">
             <i className="bi bi-exclamation-triangle-fill" />
           </span>
-          <p className="mb-0 fs-3 text-dark">More tests required</p>
+          <p className="mb-0 fs-3 text-dark">Repairs Needed</p>
         </div>
-        <div className="col-sm-4 col-8">
+        <div className="col-sm-6 col-8">
           <p className="status-text">
             {data?.statusTracking.repairsNeeded?.message}
           </p>
@@ -85,12 +85,12 @@ export default function CheckStatus({ id }) {
     passed: (
       <div id="status-passed" className="d-flex flex-column">
         <div className="d-flex align-items-center mb-3">
-          <span className="status-icon me-3 bg-primary p-3">
+          <span className="status-icon me-2 bg-primary p-3">
             <i className="bi bi-shield-fill-check" />
           </span>
           <p className="mb-0 fs-3 text-dark">Completed</p>
         </div>
-        <div className="col-sm-4 col-8">
+        <div className="col-sm-6 col-8">
           <p className="status-text">{data?.statusTracking.passed.message}</p>
         </div>
       </div>
