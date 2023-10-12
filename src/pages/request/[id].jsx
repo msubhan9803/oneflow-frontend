@@ -162,7 +162,7 @@ export default function RequestDetails({ id }) {
                             data-bs-target="#rd_deleteTestModal"
                           >
                             <i className="bi-trash3 dropdown-item-icon" />{" "}
-                            Delete reqeust
+                            Delete request
                           </a>
                         </div>
                       </div>
