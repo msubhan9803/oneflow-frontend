@@ -461,32 +461,6 @@ export default function RequestDetails({ id }) {
                         </span>
                       </div>
                     </div>
-                    {/* TAXES */}
-                    <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                      {/* Left: Fee desciption */}
-                      <div>
-                        <p className="details-label mb-0">Taxes</p>
-                      </div>
-                      {/* Right: Fees */}
-                      <div>
-                        <span className="fs-3 text-dark fee">
-                          ${request?.tax?.toFixed(2)}
-                        </span>
-                      </div>
-                    </div>
-                    {/* SERVICE FEE */}
-                    <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                      {/* Left: Fee desciption */}
-                      <div>
-                        <p className="details-label mb-0">Service fee</p>
-                      </div>
-                      {/* Right: Fees */}
-                      <div>
-                        <span className="fs-3 text-dark fee">
-                          ${request?.serviceFee}
-                        </span>
-                      </div>
-                    </div>
                     {/* TOTAL FEES*/}
                     <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                       {/* Left: Fee desciption */}

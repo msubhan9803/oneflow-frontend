@@ -124,6 +124,9 @@ export default function Requests() {
           >
             of#{request.serviceConfirmationNumber}
           </Link>
+          {/* <span className="acc-type-text">
+            {request.createdBy?.accountType}
+          </span> */}
         </div>
       </td>
 
