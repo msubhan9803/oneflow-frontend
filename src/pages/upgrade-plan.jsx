@@ -186,7 +186,7 @@ export default function UpgradePlan() {
 
         {/* Modals */}
         <DowngradeModal selectedPlan={selectedPlan} />
-        <UpgradeModal selectedPlan={selectedPlan} />
+        <UpgradeModal selectedPlan={selectedPlan} currentPlan={user?.currentSubscriptionPlan} subscriptionsTracking={user?.subscriptionsTracking} />
 
         <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
       </>

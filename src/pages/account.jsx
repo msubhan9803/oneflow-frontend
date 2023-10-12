@@ -6,6 +6,7 @@ import useAuth from "@/lib/hooks/useAuth";
 import useStats from "@/lib/settings/useStats";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
+import useCreateBillingSession from "@/lib/subscription/useCreateBillingSession";
 import clsx from "clsx";
 import Link from "next/link";
 
@@ -14,6 +15,25 @@ export default function AccountSettings() {
   const { data: stats } = useStats();
 
   const { role, user } = useAuth();
+
+  const createBillingSession = useCreateBillingSession();
+
+  const handleCreateBillingSession = () => {
+    debugger;
+    createBillingSession.mutate(
+      {},
+      {
+        onSuccess: (data) => {
+          console.log(data);
+          debugger;
+          window.open(data.url, "_blank");
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      }
+    );
+  };
 
   return (
     <>
@@ -143,9 +163,13 @@ export default function AccountSettings() {
                       invoices.
                     </p>
                     <div className="d-flex mb-2 pt-4 border-top">
-                      <a href="#" className="btn btn-sm btn-dark me-3">
+                      <button
+                        onClick={() => handleCreateBillingSession()}
+                        className="btn btn-sm btn-dark me-3"
+                        disabled={createBillingSession.isLoading}
+                      >
                         Manage Billing
-                      </a>
+                      </button>
                     </div>
                   </div>
                   {/* End Header */}

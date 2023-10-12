@@ -1,12 +1,20 @@
-import { BACKEND_URL, FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
+import { useEffect, useState } from "react";
+import {
+  BACKEND_URL,
+  FIELD_REQUIRED_MESSAGE,
+  SUBSCRIPTION_TYPES,
+} from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUpgradePlan from "@/lib/subscription/useUpgradePlan";
 import useUpdateContactDetails from "@/lib/users/useUpdateContactDetails";
+import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import {
   camelCaseToRegularCase,
   capitalize,
   removeFalsyKeys,
+  formatDate,
+  addDurationToDate,
 } from "@/lib/utils";
 import { useStripe } from "@stripe/react-stripe-js";
 import { CardCvcElement } from "@stripe/react-stripe-js";
@@ -22,13 +30,21 @@ import { toast } from "react-toastify";
  * @param {object} props
  * @param {import("@/lib/subscription/useSubscriptions").Plan} props.selectedPlan
  */
-export default function UpgradeModal({ selectedPlan }) {
+export default function UpgradeModal({
+  selectedPlan,
+  currentPlan,
+  subscriptionsTracking,
+}) {
   const { user, refetchUserDetails } = useAuth();
+  const [amountToBeChargedState, setAmountToBeChargedState] = useState(null);
 
   const { mutate: upgradePlan, isLoading: upgradingPlan } = useUpgradePlan();
 
   const { mutate: updateUserDetails, isLoading: updatingUserDetails } =
     useUpdateContactDetails();
+
+  const { data: subscriptions, isLoading: subscriptionsLoading } =
+    useSubscriptions();
 
   const elements = useElements();
   const stripe = useStripe();
@@ -45,6 +61,63 @@ export default function UpgradeModal({ selectedPlan }) {
         if (typeof error === "string") toast.error(error);
       },
     });
+  };
+
+  const determineSubscriptionQuarter = (createdAt) => {
+    const startDate = new Date(createdAt);
+    const currentDate = new Date();
+
+    const differenceInMilliseconds = currentDate - startDate;
+    const differenceInMonths =
+      differenceInMilliseconds / (1000 * 60 * 60 * 24 * 30);
+    debugger;
+
+    if (differenceInMonths <= 3) return 1;
+    if (differenceInMonths <= 6) return 2;
+    if (differenceInMonths <= 9) return 3;
+    return 4;
+  };
+
+  const calculateProratedCharge = (currentSubscription, newSubscription) => {
+    const currentSubscriptionLocalDetails = subscriptionsTracking.find(
+      (elem) => elem.subscribedPlan === currentSubscription.id
+    );
+    debugger;
+    const currentPlanStartDate =
+      currentSubscriptionLocalDetails.subscriptionStartedDate;
+    const quarter = determineSubscriptionQuarter(currentPlanStartDate);
+    let percentageUsed;
+
+    switch (quarter) {
+      case 1:
+        percentageUsed = 0.25;
+        break;
+      case 2:
+        percentageUsed = 0.5;
+        break;
+      default:
+        // case 3 / 4
+        percentageUsed = 0.75;
+        break;
+    }
+
+    const amountToBeCharged = newSubscription.price * percentageUsed;
+
+    return amountToBeCharged;
+  };
+
+  const getProratedAmount = async () => {
+    let amountToBeCharged;
+
+    if (currentPlan.name === SUBSCRIPTION_TYPES.free) {
+      // then return full amount of the new subscription
+      amountToBeCharged = selectedPlan.price;
+    } else {
+      // Calculate prorated cost
+      amountToBeCharged = calculateProratedCharge(currentPlan, selectedPlan);
+    }
+
+    setAmountToBeChargedState(amountToBeCharged);
   };
 
   const formik = useFormik({
@@ -68,12 +141,32 @@ export default function UpgradeModal({ selectedPlan }) {
           ),
     onSubmit: async () => {
       if (user?.stripe?.cardBrand) {
+        const data = (
+          await axios.post(
+            `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${encodeURIComponent(
+              amountToBeChargedState
+            )}`,
+            null,
+            {
+              headers: authHeaders,
+            }
+          )
+        ).data;
+
+        const { error } = await stripe.confirmCardPayment(data.clientSecret, {
+          payment_method: user.stripe.paymentMethodId,
+        });
+
+        if (error) {
+          throw error;
+        }
+
         handleUpgradePlan();
         return;
       }
 
       const cardNumberElement = elements.getElement(CardNumberElement);
-      
+
       if (!stripe || !elements) {
         return;
       }
@@ -82,7 +175,7 @@ export default function UpgradeModal({ selectedPlan }) {
         const data = (
           await axios.post(
             `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${encodeURIComponent(
-              selectedPlan.dueToday + selectedPlan.tax
+              amountToBeChargedState
             )}`,
             null,
             {
@@ -137,6 +230,12 @@ export default function UpgradeModal({ selectedPlan }) {
     },
   });
 
+  useEffect(() => {
+    if (currentPlan && selectedPlan) {
+      getProratedAmount();
+    }
+  }, [currentPlan, selectedPlan]);
+
   return (
     <div
       id="up_upgradePlanModal"
@@ -176,13 +275,19 @@ export default function UpgradeModal({ selectedPlan }) {
               <p className="mb-0 text-intro fs-5">Due today</p>
               <p className="fw-normal text-dark">
                 <span className="display-3 fw-normal text-dark">
-                  ${(selectedPlan?.dueToday + selectedPlan?.tax).toFixed(2)}{" "}
+                  {amountToBeChargedState &&
+                    currentPlan &&
+                    selectedPlan &&
+                    `$${amountToBeChargedState.toFixed(2)}`}
                 </span>
                 USD
               </p>
               <p className="fw-light text-dark">
                 Then ${selectedPlan?.price} USD per year.
-                <br /> Next payment 27 September, 2024
+                <br /> Next payment{" "}
+                {formatDate(
+                  addDurationToDate(new Date(), 1, "years")
+                )}
               </p>
             </div>
             {user?.stripe?.cardBrand ? (
