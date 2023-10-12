@@ -4,6 +4,7 @@ import {
   IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
   ROUTES,
   TEST_STATUSES,
+  USER_ACCOUNT_TYPES,
   YES_NO_ANSWERS,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
@@ -132,9 +133,11 @@ export default function Requests() {
           >
             of#{request.serviceConfirmationNumber}
           </Link>
-          {/* <span className="acc-type-text">
-            {request.createdBy?.accountType}
-          </span> */}
+          {request.createdByUser?.accountType && (
+            <span className="acc-type-text mt-1">
+              {USER_ACCOUNT_TYPES[request.createdByUser.accountType]}
+            </span>
+          )}
         </div>
       </td>
 

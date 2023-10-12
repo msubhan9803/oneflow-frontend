@@ -33,7 +33,12 @@ import axios from "axios";
 import * as Yup from "yup";
 
 // utils
-import { formatDate, formatDateToMMDDYYYY, isWithin48Hours } from "@/lib/utils";
+import {
+  formatDate,
+  formatDateToMMDDYYYY,
+  isWithin48Hours,
+  sum,
+} from "@/lib/utils";
 import clsx from "clsx";
 
 // hooks
@@ -229,6 +234,7 @@ function ScheduleTestForm() {
         scheduleTest(
           {
             ...cost_summary,
+            remainingCredit: getRemainingCredit(),
             jobsiteId: values.jobsite,
             primaryContactName: values.contact_name,
             phoneNumber: values.phone,
@@ -288,6 +294,8 @@ function ScheduleTestForm() {
     isFetching: isFetchingBackendCalculations,
   } = useBackendCalculations(formik.values.jobsite, formik.values.quantity);
 
+  const creditPoints = user?.creditPoint || 0;
+
   const cost_summary = {
     backflowTestFee:
       (backendCalculations?.ratePerBackflowTest || 0) * formik.values.quantity,
@@ -301,8 +309,10 @@ function ScheduleTestForm() {
   };
 
   const getTotalCost = () =>
-    Object.values(cost_summary).reduce((acc, curr) => acc + curr, 0) -
-    (user?.creditPoint || 0);
+    Math.max(sum(Object.values(cost_summary)) - creditPoints, 0);
+
+  const getRemainingCredit = () =>
+    Math.max(creditPoints - sum(Object.values(cost_summary)), 0);
 
   return (
     <form
@@ -935,7 +945,8 @@ function ScheduleTestForm() {
                 </div>
                 <div>
                   <span className="fs-3 text-dark fee">
-                    -${(user?.creditPoint || 0).toFixed(2)}
+                    -$
+                    {creditPoints.toFixed(2)}
                   </span>
                 </div>
               </div>
