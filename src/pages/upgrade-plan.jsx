@@ -3,13 +3,16 @@ import LoadingScreen from "@/components/shared/LoadingScreen";
 import DowngradeModal from "@/components/upgrade-plan/DowngradeModal";
 import UpgradeModal from "@/components/upgrade-plan/UpgradeModal";
 import { SUBSCRIPTION_TYPES, stripePublishableKey } from "@/lib/constants";
-import useAuth from "@/lib/hooks/useAuth";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
 import { useRouter } from "next/router";
 import { useState } from "react";
+import useAuth from "@/lib/hooks/useAuth";
+import useJobsites from "@/lib/jobsite/useJobsites";
+import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
+import { toast } from "react-toastify";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -21,7 +24,26 @@ export default function UpgradePlan() {
   const { data: subscriptions, isLoading: subscriptionsLoading } =
     useSubscriptions();
 
-  const { user } = useAuth();
+  const { user, refetchUserDetails } = useAuth();
+
+  const { data: jobsites } = useJobsites();
+
+  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
+
+  const handleDowngrade = (id) => {
+    downgrade(id, {
+      onSuccess: (data) => {
+        toast.success(data.message);
+        refetchUserDetails();
+        document.querySelector("#close-downgrade-modal").click();
+      },
+      onError: (error) => {
+        if (typeof error === "string") toast.error(error);
+      },
+    });
+  };
+
+  const canDowngrade = (plan) => plan?.maxJobsites >= jobsites?.totalResults;
 
   return (
     <Elements stripe={stripePromise}>
@@ -112,18 +134,32 @@ export default function UpgradePlan() {
                             (plan) =>
                               plan.id === user?.currentSubscriptionPlan?.id
                           ) && (
-                          <a
-                            data-bs-toggle="modal"
-                            data-bs-target="#up_downgradePlanModal"
-                            href="#"
-                            className="btn btn-sm btn-soft-dark me-3 br-100"
-                            onClick={() => setSelectedPlan(subscription)}
-                          >
-                            Downgrade to{" "}
-                            {capitalize(
-                              camelCaseToRegularCase(subscription.name)
+                          <>
+                            {canDowngrade(subscription) ? (
+                              <button
+                                className="btn btn-sm btn-soft-dark me-3 br-100"
+                                onClick={() => handleDowngrade(subscription.id)}
+                                disabled={downgrading}
+                              >
+                                Downgrade to{" "}
+                                {capitalize(
+                                  camelCaseToRegularCase(subscription.name)
+                                )}
+                              </button>
+                            ) : (
+                              <a
+                                data-bs-toggle="modal"
+                                data-bs-target="#up_downgradePlanModal"
+                                href="#"
+                                className="btn btn-sm btn-soft-dark me-3 br-100"
+                              >
+                                Downgrade to{" "}
+                                {capitalize(
+                                  camelCaseToRegularCase(subscription.name)
+                                )}
+                              </a>
                             )}
-                          </a>
+                          </>
                         )}
                       </div>
                       <div className="pt-4 pb-2">

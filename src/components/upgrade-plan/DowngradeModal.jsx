@@ -1,25 +1,7 @@
-import useAuth from "@/lib/hooks/useAuth";
-import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
-import { toast } from "react-toastify";
+import { ROUTES } from "@/lib/constants";
+import Link from "next/link";
 
-export default function DowngradeModal({ selectedPlan }) {
-  const { refetchUserDetails } = useAuth();
-
-  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
-
-  const handleDowngrade = () => {
-    downgrade(selectedPlan?.id, {
-      onSuccess: (data) => {
-        toast.success(data.message);
-        refetchUserDetails();
-        document.querySelector("#close-downgrade-modal").click();
-      },
-      onError: (error) => {
-        if (typeof error === "string") toast.error(error);
-      },
-    });
-  };
-
+export default function DowngradeModal() {
   return (
     <div
       id="up_downgradePlanModal"
@@ -70,14 +52,23 @@ export default function DowngradeModal({ selectedPlan }) {
             >
               Keep plan
             </button>
-            <button
-              type="button"
+            {/* {canDowngrade ? (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm of-br"
+                onClick={handleDowngrade}
+                disabled={downgrading}
+              >
+                Continue
+              </button>
+            ) : ( */}
+            <Link
               className="btn btn-primary btn-sm of-br"
-              onClick={handleDowngrade}
-              disabled={downgrading}
+              href={ROUTES.jobsites}
             >
               Continue
-            </button>
+            </Link>
+            {/* )} */}
           </div>
         </div>
       </div>
