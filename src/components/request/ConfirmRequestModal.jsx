@@ -9,6 +9,7 @@ import useConfirmRequest from "@/lib/tests/useConfirmRequest";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import { formatDateToMMDDYYYY } from "@/lib/utils";
 import Link from "next/link";
+import { toast } from "react-toastify";
 
 export default function ConfirmRequestModal({ request }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
@@ -60,6 +61,7 @@ export default function ConfirmRequestModal({ request }) {
           onSuccess: () => {
             document.querySelector("#close-confirm-modal").click();
             refetchRequest();
+            toast.success("Request confirmed");
           },
         }
       );
