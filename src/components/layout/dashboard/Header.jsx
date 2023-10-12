@@ -1,5 +1,6 @@
 import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import { camelCaseToRegularCase } from "@/lib/utils";
 import Link from "next/link";
 
 export default function Header({ setIsOpen, isOpen, isMobile }) {
@@ -211,7 +212,9 @@ export default function Header({ setIsOpen, isOpen, isMobile }) {
                           <p className="card-text text-body text-uppercase">
                             {user.role === "admin"
                               ? "Admin"
-                              : user?.currentSubscriptionPlan?.name}
+                              : camelCaseToRegularCase(
+                                  user?.currentSubscriptionPlan?.name
+                                )}
                           </p>
                         )}
                       </div>

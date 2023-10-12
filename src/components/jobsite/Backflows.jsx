@@ -5,6 +5,8 @@ import useDebounce from "@/lib/hooks/useDebounce";
 import clsx from "clsx";
 import useSortBy from "@/lib/hooks/useSortBy";
 import { useEffect } from "react";
+import Link from "next/link";
+import { BACKEND_URL, MEDIA_ENDPOINT } from "@/lib/constants";
 
 export default function Backflows({ jobsiteId }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -77,6 +79,10 @@ export default function Backflows({ jobsiteId }) {
                       header: "Last tested",
                       key: "updatedAt",
                     },
+                    {
+                      header: "Snapshots",
+                      key: "snapshotsLength",
+                    },
                   ].map((item) => (
                     <th
                       key={item.header}
@@ -119,6 +125,29 @@ export default function Backflows({ jobsiteId }) {
                         {formatDate(backflow.updatedAt)}
                       </p>
                     </td>
+                    <div className="d-flex flex-column">
+                      {backflow.snapshots?.length ? (
+                        backflow.snapshots?.map((snapshot) => (
+                          <Link
+                            href={`${BACKEND_URL}${MEDIA_ENDPOINT}/${snapshot}`}
+                            key={snapshot}
+                            className="text-secondary fs-6 text-decoration-underline text-uppercase fw-light"
+                            target="_blank"
+                          >
+                            {snapshot
+                              .split(".")
+                              .slice(0, snapshot.split(".").length - 1)
+                              .join(".")
+                              .slice(0, 10)
+                              .concat("." + snapshot.split(".").at(-1))}
+                          </Link>
+                        ))
+                      ) : (
+                        <span className="text-secondary fs-6 text-uppercase fw-light">
+                          No snapshots
+                        </span>
+                      )}
+                    </div>
                   </tr>
                 ))}
               </tbody>
