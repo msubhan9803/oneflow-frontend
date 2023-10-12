@@ -49,6 +49,7 @@ import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
+import useUserDetails from "@/lib/users/useUserDetails";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -300,7 +301,8 @@ function ScheduleTestForm() {
   };
 
   const getTotalCost = () =>
-    Object.values(cost_summary).reduce((acc, curr) => acc + curr, 0);
+    Object.values(cost_summary).reduce((acc, curr) => acc + curr, 0) -
+    (user?.creditPoint || 0);
 
   return (
     <form
@@ -866,7 +868,7 @@ function ScheduleTestForm() {
               {/* NO. OF BACKFLOWS */}
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
-                <div>
+                <div className="text-dark">
                   <span>
                     No. of backflow tests:{" "}
                     <span className="text-dark text-decoration-underline">
@@ -888,8 +890,8 @@ function ScheduleTestForm() {
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
                 <div>
-                  <p className="mb-0">Rush/emergency fee</p>
-                  <span className="text-small text-uppercase">
+                  <p className="mb-0 text-dark">Rush/emergency fee</p>
+                  <span className="fw-lighter">
                     The service request date is less than 48 Hours
                   </span>
                 </div>
@@ -903,7 +905,7 @@ function ScheduleTestForm() {
               {/* TAXES */}
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
-                <div>
+                <div className="text-dark">
                   <span>Taxes</span>
                 </div>
                 {/* Right: Fees */}
@@ -916,13 +918,24 @@ function ScheduleTestForm() {
               {/* SERVICE FEE */}
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
-                <div>
+                <div className="text-dark">
                   <span>Service fee</span>
                 </div>
                 {/* Right: Fees */}
                 <div>
                   <span className="fs-3 text-dark fee">
                     ${cost_summary.serviceFee.toFixed(2)}
+                  </span>
+                </div>
+              </div>
+              {/* Points */}
+              <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
+                <div className="text-dark">
+                  <span>Points</span>
+                </div>
+                <div>
+                  <span className="fs-3 text-dark fee">
+                    -${(user?.creditPoint || 0).toFixed(2)}
                   </span>
                 </div>
               </div>

@@ -41,6 +41,7 @@ const userSchema = z.object({
   updatedAt: z.string(),
   fullName: z.string(),
   id: z.string(),
+  creditPoint: z.number().optional().nullable(),
 });
 
 /**

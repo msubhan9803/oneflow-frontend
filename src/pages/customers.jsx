@@ -1,3 +1,4 @@
+import AddCreditPoints from "@/components/customers/AddCreditPoints";
 import CustomerDetails from "@/components/customers/CustomerDetails";
 import DeleteCustomer from "@/components/customers/DeleteCustomer";
 import FilterBar from "@/components/customers/FilterBar";
@@ -374,7 +375,7 @@ export default function Customers() {
                               </div>
                               <a
                                 href="#"
-                                className="fs-6 text-uppercase text-dark"
+                                className="fs-5 text-uppercase text-dark"
                                 data-bs-toggle="modal"
                                 data-bs-target="#anc_deleteCustomerModal"
                                 onClick={() =>
@@ -382,6 +383,15 @@ export default function Customers() {
                                 }
                               >
                                 <i className="bi bi-x-circle-fill" />
+                              </a>
+                              <a
+                                href="#"
+                                className="table-text fs-5 text-dark ms-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#ac_addCreditsModal"
+                                onClick={() => setSelectedCustomer(customer)}
+                              >
+                                <i className="bi bi-coin" />
                               </a>
                             </div>
                           </td>
@@ -438,6 +448,7 @@ export default function Customers() {
       <DeleteCustomer id={selectedCustomerId} refetch={refetch} />
       <NewCustomer refetch={refetch} />
       <CustomerDetails customer={selectedCustomer} refetch={refetch} />
+      <AddCreditPoints customer={selectedCustomer} refetch={refetch} />
       <FilterBar filters={filters} setFilters={setFilters} />
     </>
   );
