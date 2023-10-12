@@ -943,7 +943,7 @@ function ScheduleTestForm() {
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
                 <div>
-                  <p className="fw-normal fs-3 text-dark mb-0">TOTAL</p>
+                  <p className="fw-normal fs-3 text-dark mb-0">Total</p>
                   {user?.isNetPaymentTermRequired && (
                     <span className="fs-6">
                       Due on{" "}
@@ -987,7 +987,7 @@ function ScheduleTestForm() {
 
               {/* COST SUMMARY DETAILS */}
               {/* TERMS AND CONDITIONS */}
-              <div className="col-sm-8 col-12">
+              <div className="col-12">
                 <div className="form-check mb-3">
                   <input
                     type="checkbox"
@@ -1007,25 +1007,16 @@ function ScheduleTestForm() {
                     }
                   />
                   <label
-                    className="form-check-label"
+                    className="form-check-label fs-6 fw-light"
                     htmlFor="st_termsConditions"
                   >
-                    I agree to the{" "}
-                    <Link
-                      className="text-decoration-underline text-primary"
-                      href={ROUTES.terms_and_conditions}
-                    >
-                      terms and conditions
-                    </Link>
+                    I agree and acknowledge that by scheduling an appointment a
+                    trip fee of $25 may apply in case of lack of accessibility
+                    or unpreparedness at the service address stated above in
+                    section 2.
                   </label>
                   <div className="invalid-feedback">
                     {formik.errors.terms_and_conditions}
-                  </div>
-                  <div className="text-small">
-                    and by scheduling an appointment, I acknowledge and agree
-                    that a trip fee ($25) may apply in case of lack of
-                    accessibility or unpreparedness at the service address
-                    stated above in section 2.
                   </div>
                 </div>
               </div>
