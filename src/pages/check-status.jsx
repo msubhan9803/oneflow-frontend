@@ -1,7 +1,6 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import RescheduleTest from "@/components/request/status-checker/RescheduleTest";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import Tooltip from "@/components/shared/Tooltip";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useRequest from "@/lib/tests/useRequest";
 import { formatDate } from "@/lib/utils";
@@ -159,12 +158,6 @@ export default function CheckStatus({ id }) {
                       Check Status{" "}
                       <i className="bi-chevron-right button-icon" />
                     </button>
-                    <div className="fs-light fs-6 pt-2 mb-0">
-                      Where to find{" "}
-                      <Tooltip text="Check your requests or email">
-                        <i className=" ms-1 bi bi-question-circle-fill" />
-                      </Tooltip>
-                    </div>
                   </div>
                 </form>
               </div>
