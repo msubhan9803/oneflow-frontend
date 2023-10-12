@@ -496,7 +496,7 @@ export default function RequestDetails({ id }) {
                           {/* Left: Fee desciption */}
                           <div>
                             <p className="fw-normal fs-3 text-dark mb-0">
-                              DUE NOW
+                              Due now
                             </p>
                           </div>
                           {/* Right: Fees */}
