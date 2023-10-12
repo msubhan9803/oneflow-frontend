@@ -16,7 +16,7 @@ import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useState } from "react";
 
-export default function Reqeusts() {
+export default function Requests() {
   const router = useRouter();
 
   const [searchTerm, setSearchTerm] = useState("");
