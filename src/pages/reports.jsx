@@ -1,6 +1,11 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
-import { BACKEND_URL, MEDIA_ENDPOINT, ROUTES } from "@/lib/constants";
+import {
+  BACKEND_URL,
+  MEDIA_ENDPOINT,
+  ROUTES,
+  USER_ACCOUNT_TYPES,
+} from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useDebounce from "@/lib/hooks/useDebounce";
 import useReports, { reportSchema } from "@/lib/reports/useReports";
@@ -170,7 +175,11 @@ export default function Reports() {
               {report.jobsiteRef?.createdByUser?.fullName}
             </Link>
             <span className="acc-type-text">
-              {report.jobsiteRef?.createdByUser?.accountType}
+              {
+                USER_ACCOUNT_TYPES[
+                  report.jobsiteRef?.createdByUser?.accountType
+                ]
+              }
               {report.jobsiteRef?.createdByUser?.isNetPaymentTermRequired &&
                 " - NET"}
             </span>

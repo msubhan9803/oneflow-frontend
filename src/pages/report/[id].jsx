@@ -126,7 +126,7 @@ export default function ReportDetails() {
                   {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
                 </h3>
                 <p className="fs-4 fw-light text-secondary text-uppercase">
-                  {formatDateWithTime(report?.updatedAt)}
+                  {"Updated at: " + formatDateWithTime(report?.updatedAt)}
                 </p>
                 <span
                   className={clsx(
