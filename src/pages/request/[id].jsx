@@ -26,6 +26,7 @@ import AddTestsModal from "@/components/request/AddTestsModal";
 import ConfirmModal from "@/components/shared/ConfirmModal";
 import { useRouter } from "next/router";
 import useDeleteTest from "@/lib/tests/useDeleteTest";
+import useBackendCalculations from "@/lib/tests/useBackendCalculations";
 
 export default function RequestDetails({ id }) {
   const { user, role } = useAuth();
@@ -46,6 +47,13 @@ export default function RequestDetails({ id }) {
   );
 
   const { mutate: deleteTest } = useDeleteTest();
+
+  const {
+    data: { ratePerBackflowTest },
+  } = useBackendCalculations(
+    request?.jobsiteId?.id,
+    request?.numberOfBackflows
+  );
 
   return (
     <>
@@ -442,8 +450,7 @@ export default function RequestDetails({ id }) {
                         <span className="fs-3 text-dark fee">
                           $
                           {(
-                            request?.numberOfBackflows *
-                            request?.backflowTestFee
+                            request?.numberOfBackflows * ratePerBackflowTest
                           ).toFixed(2)}
                         </span>
                       </div>

@@ -2,7 +2,6 @@ import axios from "axios";
 import { useMutation } from "react-query";
 import { BACKEND_URL } from "../constants";
 import useAuthHeaders from "../hooks/useAuthHeaders";
-import { pick } from "../utils";
 
 /**
  * Object representing data related to a backflows.

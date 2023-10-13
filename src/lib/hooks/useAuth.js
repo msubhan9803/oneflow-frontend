@@ -44,6 +44,7 @@ export default function useAuth() {
             setStatus(AUTH_STATUS.authenticated);
         } else {
           setStatus(AUTH_STATUS.unauthenticated);
+          setToken(undefined);
           router.push(ROUTES.login);
         }
       }
