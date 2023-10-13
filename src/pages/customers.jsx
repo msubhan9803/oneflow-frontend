@@ -4,6 +4,7 @@ import DeleteCustomer from "@/components/customers/DeleteCustomer";
 import FilterBar from "@/components/customers/FilterBar";
 import NewCustomer from "@/components/customers/NewCustomer";
 import DashboardLayout from "@/components/layout/dashboard";
+import LoadingScreen from "@/components/shared/LoadingScreen";
 import {
   BACKEND_URL,
   IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
@@ -405,13 +406,19 @@ export default function Customers() {
               {/* Footer */}
               <div className="card-footer mb-0 pb-0">
                 {/* Pagination */}
-                <p
-                  id="cus_noResultsMsg"
-                  className="text-center"
-                  style={{ display: !data?.results?.length ? "block" : "none" }}
+                <div
+                  id="noResultsMsg"
+                  className="text-center mt-2"
+                  style={{
+                    display: !data?.results?.length ? "block" : "none",
+                    position: "relative",
+                    paddingTop: isLoading || isFetching ? "4rem" : 0,
+                    transition: "all 0.35s ease",
+                  }}
                 >
-                  {isFetching || isLoading ? "Loading..." : "No results found"}
-                </p>
+                  No results found
+                  <LoadingScreen show={isLoading || isFetching} absolute />
+                </div>
                 <div className="d-flex align-items-center justify-content-between pb-3">
                   <span>{data.totalResults} Customers</span>
                   <nav id="cus_paginationNav" aria-label="Page navigation">
