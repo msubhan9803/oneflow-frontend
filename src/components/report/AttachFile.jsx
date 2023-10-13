@@ -66,12 +66,6 @@ export default function AttachFile({ id, onSuccess }) {
         <div className="modal-content">
           <div className="modal-header">
             <h2 className="fs-1 fw-normal text-center">Attach file</h2>
-            <button
-              type="button"
-              className="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            />
           </div>
           <form onSubmit={handleSubmit}>
             <div className="modal-body">
