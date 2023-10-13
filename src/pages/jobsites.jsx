@@ -103,11 +103,15 @@ export default function Jobsites() {
                 <div className="d-flex align-items-center">
                   <Link
                     href={
-                      isAdmin
-                        ? ROUTES.add_jobsite
-                        : data?.totalResults >= data?.userPlanMaxJobsites
-                        ? ROUTES.upgrade_plan
-                        : ROUTES.add_jobsite
+                      data
+                        ? isAdmin ||
+                          data.totalResults <
+                            (data.userPlanMaxJobsites < 0
+                              ? Infinity
+                              : data.userPlanMaxJobsites)
+                          ? ROUTES.add_jobsite
+                          : ROUTES.upgrade_plan
+                        : undefined
                     }
                     className="btn btn-sm btn-soft-primary br-100 fs-4 me-2 d-none d-sm-block"
                   >

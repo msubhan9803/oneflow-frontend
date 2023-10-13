@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import { PAYMENT_TERMS_VALUES, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useBackendCalculations from "@/lib/tests/useBackendCalculations";
 import useRequest from "@/lib/tests/useRequest";
 import { formatDate } from "@/lib/utils";
 import Link from "next/link";
@@ -12,6 +13,10 @@ export default function RequestConfirmation() {
   const { user } = useAuth();
 
   const { data, isLoading } = useRequest(router.query.id, "service_number");
+
+  const {
+    data: { ratePerBackflowTest },
+  } = useBackendCalculations(data?.jobsiteId?.id, data?.numberOfBackflows);
 
   return (
     <>
@@ -79,7 +84,7 @@ export default function RequestConfirmation() {
                         <span className="fs-3 text-dark fee">
                           $
                           {(
-                            data?.backflowTestFee * data?.numberOfBackflows
+                            ratePerBackflowTest * data?.numberOfBackflows
                           ).toFixed(2)}
                         </span>
                       </div>
@@ -97,32 +102,6 @@ export default function RequestConfirmation() {
                       <div>
                         <span className="fs-3 text-dark fee">
                           ${data?.rushFee.toFixed(2)}
-                        </span>
-                      </div>
-                    </div>
-                    {/* TAXES */}
-                    <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                      {/* Left: Fee desciption */}
-                      <div>
-                        <span>Taxes</span>
-                      </div>
-                      {/* Right: Fees */}
-                      <div>
-                        <span className="fs-3 text-dark fee">
-                          ${data?.tax.toFixed(2)}
-                        </span>
-                      </div>
-                    </div>
-                    {/* SERVICE FEE */}
-                    <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                      {/* Left: Fee desciption */}
-                      <div>
-                        <span>Service fee</span>
-                      </div>
-                      {/* Right: Fees */}
-                      <div>
-                        <span className="fs-3 text-dark fee">
-                          ${data?.serviceFee.toFixed(2)}
                         </span>
                       </div>
                     </div>
