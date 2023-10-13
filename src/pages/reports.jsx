@@ -105,7 +105,8 @@ export default function Reports() {
             </span>
             <p className="table-text text-secondary fs-6">
               <span>
-                {formatDateWithTime(report.scheduledTestRef?.updatedAt)}
+                {"Created on " +
+                  formatDateWithTime(report.scheduledTestRef?.updatedAt)}
               </span>
             </p>
           </div>
@@ -182,7 +183,8 @@ export default function Reports() {
             </span>
             <p className="table-text text-secondary fs-6">
               <span>
-                {formatDateWithTime(report.scheduledTestRef?.updatedAt)}
+                {"Created on " +
+                  formatDateWithTime(report.scheduledTestRef?.updatedAt)}
               </span>
             </p>
           </div>
