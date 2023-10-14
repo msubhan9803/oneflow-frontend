@@ -20,7 +20,8 @@ import useUserDetails from "@/lib/users/useUserDetails";
  * @returns {AuthReturnType}
  */
 export default function useAuth() {
-  const { user, status, token, setStatus, setUser, clearAll } = useUserStore();
+  const { user, status, token, setStatus, setToken, setUser, clearAll } =
+    useUserStore();
   const [isFirstRender, setIsFirstRender] = useState(true);
   const router = useRouter();
 
