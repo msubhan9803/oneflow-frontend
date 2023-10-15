@@ -95,10 +95,10 @@ export default function FilterBar({ filters, setFilters }) {
           <select
             id="cus_accountStatusFilter"
             className="form-select"
-            {...getFieldProps("isNetTermsApprovedByAdmin")}
+            {...getFieldProps("accountStatus")}
           >
             <option value="">All</option>
-            {Object.keys(IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES).map((type) => (
+            {"pending,verified,net terms".split(",").map((type) => (
               <option key={type} value={type}>
                 {camelToTitleCase(type)}
               </option>

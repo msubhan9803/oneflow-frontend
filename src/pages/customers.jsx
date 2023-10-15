@@ -42,6 +42,7 @@ export default function Customers() {
     accountType: "",
     currentSubscriptionPlan: "",
     cardBrand: "",
+    accountStatus: "",
   });
 
   const { data, isLoading, refetch, isFetching } = useUsers({
