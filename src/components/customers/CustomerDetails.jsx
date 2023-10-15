@@ -34,7 +34,7 @@ export default function CustomerDetails({ customer, refetch }) {
       onSuccess: () => {
         refetch();
         toast.success(
-          "Your net-terms have been approved. You can now schedule tests."
+          "Net terms approved"
         );
       },
     }
