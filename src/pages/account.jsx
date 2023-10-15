@@ -4,14 +4,12 @@ import DashboardLayout from "@/components/layout/dashboard";
 import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useStats from "@/lib/settings/useStats";
-import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
 import useCreateBillingSession from "@/lib/subscription/useCreateBillingSession";
 import clsx from "clsx";
 import Link from "next/link";
 
 export default function AccountSettings() {
-  const { data: subscriptions } = useSubscriptions();
   const { data: stats } = useStats();
 
   const { role, user } = useAuth();
@@ -19,7 +17,7 @@ export default function AccountSettings() {
   const createBillingSession = useCreateBillingSession();
 
   const handleCreateBillingSession = () => {
-    debugger;
+    // debugger;
     createBillingSession.mutate(
       {},
       {
@@ -48,10 +46,11 @@ export default function AccountSettings() {
               <span className="badge bg-soft-secondary rounded-pill status-badge">
                 {role === "admin"
                   ? "Admin"
-                  : camelCaseToRegularCase(user?.accountType)}
+                  : camelCaseToRegularCase(user?.accountType) +
+                    (user?.isNetPaymentTermRequired ? " - net" : "")}
               </span>
             </div>
-            {role === "admin" && (
+            {role === "admin" ? (
               <div className="row mb-5">
                 <div className="col-sm-4 col-6 mb-lg-0 mb-4">
                   <div className="d-flex align-items-center">
@@ -88,6 +87,22 @@ export default function AccountSettings() {
                       </p>
                       <p className="mb-0 fs-1 text-dark">
                         {stats?.totalTests || "_"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="row mb-5">
+                <div className="col-sm-3 col-6 mb-lg-0 mb-4">
+                  <div className="d-flex align-items-center">
+                    <i className="bi bi-coin me-3 text-primary display-3" />
+                    <div>
+                      <p className="text-intro text-uppercase text-dark mb-0">
+                        Credits
+                      </p>
+                      <p className="mb-0 display-4 fw-normal text-dark">
+                        ${user?.creditPoint?.toFixed(2) || "_.__"}
                       </p>
                     </div>
                   </div>

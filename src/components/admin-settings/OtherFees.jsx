@@ -37,7 +37,7 @@ export default function OtherFees() {
         },
         {
           onSuccess: () => {
-            toast.success("Settings updated successfully");
+            toast.success("Changes saved");
           },
         }
       );

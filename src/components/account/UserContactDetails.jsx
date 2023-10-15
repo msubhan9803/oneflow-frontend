@@ -50,7 +50,7 @@ export default function UserContactDetails() {
         },
         {
           onSuccess: () => {
-            toast.success("Saved changes");
+            toast.success("Changes saved");
             refetchUserDetails();
           },
         }
