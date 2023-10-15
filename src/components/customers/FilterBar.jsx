@@ -81,7 +81,7 @@ export default function FilterBar({ filters, setFilters }) {
             {...getFieldProps("cardBrand")}
           >
             <option value="">All</option>
-            {"visa,mastercard,amex".split(",").map((type) => (
+            {"visa,mastercard,amex,none".split(",").map((type) => (
               <option key={type} value={type}>
                 {capitalize(camelCaseToRegularCase(type))}
               </option>
