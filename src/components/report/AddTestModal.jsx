@@ -52,6 +52,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
           onSuccess: () => {
             onSuccess && onSuccess();
             formik.resetForm();
+            formik.setFieldValue("snapshots", []);
             document.querySelector("#close-add-backflow-modal").click();
           },
         }
@@ -218,9 +219,9 @@ export default function AddTestModal({ reportId, onSuccess }) {
                       "snapshots"
                     )}
                     onChange={(files) =>
-                      formik.setFieldValue("snapshots", Array.from(files))
+                      formik.setFieldValue("snapshots", Array.from(files).concat(formik.values.snapshots))
                     }
-                    fileList={formik.values.snapshots}
+                    // fileList={formik.values.snapshots}
                   />
                   <div className="invalid-feedback">
                     {formik.errors.snapshots}

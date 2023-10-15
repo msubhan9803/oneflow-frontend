@@ -25,6 +25,8 @@ export const FileInput = ({ fileList = [], onChange, ...rest }) => {
       multiple
       onChange={(e) => {
         onChange(e.target.files);
+        inputRef.current.value = '';
+        inputRef.current.files = null;
       }}
       accept="image/*,.pdf"
       {...rest}
