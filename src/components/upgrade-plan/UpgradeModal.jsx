@@ -7,7 +7,7 @@ import {
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUpgradePlan from "@/lib/subscription/useUpgradePlan";
-import useUpdateContactDetails from "@/lib/users/useUpdateContactDetails";
+import useUpdateStripeDetails from "@/lib/users/useUpdateStripeDetails";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import {
   camelCaseToRegularCase,
@@ -40,8 +40,10 @@ export default function UpgradeModal({
 
   const { mutate: upgradePlan, isLoading: upgradingPlan } = useUpgradePlan();
 
-  const { mutate: updateUserDetails, isLoading: updatingUserDetails } =
-    useUpdateContactDetails();
+  const {
+    mutate: updateUserStripeDetails,
+    isLoading: updatingUserStripeDetails,
+  } = useUpdateStripeDetails();
 
   const { data: subscriptions, isLoading: subscriptionsLoading } =
     useSubscriptions();
@@ -199,7 +201,7 @@ export default function UpgradeModal({
           throw error;
         }
 
-        updateUserDetails(
+        updateUserStripeDetails(
           {
             stripe: {
               cardBrand: paymentMethod?.card.brand,
@@ -285,9 +287,7 @@ export default function UpgradeModal({
               <p className="fw-light text-dark">
                 Then ${selectedPlan?.price} USD per year.
                 <br /> Next payment{" "}
-                {formatDate(
-                  addDurationToDate(new Date(), 1, "years")
-                )}
+                {formatDate(addDurationToDate(new Date(), 1, "years"))}
               </p>
             </div>
             {user?.stripe?.cardBrand ? (
@@ -386,7 +386,7 @@ export default function UpgradeModal({
             <button
               type="submit"
               className="btn btn-primary btn-sm of-br"
-              disabled={upgradingPlan || updatingUserDetails}
+              disabled={upgradingPlan || updatingUserStripeDetails}
             >
               Confirm
             </button>
