@@ -104,8 +104,8 @@ export default function NewCustomer({ refetch }) {
             formik.resetForm();
             refetch();
           },
-          onError: () => {
-            toast.error("Something went wrong");
+          onError: (error) => {
+            toast.error(error.response.data.error);
           },
         }
       );
