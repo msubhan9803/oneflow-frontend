@@ -261,7 +261,7 @@ export default function CustomerDetails({ customer, refetch }) {
                               of#{request.serviceConfirmationNumber}
                             </Link>
                             <p className="table-text">
-                              {request.jobsiteId.streetAddress}
+                              {request?.jobsiteId?.streetAddress}
                             </p>
                             {customer.isNetPaymentTermRequired && (
                               <p
