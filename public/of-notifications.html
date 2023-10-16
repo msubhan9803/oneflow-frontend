@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Required Meta Tags Always Come First -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Title -->
+  <title>Notifications - One Flow</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="./favicon.ico">
+
+  <!-- Font -->
+  <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet">
+
+  <!-- CSS Implementing Plugins -->
+  <link rel="stylesheet" href="./assets/css/vendor.min.css">
+
+  <!-- CSS Front Template -->
+  <link rel="stylesheet" href="./assets/css/theme.min.css?v=1.0">
+  <link rel="stylesheet" href="./assets/css/theme.min.css">
+
+
+</head>
+
+<body class="has-navbar-vertical-aside navbar-vertical-aside-show-xl">
+
+  <!-- ========== HEADER ========== -->
+  <header id="header"
+    class="navbar navbar-expand-lg navbar-fixed navbar-height navbar-container navbar-bordered bg-light">
+    <div class="navbar-nav-wrap">
+      <!-- Logo -->
+
+      <a class="navbar-brand" href="./index.html" aria-label="Front">
+        <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo" style="width: 9rem;">
+
+      </a>
+      <!-- End Logo -->
+
+      <div class="navbar-nav-wrap-content-end">
+        <!-- Navbar -->
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <!-- Notification -->
+            <!-- Mobile Drawer -->
+            <div class="d-block">
+              <button type="button" class="btn btn-ghost-secondary btn-icon btn-sm rounded-circle"
+                data-bs-toggle="offcanvas" data-bs-target="#notificationsDrawer">
+                <i class="bi-bell"></i>
+                <span class="btn-status btn-sm-status btn-status-danger"></span>
+              </button>
+            </div>
+
+            <!-- End Notification -->
+          </li>
+
+          <li class="nav-item">
+            <!-- Account -->
+            <div class="dropdown">
+              <a class="navbar-dropdown-account-wrapper" href="javascript:;" id="accountNavbarDropdown"
+                data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" data-bs-dropdown-animation>
+                <span class="avatar avatar-sm avatar-soft-primary avatar-circle">
+                  <span class="avatar-initials">CH</span>
+                </span>
+              </a>
+
+              <div
+                class="dropdown-menu dropdown-menu-end navbar-dropdown-menu navbar-dropdown-menu-borderless navbar-dropdown-account"
+                aria-labelledby="accountNavbarDropdown" style="width: 16rem;">
+                <div class="dropdown-item-text">
+                  <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                      <h5 class="mb-0">Charlie Harrell</h5>
+                      <p class="card-text text-body">PRO</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">My account</a>
+
+                <div class="dropdown-divider"></div>
+
+                <a class="dropdown-item" href="#">Sign out</a>
+              </div>
+            </div>
+            <!-- End Account -->
+          </li>
+          <li class="nav-item">
+            <!-- <div class="navbar-nasv-wrap-content-start"> -->
+            <!-- Navbar Vertical Toggle -->
+            <button type="button" class="js-navbar-vertical-aside-toggle-invoker navbar-aside-toggler">
+              <i class="bi bi-x-lg navbar-toggler-short-align"
+                data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+                data-bs-toggle="tooltip" data-bs-placement="right" title="Collapse"></i>
+              <i class="bi bi-list navbar-toggler-full-align"
+                data-bs-template='<div class="tooltip d-none d-md-block" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>'
+                data-bs-toggle="tooltip" data-bs-placement="right" title="Expand"></i>
+            </button>
+            <!-- End Navbar Vertical Toggle -->
+
+            <!-- </div> -->
+          </li>
+        </ul>
+        <!-- End Navbar -->
+      </div>
+
+    </div>
+  </header>
+  <!-- ========== END HEADER ========== -->
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main id="content" role="main" class="main">
+    <!-- Navbar Vertical -->
+    <aside
+      class="js-navbar-vertical-aside navbar navbar-vertical-aside navbar-vertical navbar-vertical-fixed navbar-expand-xl navbar-bordered bg-light  ">
+      <div class="navbar-vertical-container">
+        <div class="navbar-vertical-footer-offset">
+
+          <a class="navbar-brand" href="./of-welcome.html">
+            <img class="navbar-brand-logos" src="./assets/img/main/of_logo.svg" alt="One Flow Logo"
+              style="width: 9rem;">
+
+          </a>
+          <!-- End Logo --->
+
+          <!-- Navbar Vertical Toggle -->
+
+          <!-- End Navbar Vertical Toggle -->
+
+          <!-- Content -->
+          <div class="navbar-vertical-content">
+            <div id="navbarVerticalMenu" class="nav nav-pills nav-vertical card-navbar-nav">
+
+              <div class="nav-item my-5">
+
+                <a href="#" class="btn btn-sm btn-primary of-br fs-4 w-100"><i class="bi bi-check-circle-fill me-2"></i>
+                  Schedule
+                  test</a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link  align-items-center" href="./of-jobsites.html">
+
+                  <img class="me-2" src="./assets/img/icons/jobsites.svg" style="width: 2rem;">
+
+                  <span class="nav-link-title fs-4">Jobsites</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link align-items-center" href="./of-requests.html">
+                  <img class="me-2" src="./assets/img/icons/requests.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Requests</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link align-items-center" href="./of-reports.html">
+                  <img class="me-2" src="./assets/img/icons/reports.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Reports</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link align-items-center" href="./of-admin-customers.html">
+                  <img class="me-2" src="./assets/img/icons/customers.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Customers</span>
+                </a>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link align-items-center" href="./of-admin-settings.html" data-placement="left">
+                  <img class="me-2" src="./assets/img/icons/settings.svg" style="width: 2rem;">
+                  <span class="nav-link-title fs-4">Settings</span>
+                </a>
+              </div>
+
+              <!-- Collapse -->
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Onboarding" role="button" data-bs-toggle="collapse"
+                  data-bs-target="#Onboarding" aria-expanded="true" aria-controls="Onboarding">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Onboarding</span>
+                </a>
+
+                <div id="Onboarding" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+                  <a class="nav-link" href="./of-signup.html">Sign up</a>
+                  <a class="nav-link" href="./of-login.html">Login</a>
+                  <a class="nav-link" href="./of-net-terms.html">Net terms Request</a>
+                  <a class="nav-link" href="./of-forgot-password.html">Forgot Passsword</a>
+                  <a class="nav-link" href="./of-reset-password.html">Reset Passsword</a>
+                  <a class="nav-link" href="./of-account-verification.html">Acc. Verification</a>
+                  <a class="nav-link" href="./of-welcome.html">Welcome - Normal</a>
+                  <a class="nav-link" href="./of-welcome-net.html">Welcome - Net</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Screens" role="button" data-bs-toggle="collapse"
+                  data-bs-target="#Screens" aria-controls="Screens">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Screens</span>
+                </a>
+
+                <div id="Screens" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-add-jobsite-ob.html">Add
+                    jobsite (OB)</a>
+                  <a class="nav-link" href="./of-add-jobsite.html">Add
+                    jobsite</a>
+                  <a class="nav-link" href="./of-edit-jobsite.html">Edit
+                    jobsite</a>
+                  <a class="nav-link" href="./of-jobsites.html">All
+                    jobsites</a>
+                  <a class="nav-link" href="./of-jobsite-details.html">
+                    Jobsite details</a>
+                  <a class="nav-link" href="./of-requests-net.html">
+                    Requests - OB Net Terms</a>
+                  <a class="nav-link" href="./of-empty-reports.html">
+                    Reports - Empty</a>
+                  <a class="nav-link" href="./of-schedule-test.html">
+                    Schedule tests</a>
+                  <a class="nav-link" href="./of-schedule-test-net20.html">
+                    Schedule tests - Net20</a>
+                  <a class="nav-link" href="./of-request-confirmation.html">
+                    Request Confirmation</a>
+                  <a class="nav-link" href="./of-check-status.html">
+                    Status Checker</a>
+                  <a class="nav-link" href="./of-requests.html">
+                    All Requests</a>
+                  <a class="nav-link" href="./of-request-details.html">
+                    Request details</a>
+                  <a class="nav-link" href="./of-reports.html">
+                    Reports</a>
+
+                  <a class="nav-link" href="./of-report-details.html">
+                    Report details</a>
+                  <a class="nav-link" href="./of-upgrade-plan.html">
+                    Upgrade plan</a>
+                  <a class="nav-link" href="./of-account-settings.html">
+                    Account settings</a>
+                </div>
+              </div>
+
+              <div class="nav-item">
+                <a class="nav-link dropdown-toggle" href="#Admin" role="button" data-bs-toggle="collapse"
+                  data-bs-target="#Admin" aria-controls="Admin">
+                  <i class="bi bi-view-list me-3"></i>
+                  <span class="nav-link-title">Admin</span>
+                </a>
+
+                <div id="Admin" class="nav-collapse collapse" data-bs-parent="#navbarVerticalMenu">
+
+                  <a class="nav-link" href="./of-admin-customers.html">
+                    Customers</a>
+                  <a class="nav-link" href="./of-requests-admin.html">
+                    All Requests (A)</a>
+                  <a class="nav-link" href="./of-request-details-admin.html">
+                    Requests details (A)</a>
+                  <a class="nav-link" href="./of-admin-jobsites.html">
+                    Jobsites (A)</a>
+
+                  <a class="nav-link" href="./of-admin-jobsite-details.html">
+                    Jobsites details (A)</a>
+
+                  <a class="nav-link" href="./of-reports-admin.html">
+                    Reports (A)</a>
+
+                  <a class="nav-link" href="./of-report-details-admin.html">
+                    Report details (A)</a>
+
+                  <a class="nav-link" href="./of-admin-settings.html">
+                    Admin settings</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+          <!-- End Content -->
+
+          <!-- Footer -->
+
+        </div>
+      </div>
+    </aside>
+    <!-- End Navbar Vertical -->
+
+
+    <!-- End Content -->
+
+    <!-- Footer -->
+    <!-- OFFCANVAS: NOTIFICATIONS -->
+    <div class="offcanvas offcanvas-end overflow-auto" datas-bs-backdrop="false" tabindex="-1" id="notificationsDrawer"
+      aria-labelledby="offcanvasRightLabel">
+      <div class="offcanvas-header">
+        <h1 id="offcanvasRightLabel" class="fw-normal">Notifications</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-bodys">
+
+        <div>
+          <!-- Tab Content -->
+          <ul class="list-group list-group-flush navbar-card-list-group">
+
+            <!-- HO, COMM & COMM NET -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-info me-2">HO-COMM-COMM
+                        NET</span>Request confirmation
+                    </h6>
+                    <p class="text-body fw-light mb-0">Service for request #8767A621 has been confirmed for 10/02/2023
+                      at
+                      01:30pm. We'll see you
+                      soon!</p>
+                    <small class="col-auto text-muted fw-light">10/01/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- HO, COMM & COMM NET -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-info me-2">HO-COMM-COMM
+                        NET</span>Status Update
+                    </h6>
+                    <p class="text-body fw-light mb-0">Service request #8767A621 passed!</p>
+                    <small class="col-auto text-muted fw-light">10/01/2023</small>
+                  </div>
+                </div>
+              </a>
+            </li>
+
+            <!-- HO, COMM & COMM NET -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-info me-2">HO-COMM-COMM
+                        NET</span>Report ready
+                    </h6>
+                    <p class="text-body fw-light mb-0">The report for request #8767A621 was completed!</p>
+                    <small class="col-auto text-muted fw-light">10/01/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- HO, COMM & COMM NET -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-info me-2">HO-COMM-COMM
+                        NET</span>Reminder
+                    </h6>
+                    <p class="text-body fw-light mb-0">Retest backflows under request #8767A621 before
+                      10/22/23 to prevent potential water interruptions by the city.
+                      Schedule
+                      a new request now.</p>
+                    <small class="col-auto text-muted fw-light">10/17/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- HO, COMM & COMM NET -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-info me-2">HO-COMM-COMM
+                        NET</span>Good news!
+                    </h6>
+                    <p class="text-body fw-light mb-0">Your account has been credited with 80 points ($80 in credit).
+                      They'll
+                      automatically
+                      be used in the next test you schedule.</p>
+                    <small class="col-auto text-muted fw-light">10/17/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- COMM NET ONLY -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-dark me-2">COMM -
+                        Net</span>Payment reminder
+                    </h6>
+                    <p class="text-body fw-light mb-0">Payment for request #8767A621 is due in 5 days.</p>
+                    <small class="col-auto text-muted fw-light">10/01/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- COMM NET ONLY -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-dark me-2">COMM -
+                        Net</span>Payment due
+                    </h6>
+                    <p class="text-body fw-light mb-0">Payment for request #8767A621 is due today.</p>
+                    <small class="col-auto text-muted fw-light">10/06/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- COMM NET ONLY -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span class="badge bg-dark me-2">COMM -
+                        Net</span>Final reminder
+                    </h6>
+                    <p class="text-body fw-light mb-0">Complete payment for request #8767A621 by tomorrow
+                      to avoid account suspension.</p>
+                    <small class="col-auto text-muted fw-light">10/08/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- ADMIN ONLY -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span
+                        class="badge bg-success me-2">ADMIN</span>New
+                      Request
+                    </h6>
+                    <p class="text-body fw-light mb-0">Charlie Harrell scheduled a request (#61617271).</p>
+                    <small class="col-auto text-muted fw-light">10/09/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- ADMIN ONLY -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span
+                        class="badge bg-success me-2">ADMIN</span>Net
+                      Payment Due
+                    </h6>
+                    <p class="text-body fw-light mb-0">The payment for request #8767A621 is due today.</p>
+                    <small class="col-auto text-muted fw-light">10/09/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+            <!-- ADMIN ONLY -->
+            <li class="list-group-item">
+              <a href="#">
+                <div class="row">
+                  <div class="col">
+                    <h6 class="mb-1 fw-normal text-into text-uppercase"><span
+                        class="badge bg-success me-2">ADMIN</span>Account suspension notice
+                    </h6>
+                    <p class="text-body fw-light mb-0">Request #76321182 for Charlie Harell has surpassed the payment
+                      grace
+                      period. </p>
+                    <small class="col-auto text-muted fw-light">10/09/2023</small>
+                  </div>
+                </div>
+
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="row justify-content-between align-items-center">
+        <div class="col">
+          <p class="fs-6 mb-0">&copy; 2023 One Flow Backflow, ltd</p>
+        </div>
+        <!-- End Col -->
+
+        <div class="col-auto">
+          <div class="d-flex justify-content-end">
+
+            <ul class="list-inline list-separator">
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">FAQ</a>
+              </li>
+
+              <li class="list-inline-item">
+                <a class="list-separator-link fs-6" href="#">Contact</a>
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+        <!-- End Col -->
+      </div>
+      <!-- End Row -->
+    </div>
+    <!-- End Footer -->
+  </main>
+  <!-- ========== END MAIN CONTENT ========== -->
+
+  <!-- ADD COUNTY MODAL -->
+  <div class="modal fade" id="as_addCountyModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="as_addCountyModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add county</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addCountyForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="County name" class="form-control" id="as_countyName"
+                placeholder="Serial no.">
+              <label for="as_countyName">County name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br me-1">Save <i
+                  class="bi-chevron-right button-icon"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD ORGANIZATION MODAL -->
+  <div class="modal fade" id="as_addOrgModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="as_addOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add organization</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addOrgForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="Organization name" class="form-control" id="as_orgName"
+                placeholder="Name">
+              <label for="as_orgName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Organization address" class="form-control" id="as_orgAddress"
+                placeholder="Address">
+              <label for="as_orgAddress">Address</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="email" name="Organization email" class="form-control" id="as_orgEmail"
+                placeholder="Email">
+              <label for="as_orgEmail">Email</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Organization phone" class="form-control org-phone-js" id="as_orgPhone"
+                placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_orgPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save organization<i
+                  class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT ORGANIZATION MODAL -->
+  <div class="modal fade" id="as_editOrgModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="as_editOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Edit organization</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editOrgForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="Mesa Water District" type="text" name="Organization name" class="form-control"
+                id="as_orgName" placeholder="Name">
+              <label for="as_orgName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="1965 Placenbtia Ave, Cosa Mesa CA 922524" type="text" name="Organization address"
+                class="form-control" id="as_orgAddress" placeholder="Address">
+              <label for="as_orgAddress">Address</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="info@mesawater.org" type="email" name="Organization email" class="form-control"
+                id="as_orgEmail" placeholder="Email">
+              <label for="as_orgEmail">Email</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="(949) 574-1000" type="text" name="Organization phone" class="form-control org-phone-js"
+                id="as_orgPhone" placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_orgPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save changes<i
+                  class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE ORGANIZATION MODAL -->
+  <div id="as_deleteOrgModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog"
+    aria-labelledby="as_deleteOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 23rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center">Delete organization?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-light">Are you sure you want to delete this organization? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TECHNICIAN MODAL -->
+  <div class="modal fade" id="as_addTechModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="as_addTechModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Add technician</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="addTechForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="" type="text" name="Technician name" class="form-control" id="as_techName"
+                placeholder="Name">
+              <label for="as_techName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="" type="text" name="Technician phone" class="form-control tech-phone-js" id="as_techPhone"
+                placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_techPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save technician<i
+                  class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT TECHNICIAN  MODAL -->
+  <div class="modal fade" id="as_editTechModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="as_editTechModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="fs-1 fw-normal text-center">Edit technician</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editTechForm">
+
+            <div class="form-floating mb-4">
+
+              <input value="Luze Garcia" type="text" name="Technician name" class="form-control" id="as_editTechName"
+                placeholder="Name">
+              <label for="as_editTechName">Name</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="form-floating mb-4">
+              <input value="(234) 672-9901" type="text" name="Technician phone" class="form-control tech-phone-js"
+                id="as_editTechPhone" placeholder="Phone" data-hs-mask-options='{
+                  "mask": "(000) 000-0000"
+                }'>
+              <label for="as_editTechPhone">Phone</label>
+              <span class="invalid-feedback">Field required</span>
+            </div>
+
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary btn-lg fs-4 of-br">Save changes<i
+                  class="bi-chevron-right button-icon ms-1"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE TECHNICIAN  MODAL -->
+  <div id="as_deleteTechModal" class="modal fade mx-auto" data-bs-backdrop="static" tabindex="-1" role="dialog"
+    aria-labelledby="as_deleteOrgModal" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm mx-auto" role="document" style="width: 23rem;">
+
+      <div class="modal-content text-center">
+        <div class="position-absolute" style="right: 1.5rem;top:1.5rem;">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="pt-4">
+          <h2 class="fs-1 fw-normal text-center">Delete technician?</h2>
+        </div>
+        <div class="modal-body">
+
+          <img src="./assets/img/icons/alert.svg" class="mb-4 w-25">
+          <p class="fw-light">Are you sure you want to delete this technician? This action can't be undone.</p>
+        </div>
+        <div class="modal-footer justify-content-center p-3">
+          <button type="button" class="btn btn-light btn-sm of-br" data-bs-dismiss="modal">No, cancel</button>
+          <button type="button" class="btn btn-primary btn-sm of-br">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Implementing Plugins -->
+  <script src="./assets/js/vendor.min.js"></script>
+
+  <!-- JS Front -->
+  <script src="./assets/js/theme.min.js"></script>
+
+  <!-- JS Plugins Init. -->
+  <script>
+    (function () {
+      // INITIALIZATION OF NAVBAR VERTICAL ASIDE
+      new HSSideNav('.js-navbar-vertical-aside').init()
+
+      // INITIALIZATION OF INPUT MASK
+      HSCore.components.HSMask.init('.org-phone-js');
+      HSCore.components.HSMask.init('.tech-phone-js');
+
+    })()
+  </script>
+
+</body>
+
+</html>
