@@ -6,6 +6,7 @@ import { omit } from "@/lib/utils";
 import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import { FileInput } from "../shared/form/FileInput";
 import useShareReport from "@/lib/reports/useShareReport";
+import useAllSettings from "@/lib/settings/useAllSettings";
 
 /**
  *
@@ -15,6 +16,8 @@ import useShareReport from "@/lib/reports/useShareReport";
  */
 export default function ShareReportModal({ report }) {
   const { mutate: shareReport, isLoading } = useShareReport();
+
+  const { data: settings } = useAllSettings();
 
   const formik = useFormik({
     initialValues: {
@@ -112,6 +115,10 @@ export default function ShareReportModal({ report }) {
                   <CreatableSelect
                     className={formControlClassName("form-control", "sendTo")}
                     placeholder="Select emails"
+                    options={settings?.organizationsList.map((org) => ({
+                      label: org.organizationEmail,
+                      value: org.organizationEmail,
+                    }))}
                     isMulti
                     styles={{
                       control: (base) => ({
