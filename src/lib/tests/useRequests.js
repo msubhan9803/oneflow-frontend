@@ -120,6 +120,9 @@ const schema = z.object({
   totalResults: z.number(),
 });
 
+/**
+ * @returns {import("react-query").UseQueryResult<z.infer<schema>>}
+ */
 export default function useRequests({
   sortBy = {
     field: "",

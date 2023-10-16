@@ -117,7 +117,10 @@ export const textOverflow = (text, maxLength) =>
  * @param {string | Date} inputDate
  * @returns
  */
-export function formatDateToMMDDYYYY(inputDate) {
+export function formatDateToMMDDYYYY(
+  inputDate,
+  { delimiter = "-" } = { delimiter: "-" }
+) {
   if (!inputDate) {
     return;
   }
@@ -130,7 +133,7 @@ export function formatDateToMMDDYYYY(inputDate) {
   const year = date.getFullYear();
 
   // Concatenate components in the desired format
-  const formattedDate = `${month}-${day}-${year}`;
+  const formattedDate = `${month}${delimiter}${day}${delimiter}${year}`;
 
   return formattedDate;
 }

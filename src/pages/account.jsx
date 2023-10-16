@@ -4,10 +4,15 @@ import DashboardLayout from "@/components/layout/dashboard";
 import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useStats from "@/lib/settings/useStats";
-import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
+import {
+  camelCaseToRegularCase,
+  capitalize,
+  formatDateToMMDDYYYY,
+} from "@/lib/utils";
 import useCreateBillingSession from "@/lib/subscription/useCreateBillingSession";
 import clsx from "clsx";
 import Link from "next/link";
+import useRequests from "@/lib/tests/useRequests";
 
 export default function AccountSettings() {
   const { data: stats } = useStats();
@@ -15,6 +20,10 @@ export default function AccountSettings() {
   const { role, user } = useAuth();
 
   const createBillingSession = useCreateBillingSession();
+
+  const { data: requests } = useRequests({
+    limit: 20,
+  });
 
   const handleCreateBillingSession = () => {
     // debugger;
@@ -185,6 +194,65 @@ export default function AccountSettings() {
                       >
                         Manage Billing
                       </button>
+                    </div>
+                  </div>
+                  {/* End Header */}
+                </div>
+              </div>
+            )}
+            {user?.role !== "admin" && (
+              <div className="col-12 mb-5">
+                <div className="card of-br">
+                  <div className="card-header">
+                    <div className="d-flex align-items-center justify-content-between">
+                      <div className="d-flex align-items-center">
+                        <span className="rd-number me-3 bg-soft-primary p-0">
+                          4
+                        </span>
+                        <span className="fs-2 text-dark">Payment History</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="card-body">
+                    <div className="table-responsive">
+                      <table className="table table-nowrap">
+                        <thead>
+                          <tr>
+                            <th className="text-dark">Request details</th>
+                            <th className="text-dark">Amount</th>
+                            <th className="text-dark">Scheduled on</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {requests?.results?.map((request) => (
+                            <tr key={request.id}>
+                              <th>
+                                <Link
+                                  href={`${ROUTES.request}/${request.serviceConfirmationNumber}`}
+                                  className="order-no-text"
+                                >
+                                  of#{request.serviceConfirmationNumber}
+                                </Link>
+                                <p className="table-text">
+                                  {request.jobsiteId?.streetAddress}
+                                </p>
+                              </th>
+                              <td>
+                                <p className="table-text">
+                                  ${request.total?.toFixed(2)}
+                                </p>
+                              </td>
+                              <td>
+                                <p className="table-text">
+                                  {formatDateToMMDDYYYY(request.scheduledDate, {
+                                    delimiter: "/",
+                                  })}
+                                </p>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
                   </div>
                   {/* End Header */}
