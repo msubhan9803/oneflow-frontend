@@ -1,6 +1,7 @@
 import { ROUTES } from "@/lib/constants";
 import useNotifications from "@/lib/notifications/useNotifications";
 import { formatDateToMMDDYYYY } from "@/lib/utils";
+import Link from "next/link";
 
 export default function Notifications() {
   const { data: notifications } = useNotifications();
@@ -30,22 +31,14 @@ export default function Notifications() {
           <ul className="list-group list-group-flush navbar-card-list-group">
             {notifications?.map((notification) => (
               <li className="list-group-item" key={notification._id}>
-                <div href="#">
+                <Link href={notification.data?.redirectUrl || ""}>
                   <div className="row">
                     <div className="col">
                       <h6 className="mb-1 fw-normal text-into text-uppercase">
                         {notification.title}
                       </h6>
-                      <p
-                        className="text-body fw-light mb-0"
-                        dangerouslySetInnerHTML={{
-                          __html: notification.bodyText?.replace(
-                            /\(?#([0-9a-zA-Z]+)\)?/,
-                            `<a href="${ROUTES.request}/$1">#$1</a>`
-                          ),
-                        }}
-                      >
-                        {/* {notification.bodyText} */}
+                      <p className="text-body fw-light mb-0">
+                        {notification.bodyText}
                       </p>
                       <small className="col-auto text-muted fw-light">
                         {formatDateToMMDDYYYY(notification.updatedAt, {
@@ -54,7 +47,7 @@ export default function Notifications() {
                       </small>
                     </div>
                   </div>
-                </div>
+                </Link>
               </li>
             ))}
           </ul>

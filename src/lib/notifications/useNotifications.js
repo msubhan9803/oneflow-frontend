@@ -13,8 +13,7 @@ import useAuth from "../hooks/useAuth";
  * @property {string} title Notification title
  * @property {string} bodyText Notification body text
  * @property {Object} data Notification data
- * @property {string} data.scheduledTestId Jobsite scheduled test ID
- * @property {string} data.jobsiteId Jobsite ID
+ * @property {string} data.redirectUrl Redirect url
  * @property {string} createdAt Notification creation date
  * @property {string} updatedAt Notification update date
  * @property {number} __v Notification version
