@@ -61,7 +61,7 @@ export default function AccountVerfication() {
                     <h1 className="display-4 fw-normal mb-4">
                       Account verification
                     </h1>
-                    <p>
+                    <div>
                       {!loading ? (
                         result || (
                           <>
@@ -71,13 +71,13 @@ export default function AccountVerfication() {
                         )
                       ) : (
                         <div
-                          class="spinner-border text-secondary"
+                          className="spinner-border text-secondary"
                           role="status"
                         >
-                          <span class="visually-hidden">Loading...</span>
+                          <span className="visually-hidden">Loading...</span>
                         </div>
                       )}
-                    </p>
+                    </div>
                   </div>
                   <div className="pt-5">
                     <img

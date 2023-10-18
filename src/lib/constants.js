@@ -23,6 +23,7 @@ export const ROUTES = Object.freeze({
   report: "/report",
   admin_settings: "/admin-settings",
   account: "/account",
+  reschedule: "/reschedule",
 });
 
 export const UNPROTECTED_ROUTES = [
@@ -33,6 +34,7 @@ export const UNPROTECTED_ROUTES = [
   ROUTES.terms_and_conditions,
   ROUTES.net_terms,
   ROUTES.account_verfication,
+  ROUTES.reschedule,
 ];
 
 export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];

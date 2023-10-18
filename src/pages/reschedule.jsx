@@ -1,0 +1,96 @@
+import Logo from "@/components/shared/Logo";
+import { ROUTES } from "@/lib/constants";
+import useRescheduleTest from "@/lib/tests/useRescheduleTest";
+import Head from "next/head";
+import Link from "next/link";
+import { useRouter } from "next/router";
+
+export default function Reschedule() {
+  const router = useRouter();
+
+  const { isLoading, isError, data, error } = useRescheduleTest(
+    router.query?.previousRequestNumber
+  );
+
+  return (
+    <>
+      <Head>
+        <title>Reschedule Test - One Flow</title>
+      </Head>
+      {/* ========== MAIN CONTENT ========== */}
+      <main id="content" role="main" className="main">
+        <div
+          className="position-absolute top-0 end-0 start-0 bg-img-start"
+          style={{
+            height: "20rem",
+            backgroundPosition: "top center",
+            backgroundColor: "#f0f0f0",
+            pointerEvents: "none",
+          }}
+        >
+          <div className="shape shape-bottom zi-1">
+            <svg
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+              x="0px"
+              y="0px"
+              viewBox="0 0 1921 273"
+            >
+              <polygon fill="#fff" points="0, 0 " />
+            </svg>
+          </div>
+        </div>
+        {/* Content */}
+        <div className="container py-5 py-sm-7">
+          <Logo />
+          <div className="mx-auto" style={{ maxWidth: "35rem" }}>
+            {/* Card */}
+            <div className="card pt-2 mb-4 of-br shadow-none border-0s bg-sosft-primary">
+              <div className="card-body">
+                <div className="text-center">
+                  <div className="mb-5">
+                    <h1 className="display-4 fw-normal mb-4">
+                      Reschedule Test
+                    </h1>
+                    <div>
+                      {!isLoading && (data || error) ? (
+                        isError ? (
+                          error?.message ||
+                          "Something went wrong, please try again later"
+                        ) : (
+                          data?.message || "Your test has been rescheduled"
+                        )
+                      ) : (
+                        <div
+                          className="spinner-border text-secondary"
+                          role="status"
+                        >
+                          <span className="visually-hidden">Loading...</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="pt-5">
+                    <img
+                      className="img-fluid"
+                      src="/assets/img/main/av.png"
+                      alt=""
+                    />
+                  </div>
+                </div>
+                <div className="text-center mt-5">
+                  <Link className="fw-bold" href={ROUTES.home}>
+                    <i className="bi-chevron-left" /> Home
+                  </Link>
+                </div>
+              </div>
+            </div>
+            {/* End Card */}
+          </div>
+        </div>
+        {/* End Content */}
+      </main>
+      {/* ========== END MAIN CONTENT ========== */}
+    </>
+  );
+}
