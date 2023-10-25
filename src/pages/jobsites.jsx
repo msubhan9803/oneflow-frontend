@@ -233,7 +233,7 @@ export default function Jobsites() {
                           </td>
                           <td>
                             <p className="table-text">
-                              {jobsite.streetAddress.slice(0, 37)}
+                              {jobsite?.streetAddress?.slice(0, 37)}
                             </p>
                             <p className="table-text">
                               Lat:{" "}
@@ -261,7 +261,7 @@ export default function Jobsites() {
                             {
                               counties?.find(
                                 (county) => county.id === jobsite.county
-                              ).name
+                              )?.name
                             }
                           </td>
                           {!isAdmin && (
