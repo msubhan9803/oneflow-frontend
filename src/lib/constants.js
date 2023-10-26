@@ -44,7 +44,7 @@ export const FIELD_REQUIRED_MESSAGE = "Field required.";
 export const BACKEND_URL =
   process.env.NODE_ENV === "development"
     ? "http://localhost:4000"
-    : "http://3.12.76.102/api";
+    : "https://one-flow-api.vercel.app";
 
 export const AUTH_STATUS = {
   unauthenticated: "unauthenticated",
