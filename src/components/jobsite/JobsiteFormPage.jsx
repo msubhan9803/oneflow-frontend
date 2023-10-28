@@ -1,4 +1,3 @@
-import DashboardLayout from "@/components/layout/dashboard";
 import { BACKEND_URL, FIELD_REQUIRED_MESSAGE, ROUTES } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import createJobsite from "@/lib/jobsite/createJobsite";
@@ -8,7 +7,6 @@ import { omit } from "@/lib/utils";
 import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
-import Head from "next/head";
 import { useRouter } from "next/router";
 import { useMutation, useQuery } from "react-query";
 import * as Yup from "yup";
@@ -18,6 +16,7 @@ export default function JobsiteFormPage({ isEditMode = false }) {
   const router = useRouter();
   const authHeaders = useAuthHeaders();
   const { data: counties } = useCounties();
+  const { refetch: refetchJobsites } = useJobsites();
   const { mutate, isLoading, error } = useMutation(
     (values) =>
       createJobsite(
@@ -38,7 +37,10 @@ export default function JobsiteFormPage({ isEditMode = false }) {
         isEditMode
       ),
     {
-      onSuccess: () => router.push(ROUTES.jobsites),
+      onSuccess: async () => {
+        await refetchJobsites();
+        router.push(ROUTES.jobsites);
+      },
       onError: console.log,
     }
   );
@@ -94,7 +96,6 @@ export default function JobsiteFormPage({ isEditMode = false }) {
         }).forEach(([key, value]) => formik.setFieldValue(key, value)),
     }
   );
-  const { data: jobsites } = useJobsites();
 
   return (
     <>
