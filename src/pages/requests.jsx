@@ -30,8 +30,8 @@ export default function Requests() {
   const [pageIndex, setPageIndex] = useState(1);
 
   const [sortBy, setSortBy] = useState({
-    field: "",
-    direction: "",
+    field: "createdAt",
+    direction: "desc",
   });
 
   const [currentStatus, setCurrentStatus] = useState("");

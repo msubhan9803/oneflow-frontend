@@ -5,6 +5,7 @@ import {
   toLower,
   toTitle,
 } from "case-alchemy";
+import { toast } from "react-toastify";
 
 export function formatDate(isoDateString) {
   const options = { year: "numeric", month: "short", day: "numeric" };
@@ -230,4 +231,19 @@ export function formatISODateToMMDDYY(isoDateString) {
 
 export function sum(arr) {
   return arr.reduce((a, b) => a + b, 0);
+}
+
+export function createSubmitFunction(formik) {
+  /**
+   *
+   * @param {SubmitEvent} event
+   */
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    formik.handleSubmit(event);
+    toast.error("Please check form for errors");
+  };
+
+  return handleSubmit;
 }

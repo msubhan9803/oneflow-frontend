@@ -34,6 +34,7 @@ import * as Yup from "yup";
 
 // utils
 import {
+  createSubmitFunction,
   formatDate,
   formatDateToMMDDYYYY,
   isWithin48Hours,
@@ -54,7 +55,6 @@ import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
-import useUserDetails from "@/lib/users/useUserDetails";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -318,7 +318,7 @@ function ScheduleTestForm() {
     <form
       id="scheduleTestForm"
       className="mb-10 js-validate needs-validation"
-      onSubmit={formik.handleSubmit}
+      onSubmit={createSubmitFunction(formik)}
     >
       {/*  1 CONTACT DETAILS */}
       <div className="col-12">
@@ -992,7 +992,7 @@ function ScheduleTestForm() {
                     }
                   />
                   <label
-                    className="form-check-label fs-6 fw-light"
+                    className="form-check-label fs-5 fw-light"
                     htmlFor="st_termsConditions"
                   >
                     I agree and acknowledge that by scheduling an appointment a
