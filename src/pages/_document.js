@@ -5,6 +5,7 @@ export default function Document() {
     <Html lang="en">
       <Head>
         <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet" />
+        <link rel="icon" href="/favicon.png" />
       </Head>
       <body>
         <Main />
