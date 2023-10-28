@@ -24,9 +24,7 @@ jobs:
         port: 22
         script: |
           cd /home/ubuntu/one-flow
-          git reset --hard HEAD
           git pull origin main
-          git status
-          npm install --only=prod
+          npm ci
           npm run build
           pm2 restart frontend
