@@ -27,11 +27,11 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-pnpm-
 
-      - name: Install pnpm locally
-        run: npm install pnpm
+      - name: Install pnpm
+        run: npm install -g pnpm@8.6.10
 
       - name: Install dependencies
-        run: ./node_modules/.bin/pnpm install --no-frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
 
       - name: Build Next.js
         run: ./node_modules/.bin/pnpm run build
