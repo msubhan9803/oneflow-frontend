@@ -1,90 +1,90 @@
-name: Deploy OneFlow Frontend to EC2
+# name: Deploy OneFlow Frontend to EC2
 
-on:
-  push:
-    branches: ["main"]
+# on:
+#   push:
+#     branches: ["main"]
 
-jobs:
-  build-and-deploy:
-    runs-on: ubuntu-latest
+# jobs:
+#   build-and-deploy:
+#     runs-on: ubuntu-latest
 
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+#     steps:
+#       - name: Checkout code
+#         uses: actions/checkout@v2
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v2
-        with:
-          node-version: "18"
-          # Removed cache parameter for now
+#       - name: Setup Node.js
+#         uses: actions/setup-node@v2
+#         with:
+#           node-version: "18"
+#           # Removed cache parameter for now
 
-      # Caching pnpm modules
-      - name: Cache pnpm modules
-        uses: actions/cache@v2
-        with:
-          path: ~/.pnpm-store
-          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-pnpm-
+#       # Caching pnpm modules
+#       - name: Cache pnpm modules
+#         uses: actions/cache@v2
+#         with:
+#           path: ~/.pnpm-store
+#           key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+#           restore-keys: |
+#             ${{ runner.os }}-pnpm-
 
-      - name: Install pnpm
-        run: npm install -g pnpm@8.6.10
+#       - name: Install pnpm
+#         run: npm install -g pnpm@8.6.10
 
-      - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile
+#       - name: Install dependencies
+#         run: pnpm install --no-frozen-lockfile
 
-      - name: Build Next.js
-        run: pnpm run build
+#       - name: Build Next.js
+#         run: pnpm run build
 
-      - name: Print current directory
-        run: pwd
+#       - name: Print current directory
+#         run: pwd
 
-      # - name: Add EC2 to known hosts
-      #   run: ssh-keyscan ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+#       # - name: Add EC2 to known hosts
+#       #   run: ssh-keyscan ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
 
-      # - name: Deploy to EC2
-      #   uses: appleboy/ssh-action@master
-      #   with:
-      #     host: ${{ secrets.HOST }}
-      #     username: ${{ secrets.USERNAME }}
-      #     key: ${{ secrets.PRIVATE_KEY }}
-      #     port: 22
-      #     script: |
-      #       # Disable strict host key checking for this session
-      #       echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+#       # - name: Deploy to EC2
+#       #   uses: appleboy/ssh-action@master
+#       #   with:
+#       #     host: ${{ secrets.HOST }}
+#       #     username: ${{ secrets.USERNAME }}
+#       #     key: ${{ secrets.PRIVATE_KEY }}
+#       #     port: 22
+#       #     script: |
+#       #       # Disable strict host key checking for this session
+#       #       echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
 
-      #       # Navigate to your deployment directory or create one
-      #       mkdir -p /var/www/oneflow
-      #       # Sync the Next.js build output to EC2
-      #       # rsync -avz .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
+#       #       # Navigate to your deployment directory or create one
+#       #       mkdir -p /var/www/oneflow
+#       #       # Sync the Next.js build output to EC2
+#       #       # rsync -avz .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
 
-      #       scp -r .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
+#       #       scp -r .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
 
-      - name: Set up SSH key
-        env:
-          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
-        run: |
-          echo "$PRIVATE_KEY" > private_key.pem
-          chmod 600 private_key.pem
-          eval $(ssh-agent -s)
-          ssh-add private_key.pem
+#       - name: Set up SSH key
+#         env:
+#           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+#         run: |
+#           echo "$PRIVATE_KEY" > private_key.pem
+#           chmod 600 private_key.pem
+#           eval $(ssh-agent -s)
+#           ssh-add private_key.pem
 
-      # - name: Disable strict host key checking
-      #   run: |
-      #     echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
+#       # - name: Disable strict host key checking
+#       #   run: |
+#       #     echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
 
-      - name: Disable strict host key checking
-        run: |
-          mkdir -p ~/.ssh
-          echo "Host *" >> ~/.ssh/config
-          echo "  StrictHostKeyChecking no" >> ~/.ssh/config
+#       - name: Disable strict host key checking
+#         run: |
+#           mkdir -p ~/.ssh
+#           echo "Host *" >> ~/.ssh/config
+#           echo "  StrictHostKeyChecking no" >> ~/.ssh/config
 
-      - name: Deploy to EC2 using scp
-        run: |
-          ls -al
-          ls .next
-          scp -r -i private_key.pem .next/* ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/ubuntu/one-flow/
+#       - name: Deploy to EC2 using scp
+#         run: |
+#           ls -al
+#           ls .next
+#           scp -r -i private_key.pem .next/* ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/ubuntu/one-flow/
 
-      - name: Restart PM2 process on EC2
-        run: |
-          ssh -i private_key.pem ${{ secrets.USERNAME }}@${{ secrets.HOST }} "pm2 restart oneflow-app"
+#       - name: Restart PM2 process on EC2
+#         run: |
+#           ssh -i private_key.pem ${{ secrets.USERNAME }}@${{ secrets.HOST }} "pm2 restart oneflow-app"
