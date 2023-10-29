@@ -17,14 +17,14 @@ jobs:
           node-version: "18"
           cache: 'pnpm' # Set cache explicitly to pnpm
 
-      - name: Install pnpm
-        run: npm install -g pnpm
+      - name: Install pnpm locally
+        run: npm install pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: ./node_modules/.bin/pnpm install
 
       - name: Build Next.js
-        run: pnpm run build
+        run: ./node_modules/.bin/pnpm run build
 
       - name: Deploy to EC2
         uses: appleboy/ssh-action@master
