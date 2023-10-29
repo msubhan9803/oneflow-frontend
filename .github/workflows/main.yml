@@ -70,7 +70,11 @@ jobs:
       #   run: |
       #     echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
 
+      - name: Disable strict host key checking
+        run: |
+          echo "Host *" >> ~/.ssh/config
+          echo "  StrictHostKeyChecking no" >> ~/.ssh/config
+
       - name: Deploy to EC2 using scp
         run: |
           scp -r -i private_key.pem .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
-
