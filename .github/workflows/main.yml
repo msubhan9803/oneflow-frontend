@@ -7,6 +7,7 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
@@ -15,7 +16,16 @@ jobs:
         uses: actions/setup-node@v2
         with:
           node-version: "18"
-          cache: 'pnpm' # Set cache explicitly to pnpm
+          # Removed cache parameter for now
+
+      # Caching pnpm modules
+      - name: Cache pnpm modules
+        uses: actions/cache@v2
+        with:
+          path: ~/.pnpm-store
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-
 
       - name: Install pnpm locally
         run: npm install pnpm
