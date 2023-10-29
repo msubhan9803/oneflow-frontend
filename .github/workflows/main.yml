@@ -83,4 +83,8 @@ jobs:
         run: |
           ls -al
           ls .next
-          scp -r -i private_key.pem .next/* ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
+          scp -r -i private_key.pem .next/* ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/ubuntu/one-flow/
+
+      - name: Restart PM2 process on EC2
+        run: |
+          ssh -i private_key.pem ${{ secrets.USERNAME }}@${{ secrets.HOST }} "pm2 restart oneflow-app"
