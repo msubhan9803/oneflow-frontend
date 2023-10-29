@@ -82,4 +82,5 @@ jobs:
       - name: Deploy to EC2 using scp
         run: |
           ls -al
+          ls .next
           scp -r -i private_key.pem .next/* ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
