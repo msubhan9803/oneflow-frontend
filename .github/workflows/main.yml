@@ -34,7 +34,7 @@ jobs:
         run: pnpm install --no-frozen-lockfile
 
       - name: Build Next.js
-        run: ./node_modules/.bin/pnpm run build
+        run: pnpm run build
 
       - name: Deploy to EC2
         uses: appleboy/ssh-action@master
