@@ -31,7 +31,7 @@ jobs:
         run: npm install pnpm
 
       - name: Install dependencies
-        run: ./node_modules/.bin/pnpm install
+        run: ./node_modules/.bin/pnpm install --no-frozen-lockfile
 
       - name: Build Next.js
         run: ./node_modules/.bin/pnpm run build
