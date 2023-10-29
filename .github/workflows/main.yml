@@ -36,8 +36,8 @@ jobs:
       - name: Build Next.js
         run: pnpm run build
 
-      - name: Add EC2 to known hosts
-        run: ssh-keyscan ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
+      # - name: Add EC2 to known hosts
+      #   run: ssh-keyscan ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
 
       - name: Deploy to EC2
         uses: appleboy/ssh-action@master
@@ -47,6 +47,9 @@ jobs:
           key: ${{ secrets.PRIVATE_KEY }}
           port: 22
           script: |
+            # Disable strict host key checking for this session
+            echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
+
             # Navigate to your deployment directory or create one
             mkdir -p /var/www/oneflow
             # Sync the Next.js build output to EC2
