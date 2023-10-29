@@ -84,6 +84,6 @@ jobs:
           # echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
 
           # Navigate to your deployment directory or create one
-          mkdir -p /var/www/oneflow
+          cd /var/www/oneflow
           # Sync the Next.js build output to EC2
           rsync -avz .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
