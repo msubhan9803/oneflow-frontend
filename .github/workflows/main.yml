@@ -53,4 +53,6 @@ jobs:
             # Navigate to your deployment directory or create one
             mkdir -p /var/www/oneflow
             # Sync the Next.js build output to EC2
-            rsync -avz .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
+            # rsync -avz .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
+
+            scp -r .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
