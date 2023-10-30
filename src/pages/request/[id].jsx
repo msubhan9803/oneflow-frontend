@@ -493,7 +493,7 @@ export default function RequestDetails({ id }) {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <p className="fs-3 text-dark fee">${request?.total}</p>
+                        <p className="fs-3 text-dark fee">${request?.total?.toFixed(2)}</p>
                       </div>
                     </div>
                     <div>
