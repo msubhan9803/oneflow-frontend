@@ -121,13 +121,16 @@ export default function ShareReportModal({ report }) {
                     }))}
                     isMulti
                     styles={{
-                      control: (base) => ({
-                        ...base,
+                      control: () => ({
+                        display: "flex",
                         backgroundColor: "transparent",
                         border: "none !important",
-                        ":focus": {
-                          outline: "transparent",
-                        },
+                        outline: "none !important",
+                        ":focus": {},
+                      }),
+                      container: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "#25b300" : undefined,
                       }),
                     }}
                     onChange={(value) => formik.setFieldValue("sendTo", value)}
