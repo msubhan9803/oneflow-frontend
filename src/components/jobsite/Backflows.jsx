@@ -7,6 +7,7 @@ import useSortBy from "@/lib/hooks/useSortBy";
 import { useEffect } from "react";
 import Link from "next/link";
 import { BACKEND_URL, MEDIA_ENDPOINT } from "@/lib/constants";
+import Pagination from "../shared/Pagination";
 
 export default function Backflows({ jobsiteId }) {
   const [searchTerm, setSearchTerm] = useState("");
@@ -174,24 +175,11 @@ export default function Backflows({ jobsiteId }) {
           >
             <span className="mb-2">{data?.totalResults} Backflows</span>
             <nav id="paginationNav" aria-label="Page navigation">
-              <ul className="pagination justify-content-end">
-                {Array.from({ length: data?.totalPages }).map((_, i) => (
-                  <li
-                    className={clsx(
-                      "page-item br-100",
-                      i + 1 === pageIndex && "active"
-                    )}
-                    key={`pagination${i}`}
-                  >
-                    <button
-                      className="page-link br-100"
-                      onClick={() => setPageIndex(i + 1)}
-                    >
-                      {i + 1}
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <Pagination
+                data={data}
+                pageIndex={pageIndex}
+                setPageIndex={setPageIndex}
+              />
             </nav>
           </div>
           {/* End Pagination */}

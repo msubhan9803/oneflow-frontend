@@ -29,6 +29,7 @@ import Tooltip from "@/components/shared/Tooltip";
 import AttachFile from "@/components/report/AttachFile";
 import useNotes from "@/lib/jobsite/useNotes";
 import { useEffect } from "react";
+import Pagination from "@/components/shared/Pagination";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -465,26 +466,11 @@ export default function ReportDetails() {
                     Total Records: {JSON.stringify(backflows?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end">
-                      {Array.from({ length: backflows.totalPages }).map(
-                        (_, i) => (
-                          <li
-                            className={clsx(
-                              "page-item br-100",
-                              i + 1 === pageIndex && "active"
-                            )}
-                            key={`pagination${i}`}
-                          >
-                            <button
-                              className="page-link br-100"
-                              onClick={() => setPageIndex(i + 1)}
-                            >
-                              {i + 1}
-                            </button>
-                          </li>
-                        )
-                      )}
-                    </ul>
+                    <Pagination
+                      data={data}
+                      pageIndex={pageIndex}
+                      setPageIndex={setPageIndex}
+                    />
                   </nav>
                 </div>
                 {/* End Pagination */}

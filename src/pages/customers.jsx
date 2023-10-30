@@ -5,6 +5,7 @@ import FilterBar from "@/components/customers/FilterBar";
 import NewCustomer from "@/components/customers/NewCustomer";
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import Pagination from "@/components/shared/Pagination";
 import {
   BACKEND_URL,
   IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
@@ -423,24 +424,11 @@ export default function Customers() {
                 <div className="d-flex align-items-center justify-content-between pb-3">
                   <span>{data.totalResults} Customers</span>
                   <nav id="cus_paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end">
-                      {Array.from({ length: data.totalPages }).map((_, i) => (
-                        <li
-                          className={clsx(
-                            "page-item br-100",
-                            i + 1 === pageIndex && "active"
-                          )}
-                          key={`pagination${i}`}
-                        >
-                          <button
-                            className="page-link br-100"
-                            onClick={() => setPageIndex(i + 1)}
-                          >
-                            {i + 1}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                    <Pagination
+                      data={data}
+                      pageIndex={pageIndex}
+                      setPageIndex={setPageIndex}
+                    />
                   </nav>
                 </div>
                 {/* End Pagination */}

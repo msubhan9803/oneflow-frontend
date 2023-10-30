@@ -1,11 +1,12 @@
 import clsx from "clsx";
 
 export default function Pagination({ data, pageIndex, setPageIndex }) {
+  const NUM_OF_PAGES = data?.totalPages;
   const MAX_PAGES = 7;
   const START_PAGES =
-    data?.totalPages > MAX_PAGES
-      ? Math.min(3, Math.round(data?.totalPages / 2))
-      : data?.totalPages - 1;
+    NUM_OF_PAGES > MAX_PAGES
+      ? Math.min(3, Math.round(NUM_OF_PAGES / 2))
+      : NUM_OF_PAGES - 1;
   const END_PAGES = 1;
 
   const Page = ({ i }) => {
@@ -39,15 +40,15 @@ export default function Pagination({ data, pageIndex, setPageIndex }) {
           <span aria-hidden="true">&laquo;</span>
         </button>
       </li>
-      {data?.totalPages < MAX_PAGES
-        ? Array.from({ length: data?.totalPages }).map((_, i) => (
+      {NUM_OF_PAGES < MAX_PAGES
+        ? Array.from({ length: NUM_OF_PAGES }).map((_, i) => (
             <Page key={i} i={i} />
           ))
         : [
             ...Array.from({ length: START_PAGES }).map((_, i) => (
               <Page key={i} i={i} />
             )),
-            data?.totalPages > MAX_PAGES + 2 && pageIndex > START_PAGES + 1 && (
+            NUM_OF_PAGES > MAX_PAGES + 2 && pageIndex > START_PAGES + 1 && (
               <li className="page-item" key="...1">
                 <span className="page-link">...</span>
               </li>
@@ -55,13 +56,13 @@ export default function Pagination({ data, pageIndex, setPageIndex }) {
             pageIndex > START_PAGES && (
               <Page key={pageIndex - 1} i={pageIndex - 1} />
             ),
-            pageIndex < data?.totalPages && (
+            pageIndex < NUM_OF_PAGES && (
               <li className="page-item" key="...2">
                 <span className="page-link">...</span>
               </li>
             ),
             ...Array.from({ length: END_PAGES })
-              .map((_, i) => <Page key={i} i={data?.totalPages - i} />)
+              .map((_, i) => <Page key={i} i={NUM_OF_PAGES - i} />)
               .reverse(),
           ]}
       <li className="page-item">
@@ -69,12 +70,10 @@ export default function Pagination({ data, pageIndex, setPageIndex }) {
           className="page-link"
           aria-label="Next"
           style={{
-            opacity: pageIndex >= data?.totalPages ? 0.5 : 1,
+            opacity: pageIndex >= NUM_OF_PAGES ? 0.5 : 1,
           }}
-          disabled={pageIndex >= data?.totalPages}
-          onClick={() =>
-            setPageIndex(Math.min(data?.totalPages, pageIndex + 1))
-          }
+          disabled={pageIndex >= NUM_OF_PAGES}
+          onClick={() => setPageIndex(Math.min(NUM_OF_PAGES, pageIndex + 1))}
         >
           <span aria-hidden="true">&raquo;</span>
         </button>
