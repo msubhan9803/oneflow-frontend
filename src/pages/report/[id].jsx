@@ -126,7 +126,7 @@ export default function ReportDetails() {
                   {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
                 </h3>
                 <p className="fs-4 fw-light text-secondary text-uppercase">
-                  {"Updated at: " + formatDateWithTime(report?.updatedAt)}
+                  {"Updated on: " + formatDateWithTime(report?.updatedAt)}
                 </p>
                 <span
                   className={clsx(
@@ -149,10 +149,10 @@ export default function ReportDetails() {
                 </h3>
                 <p>
                   <a
-                    href={`tel:${report?.jobsiteRef?.createdByUser?.phoneNumber}`}
+                    href={`tel:${report?.scheduledTestRef?.phoneNumber}`}
                     className="fs-4 fw-light text-secondary text-uppercase"
                   >
-                    {report?.jobsiteRef?.createdByUser?.phoneNumber}
+                    {report?.scheduledTestRef?.phoneNumber}
                   </a>
                 </p>
                 {role === "admin" && (
