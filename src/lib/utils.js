@@ -241,11 +241,12 @@ export function createSubmitFunction(formik) {
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    formik.handleSubmit(event);
-
     formik.validateForm().then((errors) => {
-      if (Object.keys(errors) > 0) toast.error("Please check form for errors");
+      if (Object.keys(errors).length > 0)
+        toast.error("Please check form for errors");
     });
+
+    formik.handleSubmit(event);
   };
 
   return handleSubmit;

@@ -84,7 +84,8 @@ export default function Requests() {
     >
       <td className="d-flex flex-column">
         <span className="fs-4 mb-0 text-dark">
-          {request.jobsiteId.streetAddress}
+          {request.jobsiteId.streetAddress ??
+            `Lat: ${request.jobsiteId.latitude} - Long: ${request.jobsiteId.longitude}`}
         </span>
         <Link
           href={ROUTES.request + "/" + request.serviceConfirmationNumber}
