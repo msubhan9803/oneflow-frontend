@@ -72,7 +72,7 @@ export default function Counties() {
         {
           onSuccess: () => {
             refetchCounties();
-            toast.success("Updated County successfully");
+            toast.success("Changes saved");
           },
         }
       );
