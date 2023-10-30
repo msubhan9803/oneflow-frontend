@@ -120,8 +120,16 @@ export default function RequestDetails({ id }) {
                     <span className="text-intro text-uppercase text-dark">
                       Service Address
                     </span>
-                    <h3 className="display-5 mb-0 text-dark fw-light">
-                      {request?.jobsiteId?.streetAddress}
+                    <h3
+                      className={clsx(
+                        "mb-0 text-dark fw-light",
+                        request?.jobsiteId?.streetAddress
+                          ? "display-5"
+                          : "display-6"
+                      )}
+                    >
+                      {request?.jobsiteId?.streetAddress ??
+                        `LAT: ${request?.jobsiteId?.latitude}, LONG: ${request?.jobsiteId?.longitude}`}
                     </h3>
                   </div>
                   {isAdmin && (
@@ -493,7 +501,9 @@ export default function RequestDetails({ id }) {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <p className="fs-3 text-dark fee">${request?.total?.toFixed(2)}</p>
+                        <p className="fs-3 text-dark fee">
+                          ${request?.total?.toFixed(2)}
+                        </p>
                       </div>
                     </div>
                     <div>
