@@ -99,7 +99,7 @@ export default function NewCustomer({ refetch }) {
         },
         {
           onSuccess: () => {
-            toast.success("Registerd new user.");
+            toast.success("Registered new user.");
             document.querySelector("#close-new-customer-modal").click();
             formik.resetForm();
             refetch();
