@@ -448,10 +448,7 @@ export default function RequestDetails({ id }) {
                       {/* Right: Fees */}
                       <div>
                         <span className="fs-3 text-dark fee">
-                          $
-                          {(
-                            request?.numberOfBackflows * ratePerBackflowTest
-                          ).toFixed(2)}
+                          ${request?.backflowTestFee?.toFixed(2)}
                         </span>
                       </div>
                     </div>

@@ -82,10 +82,7 @@ export default function RequestConfirmation() {
                       {/* Right: Fees */}
                       <div>
                         <span className="fs-3 text-dark fee">
-                          $
-                          {(
-                            ratePerBackflowTest * data?.numberOfBackflows
-                          ).toFixed(2)}
+                          ${data?.backflowTestFee?.toFixed(2)}
                         </span>
                       </div>
                     </div>
