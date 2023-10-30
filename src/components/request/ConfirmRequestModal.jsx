@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { useFormik } from "formik";
 import { useEffect } from "react";
 import * as Yup from "yup";
+import moment from "moment";
 import Flatpickr from "react-flatpickr";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useConfirmRequest from "@/lib/tests/useConfirmRequest";
@@ -46,10 +47,8 @@ export default function ConfirmRequestModal({ request, refetchRequest }) {
         {
           jobsiteName: values.title,
           userInfo: values.who,
-          endDate: new Date(values.endDate).toISOString().replace(".000Z", ""),
-          startDate: new Date(values.startDate)
-            .toISOString()
-            .replace(".000Z", ""),
+          endDate: moment(values.endDate).format("YYYY-MM-DDThh:mm:ss"),
+          startDate: moment(values.startDate).format("YYYY-MM-DDThh:mm:ss"),
           endTime: values.endTime,
           startTime: values.startTime,
           location: values.location,
