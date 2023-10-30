@@ -228,6 +228,7 @@ function ScheduleTestForm() {
 
           if (error) {
             toast.error("Failed to process payment");
+            setLoading(false);
             return;
           }
         }

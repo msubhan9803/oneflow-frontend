@@ -467,7 +467,7 @@ export default function ReportDetails() {
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">
                     <Pagination
-                      data={data}
+                      data={backflows}
                       pageIndex={pageIndex}
                       setPageIndex={setPageIndex}
                     />
