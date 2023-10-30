@@ -125,7 +125,7 @@ export default function RequestDetails({ id }) {
                         "mb-0 text-dark fw-light",
                         request?.jobsiteId?.streetAddress
                           ? "display-5"
-                          : "display-6"
+                          : "display 5"
                       )}
                     >
                       {request?.jobsiteId?.streetAddress ??
