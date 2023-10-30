@@ -244,7 +244,7 @@ export default function AccountSettings() {
                               </td>
                               <td>
                                 <p className="table-text">
-                                  {formatDateToMMDDYYYY(request.scheduledDate, {
+                                  {formatDateToMMDDYYYY(request.createdAt, {
                                     delimiter: "/",
                                   })}
                                 </p>
