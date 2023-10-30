@@ -11,7 +11,7 @@ import { formatDateToMMDDYYYY } from "@/lib/utils";
 import Link from "next/link";
 import { toast } from "react-toastify";
 
-export default function ConfirmRequestModal({ request }) {
+export default function ConfirmRequestModal({ request, refetchRequest }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
 
   const { mutate: confirmRequest, isLoading } = useConfirmRequest();
@@ -59,9 +59,9 @@ export default function ConfirmRequestModal({ request }) {
         },
         {
           onSuccess: () => {
+            toast.success("Request confirmed");
             document.querySelector("#close-confirm-modal").click();
             refetchRequest();
-            toast.success("Request confirmed");
           },
         }
       );
