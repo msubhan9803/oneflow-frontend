@@ -1,5 +1,6 @@
 import useApplyTripFee from "@/lib/tests/useApplyTripFee";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
+import { toast } from "react-toastify";
 
 export default function ApplyTripFeeModal({ refetchRequest, request }) {
   const { mutate: applyTripFee } = useApplyTripFee();
@@ -12,8 +13,12 @@ export default function ApplyTripFeeModal({ refetchRequest, request }) {
   const handleClick = () => {
     applyTripFee(request?.id, {
       onSuccess: () => {
+        toast.success("Charge successful");
         document.querySelector("#close-trip-modal").click();
         refetchRequest();
+      },
+      onError: () => {
+        toast.error("Charge failed");
       },
     });
   };

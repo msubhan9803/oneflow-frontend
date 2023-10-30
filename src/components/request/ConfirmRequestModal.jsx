@@ -338,7 +338,11 @@ export default function ConfirmRequestModal({ request }) {
             </Link>
           </div>
 
-          <button type="submit" className="btn btn-large btn-primary br-100">
+          <button
+            type="submit"
+            className="btn btn-large btn-primary br-100"
+            disabled={isLoading}
+          >
             <i className="bi bi-check-circle-fill me-1" />
             Schedule request
           </button>

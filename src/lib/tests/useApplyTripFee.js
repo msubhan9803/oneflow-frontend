@@ -12,7 +12,7 @@ export default function useApplyTripFee() {
      * @param {string} id
      */
     (id) => {
-      axios.post(
+      return axios.post(
         `${BACKEND_URL}/v1/scheduledTests/applyTripFee?scheduledTestId=${id}`,
         null,
         {
