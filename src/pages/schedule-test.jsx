@@ -294,6 +294,11 @@ function ScheduleTestForm() {
     isFetching: isFetchingBackendCalculations,
   } = useBackendCalculations(formik.values.jobsite, formik.values.quantity);
 
+  const {
+    data: { ratePerBackflowTest: tripFeeCost },
+    isLoading: isLoadingTripFeeCost,
+  } = useBackendCalculations(formik.values.jobsite, 1);
+
   const creditPoints = user?.creditPoint || 0;
 
   const cost_summary = {
@@ -996,9 +1001,9 @@ function ScheduleTestForm() {
                     htmlFor="st_termsConditions"
                   >
                     I agree and acknowledge that by scheduling an appointment a
-                    trip fee of $25 may apply in case of lack of accessibility
-                    or unpreparedness at the service address stated above in
-                    section 2.
+                    trip fee of ${(tripFeeCost ?? 0).toFixed(2)} may apply in
+                    case of lack of accessibility or unpreparedness at the
+                    service address stated above in section 2.
                   </label>
                   <div className="invalid-feedback">
                     {formik.errors.terms_and_conditions}
