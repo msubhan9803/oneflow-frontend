@@ -106,7 +106,9 @@ export default function Reports() {
         <td>
           <div className="d-flex flex-column">
             <span className="fs-4 mb-0 text-dark">
-              {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
+              {report?.jobsiteRef?.streetAddress
+                ? textOverflow(report?.jobsiteRef?.streetAddress || "", 50)
+                : `Lat: ${report?.jobsiteRef?.latitude} - Long: ${report?.jobsiteRef?.longitude}`}
             </span>
             <p className="table-text text-secondary fs-6">
               <span>
