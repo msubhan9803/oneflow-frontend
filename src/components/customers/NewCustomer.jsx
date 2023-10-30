@@ -202,6 +202,7 @@ export default function NewCustomer({ refetch }) {
                   {formik.errors.last_name}
                 </span>
               </div>
+              updated at
             </div>
           </div>
           {/* COMPANY DETAILS */}

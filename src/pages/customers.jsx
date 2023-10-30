@@ -324,7 +324,7 @@ export default function Customers() {
                                   >
                                     Resend
                                   </a>
-                                  ⁃{" "}
+                                  {" - "}
                                   <a
                                     href="#"
                                     className="fs-6 text-secondary text-decoration-underline"
