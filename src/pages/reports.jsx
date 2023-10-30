@@ -31,8 +31,8 @@ export default function Reports() {
   const [pageIndex, setPageIndex] = useState(1);
 
   const [sortBy, setSortBy] = useState({
-    field: "",
-    direction: "",
+    field: "createdAt",
+    direction: "desc",
   });
 
   const [status, setStatus] = useState("");
