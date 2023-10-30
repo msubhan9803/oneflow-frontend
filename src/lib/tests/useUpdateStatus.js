@@ -15,15 +15,17 @@ export default function useUpdateStatus(options) {
      * @param {string[]} params
      */
     ([id, newStatus, details]) => {
-      return axios.post(
-        `${BACKEND_URL}/v1/scheduledTests/updateScheduleTestStatus?scheduledTestId=${id}&newStatus=${newStatus}${
-          details ? `&details=${encodeURIComponent(details)}` : ""
-        }`,
-        null,
-        {
-          headers: { ...authHeaders },
-        }
-      );
+      return axios
+        .post(
+          `${BACKEND_URL}/v1/scheduledTests/updateScheduleTestStatus?scheduledTestId=${id}&newStatus=${newStatus}${
+            details ? `&details=${encodeURIComponent(details)}` : ""
+          }`,
+          null,
+          {
+            headers: { ...authHeaders },
+          }
+        )
+        .then((res) => res.data);
     },
     options
   );
