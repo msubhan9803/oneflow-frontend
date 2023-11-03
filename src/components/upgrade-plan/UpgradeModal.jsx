@@ -160,6 +160,7 @@ export default function UpgradeModal({
         });
 
         if (error) {
+          toast.error(error.message);
           throw error;
         }
 
@@ -198,7 +199,7 @@ export default function UpgradeModal({
         });
 
         if (error) {
-          toast.error("Failed to process payment");
+          toast.error(error.message);
           return;
         }
 

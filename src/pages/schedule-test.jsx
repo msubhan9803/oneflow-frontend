@@ -227,7 +227,7 @@ function ScheduleTestForm() {
           paymentIntent = intent;
 
           if (error) {
-            toast.error("Failed to process payment");
+            toast.error(error.message);
             setLoading(false);
             return;
           }
