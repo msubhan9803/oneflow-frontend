@@ -26,13 +26,11 @@ export default function AccountSettings() {
   });
 
   const handleCreateBillingSession = () => {
-    // debugger;
     createBillingSession.mutate(
       {},
       {
         onSuccess: (data) => {
           console.log(data);
-          debugger;
           window.open(data.url, "_blank");
         },
         onError: (error) => {

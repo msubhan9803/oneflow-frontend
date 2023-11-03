@@ -216,6 +216,9 @@ function ScheduleTestForm() {
             await stripe.createPaymentMethod({
               type: "card",
               card: cardNumberElement,
+              billing_details: {
+                name: values.name_on_card,
+              },
             })
           ).paymentMethod;
 
@@ -259,6 +262,7 @@ function ScheduleTestForm() {
             // zipCode: values.zip_code,
             stripeCustomerId: data?.stripeCustomerId,
             paymentMethodId: paymentMethod?.id,
+            nameOnCard: values.name_on_card,
             cardBrand: paymentMethod?.card.brand,
             cardExpMonth: paymentMethod?.card.exp_month,
             cardExpYear: paymentMethod?.card.exp_year,

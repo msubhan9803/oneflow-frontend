@@ -72,7 +72,6 @@ export default function UpgradeModal({
     const differenceInMilliseconds = currentDate - startDate;
     const differenceInMonths =
       differenceInMilliseconds / (1000 * 60 * 60 * 24 * 30);
-    debugger;
 
     if (differenceInMonths <= 3) return 1;
     if (differenceInMonths <= 6) return 2;
@@ -84,7 +83,6 @@ export default function UpgradeModal({
     const currentSubscriptionLocalDetails = subscriptionsTracking.find(
       (elem) => elem.subscribedPlan === currentSubscription.id
     );
-    debugger;
     const currentPlanStartDate =
       currentSubscriptionLocalDetails.subscriptionStartedDate;
     const quarter = determineSubscriptionQuarter(currentPlanStartDate);
@@ -141,7 +139,7 @@ export default function UpgradeModal({
               {}
             )
           ),
-    onSubmit: async () => {
+    onSubmit: async (values) => {
       if (user?.stripe?.cardBrand) {
         const data = (
           await axios.post(
@@ -191,6 +189,9 @@ export default function UpgradeModal({
           await stripe.createPaymentMethod({
             type: "card",
             card: cardNumberElement,
+            billing_details: {
+              name: values.name_on_card,
+            },
           })
         ).paymentMethod;
 
@@ -212,6 +213,7 @@ export default function UpgradeModal({
               cardExpMonth: paymentMethod?.card.exp_month,
               cardExpYear: paymentMethod?.card.exp_year,
               cardLast4: paymentMethod?.card.last4,
+              nameOnCard: values.name_on_card,
             },
           },
           {
