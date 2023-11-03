@@ -10,12 +10,20 @@ export default function Footer(props) {
           <div className="d-flex justify-content-end">
             <ul className="list-inline list-separator">
               <li className="list-inline-item">
-                <a className="list-separator-link fs-6" href="#">
+                <a
+                  className="list-separator-link fs-6"
+                  href="https://oneflowbackflow.com/report-an-issue"
+                  target="_blank"
+                >
                   FAQ
                 </a>
               </li>
               <li className="list-inline-item">
-                <a className="list-separator-link fs-6" href="#">
+                <a
+                  className="list-separator-link fs-6"
+                  href="https://oneflowbackflow.com/#contact"
+                  target="_blank"
+                >
                   Contact
                 </a>
               </li>
