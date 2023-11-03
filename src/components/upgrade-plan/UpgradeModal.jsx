@@ -16,6 +16,7 @@ import {
   formatDate,
   addDurationToDate,
 } from "@/lib/utils";
+import useCreateBillingSession from "@/lib/subscription/useCreateBillingSession";
 import { useStripe } from "@stripe/react-stripe-js";
 import { CardCvcElement } from "@stripe/react-stripe-js";
 import { CardExpiryElement } from "@stripe/react-stripe-js";
@@ -51,6 +52,8 @@ export default function UpgradeModal({
   const elements = useElements();
   const stripe = useStripe();
   const authHeaders = useAuthHeaders();
+
+  const createBillingSession = useCreateBillingSession();
 
   const handleUpgradePlan = () => {
     upgradePlan(selectedPlan?.id, {
@@ -242,6 +245,21 @@ export default function UpgradeModal({
     }
   }, [currentPlan, selectedPlan]);
 
+  const handleCreateBillingSession = () => {
+    createBillingSession.mutate(
+      {},
+      {
+        onSuccess: (data) => {
+          console.log(data);
+          window.open(data.url, "_blank");
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      }
+    );
+  };
+
   return (
     <div
       id="up_upgradePlanModal"
@@ -301,7 +319,7 @@ export default function UpgradeModal({
                   <p className="fw-light text-dark mb-0">
                     {user.stripe.cardBrand} ****{user.stripe.cardLast4}
                   </p>
-                  <a href="#">Change</a>
+                  <p className="cursor-pointer" onClick={() => handleCreateBillingSession()}>Change</p>
                 </div>
               </div>
             ) : (
