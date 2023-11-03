@@ -508,7 +508,7 @@ export default function RequestDetails({ id }) {
                     </div>
                     <div>
                       {/* DUE NOW FEES*/}
-                      {user?.isNetPaymentTermRequired && (
+                      {role !== "user" && (
                         <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                           {/* Left: Fee desciption */}
                           <div>
