@@ -262,7 +262,7 @@ export default function ReportDetails() {
                 )}
               </div>
               <div className="col-lg-6 col-sm-4 col-12 text-lg-end text-sm-end text-start">
-                <h3 className="fs-3 mb-3 text-dark fw-light">Files</h3>
+                <h3 className="fs-3 mb-3 text-dark fw-light cursor-pointer">View report</h3>
                 <div className="d-flex flex-column">
                   {report?.files?.map((file) => (
                     <div key={file}>
