@@ -1,6 +1,10 @@
 import Logo from "@/components/shared/Logo";
 import login from "@/lib/auth/login";
-import { BACKEND_URL, ROUTES } from "@/lib/constants";
+import {
+  BACKEND_URL,
+  ROUTES,
+  LOGIN_PAGE_REDIRECT_TYPES,
+} from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUserStore from "@/lib/store/useUserStore";
 import clsx from "clsx";
@@ -19,6 +23,8 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const noCustomRedirect = useRef(false);
   const authHeaders = useAuthHeaders();
+  const [redirectError, setRedirectError] = useState(null);
+
   const { mutate: getJobsitesCount, isLoading: isLoadingJobsites } =
     useMutation(async () => {
       const res = await axios.get(`${BACKEND_URL}/v1/jobsites/getMyJobsites`, {
@@ -42,6 +48,18 @@ export default function Login() {
       },
     }
   );
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
+    const redirectUrlType = searchParams.get("redirect");
+
+    // If there is a logout query param and its value is 'forced', show a toast message
+    if (redirectUrlType === LOGIN_PAGE_REDIRECT_TYPES.forced) {
+      setRedirectError(
+        "Your account is not active. Contact support for further details."
+      );
+    }
+  }, []);
 
   useEffect(() => {
     if (
@@ -215,6 +233,17 @@ export default function Login() {
                   >
                     <i className="bi bi-exclamation-circle-fill me-1" />{" "}
                     {error || "Invalid account details. Try again."}
+                  </div>
+                  {/* FORCE ERROR MESSAGE */}
+                  <div
+                    className={clsx(
+                      "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
+                      !redirectError && "d-none"
+                    )}
+                    role="alert"
+                  >
+                    <i className="bi bi-exclamation-circle-fill me-1" />{" "}
+                    {redirectError}
                   </div>
                 </form>
                 {/* End Form */}

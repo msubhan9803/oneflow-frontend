@@ -3,6 +3,7 @@ import {
   AUTH_STATUS,
   ROUTES,
   UNPROTECTED_ROUTES,
+  LOGIN_PAGE_REDIRECT_TYPES,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import "flatpickr/dist/themes/material_green.css";
@@ -14,8 +15,24 @@ import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import { ToastContainer } from "react-toastify";
+import { clearUserStore } from "@/lib/store/clearUserStore"; // Adjust the path as necessary
 
-const queryClient = new QueryClient();
+// const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false, // Do not retry by default
+      onError: (error) => {
+        // Global error handler for all queries
+        if (error.response?.status === 401) {
+          // Force logout
+          clearUserStore();
+          window.location.href = `/login?redirect=${LOGIN_PAGE_REDIRECT_TYPES.forced}`;
+        }
+      },
+    },
+  },
+});
 
 export default function App({ Component, pageProps }) {
   return (

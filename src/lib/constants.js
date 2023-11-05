@@ -101,3 +101,8 @@ export const SUBSCRIPTION_TYPES = {
 };
 
 export const MAX_BACKFLOWS = 99;
+
+export const LOGIN_PAGE_REDIRECT_TYPES = {
+  forced: "forced",
+  planUpdates: "planUpdates",
+};
