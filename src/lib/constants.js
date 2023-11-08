@@ -47,6 +47,8 @@ export const BACKEND_URL =
     : // : "https://one-flow-api.vercel.app";
       "https://app.oneflowbackflow.com/api";
 
+export const SUPPORT_EMAIL = "service@oneflowbackflow.com";
+
 export const AUTH_STATUS = {
   unauthenticated: "unauthenticated",
   authenticated: "authenticated",

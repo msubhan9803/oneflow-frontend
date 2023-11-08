@@ -108,7 +108,7 @@ export default function UpgradePlan() {
                           </span>
                           <br />
                           {subscription.name === SUBSCRIPTION_TYPES.free
-                            ? "Free forever"
+                            ? ""
                             : "per year"}
                         </p>
                         {index >
@@ -186,7 +186,11 @@ export default function UpgradePlan() {
 
         {/* Modals */}
         <DowngradeModal selectedPlan={selectedPlan} />
-        <UpgradeModal selectedPlan={selectedPlan} currentPlan={user?.currentSubscriptionPlan} subscriptionsTracking={user?.subscriptionsTracking} />
+        <UpgradeModal
+          selectedPlan={selectedPlan}
+          currentPlan={user?.currentSubscriptionPlan}
+          subscriptionsTracking={user?.subscriptionsTracking}
+        />
 
         <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
       </>
