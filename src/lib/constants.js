@@ -27,7 +27,7 @@ export const ROUTES = Object.freeze({
   account: "/account",
   reschedule: "/reschedule",
   report_an_issue: `${LIVE_WEBSITE_URL}/report-and-issue`,
-  contact: "#contact",
+  contact: `${LIVE_WEBSITE_URL}/#contact`,
 });
 
 export const UNPROTECTED_ROUTES = [
