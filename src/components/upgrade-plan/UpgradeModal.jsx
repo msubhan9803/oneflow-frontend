@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   BACKEND_URL,
   FIELD_REQUIRED_MESSAGE,
+  ROUTES,
   SUBSCRIPTION_TYPES,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
@@ -26,6 +27,7 @@ import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { toast } from "react-toastify";
+import { useRouter } from "next/router";
 
 /**
  * @param {object} props
@@ -36,6 +38,8 @@ export default function UpgradeModal({
   currentPlan,
   subscriptionsTracking,
 }) {
+  const router = useRouter();
+
   const { user, refetchUserDetails } = useAuth();
   const [amountToBeChargedState, setAmountToBeChargedState] = useState(null);
 
@@ -61,6 +65,7 @@ export default function UpgradeModal({
         toast.success(data.message);
         refetchUserDetails();
         document.querySelector("#close-upgrade-modal").click();
+        router.push(ROUTES.jobsites);
       },
       onError: (error) => {
         if (typeof error === "string") toast.error(error);
@@ -319,7 +324,12 @@ export default function UpgradeModal({
                   <p className="fw-light text-dark mb-0">
                     {user.stripe.cardBrand} ****{user.stripe.cardLast4}
                   </p>
-                  <p className="cursor-pointer" onClick={() => handleCreateBillingSession()}>Change</p>
+                  <p
+                    className="cursor-pointer"
+                    onClick={() => handleCreateBillingSession()}
+                  >
+                    Change
+                  </p>
                 </div>
               </div>
             ) : (

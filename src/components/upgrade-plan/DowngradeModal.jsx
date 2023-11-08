@@ -40,8 +40,8 @@ export default function DowngradeModal() {
               alt=""
             />
             <p className="fw-light">
-              You have more jobsites than the desired plan allows. Remove some
-              to continue.
+              You have more jobsites than the desired plan allows. Please
+              contact support.
             </p>
           </div>
           <div className="modal-footer justify-content-center p-3">
