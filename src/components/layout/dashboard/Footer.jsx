@@ -1,3 +1,6 @@
+import { ROUTES } from "@/lib/constants";
+import Link from "next/link";
+
 export default function Footer(props) {
   return (
     <div className="footer" {...props}>
@@ -10,22 +13,22 @@ export default function Footer(props) {
           <div className="d-flex justify-content-end">
             <ul className="list-inline list-separator">
               <li className="list-inline-item">
-                <a
+                <Link
                   className="list-separator-link fs-6"
-                  href="https://oneflowbackflow.com/report-an-issue"
+                  href={ROUTES.report_an_issue}
                   target="_blank"
                 >
-                  FAQ
-                </a>
+                  Report Issue
+                </Link>
               </li>
               <li className="list-inline-item">
-                <a
+                <Link
                   className="list-separator-link fs-6"
-                  href="https://oneflowbackflow.com/#contact"
+                  href={ROUTES.contact}
                   target="_blank"
                 >
                   Contact
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
