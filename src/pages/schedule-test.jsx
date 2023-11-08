@@ -288,6 +288,7 @@ function ScheduleTestForm() {
           }
         );
       } catch (error) {
+        setLoading(false);
         console.log(error);
       } finally {
       }

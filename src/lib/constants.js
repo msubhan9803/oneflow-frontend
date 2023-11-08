@@ -79,6 +79,7 @@ export const TEST_STATUSES = [
   "repairsNeeded",
   "passed",
   "notAvailable",
+  "expired",
 ];
 
 export const IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES = Object.freeze({
