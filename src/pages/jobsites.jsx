@@ -385,7 +385,7 @@ export default function Jobsites() {
                     <LoadingScreen show={isLoading || isFetching} absolute />
                   </div>
                 ) : (
-                  <div className="d-flex align-items-center justify-content-between pb-3">
+                  <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
                     <div>
                       {user?.role !== "admin" ? (
                         <p className="mb-0 text-uppercase fs-6">

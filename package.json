@@ -34,6 +34,9 @@
   "devDependencies": {
     "@types/react": "^18.2.21",
     "@types/react-flatpickr": "^3.8.8",
-    "sass": "^1.65.1"
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "sass": "^1.65.1",
+    "tailwindcss": "^3.3.5"
   }
 }

@@ -262,7 +262,9 @@ export default function ReportDetails() {
                 )}
               </div>
               <div className="col-lg-6 col-sm-4 col-12 text-lg-end text-sm-end text-start">
-                <h3 className="fs-3 mb-3 text-dark fw-light cursor-pointer">View report</h3>
+                <h3 className="fs-3 mb-3 text-dark fw-light cursor-pointer">
+                  View report
+                </h3>
                 <div className="d-flex flex-column">
                   {report?.files?.map((file) => (
                     <div key={file}>
@@ -461,8 +463,8 @@ export default function ReportDetails() {
                     absolute
                   />
                 </div>
-                <div className="d-flex justify-content-between ">
-                  <span className="mb-2">
+                <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
+                  <span>
                     Total Records: {JSON.stringify(backflows?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">

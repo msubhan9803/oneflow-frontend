@@ -337,8 +337,8 @@ export default function Requests() {
                   No results found
                   <LoadingScreen show={isLoading || isFetching} absolute />
                 </div>
-                <div className="d-flex justify-content-between ">
-                  <span className="mb-2">
+                <div className="w-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
+                  <span>
                     Total Records: {JSON.stringify(data?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">

@@ -170,10 +170,10 @@ export default function Backflows({ jobsiteId }) {
             {isFetching || isLoading ? "Loading..." : "No data..."}
           </p>
           <div
-            className="d-flex align-items-center justify-content-between"
+            className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3"
             style={{ marginTop: "auto" }}
           >
-            <span className="mb-2">{data?.totalResults} Backflows</span>
+            <span>{data?.totalResults} Backflows</span>
             <nav id="paginationNav" aria-label="Page navigation">
               <Pagination
                 data={data}

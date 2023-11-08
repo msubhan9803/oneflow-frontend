@@ -421,7 +421,7 @@ export default function Customers() {
                   No results found
                   <LoadingScreen show={isLoading || isFetching} absolute />
                 </div>
-                <div className="d-flex align-items-center justify-content-between pb-3">
+                <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
                   <span>{data.totalResults} Customers</span>
                   <nav id="cus_paginationNav" aria-label="Page navigation">
                     <Pagination
