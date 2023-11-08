@@ -1,3 +1,5 @@
+export const LIVE_WEBSITE_URL = "https://oneflowbackflow.com";
+
 export const ROUTES = Object.freeze({
   home: "/welcome",
   welcome: "/welcome",
@@ -17,14 +19,14 @@ export const ROUTES = Object.freeze({
   requests: "/requests",
   request_confirmation: "/request-confirmation",
   request: "/request",
-  terms_and_conditions: "#",
+  terms_and_conditions: `${LIVE_WEBSITE_URL}/terms-of-service`,
   customers: "/customers",
   reports: "/reports",
   report: "/report",
   admin_settings: "/admin-settings",
   account: "/account",
   reschedule: "/reschedule",
-  report_an_issue: "/report-and-issue",
+  report_an_issue: `${LIVE_WEBSITE_URL}/report-and-issue`,
   contact: "#contact",
 });
 

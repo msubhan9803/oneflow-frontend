@@ -460,7 +460,10 @@ export default function Signup() {
                       })}
                     />
                     <label className="form-check-label" htmlFor="termsCheckbox">
-                      I accept the <a href="#">Terms and Conditions</a>
+                      I accept the{" "}
+                      <Link href={ROUTES.terms_and_conditions}>
+                        Terms and Conditions
+                      </Link>
                     </label>
                     <span className="invalid-feedback">
                       {formik.errors.accept_terms}
