@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import * as Yup from "yup";
 import { useFormik } from "formik";
 import clsx from "clsx";
@@ -19,7 +18,6 @@ export default function ShareReportModal({ report }) {
   const { mutate: shareReport, isLoading } = useShareReport();
 
   const { data: settings } = useAllSettings();
-  const [selectedValues, setSelectedValues] = useState([]);
 
   const formik = useFormik({
     initialValues: {
@@ -65,18 +63,6 @@ export default function ShareReportModal({ report }) {
       className,
       formik.errors[field] && formik.touched[field] && "is-invalid"
     );
-
-  useEffect(() => {
-    if (settings?.organizationsList) {
-      const allValues = settings.organizationsList.map((org) => ({
-        label: org.organizationEmail,
-        value: org.organizationEmail,
-      }));
-
-      setSelectedValues(allValues);
-      formik.setFieldValue("sendTo", allValues);
-    }
-  }, [settings]);
 
   return (
     <div
@@ -133,7 +119,6 @@ export default function ShareReportModal({ report }) {
                       label: org.organizationEmail,
                       value: org.organizationEmail,
                     }))}
-                    value={selectedValues}
                     isMulti
                     styles={{
                       control: () => ({
