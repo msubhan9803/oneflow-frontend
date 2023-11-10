@@ -80,7 +80,7 @@ export default function AccountSettings() {
                         Total Revenue
                       </p>
                       <p className="mb-0 display-4 fw-normal text-dark">
-                        ${stats?.totalRevenue.toLocaleString() || "_,___"}
+                        ${stats?.totalRevenueAllRequests.toLocaleString() || "_,___"}
                       </p>
                     </div>
                   </div>

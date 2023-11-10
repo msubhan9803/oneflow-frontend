@@ -7,7 +7,8 @@ import useAuth from "../hooks/useAuth";
 
 const schema = z.object({
   totalCustomersCount: z.number(),
-  totalRevenue: z.number(),
+  totalRevenueAllRequests: z.number(),
+  totalRevenueNetTermRequests: z.number(),
   totalTests: z.number(),
 });
 
