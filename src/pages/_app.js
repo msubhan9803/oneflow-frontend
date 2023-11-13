@@ -27,7 +27,7 @@ const queryClient = new QueryClient({
         if (error.response?.status === 401) {
           // Force logout
           clearUserStore();
-          window.location.href = `/login?redirect=${LOGIN_PAGE_REDIRECT_TYPES.forced}`;
+          window.location.href = `/login?redirectType=${LOGIN_PAGE_REDIRECT_TYPES.forced}`;
         }
       },
     },

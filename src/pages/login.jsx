@@ -51,15 +51,19 @@ export default function Login() {
 
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
-    const redirectUrlType = searchParams.get("redirect");
+    const redirectUrlType = searchParams.get("redirectType");
 
     // If there is a logout query param and its value is 'forced', show a toast message
     if (redirectUrlType === LOGIN_PAGE_REDIRECT_TYPES.forced) {
       setRedirectError(
         "Your account is not active. Contact support for further details."
       );
+
+      setTimeout(() => {
+        setRedirectError("");
+      }, 2500);
     }
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     if (
@@ -223,28 +227,29 @@ export default function Login() {
                       Log in <i className="bi-chevron-right button-icon" />
                     </button>
                   </div>
-                  {/* INVALID ACCOUND DETAILS MESSAGE */}
-                  <div
-                    className={clsx(
-                      "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
-                      !isError && "d-none"
-                    )}
-                    role="alert"
-                  >
-                    <i className="bi bi-exclamation-circle-fill me-1" />{" "}
-                    {error || "Invalid account details. Try again."}
-                  </div>
-                  {/* FORCE ERROR MESSAGE */}
-                  <div
-                    className={clsx(
-                      "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
-                      !redirectError && "d-none"
-                    )}
-                    role="alert"
-                  >
-                    <i className="bi bi-exclamation-circle-fill me-1" />{" "}
-                    {redirectError}
-                  </div>
+                  {isError ? (
+                    <div
+                      className={clsx(
+                        "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
+                        !isError && "d-none"
+                      )}
+                      role="alert"
+                    >
+                      <i className="bi bi-exclamation-circle-fill me-1" />{" "}
+                      {error || "Invalid account details. Try again."}
+                    </div>
+                  ) : (
+                    <div
+                      className={clsx(
+                        "alert alert-light mt-4 of-br mb-0 d-snone text-gray-700 text-center",
+                        !redirectError && "d-none"
+                      )}
+                      role="alert"
+                    >
+                      <i className="bi bi-exclamation-circle-fill me-1" />{" "}
+                      {redirectError}
+                    </div>
+                  )}
                 </form>
                 {/* End Form */}
               </div>
