@@ -44,7 +44,7 @@ export default function App({ Component, pageProps }) {
 
 function Inner({ Component, pageProps }) {
   const router = useRouter();
-  const { status, token } = useAuth();
+  const { status, token, user } = useAuth();
 
   const requiresAuth =
     Component.auth ||
@@ -66,6 +66,12 @@ function Inner({ Component, pageProps }) {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, token]);
+
+  useEffect(() => {
+    if (user?.isAccountBlockedDueToPaymentFailed) {
+      router.push(ROUTES.upgrade_plan);
+    }
+  }, [user, router]);
 
   if (status !== AUTH_STATUS.authenticated && requiresAuth)
     return (
