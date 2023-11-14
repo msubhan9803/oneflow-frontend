@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import DowngradeModal from "@/components/upgrade-plan/DowngradeModal";
 import UpgradeModal from "@/components/upgrade-plan/UpgradeModal";
+import UpgradeModalDisabledAcc from "@/components/upgrade-plan/UpgradeModalDisabledAcc";
 import {
   SUBSCRIPTION_TYPES,
   stripePublishableKey,
@@ -192,11 +193,20 @@ export default function UpgradePlan() {
 
         {/* Modals */}
         <DowngradeModal selectedPlan={selectedPlan} />
-        <UpgradeModal
-          selectedPlan={selectedPlan}
-          currentPlan={user?.currentSubscriptionPlan}
-          subscriptionsTracking={user?.subscriptionsTracking}
-        />
+
+        {user?.isAccountBlockedDueToPaymentFailed ? (
+          <UpgradeModalDisabledAcc
+            selectedPlan={selectedPlan}
+            currentPlan={user?.currentSubscriptionPlan}
+            subscriptionsTracking={user?.subscriptionsTracking}
+          />
+        ) : (
+          <UpgradeModal
+            selectedPlan={selectedPlan}
+            currentPlan={user?.currentSubscriptionPlan}
+            subscriptionsTracking={user?.subscriptionsTracking}
+          />
+        )}
 
         <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
       </>
