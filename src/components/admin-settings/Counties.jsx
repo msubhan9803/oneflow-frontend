@@ -80,6 +80,10 @@ export default function Counties() {
   });
 
   useEffect(() => {
+    refetchCounties();
+  }, []);
+
+  useEffect(() => {
     if (counties?.[tabIndex]) {
       const county = counties[tabIndex];
       formik.setValues({
