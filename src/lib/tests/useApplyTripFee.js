@@ -10,10 +10,11 @@ export default function useApplyTripFee() {
     /**
      * a mutator function to update request
      * @param {string} id
+     * @param {string} tripFee
      */
-    (id) => {
+    ({ id, tripFee }) => {
       return axios.post(
-        `${BACKEND_URL}/v1/scheduledTests/applyTripFee?scheduledTestId=${id}`,
+        `${BACKEND_URL}/v1/scheduledTests/applyTripFee?scheduledTestId=${id}&tripFee=${tripFee}`,
         null,
         {
           headers: { ...authHeaders },
