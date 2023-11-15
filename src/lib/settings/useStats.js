@@ -15,18 +15,22 @@ const schema = z.object({
 /**
  * @returns {import("react-query").UseQueryResult<z.infer<schema>}
  */
-export default function useStats(options = {}) {
+export default function useStats(data, options = {}) {
   const authHeaders = useAuthHeaders();
   const { role } = useAuth();
 
   return useQuery(
-    ["stats", authHeaders?.Authorization, role],
-    () =>
-      axios
-        .get(`${BACKEND_URL}/v1/settings/getStatsForAdmin`, {
+    ["stats", data, authHeaders?.Authorization, role],
+    (data) => {
+      const startDate = data?.queryKey[1] ? data?.queryKey[1][0] : '';
+      const endDate = data?.queryKey[1] ? data?.queryKey[1][1] : '';
+
+      return axios
+        .get(`${BACKEND_URL}/v1/settings/getStatsForAdmin?startDate=${startDate}&endDate=${endDate}`, {
           headers: authHeaders,
         })
-        .then((res) => res.data),
+        .then((res) => res.data);
+    },
     {
       ...options,
       enabled: !!authHeaders?.Authorization && role === "admin",
