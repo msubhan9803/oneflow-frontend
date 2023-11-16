@@ -23,7 +23,7 @@ export default function AccountSettings() {
   useEffect(() => {
     refetchStats(date);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date]);
 
   const { role, user } = useAuth();
@@ -68,18 +68,28 @@ export default function AccountSettings() {
             </div>
             {role === "admin" ? (
               <div className="row mb-5">
-                <div className="col-12 justify-end">
-                  <Flatpickr
-                    name="Analytics filter"
-                    className={clsx("form-control form-control-standard tw-my-4 tw-max-w-[300px] tw-w-full tw-ml-auto")}
-                    placeholder="Select a time period"
-                    value={date}
-                    onChange={(date) => setDate(date)}
-                    options={{
-                      disableMobile: true,
-                      mode: "range",
-                    }}
-                  />
+                <div className="col-12 justify-between align-items-center">
+                  <div className="d-flex align-items-center justify-content-between my-2">
+                    <div className="d-flex align-items-center">
+                      <span className="fs-1 text-dark">Analytics</span>
+                    </div>
+                    <div className="d-flex align-items-center">
+                      {" "}
+                      <Flatpickr
+                        name="Analytics filter"
+                        className={clsx(
+                          "form-control form-control-standard tw-my-4 tw-max-w-[700px] tw-w-full"
+                        )}
+                        placeholder="Select a time period"
+                        value={date}
+                        onChange={(date) => setDate(date)}
+                        options={{
+                          disableMobile: true,
+                          mode: "range",
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="col-sm-3 col-6 mb-lg-0 mb-4">
