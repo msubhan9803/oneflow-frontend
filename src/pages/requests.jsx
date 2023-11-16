@@ -237,8 +237,8 @@ export default function Requests() {
             <div className="card mb-7">
               {/* Header */}
               <div className="card-header">
-                <div className="justify-content-between align-items-center d-flex gap-2">
-                  <div className="col-sm-4 col-6">
+                <div className="justify-content-between align-items-center d-md-flex flex-xs-column gap-2">
+                  <div className="col-sm-4 col-12 mb-3 mb-md-0">
                     <input
                       id="searchInput"
                       type="text"
@@ -249,7 +249,7 @@ export default function Requests() {
                       onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
-                  <div className="col-sm-2 col-4">
+                  <div className="col-sm-2 col-12">
                     <select
                       id="statusFilter"
                       className="form-select"
