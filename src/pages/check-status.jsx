@@ -95,6 +95,19 @@ export default function CheckStatus({ id }) {
         </div>
       </div>
     ),
+    expired: (
+      <div id="status-passed" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span
+            className={clsx(
+              "badge rounded-pill status-badge bg-soft-secondary tw-uppercase"
+            )}
+          >
+            Expired
+          </span>
+        </div>
+      </div>
+    ),
     notAvailable: (
       <RescheduleTest
         message={data?.statusTracking.notAvailable.message}
