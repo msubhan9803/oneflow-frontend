@@ -518,23 +518,22 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
-                    <div>
-                      {/* DUE NOW FEES*/}
+
+                    {/* DUE NOW FEES*/}
+                    {/* <div>
                       {role !== "user" && (
                         <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                          {/* Left: Fee desciption */}
                           <div>
                             <p className="fw-normal fs-3 text-dark mb-0">
                               Due now
                             </p>
                           </div>
-                          {/* Right: Fees */}
                           <div>
                             <p className="fs-3 text-dark fee">$0.00</p>
                           </div>
                         </div>
                       )}
-                    </div>
+                    </div> */}
                     {/* COST SUMMARY DETAILS */}
                   </div>
                 </div>
