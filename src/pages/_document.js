@@ -21,6 +21,7 @@ export default function Document() {
             }
             gtag('js', new Date());
             gtag('config', 'G-R29Z5Q91F2');
+            console.log(dataLayer)
           `,
           }}
         />
