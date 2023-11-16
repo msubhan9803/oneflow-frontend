@@ -296,6 +296,18 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
+                    <div className="row mb-2">
+                      <div className="col-sm-6">
+                        <p className="details-label mb-0">Site survey?</p>
+                      </div>
+                      <div className="col-sm-6">
+                        <p className="details-value text-capitalize">
+                          {request?.isSiteSurvey === true
+                            ? YES_NO_ANSWERS.yes
+                            : YES_NO_ANSWERS.no}
+                        </p>
+                      </div>
+                    </div>
                     {request?.reportFileUrl && (
                       <div className="row mb-2">
                         <div className="col-sm-6">
