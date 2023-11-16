@@ -15,6 +15,8 @@ import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useState } from "react";
 import { useMutation } from "react-query";
+import { JOBSITE_STATUS_TYPES } from "@/lib/constants";
+import { camelCaseToRegularCase } from "@/lib/utils";
 
 export default function Jobsites() {
   const router = useRouter();
@@ -341,22 +343,42 @@ export default function Jobsites() {
                                     </p>
                                   )}
                                 </div> */}
-                                <div>
-                                  <Link
-                                    href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                    className="fs-6 text-uppercase text-dark me-3"
-                                  >
-                                    <i className="bi bi-pencil-square" />
-                                  </Link>
-                                  <a
-                                    href="#"
-                                    className="fs-6 text-uppercase text-dark"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#of_deleteJobsiteModal"
-                                    onClick={() => setDeleteId(jobsite.id)}
-                                  >
-                                    <i className="bi bi-x-circle-fill" />
-                                  </a>
+
+                                <div className="tw-flex tw-flex-col tw-justify-start">
+                                  <div>
+                                    <Link
+                                      href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                      className="fs-6 text-uppercase text-dark me-3"
+                                    >
+                                      <i className="bi bi-pencil-square" />
+                                      &nbsp;Edit
+                                    </Link>
+                                    {user?.role === "admin" && (
+                                      <a
+                                        href="#"
+                                        className="fs-6 text-uppercase text-dark"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#of_deleteJobsiteModal"
+                                        onClick={() => setDeleteId(jobsite.id)}
+                                      >
+                                        <i className="bi bi-x-circle-fill" />
+                                      </a>
+                                    )}
+                                  </div>
+                                  {JOBSITE_STATUS_TYPES.in_use === jobsite.status && (
+                                    <span
+                                      className={clsx(
+                                        "badge fw-normal text-uppercase of-br my-2",
+                                        jobsite.status ===
+                                          JOBSITE_STATUS_TYPES.in_use
+                                          ? "bg-soft-primary text-primary"
+                                          : "bg-soft-secondary text-dark"
+                                      )}
+                                      style={{ width: "4rSem" }}
+                                    >
+                                      {camelCaseToRegularCase(jobsite.status)}
+                                    </span>
+                                  )}
                                 </div>
                               </div>
                             </td>
