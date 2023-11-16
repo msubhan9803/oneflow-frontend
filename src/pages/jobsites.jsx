@@ -196,6 +196,7 @@ export default function Jobsites() {
                                 "Street address",
                                 "Billing Address",
                                 "County",
+                                "Actions",
                               ][index]
                             }{" "}
                             <i className="bi bi-chevron-expand bi-rotate" />
@@ -205,7 +206,7 @@ export default function Jobsites() {
                           Status{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th> */}
-                        <th>Actions</th>
+                        {/* <th>Actions</th> */}
                       </tr>
                     </thead>
                     <tbody>
