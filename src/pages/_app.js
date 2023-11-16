@@ -24,7 +24,8 @@ const queryClient = new QueryClient({
       retry: false, // Do not retry by default
       onError: (error) => {
         // Global error handler for all queries
-        if (error.response?.status === 401) {
+        if (error.response?.status === 447) {
+          // Status Code 447 = Custom error code for deactivated/deleted account
           // Force logout
           clearUserStore();
           window.location.href = `/login?redirectType=${LOGIN_PAGE_REDIRECT_TYPES.forced}`;

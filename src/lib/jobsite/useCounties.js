@@ -35,7 +35,7 @@ export default function useCounties() {
         .then((res) => res.data),
     {
       initialData: [],
-      enabled: false,
+      enabled: !!authHeaders.Authorization
     }
   );
 }

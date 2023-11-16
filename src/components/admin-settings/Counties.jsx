@@ -1,4 +1,4 @@
-import useCounties from "@/lib/jobsite/useCounties";
+import useCountiesRefetchDisabled from "@/lib/jobsite/useCountiesRefetchDisabled";
 import { useAutoAnimate } from "@formkit/auto-animate/react";
 import { useState } from "react";
 import { slugify } from "@/lib/utils";
@@ -17,7 +17,7 @@ export default function Counties() {
     data: counties,
     isLoading: countiesLoading,
     refetch: refetchCounties,
-  } = useCounties();
+  } = useCountiesRefetchDisabled();
   const { data: settings } = useAllSettings();
   const { mutate: updateCounty, isLoading: updatingCounty } = useUpdateCounty();
   const [tabIndex, setTabIndex] = useState(0);
