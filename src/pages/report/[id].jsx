@@ -149,6 +149,11 @@ export default function ReportDetails() {
                   {report?.scheduledTestRef?.primaryContactName}
                 </h3>
                 <p>
+                  <a className="fs-4 fw-light text-secondary">
+                    {report?.scheduledTestRef?.email}
+                  </a>
+                </p>
+                <p>
                   <a
                     href={`tel:${report?.scheduledTestRef?.phoneNumber}`}
                     className="fs-4 fw-light text-secondary text-uppercase"
