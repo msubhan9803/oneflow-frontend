@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import Pagination from "@/components/shared/Pagination";
 import {
   BACKEND_URL,
   MEDIA_ENDPOINT,
@@ -31,8 +32,8 @@ export default function Reports() {
   const [pageIndex, setPageIndex] = useState(1);
 
   const [sortBy, setSortBy] = useState({
-    field: "",
-    direction: "",
+    field: "createdAt",
+    direction: "desc",
   });
 
   const [status, setStatus] = useState("");
@@ -106,7 +107,9 @@ export default function Reports() {
         <td>
           <div className="d-flex flex-column">
             <span className="fs-4 mb-0 text-dark">
-              {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
+              {report?.jobsiteRef?.streetAddress
+                ? textOverflow(report?.jobsiteRef?.streetAddress || "", 50)
+                : `Lat: ${report?.jobsiteRef?.latitude} - Long: ${report?.jobsiteRef?.longitude}`}
             </span>
             <p className="table-text text-secondary fs-6">
               <span>
@@ -275,8 +278,8 @@ export default function Reports() {
             <div className="card mb-7">
               {/* Header */}
               <div className="card-header">
-                <div className="justify-content-between align-items-center d-flex gap-2">
-                  <div className="col-sm-6 col-lg-4 col-6">
+                <div className="justify-content-between align-items-center d-md-flex flex-xs-column gap-2">
+                  <div className="col-sm-4 col-12 mb-3 mb-md-0">
                     <input
                       id="repU_searchInput"
                       type="text"
@@ -291,7 +294,7 @@ export default function Reports() {
                       onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
-                  <div className="col-sm-3 col-lg-2 col-6">
+                  <div className="col-sm-2 col-12">
                     <select
                       id="statusFilter"
                       className="form-select"
@@ -394,29 +397,16 @@ export default function Reports() {
                   No results found
                   <LoadingScreen show={isLoading || isFetching} absolute />
                 </div>
-                <div className="d-flex justify-content-between ">
-                  <span className="mb-2">
+                <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
+                  <span>
                     Total Records: {JSON.stringify(data?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end">
-                      {Array.from({ length: data.totalPages }).map((_, i) => (
-                        <li
-                          className={clsx(
-                            "page-item br-100",
-                            i + 1 === pageIndex && "active"
-                          )}
-                          key={`pagination${i}`}
-                        >
-                          <button
-                            className="page-link br-100"
-                            onClick={() => setPageIndex(i + 1)}
-                          >
-                            {i + 1}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                    <Pagination
+                      data={data}
+                      pageIndex={pageIndex}
+                      setPageIndex={setPageIndex}
+                    />
                   </nav>
                 </div>
                 {/* End Pagination */}

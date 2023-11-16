@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import UpdatePassword from "@/components/account/UpdatePassword";
 import UserContactDetails from "@/components/account/UserContactDetails";
 import DashboardLayout from "@/components/layout/dashboard";
@@ -12,10 +13,18 @@ import {
 import useCreateBillingSession from "@/lib/subscription/useCreateBillingSession";
 import clsx from "clsx";
 import Link from "next/link";
+import Flatpickr from "react-flatpickr";
 import useRequests from "@/lib/tests/useRequests";
 
 export default function AccountSettings() {
-  const { data: stats } = useStats();
+  const [date, setDate] = useState(null);
+  const { data: stats, refetch: refetchStats } = useStats(date);
+
+  useEffect(() => {
+    refetchStats(date);
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [date]);
 
   const { role, user } = useAuth();
 
@@ -26,13 +35,11 @@ export default function AccountSettings() {
   });
 
   const handleCreateBillingSession = () => {
-    // debugger;
     createBillingSession.mutate(
       {},
       {
         onSuccess: (data) => {
           console.log(data);
-          debugger;
           window.open(data.url, "_blank");
         },
         onError: (error) => {
@@ -61,7 +68,31 @@ export default function AccountSettings() {
             </div>
             {role === "admin" ? (
               <div className="row mb-5">
-                <div className="col-sm-4 col-6 mb-lg-0 mb-4">
+                <div className="col-12 justify-between align-items-center">
+                  <div className="d-flex align-items-center justify-content-between my-2">
+                    <div className="d-flex align-items-center">
+                      <span className="fs-1 text-dark">Analytics</span>
+                    </div>
+                    <div className="d-flex align-items-center">
+                      {" "}
+                      <Flatpickr
+                        name="Analytics filter"
+                        className={clsx(
+                          "form-control form-control-standard tw-my-4 tw-max-w-[700px] tw-w-full"
+                        )}
+                        placeholder="Select a time period"
+                        value={date}
+                        onChange={(date) => setDate(date)}
+                        options={{
+                          disableMobile: true,
+                          mode: "range",
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-sm-3 col-6 mb-lg-0 mb-4">
                   <div className="d-flex align-items-center">
                     <i className="bi bi-people me-3 text-primary display-3" />
                     <div>
@@ -74,20 +105,37 @@ export default function AccountSettings() {
                     </div>
                   </div>
                 </div>
-                <div className="col-sm-4 col-6 mb-lg-0 mb-4">
+                <div className="col-sm-3 col-6 mb-lg-0 mb-4">
                   <div className="d-flex align-items-center">
                     <i className="bi bi-coin me-3 text-primary display-3" />
                     <div>
                       <p className="text-intro text-uppercase text-dark mb-0">
-                        Total Revenue
+                        Revenue (NORMAL)
                       </p>
                       <p className="mb-0 display-4 fw-normal text-dark">
-                        ${stats?.totalRevenue.toLocaleString() || "_,___"}
+                        $
+                        {stats?.totalRevenueAllRequests.toLocaleString() ||
+                          "_,___"}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="col-sm-4 col-6">
+                <div className="col-sm-3 col-6 mb-lg-0 mb-4">
+                  <div className="d-flex align-items-center">
+                    <i className="bi bi-coin me-3 text-primary display-3" />
+                    <div>
+                      <p className="text-intro text-uppercase text-dark mb-0">
+                        Revenue (NET-TERMS)
+                      </p>
+                      <p className="mb-0 display-4 fw-normal text-dark">
+                        $
+                        {stats?.totalRevenueNetTermRequests.toLocaleString() ||
+                          "_,___"}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-sm-3 col-6">
                   <div className="d-flex align-items-center">
                     <i className="bi bi-check2-square me-2 text-primary display-3" />
                     <div>
@@ -244,7 +292,7 @@ export default function AccountSettings() {
                               </td>
                               <td>
                                 <p className="table-text">
-                                  {formatDateToMMDDYYYY(request.scheduledDate, {
+                                  {formatDateToMMDDYYYY(request.createdAt, {
                                     delimiter: "/",
                                   })}
                                 </p>

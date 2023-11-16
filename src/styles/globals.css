@@ -1,3 +1,7 @@
+/* @tailwind base; */
+/* @tailwind components; */
+@tailwind utilities;
+
 @import "../assets/css/theme.min.css";
 @import "../assets/css/vendor.min.css";
 /* @import "../assets/css/fonts/Demo_Fonts/fonts.css"; */
@@ -8,4 +12,13 @@
 
 .Toastify__toast-icon {
   margin-inline-end: 5px !important;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

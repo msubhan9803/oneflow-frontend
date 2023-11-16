@@ -44,7 +44,7 @@ export default function CheckStatus({ id }) {
           </span>
           <p className="mb-0 fs-3 text-dark">Pending</p>
         </div>
-        <div className="col-sm-6 col-8">
+        <div>
           <p className="status-text">{data?.statusTracking.pending.message}</p>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function CheckStatus({ id }) {
           </span>
           <p className="mb-0 fs-3 text-dark">Scheduled</p>
         </div>
-        <div className="col-sm-6 col-8">
+        <div>
           <p className="status-text">
             {data?.statusTracking.scheduled.message}
           </p>
@@ -72,7 +72,7 @@ export default function CheckStatus({ id }) {
           </span>
           <p className="mb-0 fs-3 text-dark">Repairs Needed</p>
         </div>
-        <div className="col-sm-6 col-8">
+        <div>
           <p className="status-text">
             {data?.statusTracking.repairsNeeded?.message}
           </p>
@@ -90,8 +90,21 @@ export default function CheckStatus({ id }) {
           </span>
           <p className="mb-0 fs-3 text-dark">Completed</p>
         </div>
-        <div className="col-sm-6 col-8">
+        <div>
           <p className="status-text">{data?.statusTracking.passed.message}</p>
+        </div>
+      </div>
+    ),
+    expired: (
+      <div id="status-passed" className="d-flex flex-column">
+        <div className="d-flex align-items-center mb-3">
+          <span
+            className={clsx(
+              "badge rounded-pill status-badge bg-soft-secondary tw-uppercase"
+            )}
+          >
+            Expired
+          </span>
         </div>
       </div>
     ),
@@ -220,7 +233,7 @@ export const getServerSideProps = async (ctx) => {
 
   return {
     props: {
-      id,
+      id: id || "",
     },
   };
 };

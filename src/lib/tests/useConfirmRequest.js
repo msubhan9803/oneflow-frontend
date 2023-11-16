@@ -23,9 +23,13 @@ export default function useConfirmRequest() {
      * @returns {Promise} A promise that resolves when the test is scheduled.
      */
     (body) => {
-      axios.post(`${BACKEND_URL}/v1/scheduledTests/confirmRequest`, body, {
-        headers: { ...authHeaders },
-      });
+      return axios.post(
+        `${BACKEND_URL}/v1/scheduledTests/confirmRequest`,
+        body,
+        {
+          headers: { ...authHeaders },
+        }
+      );
     }
   );
 }

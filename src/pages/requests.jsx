@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import Pagination from "@/components/shared/Pagination";
 import {
   IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES,
   ROUTES,
@@ -30,8 +31,8 @@ export default function Requests() {
   const [pageIndex, setPageIndex] = useState(1);
 
   const [sortBy, setSortBy] = useState({
-    field: "",
-    direction: "",
+    field: "createdAt",
+    direction: "desc",
   });
 
   const [currentStatus, setCurrentStatus] = useState("");
@@ -84,7 +85,8 @@ export default function Requests() {
     >
       <td className="d-flex flex-column">
         <span className="fs-4 mb-0 text-dark">
-          {request.jobsiteId.streetAddress}
+          {request.jobsiteId.streetAddress ??
+            `Lat: ${request.jobsiteId.latitude} - Long: ${request.jobsiteId.longitude}`}
         </span>
         <Link
           href={ROUTES.request + "/" + request.serviceConfirmationNumber}
@@ -192,6 +194,9 @@ export default function Requests() {
         >
           {camelCaseToRegularCase(request.currentStatus)}
         </span>
+        <p className="text-small text-dark text-uppercase mb-0 mt-1">
+          VALID UNTIL: {formatISODateToMMDDYY(request.validUntilDate)}
+        </p>
       </td>
     </tr>
   );
@@ -232,8 +237,8 @@ export default function Requests() {
             <div className="card mb-7">
               {/* Header */}
               <div className="card-header">
-                <div className="justify-content-between align-items-center d-flex gap-2">
-                  <div className="col-sm-4 col-6">
+                <div className="justify-content-between align-items-center d-md-flex flex-xs-column gap-2">
+                  <div className="col-sm-4 col-12 mb-3 mb-md-0">
                     <input
                       id="searchInput"
                       type="text"
@@ -244,7 +249,7 @@ export default function Requests() {
                       onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
-                  <div className="col-sm-2 col-4">
+                  <div className="col-sm-2 col-12">
                     <select
                       id="statusFilter"
                       className="form-select"
@@ -335,29 +340,16 @@ export default function Requests() {
                   No results found
                   <LoadingScreen show={isLoading || isFetching} absolute />
                 </div>
-                <div className="d-flex justify-content-between ">
-                  <span className="mb-2">
+                <div className="w-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
+                  <span>
                     Total Records: {JSON.stringify(data?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end">
-                      {Array.from({ length: data.totalPages }).map((_, i) => (
-                        <li
-                          className={clsx(
-                            "page-item br-100",
-                            i + 1 === pageIndex && "active"
-                          )}
-                          key={`pagination${i}`}
-                        >
-                          <button
-                            className="page-link br-100"
-                            onClick={() => setPageIndex(i + 1)}
-                          >
-                            {i + 1}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                    <Pagination
+                      pageIndex={pageIndex}
+                      setPageIndex={setPageIndex}
+                      data={data}
+                    />
                   </nav>
                 </div>
                 {/* End Pagination */}

@@ -27,12 +27,19 @@ export default function JobsiteDetails({ id }) {
       <div className="content container">
         <div className="row justify-content-center pt-3 d-nones">
           <div className="col-12 col-lg-12">
-            <div className="mb-5">
+            <div className="mb-5 tw-flex tw-gap-4 tw-items-center">
               <Link
                 href={ROUTES.jobsites}
                 className="btn btn-icon btn-soft-primary rounded-pill fw-bold"
               >
                 <i className="bi bi-chevron-left" />
+              </Link>
+              <Link
+                href={ROUTES.schedule_test}
+                className="btn btn-sm btn-soft-primary of-br fs-4"
+              >
+                <i className="bi bi-check-lg me-2" />
+                Schedule test
               </Link>
             </div>
             {/* HEADER */}

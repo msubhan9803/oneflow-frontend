@@ -4,6 +4,7 @@ import { useFormik } from "formik";
 import { FIELD_REQUIRED_MESSAGE, TEST_STATUSES } from "@/lib/constants";
 import clsx from "clsx";
 import { camelCaseToRegularCase } from "@/lib/utils";
+import { toast } from "react-toastify";
 
 export default function UpdateStatusModal({ onSuccess, id }) {
   const formik = useFormik({
@@ -26,8 +27,9 @@ export default function UpdateStatusModal({ onSuccess, id }) {
     },
     onSubmit: (values) => {
       updateStatus([id, values.status, values.details], {
-        onSuccess: () => {
+        onSuccess: (data) => {
           formik.resetForm();
+          toast.success(data.message);
           document.querySelector("#close-update-status-modal").click();
           onSuccess && onSuccess();
         },

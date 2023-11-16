@@ -1,5 +1,6 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
+import Pagination from "@/components/shared/Pagination";
 import { BACKEND_URL, ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
@@ -14,6 +15,8 @@ import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useState } from "react";
 import { useMutation } from "react-query";
+import { JOBSITE_STATUS_TYPES } from "@/lib/constants";
+import { camelCaseToRegularCase } from "@/lib/utils";
 
 export default function Jobsites() {
   const router = useRouter();
@@ -26,6 +29,7 @@ export default function Jobsites() {
     streetAddress: "",
     billingAddress: "",
     county: "",
+    createdAt: "desc",
   });
   const [filters, setFilters] = useState({
     autoTestAnnually: "",
@@ -194,6 +198,7 @@ export default function Jobsites() {
                                 "Street address",
                                 "Billing Address",
                                 "County",
+                                "Actions",
                               ][index]
                             }{" "}
                             <i className="bi bi-chevron-expand bi-rotate" />
@@ -203,7 +208,7 @@ export default function Jobsites() {
                           Status{" "}
                           <i className="bi bi-chevron-expand bi-rotate" />
                         </th> */}
-                        <th>Actions</th>
+                        {/* <th>Actions</th> */}
                       </tr>
                     </thead>
                     <tbody>
@@ -338,22 +343,42 @@ export default function Jobsites() {
                                     </p>
                                   )}
                                 </div> */}
-                                <div>
-                                  <Link
-                                    href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                    className="fs-6 text-uppercase text-dark me-3"
-                                  >
-                                    <i className="bi bi-pencil-square" />
-                                  </Link>
-                                  <a
-                                    href="#"
-                                    className="fs-6 text-uppercase text-dark"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#of_deleteJobsiteModal"
-                                    onClick={() => setDeleteId(jobsite.id)}
-                                  >
-                                    <i className="bi bi-x-circle-fill" />
-                                  </a>
+
+                                <div className="tw-flex tw-flex-col tw-justify-start">
+                                  <div>
+                                    <Link
+                                      href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                      className="fs-6 text-uppercase text-dark me-3"
+                                    >
+                                      <i className="bi bi-pencil-square" />
+                                      &nbsp;Edit
+                                    </Link>
+                                    {user?.role === "admin" && (
+                                      <a
+                                        href="#"
+                                        className="fs-6 text-uppercase text-dark"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#of_deleteJobsiteModal"
+                                        onClick={() => setDeleteId(jobsite.id)}
+                                      >
+                                        <i className="bi bi-x-circle-fill" />
+                                      </a>
+                                    )}
+                                  </div>
+                                  {JOBSITE_STATUS_TYPES.in_use === jobsite.status && (
+                                    <span
+                                      className={clsx(
+                                        "badge fw-normal text-uppercase of-br my-2",
+                                        jobsite.status ===
+                                          JOBSITE_STATUS_TYPES.in_use
+                                          ? "bg-soft-primary text-primary"
+                                          : "bg-soft-secondary text-dark"
+                                      )}
+                                      style={{ width: "4rSem" }}
+                                    >
+                                      {camelCaseToRegularCase(jobsite.status)}
+                                    </span>
+                                  )}
                                 </div>
                               </div>
                             </td>
@@ -384,7 +409,7 @@ export default function Jobsites() {
                     <LoadingScreen show={isLoading || isFetching} absolute />
                   </div>
                 ) : (
-                  <div className="d-flex align-items-center justify-content-between pb-3">
+                  <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
                     <div>
                       {user?.role !== "admin" ? (
                         <p className="mb-0 text-uppercase fs-6">
@@ -406,26 +431,11 @@ export default function Jobsites() {
                       )}
                     </div>
                     <nav id="paginationNav" aria-label="Page navigation">
-                      <ul className="pagination justify-content-end">
-                        {Array.from({ length: data?.totalPages }).map(
-                          (_, i) => (
-                            <li
-                              className={clsx(
-                                "page-item br-100",
-                                i === pageIndex - 1 && "active"
-                              )}
-                              key={`pagination${i}`}
-                            >
-                              <button
-                                className="page-link br-100"
-                                onClick={() => setPageIndex(i + 1)}
-                              >
-                                {i + 1}
-                              </button>
-                            </li>
-                          )
-                        )}
-                      </ul>
+                      <Pagination
+                        data={data}
+                        pageIndex={pageIndex}
+                        setPageIndex={setPageIndex}
+                      />
                     </nav>
                   </div>
                 )}

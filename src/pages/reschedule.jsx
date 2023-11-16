@@ -79,7 +79,7 @@ export default function Reschedule() {
                   </div>
                 </div>
                 <div className="text-center mt-5">
-                  <Link className="fw-bold" href={ROUTES.home}>
+                  <Link className="fw-bold" href={`${ROUTES.request}/${data?.serviceConfirmationNumber}`}>
                     <i className="bi-chevron-left" /> Home
                   </Link>
                 </div>

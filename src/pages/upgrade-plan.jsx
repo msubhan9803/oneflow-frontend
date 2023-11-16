@@ -2,7 +2,12 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import DowngradeModal from "@/components/upgrade-plan/DowngradeModal";
 import UpgradeModal from "@/components/upgrade-plan/UpgradeModal";
-import { SUBSCRIPTION_TYPES, stripePublishableKey } from "@/lib/constants";
+import UpgradeModalDisabledAcc from "@/components/upgrade-plan/UpgradeModalDisabledAcc";
+import {
+  SUBSCRIPTION_TYPES,
+  stripePublishableKey,
+  ROUTES,
+} from "@/lib/constants";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
 import { Elements } from "@stripe/react-stripe-js";
@@ -58,13 +63,15 @@ export default function UpgradePlan() {
                 </div>
                 <div>
                   <div className="d-flex align-items-center">
-                    <button
-                      className="btn btn-sm btn-soft-dark br-100 fs-4 me-2 d-none d-sm-block"
-                      onClick={router.back}
-                    >
-                      <i className="bi bi-x-lg me-2" />
-                      Cancel
-                    </button>
+                    {!user?.isAccountBlockedDueToPaymentFailed && (
+                      <button
+                        className="btn btn-sm btn-soft-dark br-100 fs-4 me-2 d-none d-sm-block"
+                        onClick={() => router.push(ROUTES.account)}
+                      >
+                        <i className="bi bi-x-lg me-2" />
+                        Cancel
+                      </button>
+                    )}
                     <a
                       href="#"
                       className="btn btn-soft-dark btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
@@ -108,7 +115,7 @@ export default function UpgradePlan() {
                           </span>
                           <br />
                           {subscription.name === SUBSCRIPTION_TYPES.free
-                            ? "Free forever"
+                            ? ""
                             : "per year"}
                         </p>
                         {index >
@@ -186,7 +193,20 @@ export default function UpgradePlan() {
 
         {/* Modals */}
         <DowngradeModal selectedPlan={selectedPlan} />
-        <UpgradeModal selectedPlan={selectedPlan} currentPlan={user?.currentSubscriptionPlan} subscriptionsTracking={user?.subscriptionsTracking} />
+
+        {user?.isAccountBlockedDueToPaymentFailed ? (
+          <UpgradeModalDisabledAcc
+            selectedPlan={selectedPlan}
+            currentPlan={user?.currentSubscriptionPlan}
+            subscriptionsTracking={user?.subscriptionsTracking}
+          />
+        ) : (
+          <UpgradeModal
+            selectedPlan={selectedPlan}
+            currentPlan={user?.currentSubscriptionPlan}
+            subscriptionsTracking={user?.subscriptionsTracking}
+          />
+        )}
 
         <LoadingScreen show={subscriptionsLoading || !subscriptions?.length} />
       </>

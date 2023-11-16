@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import {
   BACKEND_URL,
   FIELD_REQUIRED_MESSAGE,
+  ROUTES,
   SUBSCRIPTION_TYPES,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
@@ -16,6 +17,7 @@ import {
   formatDate,
   addDurationToDate,
 } from "@/lib/utils";
+import useCreateBillingSession from "@/lib/subscription/useCreateBillingSession";
 import { useStripe } from "@stripe/react-stripe-js";
 import { CardCvcElement } from "@stripe/react-stripe-js";
 import { CardExpiryElement } from "@stripe/react-stripe-js";
@@ -25,6 +27,7 @@ import axios from "axios";
 import clsx from "clsx";
 import { useFormik } from "formik";
 import { toast } from "react-toastify";
+import { useRouter } from "next/router";
 
 /**
  * @param {object} props
@@ -35,6 +38,8 @@ export default function UpgradeModal({
   currentPlan,
   subscriptionsTracking,
 }) {
+  const router = useRouter();
+
   const { user, refetchUserDetails } = useAuth();
   const [amountToBeChargedState, setAmountToBeChargedState] = useState(null);
 
@@ -52,12 +57,15 @@ export default function UpgradeModal({
   const stripe = useStripe();
   const authHeaders = useAuthHeaders();
 
+  const createBillingSession = useCreateBillingSession();
+
   const handleUpgradePlan = () => {
     upgradePlan(selectedPlan?.id, {
       onSuccess: (data) => {
         toast.success(data.message);
         refetchUserDetails();
         document.querySelector("#close-upgrade-modal").click();
+        router.push(ROUTES.jobsites);
       },
       onError: (error) => {
         if (typeof error === "string") toast.error(error);
@@ -72,7 +80,6 @@ export default function UpgradeModal({
     const differenceInMilliseconds = currentDate - startDate;
     const differenceInMonths =
       differenceInMilliseconds / (1000 * 60 * 60 * 24 * 30);
-    debugger;
 
     if (differenceInMonths <= 3) return 1;
     if (differenceInMonths <= 6) return 2;
@@ -84,7 +91,6 @@ export default function UpgradeModal({
     const currentSubscriptionLocalDetails = subscriptionsTracking.find(
       (elem) => elem.subscribedPlan === currentSubscription.id
     );
-    debugger;
     const currentPlanStartDate =
       currentSubscriptionLocalDetails.subscriptionStartedDate;
     const quarter = determineSubscriptionQuarter(currentPlanStartDate);
@@ -141,7 +147,7 @@ export default function UpgradeModal({
               {}
             )
           ),
-    onSubmit: async () => {
+    onSubmit: async (values) => {
       if (user?.stripe?.cardBrand) {
         const data = (
           await axios.post(
@@ -160,6 +166,7 @@ export default function UpgradeModal({
         });
 
         if (error) {
+          toast.error(error.message);
           throw error;
         }
 
@@ -190,6 +197,9 @@ export default function UpgradeModal({
           await stripe.createPaymentMethod({
             type: "card",
             card: cardNumberElement,
+            billing_details: {
+              name: values.name_on_card,
+            },
           })
         ).paymentMethod;
 
@@ -198,7 +208,8 @@ export default function UpgradeModal({
         });
 
         if (error) {
-          throw error;
+          toast.error(error.message);
+          return;
         }
 
         updateUserStripeDetails(
@@ -210,6 +221,7 @@ export default function UpgradeModal({
               cardExpMonth: paymentMethod?.card.exp_month,
               cardExpYear: paymentMethod?.card.exp_year,
               cardLast4: paymentMethod?.card.last4,
+              nameOnCard: values.name_on_card,
             },
           },
           {
@@ -237,6 +249,21 @@ export default function UpgradeModal({
       getProratedAmount();
     }
   }, [currentPlan, selectedPlan]);
+
+  const handleCreateBillingSession = () => {
+    createBillingSession.mutate(
+      {},
+      {
+        onSuccess: (data) => {
+          console.log(data);
+          window.open(data.url, "_blank");
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      }
+    );
+  };
 
   return (
     <div
@@ -297,7 +324,12 @@ export default function UpgradeModal({
                   <p className="fw-light text-dark mb-0">
                     {user.stripe.cardBrand} ****{user.stripe.cardLast4}
                   </p>
-                  <a href="#">Change</a>
+                  <p
+                    className="cursor-pointer"
+                    onClick={() => handleCreateBillingSession()}
+                  >
+                    Change
+                  </p>
                 </div>
               </div>
             ) : (

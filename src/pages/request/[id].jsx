@@ -120,8 +120,16 @@ export default function RequestDetails({ id }) {
                     <span className="text-intro text-uppercase text-dark">
                       Service Address
                     </span>
-                    <h3 className="display-5 mb-0 text-dark fw-light">
-                      {request?.jobsiteId?.streetAddress}
+                    <h3
+                      className={clsx(
+                        "mb-0 text-dark fw-light",
+                        request?.jobsiteId?.streetAddress
+                          ? "display-5"
+                          : "display 5"
+                      )}
+                    >
+                      {request?.jobsiteId?.streetAddress ??
+                        `LAT: ${request?.jobsiteId?.latitude}, LONG: ${request?.jobsiteId?.longitude}`}
                     </h3>
                   </div>
                   {isAdmin && (
@@ -288,6 +296,18 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
+                    <div className="row mb-2">
+                      <div className="col-sm-6">
+                        <p className="details-label mb-0">Site survey?</p>
+                      </div>
+                      <div className="col-sm-6">
+                        <p className="details-value text-capitalize">
+                          {request?.isSiteSurvey === true
+                            ? YES_NO_ANSWERS.yes
+                            : YES_NO_ANSWERS.no}
+                        </p>
+                      </div>
+                    </div>
                     {request?.reportFileUrl && (
                       <div className="row mb-2">
                         <div className="col-sm-6">
@@ -448,10 +468,7 @@ export default function RequestDetails({ id }) {
                       {/* Right: Fees */}
                       <div>
                         <span className="fs-3 text-dark fee">
-                          $
-                          {(
-                            request?.numberOfBackflows * ratePerBackflowTest
-                          ).toFixed(2)}
+                          ${request?.backflowTestFee?.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -496,26 +513,27 @@ export default function RequestDetails({ id }) {
                       </div>
                       {/* Right: Fees */}
                       <div>
-                        <p className="fs-3 text-dark fee">${request?.total}</p>
+                        <p className="fs-3 text-dark fee">
+                          ${request?.total?.toFixed(2)}
+                        </p>
                       </div>
                     </div>
-                    <div>
-                      {/* DUE NOW FEES*/}
-                      {user?.isNetPaymentTermRequired && (
+
+                    {/* DUE NOW FEES*/}
+                    {/* <div>
+                      {role !== "user" && (
                         <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
-                          {/* Left: Fee desciption */}
                           <div>
                             <p className="fw-normal fs-3 text-dark mb-0">
                               Due now
                             </p>
                           </div>
-                          {/* Right: Fees */}
                           <div>
                             <p className="fs-3 text-dark fee">$0.00</p>
                           </div>
                         </div>
                       )}
-                    </div>
+                    </div> */}
                     {/* COST SUMMARY DETAILS */}
                   </div>
                 </div>

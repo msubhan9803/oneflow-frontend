@@ -3,6 +3,7 @@ import Header from "./Header";
 import Sidebar from "./Sidebar";
 import Footer from "./Footer";
 import { useState } from "react";
+import useAuth from "@/lib/hooks/useAuth";
 import useWindowWidth from "@/lib/hooks/useWindowWidth";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import Notifications from "@/components/shared/Notifications";
@@ -12,6 +13,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
   const windowWidth = useWindowWidth(640);
   const isMobile = windowWidth < 1024;
   const { data: jobsites } = useJobsites();
+  const { user } = useAuth();
   const hasJobsites = jobsites.totalResults > 0;
 
   return (
@@ -24,7 +26,7 @@ export default function DashboardLayout({ title, children, disableSidebar }) {
       <Header setIsOpen={setIsOpen} isOpen={isOpen} isMobile={isMobile} />
       <main id="content" role="main" className="main">
         <Sidebar
-          disable={disableSidebar || !hasJobsites}
+          disable={disableSidebar || !hasJobsites || user?.isAccountBlockedDueToPaymentFailed}
           isOpen={windowWidth >= 1024 || isOpen}
           isMobile={isMobile}
           setIsOpen={setIsOpen}

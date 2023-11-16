@@ -15,7 +15,7 @@ export default function useUpdateStatus(options) {
      * @param {string[]} params
      */
     ([id, newStatus]) => {
-      axios.post(
+      return axios.post(
         `${BACKEND_URL}/v1/reports/updateReportStatus?reportId=${id}&newStatus=${newStatus}`,
         null,
         {

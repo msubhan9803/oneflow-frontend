@@ -48,14 +48,14 @@ export default function RescheduleTest({ message, id, refetch }) {
         </span>
         <p className="mb-0 fs-3 text-dark">Oops!</p>
       </div>
-      <div className="col-sm-6 col-12 mb-2">
+      <div className="mb-2">
         <p className="status-text">{message}</p>
       </div>
       <span className="divider-start text-dark fs-6 fw-light mb-4 py-1 text-uppercase">
         Confirm new date &amp; time
       </span>
       <div className="row flex-column">
-        <div className="col-sm-6 col-12 mb-4">
+        <div className="mb-4">
           <form onSubmit={formik.handleSubmit}>
             {/* PREFERRED TIME WINDOW */}
             <div className="form-floating mb-3">

@@ -29,6 +29,7 @@ import Tooltip from "@/components/shared/Tooltip";
 import AttachFile from "@/components/report/AttachFile";
 import useNotes from "@/lib/jobsite/useNotes";
 import { useEffect } from "react";
+import Pagination from "@/components/shared/Pagination";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -120,13 +121,17 @@ export default function ReportDetails() {
                   Service details
                 </span>
                 <h1 className="display-3 text-dark fw-light">
-                  OF#{report?.scheduledTestRef?.serviceConfirmationNumber}
+                  <a
+                    href={`${ROUTES.request}/${report?.scheduledTestRef?.serviceConfirmationNumber}`}
+                  >
+                    OF#{report?.scheduledTestRef?.serviceConfirmationNumber}
+                  </a>
                 </h1>
                 <h3 className="display-5 mb-0 text-dark fw-light">
                   {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
                 </h3>
                 <p className="fs-4 fw-light text-secondary text-uppercase">
-                  {"Updated at: " + formatDateWithTime(report?.updatedAt)}
+                  {"Updated on: " + formatDateWithTime(report?.updatedAt)}
                 </p>
                 <span
                   className={clsx(
@@ -148,11 +153,16 @@ export default function ReportDetails() {
                   {report?.scheduledTestRef?.primaryContactName}
                 </h3>
                 <p>
+                  <a className="fs-4 fw-light text-secondary">
+                    {report?.scheduledTestRef?.email}
+                  </a>
+                </p>
+                <p>
                   <a
-                    href={`tel:${report?.jobsiteRef?.createdByUser?.phoneNumber}`}
+                    href={`tel:${report?.scheduledTestRef?.phoneNumber}`}
                     className="fs-4 fw-light text-secondary text-uppercase"
                   >
-                    {report?.jobsiteRef?.createdByUser?.phoneNumber}
+                    {report?.scheduledTestRef?.phoneNumber}
                   </a>
                 </p>
                 {role === "admin" && (
@@ -261,7 +271,9 @@ export default function ReportDetails() {
                 )}
               </div>
               <div className="col-lg-6 col-sm-4 col-12 text-lg-end text-sm-end text-start">
-                <h3 className="fs-3 mb-3 text-dark fw-light">Files</h3>
+                <h3 className="fs-3 mb-3 text-dark fw-light cursor-pointer">
+                  View report
+                </h3>
                 <div className="d-flex flex-column">
                   {report?.files?.map((file) => (
                     <div key={file}>
@@ -460,31 +472,16 @@ export default function ReportDetails() {
                     absolute
                   />
                 </div>
-                <div className="d-flex justify-content-between ">
-                  <span className="mb-2">
+                <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between pb-3">
+                  <span>
                     Total Records: {JSON.stringify(backflows?.totalResults)}
                   </span>
                   <nav id="paginationNav" aria-label="Page navigation">
-                    <ul className="pagination justify-content-end">
-                      {Array.from({ length: backflows.totalPages }).map(
-                        (_, i) => (
-                          <li
-                            className={clsx(
-                              "page-item br-100",
-                              i + 1 === pageIndex && "active"
-                            )}
-                            key={`pagination${i}`}
-                          >
-                            <button
-                              className="page-link br-100"
-                              onClick={() => setPageIndex(i + 1)}
-                            >
-                              {i + 1}
-                            </button>
-                          </li>
-                        )
-                      )}
-                    </ul>
+                    <Pagination
+                      data={backflows}
+                      pageIndex={pageIndex}
+                      setPageIndex={setPageIndex}
+                    />
                   </nav>
                 </div>
                 {/* End Pagination */}

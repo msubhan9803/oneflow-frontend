@@ -35,8 +35,9 @@ export default function useShareReport(options) {
         } else formData.append(key, value);
       };
 
-      Object.entries(omit(data, ["sendTo"])).map(appendToFormData);
+      Object.entries(omit(data, ["ccList", "sendTo"])).map(appendToFormData);
 
+      formData.append("ccList", JSON.stringify(data.ccList));
       formData.append("sendTo", JSON.stringify(data.sendTo));
 
       return axios.post(

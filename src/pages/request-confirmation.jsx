@@ -82,10 +82,7 @@ export default function RequestConfirmation() {
                       {/* Right: Fees */}
                       <div>
                         <span className="fs-3 text-dark fee">
-                          $
-                          {(
-                            ratePerBackflowTest * data?.numberOfBackflows
-                          ).toFixed(2)}
+                          ${data?.backflowTestFee?.toFixed(2)}
                         </span>
                       </div>
                     </div>
@@ -158,7 +155,7 @@ export default function RequestConfirmation() {
                       <div className="col-12 col-sm-7">
                         <p className="mb-0 fw-light lh-1">
                           Thank you for booking with us. A member of the One
-                          Flow Back flow team will contact your shortly to
+                          Flow Backflow team will contact your shortly to
                           confirm your backflow service request.
                         </p>
                       </div>

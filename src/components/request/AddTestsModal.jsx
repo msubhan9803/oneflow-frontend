@@ -1,5 +1,6 @@
 import useAddExtraTests from "@/lib/tests/useAddExtraTests";
 import { useState } from "react";
+import { toast } from "react-toastify";
 
 const MAX_TESTS = 50;
 
@@ -18,9 +19,13 @@ export default function AddTestsModal({ refetchRequest, id }) {
   const handleClick = () => {
     addExtraTests([id, Math.max(1, Math.min(MAX_TESTS, number))], {
       onSuccess: () => {
-        document.querySelector("button#close-add-test-modal").click();
+        toast.success("Charge successful");
+        document.querySelector("#close-add-test-modal").click();
         setNumber(1);
         refetchRequest();
+      },
+      onError: () => {
+        toast.error("Charge failed");
       },
     });
   };
@@ -42,7 +47,10 @@ export default function AddTestsModal({ refetchRequest, id }) {
         <div className="modal-content text-center">
           <div className="pt-4">
             <h2 className="fs-1 fw-normal text-center">Additional tests</h2>
-            <p>Enter the amount below</p>
+            <p>
+              The customer will be charged immediately <br /> for additional
+              tests. Proceed anyway?
+            </p>
           </div>
           <div className="modal-body">
             <div className="quantity-counter">

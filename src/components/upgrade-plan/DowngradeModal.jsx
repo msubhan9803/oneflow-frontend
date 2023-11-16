@@ -1,4 +1,4 @@
-import { ROUTES } from "@/lib/constants";
+import { ROUTES, SUPPORT_EMAIL } from "@/lib/constants";
 import Link from "next/link";
 
 export default function DowngradeModal() {
@@ -40,8 +40,8 @@ export default function DowngradeModal() {
               alt=""
             />
             <p className="fw-light">
-              You have more jobsites than the desired plan allows. Remove some
-              to continue.
+              You have more jobsites than the desired plan allows. Please
+              contact support.
             </p>
           </div>
           <div className="modal-footer justify-content-center p-3">
@@ -64,9 +64,11 @@ export default function DowngradeModal() {
             ) : ( */}
             <Link
               className="btn btn-primary btn-sm of-br"
-              href={ROUTES.jobsites}
+              href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
+                "I need to remove my jobsite listings"
+              )}`}
             >
-              Continue
+              Contact support
             </Link>
             {/* )} */}
           </div>

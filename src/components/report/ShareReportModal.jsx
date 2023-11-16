@@ -1,4 +1,5 @@
 import * as Yup from "yup";
+import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import clsx from "clsx";
 import CreatableSelect from "react-select/creatable";
@@ -15,7 +16,9 @@ import useAllSettings from "@/lib/settings/useAllSettings";
  * @returns
  */
 export default function ShareReportModal({ report }) {
+  debugger;
   const { mutate: shareReport, isLoading } = useShareReport();
+  const [ccListOptions, setCCListOptions] = useState([]);
 
   const { data: settings } = useAllSettings();
 
@@ -23,15 +26,20 @@ export default function ShareReportModal({ report }) {
     initialValues: {
       subject: "",
       message: "",
+      ccList: [],
       sendTo: [],
       files: [],
     },
     validationSchema: Yup.object().shape({
       subject: Yup.string().required(FIELD_REQUIRED_MESSAGE),
       message: Yup.string().required(FIELD_REQUIRED_MESSAGE),
-      sendTo: Yup.array()
+      ccList: Yup.array()
         .required(FIELD_REQUIRED_MESSAGE)
         .min(1, FIELD_REQUIRED_MESSAGE),
+      sendTo: Yup.object().shape({
+        label: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+        value: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+      }),
       files: Yup.array()
         .required(FIELD_REQUIRED_MESSAGE)
         .min(1, FIELD_REQUIRED_MESSAGE),
@@ -51,6 +59,40 @@ export default function ShareReportModal({ report }) {
       );
     },
   });
+
+  useEffect(() => {
+    if (report?.id) {
+      const subject = report?.jobsiteRef?.streetAddress
+        ? report?.jobsiteRef?.streetAddress
+        : `Lat: ${report?.jobsiteRef?.latitude} - Long: ${report?.jobsiteRef?.longitude}`;
+
+      formik.setFieldValue("subject", subject);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [report]);
+
+  useEffect(() => {
+    if (settings?.organizationsList.length > 0) {
+      const list = settings?.organizationsList;
+
+      setCCListOptions(list);
+    }
+  }, [settings?.organizationsList]);
+
+  useEffect(() => {
+    if (formik.values.sendTo.value) {
+      const filtered = settings?.organizationsList.filter(
+        (org) =>
+          `${org.nameOfOrganization} - ${org.organizationEmail}` !==
+          formik.values.sendTo.value
+      );
+      console.log("filtered: ", filtered);
+
+      setCCListOptions(filtered);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formik.values.sendTo.value]);
 
   /**
    *
@@ -103,31 +145,33 @@ export default function ShareReportModal({ report }) {
                   {formik.errors.subject}
                 </span>
               </div>
-              {/* Select */}
+              {/* Send To Select */}
               <div className="tom-select-custom mb-4">
                 <label
                   htmlFor="sr_selectEmails"
                   className="text-intro text-uppercase text-dark mb-2"
                 >
-                  Send to
+                  Send To
                 </label>
                 <label className="d-flex">
                   <CreatableSelect
                     className={formControlClassName("form-control", "sendTo")}
                     placeholder="Select emails"
                     options={settings?.organizationsList.map((org) => ({
-                      label: org.organizationEmail,
-                      value: org.organizationEmail,
+                      label: `${org.nameOfOrganization} - ${org.organizationEmail}`,
+                      value: `${org.nameOfOrganization} - ${org.organizationEmail}`,
                     }))}
-                    isMulti
                     styles={{
-                      control: (base) => ({
-                        ...base,
+                      control: () => ({
+                        display: "flex",
                         backgroundColor: "transparent",
                         border: "none !important",
-                        ":focus": {
-                          outline: "transparent",
-                        },
+                        outline: "none !important",
+                        ":focus": {},
+                      }),
+                      container: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "#25b300" : undefined,
                       }),
                     }}
                     onChange={(value) => formik.setFieldValue("sendTo", value)}
@@ -145,7 +189,53 @@ export default function ShareReportModal({ report }) {
                   {formik.errors.sendTo}
                 </p>
               </div>
-              {/* End Select */}
+              {/* End Send To Select */}
+              {/* CC Select */}
+              <div className="tom-select-custom mb-4">
+                <label
+                  htmlFor="sr_selectEmails"
+                  className="text-intro text-uppercase text-dark mb-2"
+                >
+                  CC
+                </label>
+                <label className="d-flex">
+                  <CreatableSelect
+                    className={formControlClassName("form-control", "ccList")}
+                    placeholder="Select emails"
+                    options={ccListOptions?.map((org) => ({
+                      label: org.organizationEmail,
+                      value: org.organizationEmail,
+                    }))}
+                    isMulti
+                    styles={{
+                      control: () => ({
+                        display: "flex",
+                        backgroundColor: "transparent",
+                        border: "none !important",
+                        outline: "none !important",
+                        ":focus": {},
+                      }),
+                      container: (base, state) => ({
+                        ...base,
+                        borderColor: state.isFocused ? "#25b300" : undefined,
+                      }),
+                    }}
+                    onChange={(value) => formik.setFieldValue("ccList", value)}
+                    {...omit(formik.getFieldProps("ccList"), ["onChange"])}
+                  />
+                </label>
+                <p
+                  className={clsx(
+                    "invalid-feedback",
+                    formik.errors.ccList && formik.touched.ccList
+                      ? "d-block"
+                      : "d-none"
+                  )}
+                >
+                  {formik.errors.ccList}
+                </p>
+              </div>
+              {/* End CC Select */}
               {/* ATTACHMENTS */}
               <div className="d-flex justify-content-between align-items-center mb-4">
                 <span className="text-dark text-uppercase">Attachments</span>
@@ -192,6 +282,18 @@ export default function ShareReportModal({ report }) {
                       }
                     >
                       <i className="bi bi-x-lg text-danger" />
+                    </span>
+                  </div>
+                ))}
+
+                {/* Report files (if any) */}
+                {report?.files.map((attachmentName, i) => (
+                  <div key={`attachtment${i}`}>
+                    <span
+                      href="#"
+                      className="text-secondary fs-5 text-decoration-underline fw-light me-2"
+                    >
+                      {attachmentName}
                     </span>
                   </div>
                 ))}

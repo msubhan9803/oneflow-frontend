@@ -1,3 +1,5 @@
+export const LIVE_WEBSITE_URL = "https://oneflowbackflow.com";
+
 export const ROUTES = Object.freeze({
   home: "/welcome",
   welcome: "/welcome",
@@ -17,13 +19,15 @@ export const ROUTES = Object.freeze({
   requests: "/requests",
   request_confirmation: "/request-confirmation",
   request: "/request",
-  terms_and_conditions: "#",
+  terms_and_conditions: `${LIVE_WEBSITE_URL}/terms-of-service`,
   customers: "/customers",
   reports: "/reports",
   report: "/report",
   admin_settings: "/admin-settings",
   account: "/account",
   reschedule: "/reschedule",
+  report_an_issue: `${LIVE_WEBSITE_URL}/report-an-issue`,
+  contact: `${LIVE_WEBSITE_URL}/#contact`,
 });
 
 export const UNPROTECTED_ROUTES = [
@@ -35,6 +39,8 @@ export const UNPROTECTED_ROUTES = [
   ROUTES.net_terms,
   ROUTES.account_verfication,
   ROUTES.reschedule,
+  ROUTES.report_an_issue,
+  ROUTES.contact,
 ];
 
 export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];
@@ -43,9 +49,11 @@ export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
 export const BACKEND_URL =
   process.env.NODE_ENV === "development"
-    ? "http://localhost:4000"
-    // : "https://one-flow-api.vercel.app";
-    : "https://app.oneflowbackflow.com/api";
+    ? "http://localhost:4000/api"
+    : // : "https://one-flow-api.vercel.app";
+      "https://app.oneflowbackflow.com/api";
+
+export const SUPPORT_EMAIL = "service@oneflowbackflow.com";
 
 export const AUTH_STATUS = {
   unauthenticated: "unauthenticated",
@@ -79,6 +87,7 @@ export const TEST_STATUSES = [
   "repairsNeeded",
   "passed",
   "notAvailable",
+  "expired",
 ];
 
 export const IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES = Object.freeze({
@@ -101,3 +110,8 @@ export const SUBSCRIPTION_TYPES = {
 };
 
 export const MAX_BACKFLOWS = 99;
+
+export const LOGIN_PAGE_REDIRECT_TYPES = {
+  forced: "forced",
+  planUpdates: "planUpdates",
+};

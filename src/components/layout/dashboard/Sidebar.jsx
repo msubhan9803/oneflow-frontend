@@ -15,6 +15,10 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
     user?.isNetTermsApprovedByAdmin ===
       IS_NET_TERMS_APPROVED_BY_ADMIN_TYPES.approved;
 
+  const handleNavigationLinkClick = () => {
+    if (isMobile) setIsOpen(false);
+  };
+
   return (
     <>
       <div
@@ -42,7 +46,11 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
       >
         <div className="navbar-vertical-container">
           <div className="navbar-vertical-footer-offset">
-            <Link className="navbar-brand" href={ROUTES.home}>
+            <Link
+              onClick={handleNavigationLinkClick}
+              className="navbar-brand"
+              href={ROUTES.home}
+            >
               <img
                 className="navbar-brand-logos"
                 src="/assets/img/main/of_logo.svg"
@@ -61,6 +69,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                 {isScheduleTestShown && (
                   <div className="nav-item my-5">
                     <Link
+                      onClick={handleNavigationLinkClick}
                       href={ROUTES.schedule_test}
                       className={clsx(
                         "btn btn-sm btn-primary of-br fs-4 w-100",
@@ -91,6 +100,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                 </div>
                 <div className="nav-item">
                   <Link
+                    onClick={handleNavigationLinkClick}
                     className={clsx(
                       "nav-link align-items-center",
                       disable && "disabled"
@@ -108,6 +118,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                 </div>
                 <div className="nav-item">
                   <Link
+                    onClick={handleNavigationLinkClick}
                     className={clsx(
                       "nav-link align-items-center",
                       disable && "disabled"
@@ -127,6 +138,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                   <>
                     <div className="nav-item">
                       <Link
+                        onClick={handleNavigationLinkClick}
                         className={clsx(
                           "nav-link align-items-center",
                           disable && "disabled"
@@ -145,6 +157,7 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                     </div>
                     <div className="nav-item">
                       <Link
+                        onClick={handleNavigationLinkClick}
                         className={clsx(
                           "nav-link align-items-center",
                           disable && "disabled"
@@ -188,10 +201,15 @@ export default function Sidebar({ disable, isOpen, isMobile, setIsOpen }) {
                           className="nav-collapse collapse"
                           data-bs-parent="#navbarVerticalMenu"
                         >
-                          <Link className="nav-link" href={ROUTES.customers}>
+                          <Link
+                            onClick={handleNavigationLinkClick}
+                            className="nav-link"
+                            href={ROUTES.customers}
+                          >
                             Customers
                           </Link>
-                          {/* <Link className="nav-link" href={ROUTES.requests}>
+                          {/* <Link
+                            onClick={handleNavigationLinkClick} className="nav-link" href={ROUTES.requests}>
                             All Requests (A)
                           </Link> */}
                           {/* <a

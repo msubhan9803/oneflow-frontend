@@ -3,6 +3,7 @@ import {
   AUTH_STATUS,
   ROUTES,
   UNPROTECTED_ROUTES,
+  LOGIN_PAGE_REDIRECT_TYPES,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
 import "flatpickr/dist/themes/material_green.css";
@@ -14,8 +15,25 @@ import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "react-query";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import { ToastContainer } from "react-toastify";
+import { clearUserStore } from "@/lib/store/clearUserStore"; // Adjust the path as necessary
 
-const queryClient = new QueryClient();
+// const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: false, // Do not retry by default
+      onError: (error) => {
+        // Global error handler for all queries
+        if (error.response?.status === 447) {
+          // Status Code 447 = Custom error code for deactivated/deleted account
+          // Force logout
+          clearUserStore();
+          window.location.href = `/login?redirectType=${LOGIN_PAGE_REDIRECT_TYPES.forced}`;
+        }
+      },
+    },
+  },
+});
 
 export default function App({ Component, pageProps }) {
   return (
@@ -27,7 +45,7 @@ export default function App({ Component, pageProps }) {
 
 function Inner({ Component, pageProps }) {
   const router = useRouter();
-  const { status, token } = useAuth();
+  const { status, token, user } = useAuth();
 
   const requiresAuth =
     Component.auth ||
@@ -49,6 +67,12 @@ function Inner({ Component, pageProps }) {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, token]);
+
+  useEffect(() => {
+    if (user?.isAccountBlockedDueToPaymentFailed) {
+      router.push(ROUTES.upgrade_plan);
+    }
+  }, [user, router]);
 
   if (status !== AUTH_STATUS.authenticated && requiresAuth)
     return (

@@ -1,21 +1,64 @@
 import useApplyTripFee from "@/lib/tests/useApplyTripFee";
-import useBackendCalculations from "@/lib/tests/useBackendCalculations";
+import clsx from "clsx";
+import axios from "axios";
+import { useState, useEffect } from "react";
+import Spinner from "@/components/shared/Spinner";
+import { toast } from "react-toastify";
+import { BACKEND_URL } from "@/lib/constants";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 
 export default function ApplyTripFeeModal({ refetchRequest, request }) {
   const { mutate: applyTripFee } = useApplyTripFee();
+  const [tripFee, setTripFee] = useState();
+  const authHeaders = useAuthHeaders();
+  const [loading, setLoading] = useState(false);
 
-  const { data: backendCalculations } = useBackendCalculations(
-    request?.jobsiteId?.id,
-    1
-  );
+  useEffect(() => {
+    const modalElement = document.getElementById("rd_tripFeeModal");
+
+    const handleModalOpen = async () => {
+      setLoading(true);
+      const result = await axios.get(
+        `${BACKEND_URL}/v1/scheduledTests/getCostCalculation?jobsiteId=${
+          request?.jobsiteId?.id
+        }&numberOfBackflow=${1}`,
+        { headers: authHeaders }
+      );
+      const { ratePerBackflowTest } = result.data;
+      setTripFee(ratePerBackflowTest);
+      setLoading(false);
+    };
+
+    const handleModalClose = () => {
+      setTripFee();
+    };
+
+    modalElement.addEventListener("show.bs.modal", handleModalOpen);
+    modalElement.addEventListener("hidden.bs.modal", handleModalClose);
+
+    return () => {
+      modalElement.removeEventListener("show.bs.modal", handleModalOpen);
+      modalElement.removeEventListener("hidden.bs.modal", handleModalClose);
+    };
+  }, [request?.jobsiteId?.id, authHeaders]);
 
   const handleClick = () => {
-    applyTripFee(request?.id, {
-      onSuccess: () => {
-        document.querySelector("#close-trip-modal").click();
-        refetchRequest();
+    applyTripFee(
+      {
+        id: request?.id,
+        tripFee,
       },
-    });
+      {
+        onSuccess: () => {
+          toast.success("Charge successful");
+          document.querySelector("#close-trip-modal").click();
+          refetchRequest();
+        },
+        onError: () => {
+          toast.error("Charge failed");
+        },
+      }
+    );
   };
 
   return (
@@ -43,9 +86,29 @@ export default function ApplyTripFeeModal({ refetchRequest, request }) {
               alt=""
             />
             <p className="fw-normal">
-              Charge {request?.createdByUser?.fullName} a trip fee of $
-              {backendCalculations?.ratePerBackflowTest.toFixed(2)}?
+              Charge {request?.createdByUser?.fullName} a trip fee?
             </p>
+
+            <div className="form-floating mb-4">
+              {loading ? (
+                <div className="tw-flex tw-justify-center">
+                  <Spinner />
+                </div>
+              ) : (
+                <>
+                  <input
+                    type="text"
+                    name="Trip Fee"
+                    id="cr_tripfee"
+                    placeholder="Trip Fee"
+                    className={clsx("form-control")}
+                    value={tripFee}
+                    onChange={(e) => setTripFee(e.target.value)}
+                  />
+                  <label htmlFor="cr_tripfee">Trip fee</label>
+                </>
+              )}
+            </div>
           </div>
           <div className="modal-footer justify-content-center p-3">
             <button

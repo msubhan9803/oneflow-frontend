@@ -9,6 +9,7 @@ import {
   MAX_BACKFLOWS,
 } from "@/lib/constants";
 import { toast } from "react-toastify";
+import { useEffect } from "react";
 
 // stripe
 import { loadStripe } from "@stripe/stripe-js";
@@ -34,6 +35,7 @@ import * as Yup from "yup";
 
 // utils
 import {
+  createSubmitFunction,
   formatDate,
   formatDateToMMDDYYYY,
   isWithin48Hours,
@@ -54,7 +56,6 @@ import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
-import useUserDetails from "@/lib/users/useUserDetails";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -116,6 +117,7 @@ function ScheduleTestForm() {
       date: "",
       time: "",
       quantity: 0,
+      isSiteSurvey: false,
       report: null,
       new_installation: "",
       locked_backflows: "",
@@ -216,6 +218,9 @@ function ScheduleTestForm() {
             await stripe.createPaymentMethod({
               type: "card",
               card: cardNumberElement,
+              billing_details: {
+                name: values.name_on_card,
+              },
             })
           ).paymentMethod;
 
@@ -227,7 +232,9 @@ function ScheduleTestForm() {
           paymentIntent = intent;
 
           if (error) {
-            throw error;
+            toast.error(error.message);
+            setLoading(false);
+            return;
           }
         }
 
@@ -250,6 +257,7 @@ function ScheduleTestForm() {
               values.backflows_requiring_staff,
             isAlarm: values.fire_alarm,
             isTestMode: values.fire_alarm_test_mode,
+            isSiteSurvey: values.isSiteSurvey,
             additionalInstructions: values.additional_instructions,
             file: values.report,
             total,
@@ -257,6 +265,7 @@ function ScheduleTestForm() {
             // zipCode: values.zip_code,
             stripeCustomerId: data?.stripeCustomerId,
             paymentMethodId: paymentMethod?.id,
+            nameOnCard: values.name_on_card,
             cardBrand: paymentMethod?.card.brand,
             cardExpMonth: paymentMethod?.card.exp_month,
             cardExpYear: paymentMethod?.card.exp_year,
@@ -282,6 +291,7 @@ function ScheduleTestForm() {
           }
         );
       } catch (error) {
+        setLoading(false);
         console.log(error);
       } finally {
       }
@@ -293,6 +303,11 @@ function ScheduleTestForm() {
     isLoading: isLoadingBackendCalculations,
     isFetching: isFetchingBackendCalculations,
   } = useBackendCalculations(formik.values.jobsite, formik.values.quantity);
+
+  const {
+    data: { ratePerBackflowTest: tripFeeCost },
+    isLoading: isLoadingTripFeeCost,
+  } = useBackendCalculations(formik.values.jobsite, 1);
 
   const creditPoints = user?.creditPoint || 0;
 
@@ -314,11 +329,19 @@ function ScheduleTestForm() {
   const getRemainingCredit = () =>
     Math.max(creditPoints - sum(Object.values(cost_summary)), 0);
 
+  useEffect(() => {
+    if (formik.values.isSiteSurvey) {
+      formik.setFieldValue("quantity", 1);
+    }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [formik.values]);
+
   return (
     <form
       id="scheduleTestForm"
       className="mb-10 js-validate needs-validation"
-      onSubmit={formik.handleSubmit}
+      onSubmit={createSubmitFunction(formik)}
     >
       {/*  1 CONTACT DETAILS */}
       <div className="col-12">
@@ -513,69 +536,92 @@ function ScheduleTestForm() {
             <div className="row d-flex">
               {/* NO. OF BACKFLOWS */}
               <div className="col-sm-6 col-12 mb-4">
-                {/* Quantity */}
-                <div className="quantity-counter">
-                  <div className="js-quantity-counter row align-items-center">
-                    <div className="col">
-                      <span className="d-block small">
-                        How many backflows are you testing?
-                      </span>
-                      <input
-                        className={clsx(
-                          "js-result form-control form-control-quantity-counter",
-                          formik.errors.quantity &&
-                            formik.touched.quantity &&
-                            "is-invalid"
-                        )}
-                        type="number"
-                        {...formik.getFieldProps("quantity")}
-                      />
+                {!formik.values.isSiteSurvey && (
+                  <>
+                    {/* Quantity */}
+                    <div className="quantity-counter">
+                      <div className="js-quantity-counter row align-items-center">
+                        <div className="col">
+                          <span className="d-block small">
+                            How many backflows are you testing?
+                          </span>
+                          <input
+                            className={clsx(
+                              "js-result form-control form-control-quantity-counter",
+                              formik.errors.quantity &&
+                                formik.touched.quantity &&
+                                "is-invalid"
+                            )}
+                            type="number"
+                            {...formik.getFieldProps("quantity")}
+                          />
+                        </div>
+                        {/* End Col */}
+                        <div className="col-auto">
+                          <button
+                            className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle me-1"
+                            onClick={() =>
+                              formik.setFieldValue(
+                                "quantity",
+                                Math.max((formik.values.quantity || 0) - 1, 1)
+                              )
+                            }
+                            type="button"
+                          >
+                            <i className="bi bi-dash-lg" />
+                          </button>
+                          <button
+                            className="js-plus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
+                            onClick={() =>
+                              formik.setFieldValue(
+                                "quantity",
+                                Math.min(
+                                  (formik.values.quantity || 0) + 1,
+                                  MAX_BACKFLOWS
+                                )
+                              )
+                            }
+                            type="button"
+                          >
+                            <i className="bi bi-plus-lg" />
+                          </button>
+                        </div>
+                        {/* End Col */}
+                      </div>
+                      {/* End Row */}
                     </div>
-                    {/* End Col */}
-                    <div className="col-auto">
-                      <button
-                        className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle me-1"
-                        onClick={() =>
-                          formik.setFieldValue(
-                            "quantity",
-                            Math.max((formik.values.quantity || 0) - 1, 1)
-                          )
-                        }
-                        type="button"
-                      >
-                        <i className="bi bi-dash-lg" />
-                      </button>
-                      <button
-                        className="js-plus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
-                        onClick={() =>
-                          formik.setFieldValue(
-                            "quantity",
-                            Math.min(
-                              (formik.values.quantity || 0) + 1,
-                              MAX_BACKFLOWS
-                            )
-                          )
-                        }
-                        type="button"
-                      >
-                        <i className="bi bi-plus-lg" />
-                      </button>
-                    </div>
-                    {/* End Col */}
-                  </div>
-                  {/* End Row */}
+                    <span
+                      className={clsx(
+                        "invalid-feedback",
+                        formik.errors.quantity &&
+                          formik.touched.quantity &&
+                          "d-block"
+                      )}
+                    >
+                      {formik.errors.quantity}
+                    </span>
+                    {/* End Quantity */}
+                  </>
+                )}
+
+                {/* Site Survey Checkbox */}
+                <div class="form-check mb-3 mt-4">
+                  <input
+                    type="checkbox"
+                    id="isSiteSurvey"
+                    className="form-check-input"
+                    style={{ width: "1.25rem", height: "1.25rem" }}
+                    {...formik.getFieldProps("isSiteSurvey")}
+                  />
+
+                  <label
+                    className="form-check-label fs-6 fw-light ms-2 text-gray-800"
+                    for="isSiteSurvey"
+                  >
+                    I don&apos;t have any reports or knowledge of the no. of
+                    backflows at this jobsite. This is for a site survey.
+                  </label>
                 </div>
-                <span
-                  className={clsx(
-                    "invalid-feedback",
-                    formik.errors.quantity &&
-                      formik.touched.quantity &&
-                      "d-block"
-                  )}
-                >
-                  {formik.errors.quantity}
-                </span>
-                {/* End Quantity */}
               </div>
               {/* UPLOAD REPORT */}
               <div className="col-sm-6 col-12 mb-4">
@@ -992,13 +1038,13 @@ function ScheduleTestForm() {
                     }
                   />
                   <label
-                    className="form-check-label fs-6 fw-light"
+                    className="form-check-label fs-5 fw-light"
                     htmlFor="st_termsConditions"
                   >
                     I agree and acknowledge that by scheduling an appointment a
-                    trip fee of $25 may apply in case of lack of accessibility
-                    or unpreparedness at the service address stated above in
-                    section 2.
+                    trip fee of ${(tripFeeCost ?? 0).toFixed(2)} may apply in
+                    case of lack of accessibility or unpreparedness at the
+                    service address stated above in section 2.
                   </label>
                   <div className="invalid-feedback">
                     {formik.errors.terms_and_conditions}

@@ -3,6 +3,7 @@ import clsx from "clsx";
 import { useFormik } from "formik";
 import { useEffect } from "react";
 import * as Yup from "yup";
+import moment from "moment";
 import Flatpickr from "react-flatpickr";
 import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useConfirmRequest from "@/lib/tests/useConfirmRequest";
@@ -11,7 +12,7 @@ import { formatDateToMMDDYYYY } from "@/lib/utils";
 import Link from "next/link";
 import { toast } from "react-toastify";
 
-export default function ConfirmRequestModal({ request }) {
+export default function ConfirmRequestModal({ request, refetchRequest }) {
   const requiredStringSchema = Yup.string().required(FIELD_REQUIRED_MESSAGE);
 
   const { mutate: confirmRequest, isLoading } = useConfirmRequest();
@@ -46,10 +47,8 @@ export default function ConfirmRequestModal({ request }) {
         {
           jobsiteName: values.title,
           userInfo: values.who,
-          endDate: new Date(values.endDate).toISOString().replace(".000Z", ""),
-          startDate: new Date(values.startDate)
-            .toISOString()
-            .replace(".000Z", ""),
+          endDate: moment(values.endDate).format("YYYY-MM-DDThh:mm:ss"),
+          startDate: moment(values.startDate).format("YYYY-MM-DDThh:mm:ss"),
           endTime: values.endTime,
           startTime: values.startTime,
           location: values.location,
@@ -59,9 +58,9 @@ export default function ConfirmRequestModal({ request }) {
         },
         {
           onSuccess: () => {
+            toast.success("Request confirmed");
             document.querySelector("#close-confirm-modal").click();
             refetchRequest();
-            toast.success("Request confirmed");
           },
         }
       );
@@ -338,7 +337,11 @@ export default function ConfirmRequestModal({ request }) {
             </Link>
           </div>
 
-          <button type="submit" className="btn btn-large btn-primary br-100">
+          <button
+            type="submit"
+            className="btn btn-large btn-primary br-100"
+            disabled={isLoading}
+          >
             <i className="bi bi-check-circle-fill me-1" />
             Schedule request
           </button>
