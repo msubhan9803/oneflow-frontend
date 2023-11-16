@@ -16,6 +16,7 @@ import useAllSettings from "@/lib/settings/useAllSettings";
  * @returns
  */
 export default function ShareReportModal({ report }) {
+  debugger;
   const { mutate: shareReport, isLoading } = useShareReport();
   const [ccListOptions, setCCListOptions] = useState([]);
 
@@ -58,6 +59,17 @@ export default function ShareReportModal({ report }) {
       );
     },
   });
+
+  useEffect(() => {
+    if (report?.id) {
+      const subject = report?.jobsiteRef?.streetAddress
+        ? report?.jobsiteRef?.streetAddress
+        : `Lat: ${report?.jobsiteRef?.latitude} - Long: ${report?.jobsiteRef?.longitude}`;
+
+      formik.setFieldValue("subject", subject);
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [report]);
 
   useEffect(() => {
     if (settings?.organizationsList.length > 0) {
