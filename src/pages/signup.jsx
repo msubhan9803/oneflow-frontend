@@ -460,9 +460,9 @@ export default function Signup() {
                       })}
                     />
                     <label className="form-check-label" htmlFor="termsCheckbox">
-                      I accept the{" "}
+                      I agree and accept the{" "}
                       <Link href={ROUTES.terms_and_conditions}>
-                        Terms and Conditions
+                        terms of service
                       </Link>
                     </label>
                     <span className="invalid-feedback">
