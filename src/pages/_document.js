@@ -1,5 +1,4 @@
 import { Html, Head, Main, NextScript } from "next/document";
-import Script from "next/script";
 
 export default function Document() {
   return (
@@ -7,19 +6,24 @@ export default function Document() {
       <Head>
         <link href="https://use.typekit.net/lzx3nfa.css" rel="stylesheet" />
         <link rel="icon" href="/favicon.png" />
-        {/* <!-- Google tag (gtag.js) --> */}
-        <Script
+        {/* Google tag (gtag.js) */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga */}
+        <script
           async
           src="https://www.googletagmanager.com/gtag/js?id=G-R29Z5Q91F2"
-        ></Script>{" "}
-        <Script id="gtag.js">{`
-          window.dataLayer = window.dataLayer || [];
-          function gtag() {
-            dataLayer.push(arguments);
-          }
-          gtag('js', new Date());
-          gtag('config', 'G-R29Z5Q91F2');
-        `}</Script>
+        ></script>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag() {
+              dataLayer.push(arguments);
+            }
+            gtag('js', new Date());
+            gtag('config', 'G-R29Z5Q91F2');
+          `,
+          }}
+        />
       </Head>
       <body>
         <Main />
