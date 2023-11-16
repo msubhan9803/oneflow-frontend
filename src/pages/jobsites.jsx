@@ -27,6 +27,7 @@ export default function Jobsites() {
     streetAddress: "",
     billingAddress: "",
     county: "",
+    createdAt: "desc",
   });
   const [filters, setFilters] = useState({
     autoTestAnnually: "",
