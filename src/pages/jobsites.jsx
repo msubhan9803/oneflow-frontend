@@ -299,9 +299,10 @@ export default function Jobsites() {
                                   href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
                                   className="fs-6 text-uppercase me-1 text-gray-700"
                                 >
-                                  Edit
+                                <i className="bi bi-pencil-square" />
+                                &nbsp;Edit
                                 </a>
-                                <a
+                                {/* <a
                                   href="#"
                                   className="fs-6 text-uppercase text-dark"
                                   data-bs-toggle="modal"
@@ -309,7 +310,7 @@ export default function Jobsites() {
                                   onClick={() => setDeleteId(jobsite.id)}
                                 >
                                   <i className="bi bi-x-circle-fill" />
-                                </a>
+                                </a> */}
                               </>
                               {/* )} */}
                             </td>
