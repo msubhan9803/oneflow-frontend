@@ -194,6 +194,9 @@ export default function Requests() {
         >
           {camelCaseToRegularCase(request.currentStatus)}
         </span>
+        <p className="text-small text-dark text-uppercase mb-0 mt-1">
+          VALID UNTIL: {formatISODateToMMDDYY(request.validUntilDate)}
+        </p>
       </td>
     </tr>
   );
