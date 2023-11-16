@@ -2,7 +2,7 @@ import useApplyTripFee from "@/lib/tests/useApplyTripFee";
 import clsx from "clsx";
 import axios from "axios";
 import { useState, useEffect } from "react";
-import Spinner from "@/components/shared/spinner";
+import Spinner from "@/components/shared/Spinner";
 import { toast } from "react-toastify";
 import { BACKEND_URL } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
@@ -91,7 +91,9 @@ export default function ApplyTripFeeModal({ refetchRequest, request }) {
 
             <div className="form-floating mb-4">
               {loading ? (
-                <div className="tw-flex tw-justify-center"><Spinner /></div>
+                <div className="tw-flex tw-justify-center">
+                  <Spinner />
+                </div>
               ) : (
                 <>
                   <input
