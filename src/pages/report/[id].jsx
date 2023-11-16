@@ -121,7 +121,11 @@ export default function ReportDetails() {
                   Service details
                 </span>
                 <h1 className="display-3 text-dark fw-light">
-                  OF#{report?.scheduledTestRef?.serviceConfirmationNumber}
+                  <a
+                    href={`${ROUTES.request}/${report?.scheduledTestRef?.serviceConfirmationNumber}`}
+                  >
+                    OF#{report?.scheduledTestRef?.serviceConfirmationNumber}
+                  </a>
                 </h1>
                 <h3 className="display-5 mb-0 text-dark fw-light">
                   {textOverflow(report?.jobsiteRef?.streetAddress || "", 50)}
