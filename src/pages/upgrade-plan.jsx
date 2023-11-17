@@ -142,7 +142,7 @@ export default function UpgradePlan() {
                               plan.id === user?.currentSubscriptionPlan?.id
                           ) && (
                           <>
-                            {canDowngrade(subscription) ? (
+                            {/* {canDowngrade(subscription) ? (
                               <button
                                 className="btn btn-sm btn-soft-dark me-3 br-100"
                                 onClick={() => handleDowngrade(subscription.id)}
@@ -153,19 +153,20 @@ export default function UpgradePlan() {
                                   camelCaseToRegularCase(subscription.name)
                                 )}
                               </button>
-                            ) : (
+                            ) : ( */}
                               <a
                                 data-bs-toggle="modal"
                                 data-bs-target="#up_downgradePlanModal"
                                 href="#"
                                 className="btn btn-sm btn-soft-dark me-3 br-100"
+                                onClick={() => setSelectedPlan(subscription)}
                               >
                                 Downgrade to{" "}
                                 {capitalize(
                                   camelCaseToRegularCase(subscription.name)
                                 )}
                               </a>
-                            )}
+                            {/* )} */}
                           </>
                         )}
                       </div>
