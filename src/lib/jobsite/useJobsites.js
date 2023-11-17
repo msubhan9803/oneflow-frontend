@@ -18,6 +18,7 @@ import useAuth from "../hooks/useAuth";
  * @property {string} createdByUser
  * @property {string} createdAt
  * @property {string} updatedAt
+ * @property {boolean} isEditable
  * @property {string} id
  */
 

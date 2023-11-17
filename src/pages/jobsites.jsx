@@ -299,8 +299,8 @@ export default function Jobsites() {
                                   href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
                                   className="fs-6 text-uppercase me-1 text-gray-700"
                                 >
-                                <i className="bi bi-pencil-square" />
-                                &nbsp;Edit
+                                  <i className="bi bi-pencil-square" />
+                                  &nbsp;Edit
                                 </a>
                                 {/* <a
                                   href="#"
@@ -347,13 +347,15 @@ export default function Jobsites() {
 
                                 <div className="tw-flex tw-flex-col tw-justify-start">
                                   <div>
-                                    <Link
-                                      href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                      className="fs-6 text-uppercase text-dark me-3"
-                                    >
-                                      <i className="bi bi-pencil-square" />
-                                      &nbsp;Edit
-                                    </Link>
+                                    {jobsite?.isEditable !== false && (
+                                      <Link
+                                        href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                        className="fs-6 text-uppercase text-dark me-3"
+                                      >
+                                        <i className="bi bi-pencil-square" />
+                                        &nbsp;Edit
+                                      </Link>
+                                    )}
                                     {user?.role === "admin" && (
                                       <a
                                         href="#"
@@ -363,10 +365,12 @@ export default function Jobsites() {
                                         onClick={() => setDeleteId(jobsite.id)}
                                       >
                                         <i className="bi bi-x-circle-fill" />
+                                        &nbsp;Delete
                                       </a>
                                     )}
                                   </div>
-                                  {JOBSITE_STATUS_TYPES.in_use === jobsite.status && (
+                                  {JOBSITE_STATUS_TYPES.in_use ===
+                                    jobsite.status && (
                                     <span
                                       className={clsx(
                                         "badge fw-normal text-uppercase of-br my-2",
