@@ -43,9 +43,9 @@ export default function ShareReportModal({ report }) {
       // ccList: Yup.array()
       //   .required(FIELD_REQUIRED_MESSAGE)
       //   .min(1, FIELD_REQUIRED_MESSAGE),
-      files: Yup.array()
-        .required(FIELD_REQUIRED_MESSAGE)
-        .min(1, FIELD_REQUIRED_MESSAGE),
+      // files: Yup.array()
+      //   .required(FIELD_REQUIRED_MESSAGE)
+      //   .min(1, FIELD_REQUIRED_MESSAGE),
     }),
     onSubmit: (values) => {
       shareReport(
