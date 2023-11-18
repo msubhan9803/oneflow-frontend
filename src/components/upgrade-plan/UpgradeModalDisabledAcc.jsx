@@ -8,6 +8,7 @@ import {
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUpgradePlan from "@/lib/subscription/useUpgradePlan";
+import useRenewPlan from "@/lib/subscription/useRenewPlan";
 import useUpdateStripeDetails from "@/lib/users/useUpdateStripeDetails";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import {
@@ -37,6 +38,7 @@ export default function UpgradeModalDisabledAcc({
   selectedPlan,
   currentPlan,
   subscriptionsTracking,
+  type,
 }) {
   const router = useRouter();
 
@@ -44,6 +46,7 @@ export default function UpgradeModalDisabledAcc({
   const [amountToBeChargedState, setAmountToBeChargedState] = useState(null);
 
   const { mutate: upgradePlan, isLoading: upgradingPlan } = useUpgradePlan();
+  const { mutate: renewPlan, isLoading: renewingPlan } = useRenewPlan();
 
   const {
     mutate: updateUserStripeDetails,
@@ -60,19 +63,35 @@ export default function UpgradeModalDisabledAcc({
   const createBillingSession = useCreateBillingSession();
 
   const handleUpgradePlan = () => {
-    debugger;
-    upgradePlan(selectedPlan?.id, {
-      onSuccess: (data) => {
-        debugger;
-        toast.success(data.message);
-        refetchUserDetails();
-        document.querySelector("#close-upgrade-modal").click();
-        router.push(ROUTES.jobsites);
-      },
-      onError: (error) => {
-        if (typeof error === "string") toast.error(error);
-      },
-    });
+    if (type === "upgrade") {
+      debugger;
+      upgradePlan(selectedPlan?.id, {
+        onSuccess: (data) => {
+          debugger;
+          toast.success(data.message);
+          refetchUserDetails();
+          document.querySelector("#close-upgrade-modal").click();
+          router.push(ROUTES.jobsites);
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      });
+    } else {
+      debugger;
+      renewPlan(selectedPlan?.id, {
+        onSuccess: (data) => {
+          debugger;
+          toast.success(data.message);
+          refetchUserDetails();
+          document.querySelector("#close-upgrade-modal").click();
+          router.push(ROUTES.jobsites);
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      });
+    }
   };
 
   const determineSubscriptionQuarter = (createdAt) => {
@@ -117,17 +136,23 @@ export default function UpgradeModalDisabledAcc({
   };
 
   const getProratedAmount = async () => {
-    let amountToBeCharged;
-
-    if (currentPlan.name === SUBSCRIPTION_TYPES.free) {
-      // then return full amount of the new subscription
-      amountToBeCharged = selectedPlan.price;
+    if (type === 'upgrade') {
+      let amountToBeCharged;
+  
+      if (currentPlan.name === SUBSCRIPTION_TYPES.free) {
+        // then return full amount of the new subscription
+        amountToBeCharged = selectedPlan.price;
+      } else {
+        // Calculate prorated cost
+        amountToBeCharged = calculateProratedCharge(currentPlan, selectedPlan);
+      }
+  
+      setAmountToBeChargedState(amountToBeCharged);
     } else {
-      // Calculate prorated cost
-      amountToBeCharged = calculateProratedCharge(currentPlan, selectedPlan);
+      const currentSubscriptionLocalDetails = currentPlan?.price
+      debugger
+      setAmountToBeChargedState(currentSubscriptionLocalDetails);
     }
-
-    setAmountToBeChargedState(amountToBeCharged);
   };
 
   const formik = useFormik({
@@ -301,27 +326,54 @@ export default function UpgradeModalDisabledAcc({
           </div>
           <div className="pt-4 ps-4">
             <h2 className="fs-1 fw-normal text-start">
-              {capitalize(camelCaseToRegularCase(selectedPlan?.name))} (yearly)
+              {type === "upgrade" ? (
+                <>
+                  {capitalize(camelCaseToRegularCase(selectedPlan?.name))}{" "}
+                  (yearly)
+                </>
+              ) : (
+                "Renew Plan"
+              )}
             </h2>
           </div>
           <div className="modal-body text-start">
-            <div className="border-bottom pb-1">
-              <p className="mb-0 text-intro fs-5">Due today</p>
-              <p className="fw-normal text-dark">
-                <span className="display-3 fw-normal text-dark">
-                  {amountToBeChargedState &&
-                    currentPlan &&
-                    selectedPlan &&
-                    `$${amountToBeChargedState.toFixed(2)}`}
-                </span>
-                USD
-              </p>
-              <p className="fw-light text-dark">
-                Then ${selectedPlan?.price} USD per year.
-                <br /> Next payment{" "}
-                {formatDate(addDurationToDate(new Date(), 1, "years"))}
-              </p>
-            </div>
+            {type === "upgrade" ? (
+              <div className="border-bottom pb-1">
+                <p className="mb-0 text-intro fs-5">Due today</p>
+                <p className="fw-normal text-dark">
+                  <span className="display-3 fw-normal text-dark">
+                    {amountToBeChargedState &&
+                      currentPlan &&
+                      selectedPlan &&
+                      `$${amountToBeChargedState.toFixed(2)}`}
+                  </span>
+                  USD
+                </p>
+                <p className="fw-light text-dark">
+                  Then ${selectedPlan?.price} USD per year.
+                  <br /> Next payment{" "}
+                  {formatDate(addDurationToDate(new Date(), 1, "years"))}
+                </p>
+              </div>
+            ) : (
+              <div className="border-bottom pb-1">
+                <p className="mb-0 text-intro fs-5">Due today</p>
+                <p className="fw-normal text-dark">
+                  <span className="display-3 fw-normal text-dark">
+                    {amountToBeChargedState &&
+                      currentPlan &&
+                      selectedPlan &&
+                      `$${amountToBeChargedState.toFixed(2)}`}
+                  </span>
+                  USD
+                </p>
+                <p className="fw-light text-dark">
+                  Then ${selectedPlan?.price} USD per year.
+                  <br /> Next payment{" "}
+                  {formatDate(addDurationToDate(new Date(), 1, "years"))}
+                </p>
+              </div>
+            )}
             <div className="row d-flex mt-4">
               <div className="mb-3">
                 <input
