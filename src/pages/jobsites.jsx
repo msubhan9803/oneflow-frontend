@@ -149,7 +149,7 @@ export default function Jobsites() {
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
-                  <div className="col-sm-4 col-6">
+                  <div className="col-sm-4 col-9">
                     <input
                       id="searchInput"
                       type="text"
@@ -160,7 +160,7 @@ export default function Jobsites() {
                       onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
-                  <div className="d-flex col-sm-2 col-6 justify-content-end">
+                  <div className="d-flex col-sm-2 col-3 justify-content-end">
                     {searchTerm && (
                       <button
                         className="btn btn-icon btn-soft-danger br-100 me-3"

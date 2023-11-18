@@ -140,7 +140,7 @@ export default function Customers() {
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
-                  <div className="col-sm-4 col-6">
+                  <div className="col-sm-4 col-9">
                     <input
                       id="cus_searchInput"
                       type="text"
@@ -151,7 +151,7 @@ export default function Customers() {
                       onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
-                  <div className="d-flex col-sm-2 col-6 justify-content-end">
+                  <div className="d-flex col-sm-2 col-3 justify-content-end">
                     <a
                       href="#"
                       id="cus_resetBtnTable"
