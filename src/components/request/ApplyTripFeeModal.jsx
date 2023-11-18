@@ -8,7 +8,7 @@ import { BACKEND_URL } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 
 export default function ApplyTripFeeModal({ refetchRequest, request }) {
-  const { mutate: applyTripFee } = useApplyTripFee();
+  const { mutate: applyTripFee, isLoading: applingTripFee } = useApplyTripFee();
   const [tripFee, setTripFee] = useState();
   const authHeaders = useAuthHeaders();
   const [loading, setLoading] = useState(false);
@@ -123,6 +123,7 @@ export default function ApplyTripFeeModal({ refetchRequest, request }) {
               type="button"
               className="btn btn-primary btn-sm br-100"
               onClick={handleClick}
+              disabled={applingTripFee || loading}
             >
               Yes, charge
             </button>
