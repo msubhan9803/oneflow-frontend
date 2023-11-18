@@ -9,6 +9,7 @@ import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUpgradePlan from "@/lib/subscription/useUpgradePlan";
 import useRenewPlan from "@/lib/subscription/useRenewPlan";
+import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
 import useUpdateStripeDetails from "@/lib/users/useUpdateStripeDetails";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import {
@@ -48,6 +49,8 @@ export default function UpgradeModalDisabledAcc({
   const { mutate: upgradePlan, isLoading: upgradingPlan } = useUpgradePlan();
   const { mutate: renewPlan, isLoading: renewingPlan } = useRenewPlan();
 
+  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
+
   const {
     mutate: updateUserStripeDetails,
     isLoading: updatingUserStripeDetails,
@@ -77,11 +80,23 @@ export default function UpgradeModalDisabledAcc({
           if (typeof error === "string") toast.error(error);
         },
       });
-    } else {
+    } else if (type === "renew") {
       debugger;
       renewPlan(selectedPlan?.id, {
         onSuccess: (data) => {
           debugger;
+          toast.success(data.message);
+          refetchUserDetails();
+          document.querySelector("#close-upgrade-modal").click();
+          router.push(ROUTES.jobsites);
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      });
+    } else {
+      downgrade(selectedPlan?.id, {
+        onSuccess: (data) => {
           toast.success(data.message);
           refetchUserDetails();
           document.querySelector("#close-upgrade-modal").click();
@@ -136,9 +151,9 @@ export default function UpgradeModalDisabledAcc({
   };
 
   const getProratedAmount = async () => {
-    if (type === 'upgrade') {
+    if (type === "upgrade") {
       let amountToBeCharged;
-  
+
       if (currentPlan.name === SUBSCRIPTION_TYPES.free) {
         // then return full amount of the new subscription
         amountToBeCharged = selectedPlan.price;
@@ -146,12 +161,15 @@ export default function UpgradeModalDisabledAcc({
         // Calculate prorated cost
         amountToBeCharged = calculateProratedCharge(currentPlan, selectedPlan);
       }
-  
+
       setAmountToBeChargedState(amountToBeCharged);
-    } else {
-      const currentSubscriptionLocalDetails = currentPlan?.price
-      debugger
+    } else if (type === "renew") {
+      const currentSubscriptionLocalDetails = currentPlan?.price;
       setAmountToBeChargedState(currentSubscriptionLocalDetails);
+    } else {
+      // 'downgrade'
+      const selectedSubscriptionLocalDetails = selectedPlan?.price;
+      setAmountToBeChargedState(selectedSubscriptionLocalDetails);
     }
   };
 
@@ -331,8 +349,10 @@ export default function UpgradeModalDisabledAcc({
                   {capitalize(camelCaseToRegularCase(selectedPlan?.name))}{" "}
                   (yearly)
                 </>
-              ) : (
+              ) : type === "renew" ? (
                 "Renew Plan"
+              ) : (
+                "Downgrade Plan"
               )}
             </h2>
           </div>
@@ -458,7 +478,7 @@ export default function UpgradeModalDisabledAcc({
             <button
               type="submit"
               className="btn btn-primary btn-sm of-br"
-              disabled={upgradingPlan || updatingUserStripeDetails}
+              disabled={upgradingPlan || renewingPlan || downgrading || updatingUserStripeDetails}
             >
               Confirm
             </button>

@@ -33,7 +33,92 @@ export default function UpgradePlan() {
 
   const { data: jobsites } = useJobsites();
 
-  const canDowngrade = (plan) => jobsites?.totalResults <= plan?.maxJobsites;
+  const canDowngrade = (plan) => {
+    if (user?.currentSubscriptionPlan?.name === SUBSCRIPTION_TYPES.proPlus) {
+      if (jobsites?.totalResults > 10) {
+        return (
+          <a
+            data-bs-toggle="modal"
+            data-bs-target="#up_downgradePlanModalContactSupport"
+            href="#"
+            className="btn btn-sm btn-soft-dark me-3 br-100"
+            onClick={() => setSelectedPlan(plan)}
+          >
+            Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+          </a>
+        );
+      } else {
+        if (plan?.name === SUBSCRIPTION_TYPES.pro) {
+          return (
+            <a
+              data-bs-toggle="modal"
+              data-bs-target="#up_upgradePlanModal"
+              href="#"
+              className="btn btn-sm btn-soft-dark me-3 br-100"
+              onClick={() => {
+                setAccountBlockedUpgradeModalType("downgrade");
+                setSelectedPlan(plan);
+              }}
+            >
+              Downgrade to
+            </a>
+          );
+        } else {
+          if (jobsites?.totalResults <= plan?.maxJobsites) {
+            return (
+              <a
+                data-bs-toggle="modal"
+                data-bs-target="#up_downgradePlanModal"
+                href="#"
+                className="btn btn-sm btn-soft-dark me-3 br-100"
+                onClick={() => setSelectedPlan(plan)}
+              >
+                Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+              </a>
+            );
+          } else {
+            return (
+              <a
+                data-bs-toggle="modal"
+                data-bs-target="#up_downgradePlanModalContactSupport"
+                href="#"
+                className="btn btn-sm btn-soft-dark me-3 br-100"
+                onClick={() => setSelectedPlan(plan)}
+              >
+                Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+              </a>
+            );
+          }
+        }
+      }
+    } else {
+      if (jobsites?.totalResults <= plan?.maxJobsites) {
+        return (
+          <a
+            data-bs-toggle="modal"
+            data-bs-target="#up_downgradePlanModal"
+            href="#"
+            className="btn btn-sm btn-soft-dark me-3 br-100"
+            onClick={() => setSelectedPlan(plan)}
+          >
+            Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+          </a>
+        );
+      } else {
+        return (
+          <a
+            data-bs-toggle="modal"
+            data-bs-target="#up_downgradePlanModalContactSupport"
+            href="#"
+            className="btn btn-sm btn-soft-dark me-3 br-100"
+            onClick={() => setSelectedPlan(plan)}
+          >
+            Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+          </a>
+        );
+      }
+    }
+  };
 
   const isSubscriptionRenewable = (subscriptionId) =>
     user?.isAccountBlockedDueToPaymentFailed === true &&
@@ -105,8 +190,8 @@ export default function UpgradePlan() {
                           </span>
                           <br />
                           {subscription.name === SUBSCRIPTION_TYPES.free
-                            ? ""
-                            : "per year"}
+                            ? <span>&nbsp;</span>
+                            :  <span>per year</span>}
                         </p>
                         {/* Renew Button */}
                         {isSubscriptionRenewable(subscription.id) && (
@@ -148,37 +233,7 @@ export default function UpgradePlan() {
                           plans.findIndex(
                             (plan) =>
                               plan.id === user?.currentSubscriptionPlan?.id
-                          ) && (
-                          <>
-                            {canDowngrade(subscription) ? (
-                              <a
-                                data-bs-toggle="modal"
-                                data-bs-target="#up_downgradePlanModal"
-                                href="#"
-                                className="btn btn-sm btn-soft-dark me-3 br-100"
-                                onClick={() => setSelectedPlan(subscription)}
-                              >
-                                Downgrade to{" "}
-                                {capitalize(
-                                  camelCaseToRegularCase(subscription.name)
-                                )}
-                              </a>
-                            ) : (
-                              <a
-                                data-bs-toggle="modal"
-                                data-bs-target="#up_downgradePlanModalContactSupport"
-                                href="#"
-                                className="btn btn-sm btn-soft-dark me-3 br-100"
-                                onClick={() => setSelectedPlan(subscription)}
-                              >
-                                Downgrade to{" "}
-                                {capitalize(
-                                  camelCaseToRegularCase(subscription.name)
-                                )}
-                              </a>
-                            )}
-                          </>
-                        )}
+                          ) && <>{canDowngrade(subscription)}</>}
                       </div>
                       <div className="pt-4 pb-2">
                         <p className="fw-normal text-dark fs-5">
