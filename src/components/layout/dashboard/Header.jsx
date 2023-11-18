@@ -22,6 +22,7 @@ export default function Header({ setIsOpen, isOpen, isMobile }) {
           />
         </Link>
         {/* End Logo */}
+        <span id='something'></span>
 
         <div className="navbar-nav-wrap-content-end">
           {/* Navbar */}
@@ -83,7 +84,7 @@ export default function Header({ setIsOpen, isOpen, isMobile }) {
                     </div>
                   </div>
                   <div className="dropdown-divider" />
-                  <Link className="dropdown-item" href={ROUTES.account}>
+                  <Link className="dropdown-item" href={ROUTES.account} onClick={() => document.getElementById('something').click()}>
                     My account
                   </Link>
                   <div className="dropdown-divider" />
