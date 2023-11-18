@@ -33,9 +33,7 @@ export default function CustomerDetails({ customer, refetch }) {
     {
       onSuccess: () => {
         refetch();
-        toast.success(
-          "Net terms approved"
-        );
+        toast.success("Net terms approved");
       },
     }
   );
@@ -227,6 +225,14 @@ export default function CustomerDetails({ customer, refetch }) {
                 {requests
                   .reduce((sum, request) => sum + (request.total || 0), 0)
                   .toFixed(2)}
+                &nbsp; (+
+                {requests
+                  .reduce(
+                    (sum, request) => sum + (request.extraTestTotal || 0),
+                    0
+                  )
+                  .toFixed(2)}
+                )
               </p>
             </div>
           </div>
@@ -276,7 +282,11 @@ export default function CustomerDetails({ customer, refetch }) {
                           </th>
                           <td>
                             <p className="table-text text-dark">
-                              ${(request.total || 0).toFixed(2)}
+                              $
+                              {(
+                                request.total +
+                                  (request?.extraTestTotal || 0) || 0
+                              ).toFixed(2)}
                             </p>
                             {request.dueIn && (
                               <div className="table-text">
