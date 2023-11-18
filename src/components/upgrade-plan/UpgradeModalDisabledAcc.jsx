@@ -73,8 +73,11 @@ export default function UpgradeModalDisabledAcc({
           debugger;
           toast.success(data.message);
           refetchUserDetails();
-          document.querySelector("#close-upgrade-modal").click();
           router.push(ROUTES.jobsites);
+          setTimeout(() => {
+            router.push(ROUTES.jobsites);
+          }, 1000);
+          document.querySelector("#close-upgrade-modal").click();
         },
         onError: (error) => {
           if (typeof error === "string") toast.error(error);
@@ -87,8 +90,11 @@ export default function UpgradeModalDisabledAcc({
           debugger;
           toast.success(data.message);
           refetchUserDetails();
-          document.querySelector("#close-upgrade-modal").click();
           router.push(ROUTES.jobsites);
+          setTimeout(() => {
+            router.push(ROUTES.jobsites);
+          }, 1000);
+          document.querySelector("#close-upgrade-modal").click();
         },
         onError: (error) => {
           if (typeof error === "string") toast.error(error);
@@ -99,8 +105,11 @@ export default function UpgradeModalDisabledAcc({
         onSuccess: (data) => {
           toast.success(data.message);
           refetchUserDetails();
-          document.querySelector("#close-upgrade-modal").click();
           router.push(ROUTES.jobsites);
+          setTimeout(() => {
+            router.push(ROUTES.jobsites);
+          }, 1000);
+          document.querySelector("#close-upgrade-modal").click();
         },
         onError: (error) => {
           if (typeof error === "string") toast.error(error);
