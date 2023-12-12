@@ -16,7 +16,7 @@ export default function LoadingScreenScheduleTest({
       )}
     >
       <div className={styles.loadingContainer}>
-        <p className="tw-text-center tw-font-normal tw-text-2xl">
+        <p className="tw-text-center tw-font-normal tw-text-[1.25rem] lg:tw-text-2xl">
           Do not refresh or leave this page. <br />
           We&apos;re processing your request.
         </p>
