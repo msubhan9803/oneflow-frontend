@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import styles from "./LoadingScreen.module.css";
 import clsx from "clsx";
 
@@ -7,6 +7,19 @@ export default function LoadingScreenScheduleTest({
   absolute,
   label = "Loading...",
 }) {
+  useEffect(() => {
+    const handleBeforeUnload = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+
+    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    return () => {
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+    };
+  }, []);
+
   return (
     <div
       className={clsx(
