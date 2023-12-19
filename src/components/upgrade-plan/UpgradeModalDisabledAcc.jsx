@@ -305,7 +305,8 @@ export default function UpgradeModalDisabledAcc({
     if (currentPlan && selectedPlan) {
       getProratedAmount();
     }
-  }, [currentPlan, selectedPlan, getProratedAmount]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentPlan, selectedPlan]);
 
   const handleCreateBillingSession = () => {
     createBillingSession.mutate(
