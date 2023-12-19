@@ -248,6 +248,7 @@ export default function UpgradeModal({
     if (currentPlan && selectedPlan) {
       getProratedAmount();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentPlan, selectedPlan]);
 
   const handleCreateBillingSession = () => {

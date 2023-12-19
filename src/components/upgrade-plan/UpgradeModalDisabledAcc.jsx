@@ -305,7 +305,7 @@ export default function UpgradeModalDisabledAcc({
     if (currentPlan && selectedPlan) {
       getProratedAmount();
     }
-  }, [currentPlan, selectedPlan]);
+  }, [currentPlan, selectedPlan, getProratedAmount]);
 
   const handleCreateBillingSession = () => {
     createBillingSession.mutate(
@@ -487,7 +487,12 @@ export default function UpgradeModalDisabledAcc({
             <button
               type="submit"
               className="btn btn-primary btn-sm of-br"
-              disabled={upgradingPlan || renewingPlan || downgrading || updatingUserStripeDetails}
+              disabled={
+                upgradingPlan ||
+                renewingPlan ||
+                downgrading ||
+                updatingUserStripeDetails
+              }
             >
               Confirm
             </button>

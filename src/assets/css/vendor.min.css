@@ -9465,7 +9465,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 @media print {
   .leaflet-control {
     -webkit-print-color-adjust: exact;
-    color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 /*!

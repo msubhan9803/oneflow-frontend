@@ -81,7 +81,7 @@ export default function Counties() {
 
   useEffect(() => {
     refetchCounties();
-  }, []);
+  }, [refetchCounties]);
 
   useEffect(() => {
     if (counties?.[tabIndex]) {
