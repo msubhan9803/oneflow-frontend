@@ -23,8 +23,6 @@ export default function JobsiteDetails({ id }) {
     authHeaders
   );
 
-  console.log(createdByUser);
-
   const { user } = useAuth();
 
   if (isLoading) {

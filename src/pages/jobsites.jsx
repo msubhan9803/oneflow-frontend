@@ -17,6 +17,7 @@ import { useState } from "react";
 import { useMutation } from "react-query";
 import { JOBSITE_STATUS_TYPES } from "@/lib/constants";
 import { camelCaseToRegularCase } from "@/lib/utils";
+import GreatJob from "@/components/jobsite/GreatJob";
 
 export default function Jobsites() {
   const router = useRouter();
@@ -612,6 +613,7 @@ export default function Jobsites() {
             </div>
           </div>
         </div>
+        <GreatJob />
       </div>
     </>
   );
