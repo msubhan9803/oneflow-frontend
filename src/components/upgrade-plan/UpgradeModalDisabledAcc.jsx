@@ -8,6 +8,8 @@ import {
 import useAuth from "@/lib/hooks/useAuth";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useUpgradePlan from "@/lib/subscription/useUpgradePlan";
+import useRenewPlan from "@/lib/subscription/useRenewPlan";
+import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
 import useUpdateStripeDetails from "@/lib/users/useUpdateStripeDetails";
 import useSubscriptions from "@/lib/subscription/useSubscriptions";
 import {
@@ -37,6 +39,7 @@ export default function UpgradeModalDisabledAcc({
   selectedPlan,
   currentPlan,
   subscriptionsTracking,
+  type,
 }) {
   const router = useRouter();
 
@@ -44,6 +47,9 @@ export default function UpgradeModalDisabledAcc({
   const [amountToBeChargedState, setAmountToBeChargedState] = useState(null);
 
   const { mutate: upgradePlan, isLoading: upgradingPlan } = useUpgradePlan();
+  const { mutate: renewPlan, isLoading: renewingPlan } = useRenewPlan();
+
+  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
 
   const {
     mutate: updateUserStripeDetails,
@@ -60,19 +66,56 @@ export default function UpgradeModalDisabledAcc({
   const createBillingSession = useCreateBillingSession();
 
   const handleUpgradePlan = () => {
-    debugger;
-    upgradePlan(selectedPlan?.id, {
-      onSuccess: (data) => {
-        debugger;
-        toast.success(data.message);
-        refetchUserDetails();
-        document.querySelector("#close-upgrade-modal").click();
-        router.push(ROUTES.jobsites);
-      },
-      onError: (error) => {
-        if (typeof error === "string") toast.error(error);
-      },
-    });
+    if (type === "upgrade") {
+      debugger;
+      upgradePlan(selectedPlan?.id, {
+        onSuccess: (data) => {
+          debugger;
+          toast.success(data.message);
+          refetchUserDetails();
+          router.push(ROUTES.jobsites);
+          setTimeout(() => {
+            router.push(ROUTES.jobsites);
+          }, 1000);
+          document.querySelector("#close-upgrade-modal").click();
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      });
+    } else if (type === "renew") {
+      debugger;
+      renewPlan(selectedPlan?.id, {
+        onSuccess: (data) => {
+          debugger;
+          toast.success(data.message);
+          refetchUserDetails();
+          router.push(ROUTES.jobsites);
+          setTimeout(() => {
+            router.push(ROUTES.jobsites);
+          }, 1000);
+          document.querySelector("#close-upgrade-modal").click();
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      });
+    } else {
+      downgrade(selectedPlan?.id, {
+        onSuccess: (data) => {
+          toast.success(data.message);
+          refetchUserDetails();
+          router.push(ROUTES.jobsites);
+          setTimeout(() => {
+            router.push(ROUTES.jobsites);
+          }, 1000);
+          document.querySelector("#close-upgrade-modal").click();
+        },
+        onError: (error) => {
+          if (typeof error === "string") toast.error(error);
+        },
+      });
+    }
   };
 
   const determineSubscriptionQuarter = (createdAt) => {
@@ -117,17 +160,26 @@ export default function UpgradeModalDisabledAcc({
   };
 
   const getProratedAmount = async () => {
-    let amountToBeCharged;
+    if (type === "upgrade") {
+      let amountToBeCharged;
 
-    if (currentPlan.name === SUBSCRIPTION_TYPES.free) {
-      // then return full amount of the new subscription
-      amountToBeCharged = selectedPlan.price;
+      if (currentPlan.name === SUBSCRIPTION_TYPES.free) {
+        // then return full amount of the new subscription
+        amountToBeCharged = selectedPlan.price;
+      } else {
+        // Calculate prorated cost
+        amountToBeCharged = calculateProratedCharge(currentPlan, selectedPlan);
+      }
+
+      setAmountToBeChargedState(amountToBeCharged);
+    } else if (type === "renew") {
+      const currentSubscriptionLocalDetails = currentPlan?.price;
+      setAmountToBeChargedState(currentSubscriptionLocalDetails);
     } else {
-      // Calculate prorated cost
-      amountToBeCharged = calculateProratedCharge(currentPlan, selectedPlan);
+      // 'downgrade'
+      const selectedSubscriptionLocalDetails = selectedPlan?.price;
+      setAmountToBeChargedState(selectedSubscriptionLocalDetails);
     }
-
-    setAmountToBeChargedState(amountToBeCharged);
   };
 
   const formik = useFormik({
@@ -301,27 +353,56 @@ export default function UpgradeModalDisabledAcc({
           </div>
           <div className="pt-4 ps-4">
             <h2 className="fs-1 fw-normal text-start">
-              {capitalize(camelCaseToRegularCase(selectedPlan?.name))} (yearly)
+              {type === "upgrade" ? (
+                <>
+                  {capitalize(camelCaseToRegularCase(selectedPlan?.name))}{" "}
+                  (yearly)
+                </>
+              ) : type === "renew" ? (
+                "Renew Plan"
+              ) : (
+                "Downgrade Plan"
+              )}
             </h2>
           </div>
           <div className="modal-body text-start">
-            <div className="border-bottom pb-1">
-              <p className="mb-0 text-intro fs-5">Due today</p>
-              <p className="fw-normal text-dark">
-                <span className="display-3 fw-normal text-dark">
-                  {amountToBeChargedState &&
-                    currentPlan &&
-                    selectedPlan &&
-                    `$${amountToBeChargedState.toFixed(2)}`}
-                </span>
-                USD
-              </p>
-              <p className="fw-light text-dark">
-                Then ${selectedPlan?.price} USD per year.
-                <br /> Next payment{" "}
-                {formatDate(addDurationToDate(new Date(), 1, "years"))}
-              </p>
-            </div>
+            {type === "upgrade" ? (
+              <div className="border-bottom pb-1">
+                <p className="mb-0 text-intro fs-5">Due today</p>
+                <p className="fw-normal text-dark">
+                  <span className="display-3 fw-normal text-dark">
+                    {amountToBeChargedState &&
+                      currentPlan &&
+                      selectedPlan &&
+                      `$${amountToBeChargedState.toFixed(2)}`}
+                  </span>
+                  USD
+                </p>
+                <p className="fw-light text-dark">
+                  Then ${selectedPlan?.price} USD per year.
+                  <br /> Next payment{" "}
+                  {formatDate(addDurationToDate(new Date(), 1, "years"))}
+                </p>
+              </div>
+            ) : (
+              <div className="border-bottom pb-1">
+                <p className="mb-0 text-intro fs-5">Due today</p>
+                <p className="fw-normal text-dark">
+                  <span className="display-3 fw-normal text-dark">
+                    {amountToBeChargedState &&
+                      currentPlan &&
+                      selectedPlan &&
+                      `$${amountToBeChargedState.toFixed(2)}`}
+                  </span>
+                  USD
+                </p>
+                <p className="fw-light text-dark">
+                  Then ${selectedPlan?.price} USD per year.
+                  <br /> Next payment{" "}
+                  {formatDate(addDurationToDate(new Date(), 1, "years"))}
+                </p>
+              </div>
+            )}
             <div className="row d-flex mt-4">
               <div className="mb-3">
                 <input
@@ -406,7 +487,7 @@ export default function UpgradeModalDisabledAcc({
             <button
               type="submit"
               className="btn btn-primary btn-sm of-br"
-              disabled={upgradingPlan || updatingUserStripeDetails}
+              disabled={upgradingPlan || renewingPlan || downgrading || updatingUserStripeDetails}
             >
               Confirm
             </button>

@@ -1,6 +1,7 @@
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import DowngradeModal from "@/components/upgrade-plan/DowngradeModal";
+import DowngradeModalContactSupport from "@/components/upgrade-plan/DowngradeModalContactSupport";
 import UpgradeModal from "@/components/upgrade-plan/UpgradeModal";
 import UpgradeModalDisabledAcc from "@/components/upgrade-plan/UpgradeModalDisabledAcc";
 import {
@@ -16,8 +17,6 @@ import { useRouter } from "next/router";
 import { useState } from "react";
 import useAuth from "@/lib/hooks/useAuth";
 import useJobsites from "@/lib/jobsite/useJobsites";
-import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
-import { toast } from "react-toastify";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -25,7 +24,8 @@ export default function UpgradePlan() {
   const router = useRouter();
 
   const [selectedPlan, setSelectedPlan] = useState();
-
+  const [accountBlockedUpgradeModalType, setAccountBlockedUpgradeModalType] =
+    useState();
   const { data: subscriptions, isLoading: subscriptionsLoading } =
     useSubscriptions();
 
@@ -33,22 +33,97 @@ export default function UpgradePlan() {
 
   const { data: jobsites } = useJobsites();
 
-  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
-
-  const handleDowngrade = (id) => {
-    downgrade(id, {
-      onSuccess: (data) => {
-        toast.success(data.message);
-        refetchUserDetails();
-        document.querySelector("#close-downgrade-modal").click();
-      },
-      onError: (error) => {
-        if (typeof error === "string") toast.error(error);
-      },
-    });
+  const canDowngrade = (plan) => {
+    if (user?.currentSubscriptionPlan?.name === SUBSCRIPTION_TYPES.proPlus) {
+      if (jobsites?.totalResults > 10) {
+        return (
+          <a
+            data-bs-toggle="modal"
+            data-bs-target="#up_downgradePlanModalContactSupport"
+            href="#"
+            className="btn btn-sm btn-soft-dark me-3 br-100"
+            onClick={() => setSelectedPlan(plan)}
+          >
+            Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+          </a>
+        );
+      } else {
+        if (plan?.name === SUBSCRIPTION_TYPES.pro) {
+          return (
+            <a
+              data-bs-toggle="modal"
+              data-bs-target="#up_upgradePlanModal"
+              href="#"
+              className="btn btn-sm btn-soft-dark me-3 br-100"
+              onClick={() => {
+                setAccountBlockedUpgradeModalType("downgrade");
+                setSelectedPlan(plan);
+              }}
+            >
+              Downgrade to
+            </a>
+          );
+        } else {
+          if (jobsites?.totalResults <= plan?.maxJobsites) {
+            return (
+              <a
+                data-bs-toggle="modal"
+                data-bs-target="#up_downgradePlanModal"
+                href="#"
+                className="btn btn-sm btn-soft-dark me-3 br-100"
+                onClick={() => setSelectedPlan(plan)}
+              >
+                Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+              </a>
+            );
+          } else {
+            return (
+              <a
+                data-bs-toggle="modal"
+                data-bs-target="#up_downgradePlanModalContactSupport"
+                href="#"
+                className="btn btn-sm btn-soft-dark me-3 br-100"
+                onClick={() => setSelectedPlan(plan)}
+              >
+                Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+              </a>
+            );
+          }
+        }
+      }
+    } else {
+      if (jobsites?.totalResults <= plan?.maxJobsites) {
+        return (
+          <a
+            data-bs-toggle="modal"
+            data-bs-target="#up_downgradePlanModal"
+            href="#"
+            className="btn btn-sm btn-soft-dark me-3 br-100"
+            onClick={() => setSelectedPlan(plan)}
+          >
+            Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+          </a>
+        );
+      } else {
+        return (
+          <a
+            data-bs-toggle="modal"
+            data-bs-target="#up_downgradePlanModalContactSupport"
+            href="#"
+            className="btn btn-sm btn-soft-dark me-3 br-100"
+            onClick={() => setSelectedPlan(plan)}
+          >
+            Downgrade to {capitalize(camelCaseToRegularCase(plan.name))}
+          </a>
+        );
+      }
+    }
   };
 
-  const canDowngrade = (plan) => plan?.maxJobsites >= jobsites?.totalResults;
+  const isSubscriptionRenewable = (subscriptionId) =>
+    user?.isAccountBlockedDueToPaymentFailed === true &&
+    user?.currentSubscriptionPlan?.name !== SUBSCRIPTION_TYPES.free &&
+    subscriptionId === user?.currentSubscriptionPlan?.id;
 
   return (
     <Elements stripe={stripePromise}>
@@ -115,9 +190,24 @@ export default function UpgradePlan() {
                           </span>
                           <br />
                           {subscription.name === SUBSCRIPTION_TYPES.free
-                            ? ""
-                            : "per year"}
+                            ? <span>&nbsp;</span>
+                            :  <span>per year</span>}
                         </p>
+                        {/* Renew Button */}
+                        {isSubscriptionRenewable(subscription.id) && (
+                          <a
+                            data-bs-toggle="modal"
+                            data-bs-target="#up_upgradePlanModal"
+                            href="#"
+                            className="btn btn-sm btn-soft-primary me-3 br-100"
+                            onClick={() => {
+                              setAccountBlockedUpgradeModalType("renew");
+                              setSelectedPlan(subscription);
+                            }}
+                          >
+                            Renew
+                          </a>
+                        )}
                         {index >
                           plans.findIndex(
                             (plan) =>
@@ -128,7 +218,10 @@ export default function UpgradePlan() {
                             data-bs-target="#up_upgradePlanModal"
                             href="#"
                             className="btn btn-sm btn-soft-primary me-3 br-100"
-                            onClick={() => setSelectedPlan(subscription)}
+                            onClick={() => {
+                              setAccountBlockedUpgradeModalType("upgrade");
+                              setSelectedPlan(subscription);
+                            }}
                           >
                             Upgrade to{" "}
                             {capitalize(
@@ -140,34 +233,7 @@ export default function UpgradePlan() {
                           plans.findIndex(
                             (plan) =>
                               plan.id === user?.currentSubscriptionPlan?.id
-                          ) && (
-                          <>
-                            {canDowngrade(subscription) ? (
-                              <button
-                                className="btn btn-sm btn-soft-dark me-3 br-100"
-                                onClick={() => handleDowngrade(subscription.id)}
-                                disabled={downgrading}
-                              >
-                                Downgrade to{" "}
-                                {capitalize(
-                                  camelCaseToRegularCase(subscription.name)
-                                )}
-                              </button>
-                            ) : (
-                              <a
-                                data-bs-toggle="modal"
-                                data-bs-target="#up_downgradePlanModal"
-                                href="#"
-                                className="btn btn-sm btn-soft-dark me-3 br-100"
-                              >
-                                Downgrade to{" "}
-                                {capitalize(
-                                  camelCaseToRegularCase(subscription.name)
-                                )}
-                              </a>
-                            )}
-                          </>
-                        )}
+                          ) && <>{canDowngrade(subscription)}</>}
                       </div>
                       <div className="pt-4 pb-2">
                         <p className="fw-normal text-dark fs-5">
@@ -193,12 +259,14 @@ export default function UpgradePlan() {
 
         {/* Modals */}
         <DowngradeModal selectedPlan={selectedPlan} />
+        <DowngradeModalContactSupport />
 
         {user?.isAccountBlockedDueToPaymentFailed ? (
           <UpgradeModalDisabledAcc
             selectedPlan={selectedPlan}
             currentPlan={user?.currentSubscriptionPlan}
             subscriptionsTracking={user?.subscriptionsTracking}
+            type={accountBlockedUpgradeModalType}
           />
         ) : (
           <UpgradeModal

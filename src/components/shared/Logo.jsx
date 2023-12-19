@@ -7,7 +7,7 @@ export default function Logo() {
   return (
     <Link
       className="d-flex justify-content-center mb-8 d-block"
-      href={ROUTES.home}
+      href={ROUTES.websiteUrl}
     >
       <Image
         className="zi-2"

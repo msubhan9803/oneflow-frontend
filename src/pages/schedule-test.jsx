@@ -27,7 +27,7 @@ import Link from "next/link";
 import Flatpickr from "react-flatpickr";
 import ReactInputMask from "react-input-mask";
 import DashboardLayout from "@/components/layout/dashboard";
-import LoadingScreen from "@/components/shared/LoadingScreen";
+import LoadingScreen from "@/components/shared/LoadingScreenScheduleTest";
 
 // lib
 import axios from "axios";

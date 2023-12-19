@@ -26,23 +26,26 @@ export default function ShareReportModal({ report }) {
     initialValues: {
       subject: "",
       message: "",
-      ccList: [],
       sendTo: [],
+      ccList: [],
       files: [],
     },
     validationSchema: Yup.object().shape({
       subject: Yup.string().required(FIELD_REQUIRED_MESSAGE),
       message: Yup.string().required(FIELD_REQUIRED_MESSAGE),
-      ccList: Yup.array()
-        .required(FIELD_REQUIRED_MESSAGE)
-        .min(1, FIELD_REQUIRED_MESSAGE),
       sendTo: Yup.object().shape({
         label: Yup.string().required(FIELD_REQUIRED_MESSAGE),
-        value: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+        value: Yup.object().shape({
+          nameOfOrganization: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+          organizationEmail: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+        }),
       }),
-      files: Yup.array()
-        .required(FIELD_REQUIRED_MESSAGE)
-        .min(1, FIELD_REQUIRED_MESSAGE),
+      // ccList: Yup.array()
+      //   .required(FIELD_REQUIRED_MESSAGE)
+      //   .min(1, FIELD_REQUIRED_MESSAGE),
+      // files: Yup.array()
+      //   .required(FIELD_REQUIRED_MESSAGE)
+      //   .min(1, FIELD_REQUIRED_MESSAGE),
     }),
     onSubmit: (values) => {
       shareReport(
@@ -68,7 +71,7 @@ export default function ShareReportModal({ report }) {
 
       formik.setFieldValue("subject", subject);
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [report]);
 
   useEffect(() => {
@@ -81,12 +84,12 @@ export default function ShareReportModal({ report }) {
 
   useEffect(() => {
     if (formik.values.sendTo.value) {
+      const { nameOfOrganization, organizationEmail } = formik.values.sendTo.value;
       const filtered = settings?.organizationsList.filter(
         (org) =>
           `${org.nameOfOrganization} - ${org.organizationEmail}` !==
-          formik.values.sendTo.value
+          `${nameOfOrganization} - ${organizationEmail}`
       );
-      console.log("filtered: ", filtered);
 
       setCCListOptions(filtered);
     }
@@ -159,7 +162,10 @@ export default function ShareReportModal({ report }) {
                     placeholder="Select emails"
                     options={settings?.organizationsList.map((org) => ({
                       label: `${org.nameOfOrganization} - ${org.organizationEmail}`,
-                      value: `${org.nameOfOrganization} - ${org.organizationEmail}`,
+                      value: {
+                        nameOfOrganization: org.nameOfOrganization,
+                        organizationEmail: org.organizationEmail,
+                      },
                     }))}
                     styles={{
                       control: () => ({

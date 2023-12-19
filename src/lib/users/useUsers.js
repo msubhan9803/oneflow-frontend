@@ -97,7 +97,7 @@ export default function useUsers({
   const params = {
     populate,
     search: searchTerm,
-    sortBy: sortParam,
+    sortBy: sortParam ? sortParam.concat(",createdAt:desc") : "createdAt:desc",
     page: pageIndex,
     limit,
     ...filters,

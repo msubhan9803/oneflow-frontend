@@ -28,6 +28,7 @@ export const ROUTES = Object.freeze({
   reschedule: "/reschedule",
   report_an_issue: `${LIVE_WEBSITE_URL}/report-an-issue`,
   contact: `${LIVE_WEBSITE_URL}/#contact`,
+  websiteUrl: "https://www.oneflowbackflow.com/",
 });
 
 export const UNPROTECTED_ROUTES = [
@@ -72,8 +73,10 @@ export const YES_NO_ANSWERS = {
   not_sure: "not_sure",
 };
 
+// export const stripePublishableKey =
+//   "pk_test_51NkLIdA1EMChZuc9J51iXrRrDTN9ErNiKPrcTupENjGHPQ1QkOhi97Nsbf8esX2RYqf9pKnjuNuSKTU1mocrXaPa00r8C4uBCf";
 export const stripePublishableKey =
-  "pk_test_51NkLIdA1EMChZuc9J51iXrRrDTN9ErNiKPrcTupENjGHPQ1QkOhi97Nsbf8esX2RYqf9pKnjuNuSKTU1mocrXaPa00r8C4uBCf";
+  "pk_live_51NkLIdA1EMChZuc9tRVGY2LOOneKqFPRdMixtP2msB5hFOPFXhgNCiPo35rb0OIyYPjo1s7uiOY6ropPUEjeauQD00JXBuSqZy";
 
 export const PAYMENT_TERMS_VALUES = {
   net20: 20,

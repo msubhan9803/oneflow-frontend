@@ -1,7 +1,25 @@
-import { ROUTES, SUPPORT_EMAIL } from "@/lib/constants";
-import Link from "next/link";
+import useAuth from "@/lib/hooks/useAuth";
+import useDowngradePlan from "@/lib/subscription/useDowngradePlan";
+import { toast } from "react-toastify";
 
-export default function DowngradeModal() {
+export default function DowngradeModal({ selectedPlan }) {
+  const { refetchUserDetails } = useAuth();
+
+  const { mutate: downgrade, isLoading: downgrading } = useDowngradePlan();
+
+  const handleDowngrade = () => {
+    downgrade(selectedPlan?.id, {
+      onSuccess: (data) => {
+        toast.success(data.message);
+        refetchUserDetails();
+        document.querySelector("#close-downgrade-modal").click();
+      },
+      onError: (error) => {
+        if (typeof error === "string") toast.error(error);
+      },
+    });
+  };
+
   return (
     <div
       id="up_downgradePlanModal"
@@ -31,7 +49,7 @@ export default function DowngradeModal() {
             />
           </div>
           <div className="pt-4">
-            <h2 className="fs-1 fw-normal text-center">Downgrade plan?</h2>
+            <h2 className="fs-1 fw-normal text-center">Are you sure?</h2>
           </div>
           <div className="modal-body">
             <img
@@ -40,8 +58,8 @@ export default function DowngradeModal() {
               alt=""
             />
             <p className="fw-light">
-              You have more jobsites than the desired plan allows. Please
-              contact support.
+              If you downgrade now, you will lose access to your paid plan and
+              you’ll have to repurchase it again if you change your mind later.
             </p>
           </div>
           <div className="modal-footer justify-content-center p-3">
@@ -52,25 +70,14 @@ export default function DowngradeModal() {
             >
               Keep plan
             </button>
-            {/* {canDowngrade ? (
-              <button
-                type="button"
-                className="btn btn-primary btn-sm of-br"
-                onClick={handleDowngrade}
-                disabled={downgrading}
-              >
-                Continue
-              </button>
-            ) : ( */}
-            <Link
+            <button
+              type="button"
               className="btn btn-primary btn-sm of-br"
-              href={`mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(
-                "I need to remove my jobsite listings"
-              )}`}
+              onClick={handleDowngrade}
+              disabled={downgrading}
             >
-              Contact support
-            </Link>
-            {/* )} */}
+              Continue
+            </button>
           </div>
         </div>
       </div>

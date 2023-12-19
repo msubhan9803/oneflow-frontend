@@ -147,7 +147,7 @@ export default function Jobsites() {
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
-                  <div className="col-sm-4 col-6">
+                  <div className="col-sm-4 col-9">
                     <input
                       id="searchInput"
                       type="text"
@@ -158,7 +158,7 @@ export default function Jobsites() {
                       onChange={(event) => setSearchTerm(event.target.value)}
                     />
                   </div>
-                  <div className="d-flex col-sm-2 col-6 justify-content-end">
+                  <div className="d-flex col-sm-2 col-3 justify-content-end">
                     {searchTerm && (
                       <button
                         className="btn btn-icon btn-soft-danger br-100 me-3"
@@ -297,9 +297,10 @@ export default function Jobsites() {
                                   href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
                                   className="fs-6 text-uppercase me-1 text-gray-700"
                                 >
-                                  Edit
+                                  <i className="bi bi-pencil-square" />
+                                  &nbsp;Edit
                                 </a>
-                                <a
+                                {/* <a
                                   href="#"
                                   className="fs-6 text-uppercase text-dark"
                                   data-bs-toggle="modal"
@@ -307,7 +308,7 @@ export default function Jobsites() {
                                   onClick={() => setDeleteId(jobsite.id)}
                                 >
                                   <i className="bi bi-x-circle-fill" />
-                                </a>
+                                </a> */}
                               </>
                               {/* )} */}
                             </td>
@@ -344,13 +345,15 @@ export default function Jobsites() {
 
                                 <div className="tw-flex tw-flex-col tw-justify-start">
                                   <div>
-                                    <Link
-                                      href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
-                                      className="fs-6 text-uppercase text-dark me-3"
-                                    >
-                                      <i className="bi bi-pencil-square" />
-                                      &nbsp;Edit
-                                    </Link>
+                                    {jobsite?.isEditable !== false && (
+                                      <Link
+                                        href={`${ROUTES.edit_jobsite}?id=${jobsite.id}`}
+                                        className="fs-6 text-uppercase text-dark me-3"
+                                      >
+                                        <i className="bi bi-pencil-square" />
+                                        &nbsp;Edit
+                                      </Link>
+                                    )}
                                     {user?.role === "admin" && (
                                       <a
                                         href="#"
@@ -360,6 +363,7 @@ export default function Jobsites() {
                                         onClick={() => setDeleteId(jobsite.id)}
                                       >
                                         <i className="bi bi-x-circle-fill" />
+                                        &nbsp;Delete
                                       </a>
                                     )}
                                   </div>
