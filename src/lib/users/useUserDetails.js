@@ -65,7 +65,8 @@ export default function useUserDetails(id, authHeaders, options = {}) {
         })
         .then((res) => res.data),
     {
-      enabled: !!id && !!authHeaders.Authorization,
+      enabled:
+        !!id && !!authHeaders.Authorization && !!(options.enabled ?? true),
       ...options,
     }
   );

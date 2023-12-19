@@ -5,8 +5,10 @@ import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreen";
 import { ROUTES } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
+import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
 import useJobsite from "@/lib/jobsite/useJobsite";
 import useNotes from "@/lib/jobsite/useNotes";
+import useUserDetails from "@/lib/users/useUserDetails";
 import { formatDateWithTime } from "@/lib/utils";
 import Link from "next/link";
 import { useState } from "react";
@@ -15,6 +17,13 @@ export default function JobsiteDetails({ id }) {
   const { data: jobsite, isLoading } = useJobsite(id);
   const { data: notes, refetch: refetchNotes } = useNotes(id);
   const [noteId, setNoteId] = useState();
+  const authHeaders = useAuthHeaders();
+  const { data: createdByUser } = useUserDetails(
+    jobsite?.createdByUser,
+    authHeaders
+  );
+
+  console.log(createdByUser);
 
   const { user } = useAuth();
 
@@ -46,6 +55,9 @@ export default function JobsiteDetails({ id }) {
             <div className="d-flex mb-5 align-items-center justify-content-between">
               <div className="col-10">
                 <h1 className="display-3 fw-normal">{jobsite?.name}</h1>
+                <p className="fs-3 fw-light text-gray-700">
+                  {createdByUser?.companyName || createdByUser?.fullName}
+                </p>
               </div>
               {/* <div>
                 <a
