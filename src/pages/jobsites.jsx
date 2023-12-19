@@ -192,12 +192,18 @@ export default function Jobsites() {
                           <th key={key} onClick={() => handleSortClick(key)}>
                             {
                               [
-                                "Jobsite name",
-                                "Street address",
-                                "Billing Address",
-                                "County",
-                                "Actions",
-                              ][index]
+                                { user: "Jobsite name", admin: "Jobsite name" },
+                                {
+                                  user: "Street address",
+                                  admin: "Street address",
+                                },
+                                {
+                                  user: "Billing Address",
+                                  admin: "Name & Company",
+                                },
+                                { user: "County", admin: "County" },
+                                { user: "Actions", admin: "Actions" },
+                              ][index][role]
                             }{" "}
                             <i className="bi bi-chevron-expand bi-rotate" />
                           </th>
@@ -252,12 +258,13 @@ export default function Jobsites() {
                           <td>
                             {isAdmin && (
                               <p className="table-text">
-                                {jobsite.createdByUser?.firstName}{" "}
-                                {jobsite.createdByUser?.lastName}
+                                {jobsite.createdByUser?.fullName}
                               </p>
                             )}
                             <p className="table-text">
-                              {jobsite.billingAddress.slice(0, 37)}
+                              {isAdmin
+                                ? jobsite.createdByUser?.companyName
+                                : jobsite?.billingAddress?.slice(0, 37)}
                             </p>
                           </td>
                           <td>

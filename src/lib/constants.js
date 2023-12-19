@@ -49,10 +49,10 @@ export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
 export const BACKEND_URL =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:4000/api"
-    : // : "https://one-flow-api.vercel.app";
-      "https://app.oneflowbackflow.com/api";
+  // process.env.NODE_ENV === "development"
+  // ? "http://localhost:4000/api"
+  // : "https://one-flow-api.vercel.app";
+  "https://app.oneflowbackflow.com/api";
 
 export const SUPPORT_EMAIL = "service@oneflowbackflow.com";
 
