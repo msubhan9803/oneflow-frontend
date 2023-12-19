@@ -122,25 +122,23 @@ export default function Jobsites() {
                     <i className="bi bi-plus-circle-fill me-2" />
                     Add a jobsite
                   </Link>
-                  {user?.role === "user" && (
-                    <>
-                      <a
-                        href="#"
-                        className="btn btn-outline-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
-                      >
-                        <i className="bi bi-plus-lg" />
-                      </a>
-                      <Link
-                        href={ROUTES.upgrade_plan}
-                        className="btn btn-primary btn-sm br-100"
-                        data-bs-toggle="tooltip"
-                        data-bs-placement="bottom"
-                        title="Get more jobsites"
-                      >
-                        <i className="bi bi-stars" /> Upgrade plan
-                      </Link>
-                    </>
-                  )}
+                  <>
+                    <Link
+                      href={ROUTES.add_jobsite}
+                      className="btn btn-outline-primary btn-icon btn-sm d-sm-none rounded-pill d-flex me-2"
+                    >
+                      <i className="bi bi-plus-lg" />
+                    </Link>
+                    <Link
+                      href={ROUTES.schedule_test}
+                      className="btn btn-primary btn-sm br-100"
+                      data-bs-toggle="tooltip"
+                      data-bs-placement="bottom"
+                      title="Get more jobsites"
+                    >
+                      <i className="bi bi-check me-1" /> Schedule test
+                    </Link>
+                  </>
                 </div>
               </div>
             </div>
@@ -365,7 +363,8 @@ export default function Jobsites() {
                                       </a>
                                     )}
                                   </div>
-                                  {JOBSITE_STATUS_TYPES.in_use === jobsite.status && (
+                                  {JOBSITE_STATUS_TYPES.in_use ===
+                                    jobsite.status && (
                                     <span
                                       className={clsx(
                                         "badge fw-normal text-uppercase of-br my-2",
