@@ -545,7 +545,7 @@ function ScheduleTestForm() {
                 <div className="form-floating">
                   <select
                     type="text"
-                    name="Preferred time"
+                    name="Arrival Window"
                     className={clsx(
                       "form-control time",
                       formik.errors.time && formik.touched.time && "is-invalid"

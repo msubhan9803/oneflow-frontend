@@ -67,7 +67,7 @@ export default function RescheduleTest({ message, id, refetch }) {
                 {...formik.getFieldProps("time")}
               >
                 <option value="" disabled>
-                  Select preferred time
+                  Select Arrival Window
                 </option>
                 {timeSlots?.map((slot) => (
                   <option key={slot} value={slot}>
