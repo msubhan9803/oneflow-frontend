@@ -6,11 +6,14 @@ import scheduleTestImage from "@/assets/img/schedule-test.png";
 import Image from "next/image";
 import useJobsites from "@/lib/jobsite/useJobsites";
 import { useRef } from "react";
+import { useRouter } from "next/router";
 
 const LOCAL_STORAGE_KEY = "greatJobMessageShown";
 
 export default function GreatJob() {
   const { data: jobsites } = useJobsites();
+
+  const router = useRouter();
 
   useEffect(() => {
     const timeoutCallback = () => {
@@ -18,7 +21,7 @@ export default function GreatJob() {
 
       if (
         bootstrap &&
-        !localStorage.getItem(LOCAL_STORAGE_KEY) &&
+        // !localStorage.getItem(LOCAL_STORAGE_KEY) &&
         jobsites?.results?.length === 1
       ) {
         const element = document.getElementById(LOCAL_STORAGE_KEY);
@@ -27,7 +30,7 @@ export default function GreatJob() {
 
         window.greatJobModal?.show?.();
 
-        localStorage.setItem(LOCAL_STORAGE_KEY, "true");
+        // localStorage.setItem(LOCAL_STORAGE_KEY, "true");
       }
     };
 
@@ -66,13 +69,15 @@ export default function GreatJob() {
             />
           </div>
           <div className="justify-content-center tw-pt-6 tw-pb-8">
-            <Link
-              href={ROUTES.schedule_test}
-              onClick={window?.greatJobModal?.hide?.()}
+            <button
+              onClick={() => {
+                window?.greatJobModal?.hide?.();
+                router.push(ROUTES.schedule_test);
+              }}
               className="btn btn-primary br-100"
             >
               Schedule a test
-            </Link>
+            </button>
           </div>
         </div>
       </div>
