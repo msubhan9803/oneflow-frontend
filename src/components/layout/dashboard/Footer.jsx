@@ -6,7 +6,9 @@ export default function Footer(props) {
     <div className="footer" {...props}>
       <div className="row justify-content-between align-items-center">
         <div className="col">
-          <p className="fs-6 mb-0">© 2023 One Flow Backflow, ltd</p>
+          <p className="fs-6 mb-0">
+            © {new Date().getFullYear()} One Flow Backflow, ltd
+          </p>
         </div>
         {/* End Col */}
         <div className="col-auto">
