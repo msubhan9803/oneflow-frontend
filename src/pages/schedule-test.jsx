@@ -372,7 +372,7 @@ function ScheduleTestForm() {
             {/* PRIMARY CONTACT NAME  */}
             <div className="row d-flex">
               <div className="col-sm-4 col-12">
-                <div className="form-floating">
+                <div className="form-floating mb-4">
                   <input
                     type="text"
                     name="Primary contact name"
@@ -426,7 +426,7 @@ function ScheduleTestForm() {
               </div>
               {/* EMAIL */}
               <div className="col-sm-4 col-12">
-                <div className="form-floating">
+                <div className="form-floating mb-4">
                   <input
                     type="text"
                     name="Email address"
