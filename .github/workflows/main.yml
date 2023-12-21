@@ -1,90 +1,40 @@
-# name: Deploy OneFlow Frontend to EC2
+name: One Flow API CI/CD Workflow
 
-# on:
-#   push:
-#     branches: ["main"]
+# Controls when the action will run.
+on:
+  # Triggers the workflow on push or pull request events but only for the master branch
+  push:
+    branches: [ main ]
 
-# jobs:
-#   build-and-deploy:
-#     runs-on: ubuntu-latest
+# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+jobs:
+  # This workflow contains a single job called "build"
+  build:
+    # The type of runner that the job will run on
+    runs-on: self-hosted
 
-#     steps:
-#       - name: Checkout code
-#         uses: actions/checkout@v2
+    # Steps represent a sequence of tasks that will be executed as part of the job
+    steps:
+    - name: Check if HOST is present
+      run: |
+        if [ -z "${{ secrets.HOST }}" ]; then
+          echo "HOST is empty or not set."
+        else
+          echo "HOST is set."
+        fi
 
-#       - name: Setup Node.js
-#         uses: actions/setup-node@v2
-#         with:
-#           node-version: "18"
-#           # Removed cache parameter for now
-
-#       # Caching pnpm modules
-#       - name: Cache pnpm modules
-#         uses: actions/cache@v2
-#         with:
-#           path: ~/.pnpm-store
-#           key: ${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}
-#           restore-keys: |
-#             ${{ runner.os }}-pnpm-
-
-#       - name: Install pnpm
-#         run: npm install -g pnpm@8.6.10
-
-#       - name: Install dependencies
-#         run: pnpm install --no-frozen-lockfile
-
-#       - name: Build Next.js
-#         run: pnpm run build
-
-#       - name: Print current directory
-#         run: pwd
-
-#       # - name: Add EC2 to known hosts
-#       #   run: ssh-keyscan ${{ secrets.EC2_HOST }} >> ~/.ssh/known_hosts
-
-#       # - name: Deploy to EC2
-#       #   uses: appleboy/ssh-action@master
-#       #   with:
-#       #     host: ${{ secrets.HOST }}
-#       #     username: ${{ secrets.USERNAME }}
-#       #     key: ${{ secrets.PRIVATE_KEY }}
-#       #     port: 22
-#       #     script: |
-#       #       # Disable strict host key checking for this session
-#       #       echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config
-
-#       #       # Navigate to your deployment directory or create one
-#       #       mkdir -p /var/www/oneflow
-#       #       # Sync the Next.js build output to EC2
-#       #       # rsync -avz .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
-
-#       #       scp -r .next/ ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/var/www/oneflow/
-
-#       - name: Set up SSH key
-#         env:
-#           PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
-#         run: |
-#           echo "$PRIVATE_KEY" > private_key.pem
-#           chmod 600 private_key.pem
-#           eval $(ssh-agent -s)
-#           ssh-add private_key.pem
-
-#       # - name: Disable strict host key checking
-#       #   run: |
-#       #     echo -e "Host *\n\tStrictHostKeyChecking no\n\n" >> ~/.ssh/config
-
-#       - name: Disable strict host key checking
-#         run: |
-#           mkdir -p ~/.ssh
-#           echo "Host *" >> ~/.ssh/config
-#           echo "  StrictHostKeyChecking no" >> ~/.ssh/config
-
-#       - name: Deploy to EC2 using scp
-#         run: |
-#           ls -al
-#           ls .next
-#           scp -r -i private_key.pem .next/* ${{ secrets.USERNAME }}@${{ secrets.HOST }}:/home/ubuntu/one-flow/
-
-#       - name: Restart PM2 process on EC2
-#         run: |
-#           ssh -i private_key.pem ${{ secrets.USERNAME }}@${{ secrets.HOST }} "pm2 restart oneflow-app"
+    - name: Deploy using ssh
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.HOST }}
+        username: ${{ secrets.USERNAME }}
+        key: ${{ secrets.PRIVATE_KEY }}
+        port: 22
+        script: |
+          cd /home/ubuntu/one-flow
+          git reset --hard HEAD
+          git pull origin main
+          git status
+          pnpm install --no-frozen-lockfile
+          pnpm run build
+          pm2 restart backend
