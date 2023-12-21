@@ -278,7 +278,9 @@ export default function RequestDetails({ id }) {
                     </div>
                     <div className="row mb-2">
                       <div className="col-sm-6">
-                        <p className="details-label mb-0">Requested time</p>
+                        <p className="details-label mb-0">
+                          Requested arrival window
+                        </p>
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value">

@@ -75,6 +75,7 @@ export default function CustomerDetails({ customer, refetch }) {
           <h1 id="offcanvasRightLabel" className="fw-normal mb-1">
             Customer details
           </h1>
+          <p className="mb-0">{customer.companyName}</p>
         </div>
         <button
           type="button"
@@ -255,7 +256,7 @@ export default function CustomerDetails({ customer, refetch }) {
                     <tbody>
                       {requests.map((request) => (
                         <tr key={request.id}>
-                          <th>
+                          <td>
                             <Link
                               href={
                                 ROUTES.request +
@@ -279,7 +280,7 @@ export default function CustomerDetails({ customer, refetch }) {
                                 {request.isPaid ? "Paid" : "Unpaid"}
                               </p>
                             )}
-                          </th>
+                          </td>
                           <td>
                             <p className="table-text text-dark">
                               $
@@ -295,7 +296,7 @@ export default function CustomerDetails({ customer, refetch }) {
                             )}
                           </td>
                           {customer.isNetPaymentTermRequired && (
-                            <div>
+                            <td>
                               <p className="table-text fs-6">
                                 <a
                                   href="#"
@@ -318,7 +319,7 @@ export default function CustomerDetails({ customer, refetch }) {
                                   Mark unpaid
                                 </a>
                               </p>
-                            </div>
+                            </td>
                           )}
                         </tr>
                       ))}
