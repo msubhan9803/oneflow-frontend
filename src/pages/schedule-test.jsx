@@ -562,7 +562,7 @@ function ScheduleTestForm() {
                       </option>
                     ))}
                   </select>
-                  <label htmlFor="st_serviceRequestTime">Preferred time</label>
+                  <label htmlFor="st_serviceRequestTime">Arrival Window</label>
                   <span className="invalid-feedback">{formik.errors.time}</span>
                 </div>
               </div>
