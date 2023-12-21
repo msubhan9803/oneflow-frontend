@@ -38,7 +38,7 @@ import {
   createSubmitFunction,
   formatDate,
   formatDateToMMDDYYYY,
-  isWithin48Hours,
+  isWithinRushFeeLimit,
   sum,
 } from "@/lib/utils";
 import clsx from "clsx";
@@ -314,7 +314,7 @@ function ScheduleTestForm() {
   const cost_summary = {
     backflowTestFee:
       (backendCalculations?.ratePerBackflowTest || 0) * formik.values.quantity,
-    rushFee: isWithin48Hours(
+    rushFee: isWithinRushFeeLimit(
       formik.values.date || new Date(Date.now() + 100000000000)
     )
       ? settings?.rushFee
