@@ -57,7 +57,7 @@ const userSchema = z.object({
  */
 export default function useUserDetails(id, authHeaders, options = {}) {
   return useQuery(
-    ["user-details", authHeaders],
+    ["user-details", id, authHeaders],
     () =>
       axios
         .get(`${BACKEND_URL}/v1/users/getUserById/${id}`, {
