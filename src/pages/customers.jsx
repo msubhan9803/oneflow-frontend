@@ -18,9 +18,7 @@ import useUsers from "@/lib/users/useUsers";
 import useVerifyUser from "@/lib/users/useVerifyUser";
 import { camelCaseToRegularCase, capitalize } from "@/lib/utils";
 import axios from "axios";
-import clsx from "clsx";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
@@ -51,6 +49,7 @@ export default function Customers() {
     sortBy,
     searchTerm: debouncedSearchTerm,
     filters,
+    limit: 25,
   });
 
   const authHeaders = useAuthHeaders();
