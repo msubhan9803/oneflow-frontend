@@ -337,6 +337,23 @@ function ScheduleTestForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formik.values]);
 
+  /**
+   * Handles the auto-fill event.
+   *
+   * @param {InputEvent} event - The event object.
+   */
+  const handleAutoFill = (event) => {
+    if (event.target.checked) {
+      formik.setFieldValue("contact_name", user.fullName ?? "");
+      formik.setFieldValue("phone", user.phoneNumber ?? "");
+      formik.setFieldValue("email_address", user.email ?? "");
+    } else {
+      formik.setFieldValue("contact_name", "");
+      formik.setFieldValue("phone", "");
+      formik.setFieldValue("email_address", "");
+    }
+  };
+
   return (
     <form
       id="scheduleTestForm"
@@ -354,7 +371,7 @@ function ScheduleTestForm() {
             </div>
             {/* PRIMARY CONTACT NAME  */}
             <div className="row d-flex">
-              <div className="col-sm-4 col-12 mb-4">
+              <div className="col-sm-4 col-12">
                 <div className="form-floating">
                   <input
                     type="text"
@@ -378,7 +395,7 @@ function ScheduleTestForm() {
                 </div>
               </div>
               {/* PHONE */}
-              <div className="col-sm-4 col-12 mb-4">
+              <div className="col-sm-4 col-12">
                 <div className="form-floating mb-4">
                   <ReactInputMask
                     mask={"(999) 999-9999"}
@@ -428,6 +445,23 @@ function ScheduleTestForm() {
                     {formik.errors.email_address}
                   </span>
                 </div>
+              </div>
+              {/* Site Survey Checkbox */}
+              <div class="ms-3 form-check">
+                <input
+                  type="checkbox"
+                  id="autoFill"
+                  className="form-check-input"
+                  style={{ width: "1.25rem", height: "1.25rem" }}
+                  onChange={handleAutoFill}
+                />
+
+                <label
+                  className="form-check-label fs-6 fw-light ms-2 text-gray-800"
+                  htmlFor="autoFill"
+                >
+                  Autofill contact details
+                </label>
               </div>
             </div>
           </div>
@@ -616,7 +650,7 @@ function ScheduleTestForm() {
 
                   <label
                     className="form-check-label fs-6 fw-light ms-2 text-gray-800"
-                    for="isSiteSurvey"
+                    htmlFor="isSiteSurvey"
                   >
                     I don&apos;t have any reports or knowledge of the no. of
                     backflows at this jobsite. This is for a site survey.
