@@ -22,6 +22,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
       serial_no: "",
       make: "",
       model: "",
+      size: "",
       device_location: "",
       test_status: "",
       details: "",
@@ -31,6 +32,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
       serial_no: requiredStringSchema,
       make: requiredStringSchema,
       model: requiredStringSchema,
+      size: requiredStringSchema,
       device_location: requiredStringSchema,
       test_status: requiredStringSchema,
       details: Yup.string(),
@@ -42,6 +44,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
           details: values.details,
           make: values.make,
           model: values.model,
+          size: values.size,
           serialNumber: values.serial_no,
           deviceLocation: values.device_location,
           reportRef: reportId,
@@ -116,7 +119,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
               </div>
               {/* DEVICE MAKE & MODEL */}
               <div className="row">
-                <div className="col-sm-6">
+                <div className="col-sm-4">
                   <div className="form-floating mb-4">
                     <input
                       type="text"
@@ -132,7 +135,7 @@ export default function AddTestModal({ reportId, onSuccess }) {
                     </span>
                   </div>
                 </div>
-                <div className="col-sm-6">
+                <div className="col-sm-4">
                   <div className="form-floating mb-4">
                     <input
                       type="text"
@@ -145,6 +148,22 @@ export default function AddTestModal({ reportId, onSuccess }) {
                     <label htmlFor="rnt_Model">Model</label>
                     <span className="invalid-feedback">
                       {formik.errors.model}
+                    </span>
+                  </div>
+                </div>
+                <div className="col-sm-4">
+                  <div className="form-floating mb-4">
+                    <input
+                      type="text"
+                      name="Device - size"
+                      className={formControlClassName("form-control", "size")}
+                      id="rnt_Size"
+                      placeholder="Size"
+                      {...formik.getFieldProps("size")}
+                    />
+                    <label htmlFor="rnt_Size">Size</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.size}
                     </span>
                   </div>
                 </div>
@@ -219,7 +238,10 @@ export default function AddTestModal({ reportId, onSuccess }) {
                       "snapshots"
                     )}
                     onChange={(files) =>
-                      formik.setFieldValue("snapshots", Array.from(files).concat(formik.values.snapshots))
+                      formik.setFieldValue(
+                        "snapshots",
+                        Array.from(files).concat(formik.values.snapshots)
+                      )
                     }
                     // fileList={formik.values.snapshots}
                   />

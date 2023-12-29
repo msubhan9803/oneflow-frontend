@@ -374,7 +374,7 @@ export default function ReportDetails() {
                             {/* MAKE + MODEL */}
                             <div className="d-flex flex-column">
                               <span className="acc-type-text">
-                                Make &amp; Model
+                                Make ∙ Model ∙ Size
                               </span>
                               <span>{backflow.makeModel}</span>
                             </div>
