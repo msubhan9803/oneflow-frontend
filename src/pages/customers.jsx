@@ -236,7 +236,7 @@ export default function Customers() {
                                 onClick={() => setSelectedCustomer(customer)}
                                 id={"details-" + customer.id}
                               >
-                                {customer.fullName}{" "}
+                                {customer.companyName || customer.fullName}
                               </a>
                               <span className="acc-type-text">
                                 {USER_ACCOUNT_TYPES[customer.accountType]}{" "}

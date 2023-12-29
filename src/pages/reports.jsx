@@ -175,7 +175,8 @@ export default function Reports() {
               href={getDetailsRoute(report)}
               className="fs-4 mb-0 text-dark"
             >
-              {report.jobsiteRef?.createdByUser?.fullName}
+              {report.jobsiteRef?.createdByUser?.companyName ||
+                report.jobsiteRef?.createdByUser?.fullName}
             </Link>
             <span className="acc-type-text">
               {

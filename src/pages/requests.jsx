@@ -127,7 +127,7 @@ export default function Requests() {
       <td>
         <div className="d-flex flex-column">
           <span className="fs-4 mb-0 text-dark">
-            {request.primaryContactName}
+            {request.createdByUser.companyName || request.primaryContactName}
           </span>
           <Link
             href={ROUTES.request + "/" + request.serviceConfirmationNumber}
