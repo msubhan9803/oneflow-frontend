@@ -22,24 +22,26 @@ export default function ShareReportModal({ report }) {
 
   const { data: settings } = useAllSettings();
 
+  const REQUIRED_STRING_SCHEMA = Yup.string().required(FIELD_REQUIRED_MESSAGE);
+
   const formik = useFormik({
     initialValues: {
       subject: "",
       message: "",
-      sendTo: [],
+      sendTo: {},
       ccList: [],
       files: [],
     },
     validationSchema: Yup.object().shape({
-      subject: Yup.string().required(FIELD_REQUIRED_MESSAGE),
-      message: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+      subject: REQUIRED_STRING_SCHEMA,
       sendTo: Yup.object().shape({
-        label: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+        label: REQUIRED_STRING_SCHEMA,
         value: Yup.object().shape({
-          nameOfOrganization: Yup.string().required(FIELD_REQUIRED_MESSAGE),
-          organizationEmail: Yup.string().required(FIELD_REQUIRED_MESSAGE),
+          nameOfOrganization: REQUIRED_STRING_SCHEMA,
+          organizationEmail: REQUIRED_STRING_SCHEMA,
         }),
       }),
+      message: Yup.string(),
       // ccList: Yup.array()
       //   .required(FIELD_REQUIRED_MESSAGE)
       //   .min(1, FIELD_REQUIRED_MESSAGE),
@@ -84,7 +86,8 @@ export default function ShareReportModal({ report }) {
 
   useEffect(() => {
     if (formik.values.sendTo.value) {
-      const { nameOfOrganization, organizationEmail } = formik.values.sendTo.value;
+      const { nameOfOrganization, organizationEmail } =
+        formik.values.sendTo.value;
       const filtered = settings?.organizationsList.filter(
         (org) =>
           `${org.nameOfOrganization} - ${org.organizationEmail}` !==
@@ -187,12 +190,18 @@ export default function ShareReportModal({ report }) {
                 <p
                   className={clsx(
                     "invalid-feedback",
-                    formik.errors.sendTo && formik.touched.sendTo
+                    (formik.errors.sendTo?.value?.nameOfOrganization ||
+                      formik.errors.sendTo?.value?.organizationEmail ||
+                      formik.errors.sendTo?.label) &&
+                      formik.touched.sendTo
                       ? "d-block"
                       : "d-none"
                   )}
                 >
-                  {formik.errors.sendTo}
+                  {(formik.errors.sendTo?.value?.nameOfOrganization ||
+                    formik.errors.sendTo?.value?.organizationEmail ||
+                    formik.errors.sendTo?.label) &&
+                    FIELD_REQUIRED_MESSAGE}
                 </p>
               </div>
               {/* End Send To Select */}
