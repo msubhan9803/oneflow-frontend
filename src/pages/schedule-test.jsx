@@ -107,6 +107,108 @@ function ScheduleTestForm() {
   const elements = useElements();
   const authHeaders = useAuthHeaders();
 
+  /**
+   * @type {{title: string, questions: {label: string, valueKey: string, options: {}}[]}}
+   */
+  const ACCESSIBILITY_QUESTIONS = [
+    {
+      title: "Accessibility details",
+      questions: [
+        {
+          label: "Any locked backflows?",
+          valueKey: "anyLockedBackflows",
+          options: YES_NO_ANSWERS,
+          schema: yesNoSchema,
+        },
+        {
+          label: "Any backflows requiring onsite staff to access?",
+          valueKey: "anyLockedBackflowRequiringOnsiteStaff",
+          options: YES_NO_ANSWERS,
+          schema: yesNoSchema,
+        },
+        {
+          label: "Are you testing a fire line?",
+          valueKey: "isFireLineTest",
+          options: YES_NO_ANSWERS,
+          schema: yesNoSchema,
+        },
+        {
+          label: "Is there an alarm?",
+          valueKey: "isTestMode",
+          options: YES_NO_ANSWERS,
+          schema: Yup.string().test(
+            "required",
+            FIELD_REQUIRED_MESSAGE,
+            (value, context) =>
+              context.parent.isFireLineTest !== YES_NO_ANSWERS.yes ||
+              value === YES_NO_ANSWERS.yes ||
+              value === YES_NO_ANSWERS.no ||
+              value === YES_NO_ANSWERS.not_sure
+          ),
+          show: (values) => values.isFireLineTest === YES_NO_ANSWERS.yes,
+        },
+        {
+          label: "Do you know how to put it into test mode?",
+          valueKey: "fireAlarmTestMode",
+          options: YES_NO_ANSWERS,
+          schema: Yup.string().test(
+            "required",
+            FIELD_REQUIRED_MESSAGE,
+            (value, context) =>
+              context.parent.isFireLineTest !== YES_NO_ANSWERS.yes ||
+              value === YES_NO_ANSWERS.yes ||
+              value === YES_NO_ANSWERS.no ||
+              value === YES_NO_ANSWERS.not_sure
+          ),
+
+          show: (values) => values.isFireLineTest === YES_NO_ANSWERS.yes,
+        },
+      ],
+    },
+  ];
+
+  const questionsToInitialValues = (questionGroups) => {
+    const questions = questionGroups
+      .map((questionGroup) => questionGroup.questions)
+      .flat();
+
+    return questions.reduce(
+      (acc, question) => ({
+        ...acc,
+        [question.valueKey]: "",
+      }),
+      {}
+    );
+  };
+
+  const questionsToSchemas = (questionGroups) => {
+    const questions = questionGroups
+      .map((questionGroup) => questionGroup.questions)
+      .flat();
+
+    return questions.reduce(
+      (acc, question) => ({
+        ...acc,
+        [question.valueKey]: question.schema,
+      }),
+      {}
+    );
+  };
+
+  const questionsToAnswers = (questionGroups, values) => {
+    const questions = questionGroups
+      .map((questionGroup) => questionGroup.questions)
+      .flat();
+
+    return questions.reduce(
+      (acc, question) => ({
+        ...acc,
+        [question.valueKey]: values[question.valueKey],
+      }),
+      {}
+    );
+  };
+
   const formik = useFormik({
     validateOnChange: false,
     initialValues: {
@@ -120,11 +222,9 @@ function ScheduleTestForm() {
       isSiteSurvey: false,
       report: null,
       new_installation: "",
-      locked_backflows: "",
-      backflows_inside_building: "",
-      backflows_requiring_staff: "",
-      fire_alarm: "",
-      fire_alarm_test_mode: "",
+      ...questionsToInitialValues(ACCESSIBILITY_QUESTIONS),
+      fire_alarm_consent: false,
+      accessibility: "",
       additional_instructions: "",
       country: "",
       zip_code: "",
@@ -156,11 +256,14 @@ function ScheduleTestForm() {
         [YES_NO_ANSWERS.yes, YES_NO_ANSWERS.no],
         FIELD_REQUIRED_MESSAGE
       ),
-      locked_backflows: yesNoSchema,
-      backflows_inside_building: yesNoSchema,
-      backflows_requiring_staff: yesNoSchema,
-      fire_alarm: yesNoSchema,
-      fire_alarm_test_mode: yesNoSchema,
+      ...questionsToSchemas(ACCESSIBILITY_QUESTIONS),
+      fire_alarm_consent: Yup.bool().test(
+        "required",
+        FIELD_REQUIRED_MESSAGE,
+        (value, context) => {
+          return context.parent.isFireLineTest !== "yes" || value === true;
+        }
+      ),
       additional_instructions: Yup.string(),
       terms_and_conditions: Yup.bool()
         .oneOf([true], "You must accept the terms and conditions")
@@ -251,12 +354,7 @@ function ScheduleTestForm() {
             numberOfBackflows: values.quantity,
             newInstallationOrReplacement:
               values.new_installation === YES_NO_ANSWERS.yes,
-            anyLockedBackflows: values.locked_backflows,
-            anyBackflowInsideBuilding: values.backflows_inside_building,
-            anyLockedBackflowRequiringOnsiteStaff:
-              values.backflows_requiring_staff,
-            isAlarm: values.fire_alarm,
-            isTestMode: values.fire_alarm_test_mode,
+            questions: questionsToAnswers(ACCESSIBILITY_QUESTIONS, values),
             isSiteSurvey: values.isSiteSurvey,
             additionalInstructions: values.additional_instructions,
             file: values.report,
@@ -353,6 +451,8 @@ function ScheduleTestForm() {
       formik.setFieldValue("email_address", "");
     }
   };
+
+  console.log(formik.errors.fire_alarm_consent);
 
   return (
     <form
@@ -758,39 +858,61 @@ function ScheduleTestForm() {
                 {/* End Form Check */}
               </div>
             </div>
-            <span className="divider-start text-dark h3 fw-light mb-4 py-3">
-              Accessibility details
-            </span>
-            {/* ACCESSIBILITY QUESTIONS */}
-            <Question
-              label="Any locked backflows?"
-              valueKey="locked_backflows"
-              formik={formik}
-            />
-            <Question
-              label="Any backflows inside the building?"
-              valueKey="backflows_inside_building"
-              formik={formik}
-            />
-            <Question
-              label="Any locked backflows requiring onsite staff to access?"
-              valueKey="backflows_requiring_staff"
-              formik={formik}
-            />
+            {ACCESSIBILITY_QUESTIONS.map(({ title, questions }) => (
+              <>
+                <span className="divider-start text-dark h3 fw-light mb-4 py-3">
+                  {title}
+                </span>
+                {questions.map(
+                  ({ label, valueKey, show }) =>
+                    (!show || show?.(formik.values)) && (
+                      <Question
+                        key={valueKey}
+                        label={label}
+                        valueKey={valueKey}
+                        formik={formik}
+                      />
+                    )
+                )}
+              </>
+            ))}
 
-            <span className="divider-start text-dark h3 fw-light mb-4 py-3">
-              If testing fireline
-            </span>
-            <Question
-              label="Is there an alarm?"
-              valueKey="fire_alarm"
-              formik={formik}
-            />
-            <Question
-              label="Do you know how to put it into test mode?"
-              valueKey="fire_alarm_test_mode"
-              formik={formik}
-            />
+            {formik.values.isFireLineTest === "yes" && (
+              <div className="col-12">
+                <div className="form-check mb-3">
+                  <input
+                    type="checkbox"
+                    id="st_termsConditions"
+                    className={clsx(
+                      "form-check-input",
+                      formik.errors.fire_alarm_consent &&
+                        formik.touched.fire_alarm_consent &&
+                        "is-invalid"
+                    )}
+                    value={formik.values.fire_alarm_consent}
+                    onChange={(event) =>
+                      formik.setFieldValue(
+                        "fire_alarm_consent",
+                        event.target.checked
+                      )
+                    }
+                  />
+                  <label
+                    className="form-check-label fs-5 fw-light"
+                    htmlFor="st_termsConditions"
+                  >
+                    I understand that the fire line needs to be placed in test
+                    mode for a minimum of 4 hours starting at the beginning of
+                    the arrival window. I am responsible for any alarms that are
+                    triggered and I have already called my alarm company to have
+                    them place the fire line in test mode.
+                  </label>
+                  <div className="invalid-feedback">
+                    {formik.errors.fire_alarm_consent}
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* ACCESSIBILITY QUESTIONS */}
             <span className="divider-start text-dark h3 fw-light mb-4 py-3">
