@@ -480,7 +480,7 @@ export default function RequestDetails({ id }) {
                       <div>
                         <p className="details-label mb-0">Rush/emergency fee</p>
                         <span className="text-small text-uppercase">
-                          The service request date is less than 48 Hours
+                          The service request date is less than 36 Hours
                         </span>
                       </div>
                       {/* Right: Fees */}

@@ -1059,7 +1059,7 @@ function ScheduleTestForm() {
                   <p className="mb-0 text-dark">Additional fee</p>
                   {isDateWithinRushFeeLimit && (
                     <p className="fw-lighter mb-0">
-                      The service request date is less than 48 Hours
+                      The service request date is less than 36 hours
                     </p>
                   )}
                   {isTimeOutOfWorkingHours && (
