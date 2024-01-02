@@ -11,9 +11,9 @@ export default function useAddExtraTests() {
      * a mutator function to update request
      * @param {string} id
      */
-    ([id, numberOfTests]) =>
+    ({ id, numberOfTests, extraCost }) =>
       axios.post(
-        `${BACKEND_URL}/v1/scheduledTests/addExtraTest?scheduledTestId=${id}&numberOfExtraBackflows=${numberOfTests}`,
+        `${BACKEND_URL}/v1/scheduledTests/addExtraTest?scheduledTestId=${id}&numberOfExtraBackflows=${numberOfTests}&extraCost=${extraCost}`,
         null,
         {
           headers: authHeaders,

@@ -1,4 +1,6 @@
+import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import useAddExtraTests from "@/lib/tests/useAddExtraTests";
+import clsx from "clsx";
 import { useState } from "react";
 import { toast } from "react-toastify";
 
@@ -6,6 +8,15 @@ const MAX_TESTS = 50;
 
 export default function AddTestsModal({ refetchRequest, id }) {
   const { mutate: addExtraTests, isLoading } = useAddExtraTests();
+
+  // const isLoading = false;
+  // const addExtraTests = console?.log;
+
+  const [showCustomExtraCost, setShowCustomExtraCost] = useState(false);
+
+  const [customExtraCost, setCustomExtraCost] = useState("");
+
+  const [customExtraCostErr, setCustomExtraCostErr] = useState("");
 
   const [number, setNumber] = useState(1);
 
@@ -17,17 +28,38 @@ export default function AddTestsModal({ refetchRequest, id }) {
   };
 
   const handleClick = () => {
-    addExtraTests([id, Math.max(1, Math.min(MAX_TESTS, number))], {
-      onSuccess: () => {
-        toast.success("Charge successful");
-        document.querySelector("#close-add-test-modal").click();
-        setNumber(1);
-        refetchRequest();
+    if (showCustomExtraCost) {
+      let error = "";
+
+      if (!Number(customExtraCost)) error = "Must be a number";
+
+      if (!customExtraCost) error = FIELD_REQUIRED_MESSAGE;
+
+      setCustomExtraCostErr(error);
+
+      if (error) return;
+    }
+
+    addExtraTests(
+      {
+        id,
+        numberOfTests: showCustomExtraCost
+          ? 0
+          : Math.max(1, Math.min(MAX_TESTS, number)),
+        extraCost: showCustomExtraCost ? customExtraCost : 0,
       },
-      onError: () => {
-        toast.error("Charge failed");
-      },
-    });
+      {
+        onSuccess: () => {
+          toast.success("Charge successful");
+          document.querySelector("#close-add-test-modal").click();
+          setNumber(1);
+          refetchRequest();
+        },
+        onError: () => {
+          toast.error("Charge failed");
+        },
+      }
+    );
   };
 
   return (
@@ -44,16 +76,22 @@ export default function AddTestsModal({ refetchRequest, id }) {
         className="modal-dialog modal-dialog-centered modal-sm mx-auto"
         role="document"
       >
-        <div className="modal-content text-center">
-          <div className="pt-4">
+        <div className="modal-content">
+          <div className="pt-4 text-center">
             <h2 className="fs-1 fw-normal text-center">Additional tests</h2>
             <p>
               The customer will be charged immediately <br /> for additional
               tests. Proceed anyway?
             </p>
           </div>
-          <div className="modal-body">
-            <div className="quantity-counter">
+          <div className="modal-body tw-flex tw-flex-col tw-gap-4">
+            <div
+              className={clsx(
+                "quantity-counter",
+                showCustomExtraCost &&
+                  "tw-opacity-50 tw-pointer-events-none tw-transition-opacity"
+              )}
+            >
               <div className="js-quantity-counter row align-items-start">
                 <div className="col text-start">
                   <span className="d-block small">No. of backflows</span>
@@ -69,7 +107,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
                 {/* End Col */}
                 <div className="col-auto">
                   <a
-                    className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle"
+                    className="js-minus btn btn-outline-secondary btn-xs btn-icon rounded-circle me-1"
                     href="#"
                     onClick={decreaseNumber}
                   >
@@ -87,6 +125,35 @@ export default function AddTestsModal({ refetchRequest, id }) {
               </div>
               {/* End Row */}
             </div>
+            <label className="col tw-self-start tw-text-start tw-pl-2">
+              <input
+                type="checkbox"
+                onChange={(event) => {
+                  setShowCustomExtraCost(event.target.checked);
+                }}
+                checked={showCustomExtraCost}
+              ></input>
+              <span className="ms-2">Custom price?</span>
+            </label>
+            {showCustomExtraCost && (
+              <div className="form-floating">
+                <input
+                  placeholder="Custom Extra Cost"
+                  className={clsx(
+                    "toggle-password form-control form-control-lg",
+                    customExtraCostErr && "is-invalid"
+                  )}
+                  name="extraCost"
+                  id="extraCost"
+                  value={customExtraCost}
+                  onChange={(event) => {
+                    setCustomExtraCost(event.target.value);
+                  }}
+                />
+                <label htmlFor="extraCost">Custom Extra Cost</label>
+                <span className="invalid-feedback">{customExtraCostErr}</span>
+              </div>
+            )}
           </div>
           <div className="modal-footer justify-content-center p-3">
             <button
