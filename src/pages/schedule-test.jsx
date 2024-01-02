@@ -1056,7 +1056,7 @@ function ScheduleTestForm() {
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
                 <div>
-                  <p className="mb-0 text-dark">Additional fee</p>
+                  <p className="mb-0 text-dark">Additional fees</p>
                   {isDateWithinRushFeeLimit && (
                     <p className="fw-lighter mb-0">
                       The service request date is less than 36 hours
