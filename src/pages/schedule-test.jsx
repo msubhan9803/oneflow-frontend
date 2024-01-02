@@ -39,6 +39,7 @@ import {
   formatDate,
   formatDateToMMDDYYYY,
   isWithinRushFeeLimit,
+  isWithinWorkingHours,
   sum,
 } from "@/lib/utils";
 import clsx from "clsx";
@@ -56,6 +57,7 @@ import useTimeSlots from "@/lib/settings/useTimeSlots";
 import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
+import Tooltip from "@/components/shared/Tooltip";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -404,19 +406,22 @@ function ScheduleTestForm() {
 
   const {
     data: { ratePerBackflowTest: tripFeeCost },
-    isLoading: isLoadingTripFeeCost,
   } = useBackendCalculations(formik.values.jobsite, 1);
 
   const creditPoints = user?.creditPoint || 0;
 
+  const isTimeOutOfWorkingHours =
+    formik.values.time && !isWithinWorkingHours(formik.values.time);
+
+  const isDateWithinRushFeeLimit =
+    formik.values.date && isWithinRushFeeLimit(formik.values.date);
+
+  const doesRushFeeApply = isTimeOutOfWorkingHours || isDateWithinRushFeeLimit;
+
   const cost_summary = {
     backflowTestFee:
       (backendCalculations?.ratePerBackflowTest || 0) * formik.values.quantity,
-    rushFee: isWithinRushFeeLimit(
-      formik.values.date || new Date(Date.now() + 100000000000)
-    )
-      ? settings?.rushFee
-      : 0,
+    rushFee: Number(doesRushFeeApply) * settings?.rushFee ?? 0,
     tax: 0,
     serviceFee: 0,
   };
@@ -451,8 +456,6 @@ function ScheduleTestForm() {
       formik.setFieldValue("email_address", "");
     }
   };
-
-  console.log(formik.errors.fire_alarm_consent);
 
   return (
     <form
@@ -1021,55 +1024,6 @@ function ScheduleTestForm() {
                   />
                   <span className="invalid-feedback">{formik.errors.cvc}</span>
                 </div>
-                {/* <div className="col-sm-6 col-12 mb-4">
-                  <div className="form-floating">
-                    <select
-                      type="text"
-                      name="country"
-                      className={clsx(
-                        "form-control",
-                        formik.errors.country &&
-                          formik.touched.country &&
-                          "is-invalid"
-                      )}
-                      placeholder="Country"
-                      {...formik.getFieldProps("country")}
-                    >
-                      <option value="" disabled>
-                        Select country
-                      </option>
-                      {countries?.map((country) => (
-                        <option key={country.key} value={country.label}>
-                          {country.label}
-                        </option>
-                      ))}
-                    </select>
-                    <label htmlFor="st_primaryContact">Country</label>
-                    <span className="invalid-feedback">
-                      {formik.errors.country}
-                    </span>
-                  </div>
-                </div>
-                <div className="form-floating col-sm-6 col-12 mb-4">
-                  <div className="form-floating">
-                    <input
-                      type="text"
-                      name="zip_code"
-                      className={clsx(
-                        "form-control",
-                        formik.errors.zip_code &&
-                          formik.touched.zip_code &&
-                          "is-invalid"
-                      )}
-                      placeholder="Zip code"
-                      {...formik.getFieldProps("zip_code")}
-                    />
-                    <label htmlFor="st_primaryContact">Zip code</label>
-                    <span className="invalid-feedback">
-                      {formik.errors.zip_code}
-                    </span>
-                  </div>
-                </div> */}
               </div>
             )}
             <span className="divider-start text-dark h3 fw-light mb-4 py-3">
@@ -1102,13 +1056,44 @@ function ScheduleTestForm() {
               <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                 {/* Left: Fee desciption */}
                 <div>
-                  <p className="mb-0 text-dark">Rush/emergency fee</p>
-                  <span className="fw-lighter">
-                    The service request date is less than 48 Hours
-                  </span>
+                  <p className="mb-0 text-dark">Additional fee</p>
+                  {isDateWithinRushFeeLimit && (
+                    <p className="fw-lighter mb-0">
+                      The service request date is less than 48 Hours
+                    </p>
+                  )}
+                  {isTimeOutOfWorkingHours && (
+                    <p className="fw-lighter">
+                      The service window is before/after company hours (7AM -
+                      5PM)
+                    </p>
+                  )}
                 </div>
                 {/* Right: Fees */}
                 <div>
+                  <Tooltip
+                    text={
+                      <div>
+                        <p className="fw-lighter mb-0">
+                          Rush/emergency fee: $
+                          {(isDateWithinRushFeeLimit
+                            ? cost_summary.rushFee
+                            : 0
+                          ).toFixed(2)}
+                        </p>
+                        <p className="fw-lighter mb-0">
+                          before/after hours fee: $
+                          {(isDateWithinRushFeeLimit
+                            ? 0
+                            : cost_summary.rushFee
+                          ).toFixed(2)}
+                        </p>
+                      </div>
+                    }
+                    className="tw-cursor-pointer"
+                  >
+                    <i className="bi bi-question-circle me-1"></i>
+                  </Tooltip>
                   <span className="fs-3 text-dark fee">
                     ${cost_summary.rushFee.toFixed(2)}
                   </span>

@@ -251,3 +251,40 @@ export function createSubmitFunction(formik) {
 
   return handleSubmit;
 }
+
+/**
+ * Checks if the given arrival window is within the working hours of 7 AM to 5 PM.
+ *
+ * @param {string} window - The arrival window in the format "HH:MM AM/PM - HH:MM AM/PM".
+ * @returns {boolean} Returns true if the entire window is within working hours, false otherwise.
+ */
+export function isWithinWorkingHours(window) {
+  const workingHoursStart = 7 * 60; // 7 AM in minutes
+  const workingHoursEnd = 17 * 60; // 5 PM in minutes
+
+  const [start, end] = window
+    .split(" - ")
+    .map((time) => convertToMinutes(time));
+
+  return start >= workingHoursStart && end <= workingHoursEnd;
+}
+
+/**
+ * Converts time in "HH:MM AM/PM" format to minutes since midnight.
+ *
+ * @param {string} timeStr - The time string in "HH:MM AM/PM" format.
+ * @returns {number} The number of minutes since midnight.
+ */
+function convertToMinutes(timeStr) {
+  const [time, modifier] = timeStr.split(" ");
+  let [hours, minutes] = time.split(":").map(Number);
+
+  if (hours === 12) {
+    hours = 0;
+  }
+  if (modifier === "PM") {
+    hours += 12;
+  }
+
+  return hours * 60 + minutes;
+}
