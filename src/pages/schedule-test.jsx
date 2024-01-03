@@ -203,7 +203,7 @@ function ScheduleTestForm() {
       try {
         let paymentMethod, paymentIntent, data;
 
-        if (!user.isNetPaymentTermRequired) {
+        if (!user.isNetPaymentTermRequired && total > 0) {
           data = (
             await axios.post(
               `${BACKEND_URL}/v1/scheduledTests/createPaymentIntent?total=${encodeURIComponent(

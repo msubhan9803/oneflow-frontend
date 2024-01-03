@@ -49,10 +49,10 @@ export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
 export const BACKEND_URL =
-  // process.env.NODE_ENV === "development"
-  // ? "http://localhost:4000/api"
-  // : "https://one-flow-api.vercel.app";
-  "https://app.oneflowbackflow.com/api";
+  process.env.NODE_ENV === "development"
+    ? "http://localhost:4000/api"
+    : "https://app.oneflowbackflow.com/api";
+// "https://app.oneflowbackflow.com/api";
 
 export const SUPPORT_EMAIL = "service@oneflowbackflow.com";
 
@@ -73,10 +73,16 @@ export const YES_NO_ANSWERS = {
   not_sure: "not_sure",
 };
 
+const stripeTestKey =
+  "pk_test_51NkLIdA1EMChZuc9J51iXrRrDTN9ErNiKPrcTupENjGHPQ1QkOhi97Nsbf8esX2RYqf9pKnjuNuSKTU1mocrXaPa00r8C4uBCf";
+
+const stripeLiveKey =
+  "pk_live_51NkLIdA1EMChZuc9tRVGY2LOOneKqFPRdMixtP2msB5hFOPFXhgNCiPo35rb0OIyYPjo1s7uiOY6ropPUEjeauQD00JXBuSqZy";
+
 // export const stripePublishableKey =
 //   "pk_test_51NkLIdA1EMChZuc9J51iXrRrDTN9ErNiKPrcTupENjGHPQ1QkOhi97Nsbf8esX2RYqf9pKnjuNuSKTU1mocrXaPa00r8C4uBCf";
 export const stripePublishableKey =
-  "pk_live_51NkLIdA1EMChZuc9tRVGY2LOOneKqFPRdMixtP2msB5hFOPFXhgNCiPo35rb0OIyYPjo1s7uiOY6ropPUEjeauQD00JXBuSqZy";
+  process.env.NODE_ENV === "development" ? stripeTestKey : stripeLiveKey;
 
 export const PAYMENT_TERMS_VALUES = {
   net20: 20,
