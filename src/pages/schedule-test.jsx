@@ -157,13 +157,13 @@ function ScheduleTestForm() {
             "required",
             FIELD_REQUIRED_MESSAGE,
             (value, context) =>
-              context.parent.isFireLineTest !== YES_NO_ANSWERS.yes ||
+              context.parent.isTestMode !== YES_NO_ANSWERS.yes ||
               value === YES_NO_ANSWERS.yes ||
               value === YES_NO_ANSWERS.no ||
               value === YES_NO_ANSWERS.not_sure
           ),
 
-          show: (values) => values.isFireLineTest === YES_NO_ANSWERS.yes,
+          show: (values) => values.isTestMode === YES_NO_ANSWERS.yes,
         },
       ],
     },
@@ -263,7 +263,7 @@ function ScheduleTestForm() {
         "required",
         FIELD_REQUIRED_MESSAGE,
         (value, context) => {
-          return context.parent.isFireLineTest !== "yes" || value === true;
+          return context.parent.isTestMode !== "yes" || value === true;
         }
       ),
       additional_instructions: Yup.string(),
@@ -880,7 +880,7 @@ function ScheduleTestForm() {
               </>
             ))}
 
-            {formik.values.isFireLineTest === "yes" && (
+            {formik.values.isTestMode === YES_NO_ANSWERS.yes && (
               <div className="col-12">
                 <div className="form-check mb-3">
                   <input
