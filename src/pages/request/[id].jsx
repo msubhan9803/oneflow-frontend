@@ -347,7 +347,6 @@ export default function RequestDetails({ id }) {
                     Accessibility details
                   </span>
                   <div>
-                    {/* LOCKED BACKFLOWS? */}
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">
@@ -362,20 +361,6 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
-                    {/* LOCKED BACKFLOWS? */}
-                    <div className="row mb-2">
-                      <div className="col-sm-6">
-                        <p className="details-label mb-0">
-                          Any locked backflow(s) inside the building?
-                        </p>
-                      </div>
-                      <div className="col-sm-6">
-                        <p className="details-value text-capitalize">
-                          {snakeToRegularCase(request?.anyLockedBackflows)}
-                        </p>
-                      </div>
-                    </div>
-                    {/* LOCKED BACKFLOWS? */}
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">
@@ -392,22 +377,29 @@ export default function RequestDetails({ id }) {
                       </div>
                     </div>
                   </div>
-                  <span className="divider-start text-dark h3 fw-light mb-4 py-3">
-                    If testing fireline
-                  </span>
                   <div>
-                    {/* LOCKED BACKFLOWS? */}
+                    <div className="row mb-2">
+                      <div className="col-sm-6">
+                        <p className="details-label mb-0">
+                          Are you testing a fire line?
+                        </p>
+                      </div>
+                      <div className="col-sm-6">
+                        <p className="details-value text-capitalize">
+                          {snakeToRegularCase(request?.isFireLineTest) || "N/A"}
+                        </p>
+                      </div>
+                    </div>
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">Is there an alarm?</p>
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {snakeToRegularCase(request?.isAlarm)}
+                          {snakeToRegularCase(request?.isAlarm) || "N/A"}
                         </p>
                       </div>
                     </div>
-                    {/* LOCKED BACKFLOWS? */}
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">

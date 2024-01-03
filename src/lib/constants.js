@@ -48,10 +48,11 @@ export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
-export const BACKEND_URL =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:4000/api"
-    : "https://app.oneflowbackflow.com/api";
+const RUNNING_DEV_SERVER = false;
+
+export const BACKEND_URL = RUNNING_DEV_SERVER
+  ? "http://localhost:4000/api"
+  : "https://app.oneflowbackflow.com/api";
 // "https://app.oneflowbackflow.com/api";
 
 export const SUPPORT_EMAIL = "service@oneflowbackflow.com";
@@ -81,8 +82,9 @@ const stripeLiveKey =
 
 // export const stripePublishableKey =
 //   "pk_test_51NkLIdA1EMChZuc9J51iXrRrDTN9ErNiKPrcTupENjGHPQ1QkOhi97Nsbf8esX2RYqf9pKnjuNuSKTU1mocrXaPa00r8C4uBCf";
-export const stripePublishableKey =
-  process.env.NODE_ENV === "development" ? stripeTestKey : stripeLiveKey;
+export const stripePublishableKey = RUNNING_DEV_SERVER
+  ? stripeTestKey
+  : stripeLiveKey;
 
 export const PAYMENT_TERMS_VALUES = {
   net20: 20,

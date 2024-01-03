@@ -136,7 +136,7 @@ function ScheduleTestForm() {
         },
         {
           label: "Is there an alarm?",
-          valueKey: "isTestMode",
+          valueKey: "isAlarm",
           options: YES_NO_ANSWERS,
           schema: Yup.string().test(
             "required",
@@ -151,19 +151,19 @@ function ScheduleTestForm() {
         },
         {
           label: "Do you know how to put it into test mode?",
-          valueKey: "fireAlarmTestMode",
+          valueKey: "isTestMode",
           options: YES_NO_ANSWERS,
           schema: Yup.string().test(
             "required",
             FIELD_REQUIRED_MESSAGE,
             (value, context) =>
-              context.parent.isTestMode !== YES_NO_ANSWERS.yes ||
+              context.parent.isAlarm !== YES_NO_ANSWERS.yes ||
               value === YES_NO_ANSWERS.yes ||
               value === YES_NO_ANSWERS.no ||
               value === YES_NO_ANSWERS.not_sure
           ),
 
-          show: (values) => values.isTestMode === YES_NO_ANSWERS.yes,
+          show: (values) => values.isAlarm === YES_NO_ANSWERS.yes,
         },
       ],
     },
@@ -263,7 +263,7 @@ function ScheduleTestForm() {
         "required",
         FIELD_REQUIRED_MESSAGE,
         (value, context) => {
-          return context.parent.isTestMode !== "yes" || value === true;
+          return context.parent.isAlarm !== "yes" || value === true;
         }
       ),
       additional_instructions: Yup.string(),
@@ -881,7 +881,7 @@ function ScheduleTestForm() {
               </>
             ))}
 
-            {formik.values.isTestMode === YES_NO_ANSWERS.yes && (
+            {formik.values.isAlarm === YES_NO_ANSWERS.yes && (
               <div className="col-12">
                 <div className="form-check mb-3">
                   <input
