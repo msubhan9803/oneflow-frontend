@@ -606,7 +606,7 @@ function ScheduleTestForm() {
                       placeholder="Jobsite"
                       options={jobsites?.results?.map((jobsite) => ({
                         label: jobsite.name,
-                        value: jobsite._id,
+                        value: jobsite.id,
                       }))}
                       styles={{
                         control: () => ({
