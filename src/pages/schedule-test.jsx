@@ -358,7 +358,7 @@ function ScheduleTestForm() {
             numberOfBackflows: values.quantity,
             newInstallationOrReplacement:
               values.new_installation === YES_NO_ANSWERS.yes,
-            questions: questionsToAnswers(ACCESSIBILITY_QUESTIONS, values),
+            ...questionsToAnswers(ACCESSIBILITY_QUESTIONS, values),
             fireAlarmConsent: values.fire_alarm_consent,
             isSiteSurvey: values.isSiteSurvey,
             additionalInstructions: values.additional_instructions,
