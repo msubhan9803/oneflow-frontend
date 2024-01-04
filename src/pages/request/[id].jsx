@@ -411,6 +411,18 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
+                    <div className="row mb-2">
+                      <div className="col-sm-6">
+                        <p className="details-label mb-0">
+                          Fire alarm disclaimer
+                        </p>
+                      </div>
+                      <div className="col-sm-6">
+                        <p className="details-value text-capitalize">
+                          {request?.fireAlarmConsent ? "Acknowledged" : "N/A"}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                   <span className="divider-start text-dark h3 fw-light mb-4 py-3" />
                   <div>
