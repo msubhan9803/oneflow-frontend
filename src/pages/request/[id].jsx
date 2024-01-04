@@ -288,6 +288,32 @@ export default function RequestDetails({ id }) {
                         </p>
                       </div>
                     </div>
+                    {request?.confirmedDate && (
+                      <div className="row mb-2">
+                        <div className="col-sm-6">
+                          <p className="details-label mb-0">Confirmed date</p>
+                        </div>
+                        <div className="col-sm-6">
+                          <p className="details-value">
+                            {formatDate(request?.confirmedDate)}
+                          </p>
+                        </div>
+                      </div>
+                    )}
+                    {request?.confirmedArrivalTime && (
+                      <div className="row mb-2">
+                        <div className="col-sm-6">
+                          <p className="details-label mb-0">
+                            Confirmed arrival time
+                          </p>
+                        </div>
+                        <div className="col-sm-6">
+                          <p className="details-value">
+                            {request?.confirmedArrivalTime}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">No. of backflows</p>
