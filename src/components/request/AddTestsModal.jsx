@@ -44,7 +44,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
       {
         id,
         numberOfTests: showCustomExtraCost
-          ? 0
+          ? 1
           : Math.max(1, Math.min(MAX_TESTS, number)),
         extraCost: showCustomExtraCost ? customExtraCost : 0,
       },
