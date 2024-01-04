@@ -355,9 +355,8 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {snakeToRegularCase(
-                            request?.anyBackflowInsideBuilding
-                          )}
+                          {snakeToRegularCase(request?.anyLockedBackflows) ||
+                            "N/A"}
                         </p>
                       </div>
                     </div>
@@ -372,7 +371,7 @@ export default function RequestDetails({ id }) {
                         <p className="details-value text-capitalize">
                           {snakeToRegularCase(
                             request?.anyLockedBackflowRequiringOnsiteStaff
-                          )}
+                          ) || "N/A"}
                         </p>
                       </div>
                     </div>
@@ -408,7 +407,7 @@ export default function RequestDetails({ id }) {
                       </div>
                       <div className="col-sm-6">
                         <p className="details-value text-capitalize">
-                          {snakeToRegularCase(request?.isTestMode)}
+                          {snakeToRegularCase(request?.isTestMode) || "N/A"}
                         </p>
                       </div>
                     </div>
