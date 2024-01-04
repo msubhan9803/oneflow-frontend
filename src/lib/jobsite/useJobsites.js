@@ -82,7 +82,7 @@ export default function useJobsites({
       initialData: {
         results: [],
         page: 1,
-        limit: 10,
+        limit,
         totalPages: 0,
         totalResults: 0,
       },

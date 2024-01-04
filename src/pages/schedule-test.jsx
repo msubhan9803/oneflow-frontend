@@ -28,6 +28,7 @@ import Flatpickr from "react-flatpickr";
 import ReactInputMask from "react-input-mask";
 import DashboardLayout from "@/components/layout/dashboard";
 import LoadingScreen from "@/components/shared/LoadingScreenScheduleTest";
+import Select from "react-select";
 
 // lib
 import axios from "axios";
@@ -40,6 +41,7 @@ import {
   formatDateToMMDDYYYY,
   isWithinRushFeeLimit,
   isWithinWorkingHours,
+  omit,
   sum,
 } from "@/lib/utils";
 import clsx from "clsx";
@@ -93,7 +95,7 @@ function ScheduleTestForm() {
     .oneOf(Object.keys(YES_NO_ANSWERS), requiredStringSchema)
     .required(FIELD_REQUIRED_MESSAGE);
   const { data: jobsites } = useJobsites({
-    limit: 20,
+    limit: 500,
     populate: "county",
   });
   const { data: timeSlots } = useTimeSlots();
@@ -217,7 +219,7 @@ function ScheduleTestForm() {
       contact_name: "",
       phone: "",
       email_address: "",
-      jobsite: "",
+      jobsite: null,
       date: "",
       time: "",
       quantity: 0,
@@ -244,7 +246,7 @@ function ScheduleTestForm() {
       email_address: Yup.string()
         .email("Invalid email.")
         .required(FIELD_REQUIRED_MESSAGE),
-      jobsite: requiredStringSchema,
+      jobsite: Yup.object().required(FIELD_REQUIRED_MESSAGE),
       date: Yup.date()
         .required(FIELD_REQUIRED_MESSAGE)
         .min(new Date(), "Date must be today or in the future."),
@@ -347,7 +349,7 @@ function ScheduleTestForm() {
           {
             ...cost_summary,
             remainingCredit: getRemainingCredit(),
-            jobsiteId: values.jobsite,
+            jobsiteId: values.jobsite.value,
             primaryContactName: values.contact_name,
             phoneNumber: values.phone,
             email: values.email_address,
@@ -403,11 +405,14 @@ function ScheduleTestForm() {
     data: backendCalculations,
     isLoading: isLoadingBackendCalculations,
     isFetching: isFetchingBackendCalculations,
-  } = useBackendCalculations(formik.values.jobsite, formik.values.quantity);
+  } = useBackendCalculations(
+    formik.values.jobsite?.value,
+    formik.values.quantity
+  );
 
   const {
     data: { ratePerBackflowTest: tripFeeCost },
-  } = useBackendCalculations(formik.values.jobsite, 1);
+  } = useBackendCalculations(formik.values.jobsite?.value, 1);
 
   const creditPoints = user?.creditPoint || 0;
 
@@ -581,33 +586,61 @@ function ScheduleTestForm() {
               <span className="section-number me-3 bg-soft-primary p-3">2</span>
               <p className="fs-2 mb-0 text-dark fw-normal">Service details</p>
             </div>
-            <div className="row">
-              <div className="col-12 mb-4">
-                <div className="form-floating">
-                  <select
-                    name="Jobsite"
-                    className={clsx(
-                      "form-select jobsite-select",
-                      formik.errors.jobsite &&
-                        formik.touched.jobsite &&
-                        "is-invalid"
-                    )}
-                    id="st_selectJobsite"
-                    {...formik.getFieldProps("jobsite")}
+            <div className="row mb-4">
+              <div className="">
+                <div className="tom-select-custom">
+                  {/* <label
+                    htmlFor="sr_selectEmails"
+                    className="text-intro text-uppercase text-dark mb-2"
                   >
-                    <option disabled value="">
-                      Select a jobsite
-                    </option>
-                    {jobsites.results?.map((jobsite) => (
-                      <option key={jobsite.id} value={jobsite.id}>
-                        {jobsite.name}
-                      </option>
-                    ))}
-                  </select>
-                  <label htmlFor="st_selectJobsite">Jobsite</label>
-                  <span className="invalid-feedback">
+                    Jobsite
+                  </label> */}
+                  <label className="d-flex">
+                    <Select
+                      className={clsx(
+                        "form-control",
+                        formik.touched.jobsite &&
+                          formik.errors.jobsite &&
+                          "is-invalid"
+                      )}
+                      placeholder="Jobsite"
+                      options={jobsites?.results?.map((jobsite) => ({
+                        label: jobsite.name,
+                        value: jobsite._id,
+                      }))}
+                      styles={{
+                        control: () => ({
+                          display: "flex",
+                          backgroundColor: "transparent",
+                          border: "none !important",
+                          outline: "none !important",
+                          ":focus": {},
+                        }),
+                        container: (base, state) => ({
+                          ...base,
+                          borderColor: state.isFocused ? "#25b300" : undefined,
+                        }),
+                        menu: (base, state) => ({
+                          ...base,
+                          transform: "translateX(-15px)",
+                        }),
+                      }}
+                      onChange={(value) =>
+                        formik.setFieldValue("jobsite", value)
+                      }
+                      {...omit(formik.getFieldProps("jobsite"), ["onChange"])}
+                    />
+                  </label>
+                  <p
+                    className={clsx(
+                      "invalid-feedback",
+                      formik.errors.jobsite && formik.touched.jobsite
+                        ? "d-block"
+                        : "d-none"
+                    )}
+                  >
                     {formik.errors.jobsite}
-                  </span>
+                  </p>
                 </div>
                 <div className="mt-2 text-end">
                   <Link
