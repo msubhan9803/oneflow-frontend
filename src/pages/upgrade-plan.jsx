@@ -17,6 +17,7 @@ import { useRouter } from "next/router";
 import { useState } from "react";
 import useAuth from "@/lib/hooks/useAuth";
 import useJobsites from "@/lib/jobsite/useJobsites";
+import clsx from "clsx";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -189,9 +190,11 @@ export default function UpgradePlan() {
                             ${subscription?.price}
                           </span>
                           <br />
-                          {subscription.name === SUBSCRIPTION_TYPES.free
-                            ? <span>&nbsp;</span>
-                            :  <span>per year</span>}
+                          {subscription.name === SUBSCRIPTION_TYPES.free ? (
+                            <span>&nbsp;</span>
+                          ) : (
+                            <span>per year</span>
+                          )}
                         </p>
                         {/* Renew Button */}
                         {isSubscriptionRenewable(subscription.id) && (
@@ -241,11 +244,14 @@ export default function UpgradePlan() {
                         </p>
                         {subscription.featuresList?.map((feature, index) => (
                           <div
-                            className="d-flex mb-2"
+                            className={clsx(
+                              "d-flex mb-2",
+                              index === 0 ? "tw-font-medium" : "fw-light"
+                            )}
                             key={`features-${subscription.name}-${index}`}
                           >
                             <i className="bi bi-check-circle me-2 text-primary" />{" "}
-                            <span className="fw-light">{feature}</span>
+                            <span>{feature}</span>
                           </div>
                         ))}
                       </div>
