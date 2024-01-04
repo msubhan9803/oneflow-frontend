@@ -341,7 +341,7 @@ export default function ReportDetails() {
                       <tr>
                         {[
                           { header: "Serial no.", key: "serialNumber" },
-                          { header: "Device info", key: "makeModel" },
+                          { header: "Device info", key: "makeModelSize" },
                           { header: "Location", key: "deviceLocation" },
                           { header: "Created", key: "createdAt" },
                           { header: "Snapshots", key: "snapshotsLength" },
@@ -376,7 +376,7 @@ export default function ReportDetails() {
                               <span className="acc-type-text">
                                 Make ∙ Model ∙ Size
                               </span>
-                              <span>{backflow.makeModel}</span>
+                              <span>{backflow.makeModelSize}</span>
                             </div>
                           </td>
                           <td>

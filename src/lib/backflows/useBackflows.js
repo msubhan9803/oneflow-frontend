@@ -32,7 +32,7 @@ import useAuthHeaders from "../hooks/useAuthHeaders";
  * @property {string} updatedAt - The date and time when the result was last updated.
  * @property {number} __v - The version number.
  * @property {number} snapshotsLength - The number of snapshots associated with the result.
- * @property {string} makeModel - A combined string of make and model (e.g., "FEBCO - 6725s").
+ * @property {string} makeModelSize - A combined string of make and model (e.g., "FEBCO - 6725s").
  */
 
 /**

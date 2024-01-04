@@ -70,7 +70,7 @@ export default function Backflows({ jobsiteId }) {
                     },
                     {
                       header: "Device info",
-                      key: "makeModel",
+                      key: "makeModelSize",
                     },
                     {
                       header: "Location",
@@ -115,7 +115,7 @@ export default function Backflows({ jobsiteId }) {
                       {/* MAKE + MODEL */}
                       <div className="d-flex flex-column">
                         <span className="acc-type-text">Make &amp; Model</span>
-                        <span>{backflow.makeModel}</span>
+                        <span>{backflow.makeModelSize}</span>
                       </div>
                     </td>
                     <td>
