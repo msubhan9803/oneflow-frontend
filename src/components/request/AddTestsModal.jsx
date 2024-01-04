@@ -138,7 +138,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
             {showCustomExtraCost && (
               <div className="form-floating">
                 <input
-                  placeholder="Custom Extra Cost"
+                  placeholder="Enter Custom Amount"
                   className={clsx(
                     "toggle-password form-control form-control-lg",
                     customExtraCostErr && "is-invalid"
@@ -150,7 +150,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
                     setCustomExtraCost(event.target.value);
                   }}
                 />
-                <label htmlFor="extraCost">Custom Extra Cost</label>
+                <label htmlFor="extraCost">Enter Custom Amount</label>
                 <span className="invalid-feedback">{customExtraCostErr}</span>
               </div>
             )}
