@@ -1117,9 +1117,9 @@ function ScheduleTestForm() {
                         </p>
                         <p className="fw-lighter mb-0">
                           before/after hours fee: $
-                          {(isDateWithinRushFeeLimit
-                            ? 0
-                            : cost_summary.rushFee
+                          {(isTimeOutOfWorkingHours
+                            ? cost_summary.rushFee
+                            : 0
                           ).toFixed(2)}
                         </p>
                       </div>
