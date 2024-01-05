@@ -295,7 +295,7 @@ export default function RequestDetails({ id }) {
                         </div>
                         <div className="col-sm-6">
                           <p className="details-value">
-                            {formatDate(request?.confirmedDate)}
+                            {request?.confirmedDate=='N/A' ? 'N/A':formatDate(request?.confirmedDate)}
                           </p>
                         </div>
                       </div>
