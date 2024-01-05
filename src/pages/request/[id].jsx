@@ -376,7 +376,7 @@ export default function RequestDetails({ id }) {
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">
-                          Any locked backflow(s)?
+                          Any locked backflows?
                         </p>
                       </div>
                       <div className="col-sm-6">
@@ -389,8 +389,7 @@ export default function RequestDetails({ id }) {
                     <div className="row mb-2">
                       <div className="col-sm-6">
                         <p className="details-label mb-0">
-                          Any locked backflow(s) requiring onsite staff to
-                          access?
+                          Any backflows requiring onsite staff to access?
                         </p>
                       </div>
                       <div className="col-sm-6">
@@ -507,7 +506,7 @@ export default function RequestDetails({ id }) {
                     <div className="d-flex flex-column flex-lg-row justify-content-sm-between mb-sm-2 mb-3">
                       {/* Left: Fee desciption */}
                       <div>
-                        <p className="details-label mb-0">Rush/emergency fee</p>
+                        <p className="details-label mb-0">Additional fees</p>
                         <span className="text-small text-uppercase">
                           The service request date is less than 36 Hours
                         </span>

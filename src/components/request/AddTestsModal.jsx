@@ -49,14 +49,14 @@ export default function AddTestsModal({ refetchRequest, id }) {
         extraCost: showCustomExtraCost ? customExtraCost : 0,
       },
       {
-        onSuccess: () => {
+        onSuccess: (response) => {
           toast.success("Charge successful");
           document.querySelector("#close-add-test-modal").click();
           setNumber(1);
           refetchRequest();
         },
-        onError: () => {
-          toast.error("Charge failed");
+        onError: (error) => {
+          toast.error(error.response?.data?.error);
         },
       }
     );
