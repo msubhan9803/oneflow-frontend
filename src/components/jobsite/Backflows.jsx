@@ -114,7 +114,7 @@ export default function Backflows({ jobsiteId }) {
                     <td>
                       {/* MAKE + MODEL */}
                       <div className="d-flex flex-column">
-                        <span className="acc-type-text">Make &amp; Model</span>
+                        <span className="acc-type-text"> Make ∙ Model ∙ Size</span>
                         <span>{backflow.makeModelSize}</span>
                       </div>
                     </td>
