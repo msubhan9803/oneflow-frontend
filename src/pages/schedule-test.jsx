@@ -934,7 +934,7 @@ function ScheduleTestForm() {
                 <div className="form-check mb-3">
                   <input
                     type="checkbox"
-                    id="st_termsConditions"
+                    id="fire_alarm_consent"
                     className={clsx(
                       "form-check-input",
                       formik.errors.fire_alarm_consent &&
@@ -951,7 +951,7 @@ function ScheduleTestForm() {
                   />
                   <label
                     className="form-check-label fs-5 fw-light"
-                    htmlFor="st_termsConditions"
+                    htmlFor="fire_alarm_consent"
                   >
                     I understand that the fire line needs to be placed in test
                     mode for a minimum of 4 hours starting at the beginning of
