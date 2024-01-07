@@ -6,7 +6,7 @@ import {
   LOGIN_PAGE_REDIRECT_TYPES,
 } from "@/lib/constants";
 import useAuth from "@/lib/hooks/useAuth";
-import "flatpickr/dist/themes/material_green.css";
+// import "flatpickr/dist/themes/material_green.css";
 import "@/styles/globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import { useRouter } from "next/router";

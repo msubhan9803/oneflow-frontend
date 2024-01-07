@@ -60,6 +60,7 @@ import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
 import Tooltip from "@/components/shared/Tooltip";
+import useLogActivity from "@/lib/activity-log/useLogActivity";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -110,6 +111,8 @@ function ScheduleTestForm() {
   const stripe = useStripe();
   const elements = useElements();
   const authHeaders = useAuthHeaders();
+
+  const { mutate: logActivity } = useLogActivity();
 
   /**
    * @type {{title: string, questions: {label: string, valueKey: string, options: {}}[]}}
@@ -339,7 +342,19 @@ function ScheduleTestForm() {
           paymentIntent = intent;
 
           if (error) {
+            logActivity({
+              createdByUser: user._id ?? user.id,
+              actionType: "payment_failed",
+              actionDetails: "Payment failed.",
+              actionDetailObject: {
+                error,
+                intent,
+                paymentMethod,
+                scheduleTestData: values,
+              },
+            });
             toast.error(error.message);
+            console.log("payment_error", error);
             setLoading(false);
             return;
           }
