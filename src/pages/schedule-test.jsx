@@ -112,7 +112,7 @@ function ScheduleTestForm() {
   const elements = useElements();
   const authHeaders = useAuthHeaders();
 
-  const { mutate: logActivity } = useLogActivity();
+  // const logActivity = useLogActivity();
 
   /**
    * @type {{title: string, questions: {label: string, valueKey: string, options: {}}[]}}
@@ -342,17 +342,24 @@ function ScheduleTestForm() {
           paymentIntent = intent;
 
           if (error) {
-            logActivity({
-              createdByUser: user._id ?? user.id,
-              actionType: "farm_created",
-              actionDetails: "Payment failed.",
-              actionDetailObject: {
-                error,
-                intent,
-                paymentMethod,
-                scheduleTestData: values,
-              },
-            });
+            await axios.post(
+              `${BACKEND_URL}/v1/activityLogs/createActivityLog`,
+              JSON.stringify({
+                createdByUser: user._id ?? user.id,
+                actionType: "scheduled_test_creation_error",
+                actionDetails: "Payment failed.",
+                actionDetailObject: {
+                  error,
+                  intent: intent || {},
+                  paymentMethod,
+                  scheduleTestData: values,
+                },
+              }),
+              {
+                headers: { ...authHeaders, "Content-Type": "application/json" },
+              }
+            );
+
             toast.error(error.message);
             console.log("payment_error", error);
             setLoading(false);
