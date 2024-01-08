@@ -344,7 +344,7 @@ function ScheduleTestForm() {
           if (error) {
             logActivity({
               createdByUser: user._id ?? user.id,
-              actionType: "farm_created",
+              actionType: "scheduled_test_creation_error",
               actionDetails: "Payment failed.",
               actionDetailObject: {
                 error,
