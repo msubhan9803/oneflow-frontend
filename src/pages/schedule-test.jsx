@@ -342,19 +342,6 @@ function ScheduleTestForm() {
           paymentIntent = intent;
 
           if (error) {
-<<<<<<< HEAD
-            logActivity({
-              createdByUser: user._id ?? user.id,
-              actionType: "scheduled_test_creation_error",
-              actionDetails: "Payment failed.",
-              actionDetailObject: {
-                error,
-                intent,
-                paymentMethod,
-                scheduleTestData: values,
-              },
-            });
-=======
             await axios.post(
               `${BACKEND_URL}/v1/activityLogs/createActivityLog`,
               JSON.stringify({
@@ -373,7 +360,6 @@ function ScheduleTestForm() {
               }
             );
 
->>>>>>> c2b4b9778aa3eafc6e400b7f406eeb0d77ee3540
             toast.error(error.message);
             console.log("payment_error", error);
             setLoading(false);
