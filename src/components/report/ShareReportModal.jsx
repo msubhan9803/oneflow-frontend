@@ -16,7 +16,6 @@ import useAllSettings from "@/lib/settings/useAllSettings";
  * @returns
  */
 export default function ShareReportModal({ report }) {
-  debugger;
   const { mutate: shareReport, isLoading } = useShareReport();
   const [ccListOptions, setCCListOptions] = useState([]);
 

@@ -30,6 +30,7 @@ import AttachFile from "@/components/report/AttachFile";
 import useNotes from "@/lib/jobsite/useNotes";
 import { useEffect } from "react";
 import Pagination from "@/components/shared/Pagination";
+import useReportLogs from "@/lib/reports/useReportLog";
 
 export default function ReportDetails() {
   const router = useRouter();
@@ -44,6 +45,14 @@ export default function ReportDetails() {
   const { data: notes, refetch: refetchNotes } = useNotes(
     report?.jobsiteRef?.id
   );
+
+  const [reportLogsPageIndex, setReportLogsPageIndex] = useState(1);
+
+  const {
+    data: reportLogs,
+    isLoading: isReportLogsLoading,
+    isFetching: isReportLogsFetching,
+  } = useReportLogs(router.query?.id, 1);
 
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
@@ -303,7 +312,7 @@ export default function ReportDetails() {
               </div>
             </div>
             {/* ACTIVE TABLE */}
-            <div className="card mb-7">
+            <div className="card mb-5">
               {/* Header */}
               <div className="card-header">
                 <div className="justify-content-between align-items-center d-flex gap-2">
@@ -490,6 +499,101 @@ export default function ReportDetails() {
             </div>
           </div>
         </div>
+
+        {role === "admin" && (
+          <div className="col-12 mb-7">
+            <div className="card of-br">
+              <div className="card-header">
+                <div className="d-flex align-items-center justify-content-between">
+                  <div className="d-flex align-items-center">
+                    <span className="fs-3 text-dark">Report log</span>
+                  </div>
+                </div>
+              </div>
+              {/* Header */}
+              <div className="card-body">
+                {/* COST DETAILS */}
+                <div className="row">
+                  {reportLogs?.results?.map((log) => (
+                    <div
+                      className="d-flex align-items-center justify-content-between mb-4"
+                      key={log.id}
+                    >
+                      <div className="d-flex flex-column">
+                        <span className="text-intro text-uppercase text-black">
+                          Report sent
+                        </span>
+                        <span className="fs-6 fw-light text-uppercase">
+                          Sent to:{" "}
+                          {log.sentTo
+                            .map((user) => user.value.organizationEmail)
+                            .join(", ")}
+                        </span>
+                        <span className="fs-6 fw-light text-uppercase">
+                          cc: {log.cc.map((user) => user.value).join(", ")}
+                        </span>
+                      </div>
+                      <div className="d-flex flex-column text-end">
+                        {role === "admin" && (
+                          <span className="text-intro text-uppercase text-black">
+                            {log?.createdByUser}
+                          </span>
+                        )}
+                        <span className="fs-6 fw-light text-uppercase">
+                          {formatDateWithTime(log.updatedAt)}
+                        </span>
+                        <ul className="d-flex flex-column text-small text-uppercase">
+                          {log.files.map((file) => (
+                            <Link href="#" key={file.fileKey} target="_blank">
+                              {file.fileKey}
+                            </Link>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="card-footer mb-0 pb-0">
+                  {/* Pagination */}
+                  <div
+                    id="noResultsMsg"
+                    className="text-center mt-2"
+                    style={{
+                      display: !reportLogs.results?.length ? "block" : "none",
+                      position: "relative",
+                      paddingTop:
+                        isReportLogsLoading || isReportLogsFetching
+                          ? "4rem"
+                          : 0,
+                      transition: "all 0.35s ease",
+                    }}
+                  >
+                    {isReportLogsLoading || isReportLogsFetching
+                      ? "Loading..."
+                      : "No reports found"}
+                    <LoadingScreen
+                      show={isReportLogsLoading || isReportLogsFetching}
+                      absolute
+                    />
+                  </div>
+                  <div className="tw-flex tw-flex-col tw-gap-2 tw-items-center sm:tw-flex-row sm:tw-justify-between">
+                    <span>
+                      Total Records: {JSON.stringify(reportLogs?.totalResults)}
+                    </span>
+                    <nav id="paginationNav" aria-label="Page navigation">
+                      <Pagination
+                        data={reportLogs}
+                        pageIndex={reportLogsPageIndex}
+                        setPageIndex={setReportLogsPageIndex}
+                      />
+                    </nav>
+                  </div>
+                  {/* End Pagination */}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       <AddTestModal reportId={report?.id} onSuccess={refetchBackflows} />

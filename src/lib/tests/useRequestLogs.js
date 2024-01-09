@@ -25,7 +25,7 @@ export default function useRequestLogs(id, type) {
   const authHeaders = useAuthHeaders();
 
   return useQuery(
-    ["schedule-test", id],
+    ["request-log", id],
     () =>
       axios
         .get(
