@@ -559,7 +559,7 @@ export default function ReportDetails() {
                     id="noResultsMsg"
                     className="text-center mt-2"
                     style={{
-                      display: !reportLogs.results?.length ? "block" : "none",
+                      display: !reportLogs?.results?.length ? "block" : "none",
                       position: "relative",
                       paddingTop:
                         isReportLogsLoading || isReportLogsFetching
