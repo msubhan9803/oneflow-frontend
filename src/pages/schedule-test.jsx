@@ -210,7 +210,7 @@ function ScheduleTestForm() {
     return questions.reduce(
       (acc, question) => ({
         ...acc,
-        [question.valueKey]: values[question.valueKey],
+        [question.valueKey]: values[question.valueKey] || "not_sure",
       }),
       {}
     );
@@ -340,7 +340,7 @@ function ScheduleTestForm() {
             });
 
           paymentIntent = intent;
-
+            
           if (error) {
             await axios.post(
               `${BACKEND_URL}/v1/activityLogs/createActivityLog`,
@@ -360,13 +360,14 @@ function ScheduleTestForm() {
               }
             );
 
+
             toast.error(error.message);
             console.log("payment_error", error);
             setLoading(false);
             return;
           }
         }
-
+        
         scheduleTest(
           {
             ...cost_summary,
