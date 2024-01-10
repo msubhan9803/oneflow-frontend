@@ -58,7 +58,7 @@ export default function ShareReportModal({ report ,refetch}) {
         },
         {
           onSuccess: () => {
-            toast.success("Report Sent");
+            toast.success("Report sent!");
             document.querySelector("#close-share-modal").click();
             formik.resetForm();
             refetch()
