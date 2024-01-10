@@ -68,7 +68,7 @@ export default function useReportLogs(id, pageIndex) {
     () =>
       axios
         .get(
-          `${BACKEND_URL}/v1/reportLogs/getAllReportLogs?reportId=${id}&page=${pageIndex}`,
+          `${BACKEND_URL}/v1/reportLogs/getReportLogById/${id}?page=${pageIndex}`,
           {
             headers: authHeaders,
           }

@@ -523,13 +523,13 @@ export default function ReportDetails() {
                         <span className="text-intro text-uppercase text-black">
                           Report sent
                         </span>
-                        <span className="fs-6 fw-light text-uppercase">
+                        <span className="text-small text-uppercase">
                           Sent to:{" "}
                           {log.sentTo
                             .map((user) => user.value.organizationEmail)
                             .join(", ")}
                         </span>
-                        <span className="fs-6 fw-light text-uppercase">
+                        <span className="text-small text-uppercase">
                           cc: {log.cc.map((user) => user.value).join(", ")}
                         </span>
                       </div>
