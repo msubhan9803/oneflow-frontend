@@ -8,6 +8,8 @@ import { FIELD_REQUIRED_MESSAGE } from "@/lib/constants";
 import { FileInput } from "../shared/form/FileInput";
 import useShareReport from "@/lib/reports/useShareReport";
 import useAllSettings from "@/lib/settings/useAllSettings";
+import useReportLogs from "@/lib/reports/useReportLog";
+import { toast } from "react-toastify";
 
 /**
  *
@@ -15,7 +17,7 @@ import useAllSettings from "@/lib/settings/useAllSettings";
  * @param {import("@/lib/reports/useReport").Report} props.report
  * @returns
  */
-export default function ShareReportModal({ report }) {
+export default function ShareReportModal({ report ,refetch}) {
   const { mutate: shareReport, isLoading } = useShareReport();
   const [ccListOptions, setCCListOptions] = useState([]);
 
@@ -56,8 +58,10 @@ export default function ShareReportModal({ report }) {
         },
         {
           onSuccess: () => {
+            toast.success("Report Sent");
             document.querySelector("#close-share-modal").click();
             formik.resetForm();
+            refetch()
           },
         }
       );

@@ -52,8 +52,9 @@ export default function ReportDetails() {
     data: reportLogs,
     isLoading: isReportLogsLoading,
     isFetching: isReportLogsFetching,
+    refetch 
   } = useReportLogs(router.query?.id, 1);
-
+  
   const [searchTerm, setSearchTerm] = useState("");
   const debouncedSearchTerm = useDebounce(searchTerm, 500);
 
@@ -603,7 +604,7 @@ export default function ReportDetails() {
         )}
         onSuccess={refetchBackflows}
       />
-      <ShareReportModal report={report} />
+      <ShareReportModal report={report} refetch={refetch}/>
       <UpdateStatusModal id={report?.id} onSuccess={refetchReport} />
       <CreateNote id={report?.jobsiteRef?.id} onSuccess={refetchNotes} />
       <AttachFile id={report?.id} onSuccess={refetchReport} />
