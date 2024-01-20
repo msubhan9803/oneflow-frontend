@@ -20,6 +20,10 @@ export default function AddTestsModal({ refetchRequest, id }) {
 
   const [number, setNumber] = useState(1);
 
+  const [reasonDescription, setReasonDescription] = useState("");
+
+  const [reasonDescriptionErr, setReasonDescriptionErr] = useState("");
+
   const increaseNumber = () => {
     setNumber((n) => Math.min(n + 1, MAX_TESTS));
   };
@@ -40,6 +44,13 @@ export default function AddTestsModal({ refetchRequest, id }) {
       if (error) return;
     }
 
+    if (!reasonDescription) {
+      setReasonDescriptionErr(FIELD_REQUIRED_MESSAGE);
+      return;
+    }
+
+    setReasonDescriptionErr("");
+
     addExtraTests(
       {
         id,
@@ -47,6 +58,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
           ? 1
           : Math.max(1, Math.min(MAX_TESTS, number)),
         extraCost: showCustomExtraCost ? customExtraCost : 0,
+        reasonDescription,
       },
       {
         onSuccess: (response) => {
@@ -78,10 +90,9 @@ export default function AddTestsModal({ refetchRequest, id }) {
       >
         <div className="modal-content">
           <div className="pt-4 text-center">
-            <h2 className="fs-1 fw-normal text-center">Additional tests</h2>
+            <h2 className="fs-1 fw-normal text-center">Additional fees</h2>
             <p>
-              The customer will be charged immediately <br /> for additional
-              tests. Proceed anyway?
+              The customer will be charged immediately. <br /> Proceed anyway?
             </p>
           </div>
           <div className="modal-body tw-flex tw-flex-col tw-gap-4">
@@ -138,7 +149,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
             {showCustomExtraCost && (
               <div className="form-floating">
                 <input
-                  placeholder="Enter Custom Amount"
+                  placeholder="Enter amount"
                   className={clsx(
                     "toggle-password form-control form-control-lg",
                     customExtraCostErr && "is-invalid"
@@ -150,10 +161,30 @@ export default function AddTestsModal({ refetchRequest, id }) {
                     setCustomExtraCost(event.target.value);
                   }}
                 />
-                <label htmlFor="extraCost">Enter Custom Amount</label>
+                <label htmlFor="extraCost">Enter amount</label>
                 <span className="invalid-feedback">{customExtraCostErr}</span>
               </div>
             )}
+            <div className="form-floating">
+              <input
+                placeholder="Reason for fees.."
+                className={clsx(
+                  "toggle-password form-control form-control-lg",
+                  reasonDescriptionErr && "is-invalid"
+                )}
+                name="extraCost"
+                id="extraCost"
+                value={reasonDescription}
+                onChange={(event) => {
+                  setReasonDescription(event.target.value.slice(0, 50));
+                }}
+              />
+              <label htmlFor="extraCost">Reason for fees..</label>
+              <span className="tw-absolute tw-right-1 tw-bottom-0 tw-ml-auto">
+                {reasonDescription.length}/50
+              </span>
+              <span className="invalid-feedback">{reasonDescriptionErr}</span>
+            </div>
           </div>
           <div className="modal-footer justify-content-center p-3">
             <button

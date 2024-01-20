@@ -171,8 +171,8 @@ export default function RequestDetails({ id }) {
                             data-bs-toggle="modal"
                             data-bs-target="#rd_addTestsModal"
                           >
-                            <i className="bi-plus-lg dropdown-item-icon" /> Add
-                            extra tests
+                            <i className="bi-plus-lg dropdown-item-icon" />{" "}
+                            {"Add extra fees"}
                           </a>
                           <a
                             className="dropdown-item"
@@ -295,7 +295,9 @@ export default function RequestDetails({ id }) {
                         </div>
                         <div className="col-sm-6">
                           <p className="details-value">
-                            {request?.confirmedDate=='N/A' ? 'N/A':formatDate(request?.confirmedDate)}
+                            {request?.confirmedDate == "N/A"
+                              ? "N/A"
+                              : formatDate(request?.confirmedDate)}
                           </p>
                         </div>
                       </div>

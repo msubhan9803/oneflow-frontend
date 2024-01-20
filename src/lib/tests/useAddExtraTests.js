@@ -13,7 +13,7 @@ export default function useAddExtraTests() {
      */
     ({ id, numberOfTests, extraCost }) =>
       axios.post(
-        `${BACKEND_URL}/v1/scheduledTests/addExtraTest?scheduledTestId=${id}&numberOfExtraBackflows=${numberOfTests}&extraCost=${extraCost}`,
+        `${BACKEND_URL}/v1/scheduledTests/addExtraTest?scheduledTestId=${id}&numberOfExtraBackflows=${numberOfTests}&extraCost=${extraCost}&reasonDescription=${reasonDescription}`,
         null,
         {
           headers: authHeaders,
