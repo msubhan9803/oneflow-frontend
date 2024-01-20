@@ -133,6 +133,10 @@ export default function CustomerDetails({ customer, refetch }) {
               {USER_ACCOUNT_TYPES[customer.accountType]}
             </p>
           </div>
+          <div className="col-sm-6 col-6">
+            <p className="mb-0">Credits</p>
+            <p className="mb-0 text-dark">${customer.creditPoint.toFixed(2)}</p>
+          </div>
         </div>
         <div className="row mb-3">
           <div className="col-sm-6 col-6">
@@ -147,7 +151,7 @@ export default function CustomerDetails({ customer, refetch }) {
         {customer.isNetPaymentTermRequired && (
           <div>
             <span className="divider-start text-dark h3 fw-light mb-4 pt-4">
-              Net details
+              Account details
             </span>
             <div className="row mb-3">
               <div className="col-sm-6 col-6">
