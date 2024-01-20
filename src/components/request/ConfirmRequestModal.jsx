@@ -247,8 +247,8 @@ export default function ConfirmRequestModal({ request, refetchRequest }) {
                   Start time...
                 </option>
                 {timeSlots?.map((slot) => (
-                  <option key={slot} value={slot}>
-                    {slot}
+                  <option key={slot} value={slot.split(" - ")[0]}>
+                    {slot.split(" - ")[0]}
                   </option>
                 ))}
               </select>
@@ -276,8 +276,8 @@ export default function ConfirmRequestModal({ request, refetchRequest }) {
                   End time...
                 </option>
                 {timeSlots?.map((slot) => (
-                  <option key={slot} value={slot}>
-                    {slot}
+                  <option key={slot} value={slot.split(" - ")[1]}>
+                    {slot.split(" - ")[1]}
                   </option>
                 ))}
               </select>
