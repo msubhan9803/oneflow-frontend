@@ -142,57 +142,56 @@ export default function NetTerms() {
                     </span>
                   </div>
                   {/* PHONE & EMAIL */}
-                  <div className="row">
-                    <div className="col-sm-6">
-                      <div className="form-floating mb-4">
-                        <ReactInputMask
-                          mask={"(999) 999-9999"}
-                          maskChar=" "
-                          {...formik.getFieldProps("phone")}
-                        >
-                          {(inputProps) => (
-                            <input
-                              type="tel"
-                              name="Phone"
-                              className={clsx(
-                                "form-control phone-mask",
-                                formik.errors.phone &&
-                                  formik.touched.phone &&
-                                  "is-invalid"
-                              )}
-                              id="phone"
-                              placeholder="Phone"
-                              {...inputProps}
-                            />
-                          )}
-                        </ReactInputMask>
-                        <label htmlFor="phone">Phone</label>
-                        <span className="invalid-feedback">
-                          {formik.errors.phone}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="col-sm-6">
-                      <div className="form-floating mb-4">
+                  <div className="form-floating mb-4">
+                    <ReactInputMask
+                      mask={"(999) 999-9999"}
+                      maskChar=" "
+                      {...formik.getFieldProps("phone")}
+                    >
+                      {(inputProps) => (
                         <input
-                          type="text"
-                          name="Email"
+                          type="tel"
+                          name="Phone"
                           className={clsx(
-                            "form-control",
-                            formik.errors.email_address &&
-                              formik.touched.email_address &&
+                            "form-control phone-mask",
+                            formik.errors.phone &&
+                              formik.touched.phone &&
                               "is-invalid"
                           )}
-                          id="of_email"
-                          placeholder="Email Address"
-                          {...formik.getFieldProps("email_address")}
+                          id="phone"
+                          placeholder="Phone"
+                          {...inputProps}
                         />
-                        <label htmlFor="of_email">Email address</label>
-                        <span className="invalid-feedback">
-                          {formik.errors.email_address}
-                        </span>
-                      </div>
-                    </div>
+                      )}
+                    </ReactInputMask>
+                    <label htmlFor="phone">Phone</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.phone}
+                    </span>
+                  </div>
+                  <div className="form-floating mb-4">
+                    <input
+                      type="text"
+                      name="Email"
+                      className={clsx(
+                        "form-control",
+                        formik.errors.email_address &&
+                          formik.touched.email_address &&
+                          "is-invalid"
+                      )}
+                      id="of_email"
+                      placeholder="Email Address"
+                      {...formik.getFieldProps("email_address")}
+                    />
+                    <label htmlFor="of_email">Email address</label>
+                    <span className="invalid-feedback">
+                      {formik.errors.email_address}
+                    </span>
+                    <p className="mt-2">
+                      We recommend that you use the email address of your
+                      billing department. Not the email address used to create
+                      your account.
+                    </p>
                   </div>
                   {/* PAYMENT TERMS */}
                   <div className="form-floating mb-4">
@@ -269,7 +268,7 @@ export default function NetTerms() {
               <div className="w-85 mx-auto">
                 <div className="row justify-content-between">
                   <small className="text-uppercase">
-                  © {new Date().getFullYear()} One Flow Backflow, ltd
+                    © {new Date().getFullYear()} One Flow Backflow, ltd
                   </small>
                 </div>
                 {/* End Row */}
