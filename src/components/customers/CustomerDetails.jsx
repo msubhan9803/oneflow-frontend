@@ -135,7 +135,9 @@ export default function CustomerDetails({ customer, refetch }) {
           </div>
           <div className="col-sm-6 col-6">
             <p className="mb-0">Credits</p>
-            <p className="mb-0 text-dark">${customer.creditPoint.toFixed(2)}</p>
+            <p className="mb-0 text-dark">
+              ${(customer.creditPoint ?? 0).toFixed(2)}
+            </p>
           </div>
         </div>
         <div className="row mb-3">
