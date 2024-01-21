@@ -165,7 +165,7 @@ export default function AddTestsModal({ refetchRequest, id }) {
                 <span className="invalid-feedback">{customExtraCostErr}</span>
               </div>
             )}
-            <div className="form-floating">
+            <div className="form-floating tw-pb-5">
               <input
                 placeholder="Reason for fees.."
                 className={clsx(
@@ -183,7 +183,9 @@ export default function AddTestsModal({ refetchRequest, id }) {
               <span className="tw-absolute tw-right-1 tw-bottom-0 tw-ml-auto">
                 {reasonDescription.length}/50
               </span>
-              <span className="invalid-feedback">{reasonDescriptionErr}</span>
+              <span className="invalid-feedback tw-h-0 tw-my-0">
+                {reasonDescriptionErr}
+              </span>
             </div>
           </div>
           <div className="modal-footer justify-content-center p-3">
