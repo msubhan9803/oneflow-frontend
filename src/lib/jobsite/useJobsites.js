@@ -6,7 +6,7 @@ import useAuth from "../hooks/useAuth";
 
 /**
  * Represents an individual job site.
- * @typedef {Object} JobSite
+ * @typedef {Object} Jobsite
  * @property {boolean} autoTestAnnually
  * @property {string} status
  * @property {string} name
@@ -24,8 +24,8 @@ import useAuth from "../hooks/useAuth";
 
 /**
  * Represents a collection of job sites with pagination information.
- * @typedef {Object} JobSiteCollection
- * @property {JobSite[]} results
+ * @typedef {Object} JobsiteCollection
+ * @property {Jobsite[]} results
  * @property {number} page
  * @property {number} limit
  * @property {number} totalPages
@@ -36,7 +36,7 @@ import useAuth from "../hooks/useAuth";
 
 /**
  * Custom hook to fetch job sites.
- * @returns {import("react-query").UseQueryResult<JobSiteCollection>}
+ * @returns {import("react-query").UseQueryResult<JobsiteCollection>}
  */
 export default function useJobsites({
   sortBy = {},

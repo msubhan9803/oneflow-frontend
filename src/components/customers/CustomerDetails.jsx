@@ -5,6 +5,8 @@ import {
   USER_ACCOUNT_TYPES,
 } from "@/lib/constants";
 import useAuthHeaders from "@/lib/hooks/useAuthHeaders";
+import useJobsitesByUserId from "@/lib/jobsite/useJobsiteByUserId";
+import useJobsites from "@/lib/jobsite/useJobsites";
 import useMarkPaid from "@/lib/tests/useMarkPaid";
 import useRequests from "@/lib/tests/useRequests";
 import { calculateTimeRemaining } from "@/lib/utils";
@@ -20,6 +22,8 @@ export default function CustomerDetails({ customer, refetch }) {
   let { data: requests, refetch: refetchDetails } = useRequests({
     id: customer.id,
   });
+
+  const { data: jobsites } = useJobsitesByUserId(customer.id);
 
   const { mutate: handleApproveNetTerms, isLoading: isVerifying } = useMutation(
     () =>
@@ -260,7 +264,7 @@ export default function CustomerDetails({ customer, refetch }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {requests.map((request) => (
+                      {requests?.map((request) => (
                         <tr key={request.id}>
                           <td>
                             <Link
@@ -329,6 +333,61 @@ export default function CustomerDetails({ customer, refetch }) {
                           )}
                         </tr>
                       ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* JOBSITE AND BILLING ADDRESS */}
+        <div>
+          <span className="divider-start text-dark h3 fw-light mb-4 pt-4">
+            Billing Details
+          </span>
+          <div className="row mb-3">
+            <div className="col-12">
+              <div>
+                <div className="table-responsive">
+                  <table className="table table-bordered table-nowrap">
+                    <thead>
+                      <tr>
+                        <th>Billing Address</th>
+                        <th>Jobsite</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {jobsites?.map((jobsite) => {
+                        const request = requests?.find(
+                          (request) => request.jobsiteId.id === jobsite.id
+                        );
+
+                        return (
+                          <tr key={jobsite.id}>
+                            <td>
+                              {request ? (
+                                <a
+                                  href={`${ROUTES.request}/${request.serviceConfirmationNumber}`}
+                                  className="order-no-text"
+                                >
+                                  of#
+                                  {request.serviceConfirmationNumber}
+                                </a>
+                              ) : (
+                                <span>N/A</span>
+                              )}
+                              <p className="table-text">
+                                {jobsite.billingAddress}
+                              </p>
+                            </td>
+                            <td>
+                              <p className="table-text text-dark">
+                                {jobsite.name}
+                              </p>
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
