@@ -598,6 +598,11 @@ export default function RequestDetails({ id }) {
                           <span className="text-intro text-uppercase text-black">
                             {log.logMessage}
                           </span>
+                          {log.reasonDescription && (
+                            <span className="fs-6 fw-light text-uppercase">
+                              Reason: {log.reasonDescription}
+                            </span>
+                          )}
                           <span className="fs-6 fw-light text-uppercase">
                             {log.logDescription}
                           </span>

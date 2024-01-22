@@ -8,6 +8,7 @@ const LogItemSchema = z.object({
   scheduledRequestRef: z.string(),
   logMessage: z.string(),
   logDescription: z.string().optional(),
+  reasonDescription: z.string().optional(),
   createdByUser: z.string().optional(),
   createdAt: z.string().datetime(), // Assuming the date-time format
   updatedAt: z.string().datetime(), // Assuming the date-time format
