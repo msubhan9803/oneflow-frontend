@@ -45,7 +45,6 @@ export default function RequestDetails({ id }) {
     request?.id,
     "id"
   );
-
   const { mutate: deleteTest } = useDeleteTest();
 
   const {
@@ -605,6 +604,12 @@ export default function RequestDetails({ id }) {
                           )}
                           <span className="fs-6 fw-light text-uppercase">
                             {log.logDescription}
+                          </span>
+                        </div>
+                        <div className="d-flex flex-column">
+                          
+                          <span className="fs-6 fw-light text-uppercase">
+                            Reason : {log?.reasonDescription}
                           </span>
                         </div>
                         <div className="d-flex flex-column text-end">

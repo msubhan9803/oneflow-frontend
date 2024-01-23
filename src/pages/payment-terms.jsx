@@ -187,11 +187,7 @@ export default function NetTerms() {
                     <span className="invalid-feedback">
                       {formik.errors.email_address}
                     </span>
-                    <p className="mt-2">
-                      We recommend that you use the email address of your
-                      billing department. Not the email address used to create
-                      your account.
-                    </p>
+                    <p class="mt-2 fw-light text-small text-uppercase"><i class="me-1 bi bi-exclamation-circle"></i>We recommend that you use the email address of your billing department. Not the email address used to create your account.</p>
                   </div>
                   {/* PAYMENT TERMS */}
                   <div className="form-floating mb-4">

@@ -6,6 +6,7 @@ import { z } from "zod";
 
 const LogItemSchema = z.object({
   scheduledRequestRef: z.string(),
+  reasonDescription: z.string().optional(),
   logMessage: z.string(),
   logDescription: z.string().optional(),
   reasonDescription: z.string().optional(),
