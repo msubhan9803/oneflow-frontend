@@ -606,12 +606,7 @@ export default function RequestDetails({ id }) {
                             {log.logDescription}
                           </span>
                         </div>
-                        <div className="d-flex flex-column">
-                          
-                          <span className="fs-6 fw-light text-uppercase">
-                            Reason : {log?.reasonDescription}
-                          </span>
-                        </div>
+                      
                         <div className="d-flex flex-column text-end">
                           {isAdmin && (
                             <span className="text-intro text-uppercase text-black">
