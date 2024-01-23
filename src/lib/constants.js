@@ -48,7 +48,7 @@ export const ADMIN_ONLY_ROUTES = [ROUTES.customers, ROUTES.admin_settings];
 
 export const FIELD_REQUIRED_MESSAGE = "Field required.";
 
-const RUNNING_DEV_SERVER = true && process.env.NODE_ENV === "development";
+const RUNNING_DEV_SERVER = false && process.env.NODE_ENV === "development";
 
 export const BACKEND_URL = RUNNING_DEV_SERVER
   ? "http://localhost:4000/api"
