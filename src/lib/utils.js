@@ -253,6 +253,39 @@ export function createSubmitFunction(formik) {
 }
 
 /**
+ * Checks if the given date is a weekend (Saturday or Sunday).
+ *
+ * @param {string | Date} date - The date to check. Can be a string or a Date object.
+ * @returns {boolean} - True if the date is a weekend, false otherwise or if the date is falsy.
+ */
+export function isWeekend(date) {
+  if (!date) {
+    return false;
+  }
+
+  let parsedDate;
+
+  if (typeof date === "string") {
+    parsedDate = new Date(date);
+    // Check if the string is an invalid date
+    if (isNaN(parsedDate.getTime())) {
+      return false;
+    }
+  } else {
+    parsedDate = date;
+  }
+
+  const dayOfWeek = parsedDate.getDay();
+  return dayOfWeek === 0 || dayOfWeek === 6; // 0 = Sunday, 6 = Saturday
+}
+
+// Example usage
+console.log(isWeekend("2024-01-20")); // true (Sunday)
+console.log(isWeekend(new Date("2024-01-19"))); // true (Saturday)
+console.log(isWeekend("invalid date string")); // false
+console.log(isWeekend(null)); // false
+
+/**
  * Checks if the given arrival window is within the working hours of 7 AM to 5 PM.
  *
  * @param {string} window - The arrival window in the format "HH:MM AM/PM - HH:MM AM/PM".

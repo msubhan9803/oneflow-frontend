@@ -39,6 +39,7 @@ import {
   createSubmitFunction,
   formatDate,
   formatDateToMMDDYYYY,
+  isWeekend,
   isWithinRushFeeLimit,
   isWithinWorkingHours,
   omit,
@@ -60,7 +61,6 @@ import useAllSettings from "@/lib/settings/useAllSettings";
 import useRequests from "@/lib/tests/useRequests";
 import useBackendCalculations from "@/lib/tests/useBackendCalculations";
 import Tooltip from "@/components/shared/Tooltip";
-import useLogActivity from "@/lib/activity-log/useLogActivity";
 
 const stripePromise = loadStripe(stripePublishableKey);
 
@@ -340,7 +340,7 @@ function ScheduleTestForm() {
             });
 
           paymentIntent = intent;
-            
+
           if (error) {
             await axios.post(
               `${BACKEND_URL}/v1/activityLogs/createActivityLog`,
@@ -360,14 +360,13 @@ function ScheduleTestForm() {
               }
             );
 
-
             toast.error(error.message);
             console.log("payment_error", error);
             setLoading(false);
             return;
           }
         }
-        
+
         scheduleTest(
           {
             ...cost_summary,
@@ -439,8 +438,11 @@ function ScheduleTestForm() {
 
   const creditPoints = user?.creditPoint || 0;
 
+  const isDateInWeekend = formik.values.date && isWeekend(formik.values.date);
+
   const isTimeOutOfWorkingHours =
-    formik.values.time && !isWithinWorkingHours(formik.values.time);
+    (formik.values.time && !isWithinWorkingHours(formik.values.time)) ||
+    isDateInWeekend;
 
   const isDateWithinRushFeeLimit =
     formik.values.date && isWithinRushFeeLimit(formik.values.date);
@@ -1121,8 +1123,9 @@ function ScheduleTestForm() {
                   )}
                   {isTimeOutOfWorkingHours && (
                     <p className="fw-lighter">
-                      The service window is before/after company hours (7AM -
-                      5PM)
+                      {isDateInWeekend
+                        ? "The service window is on a weekend"
+                        : "The service window is before/after company hours (7AM - 5PM)"}
                     </p>
                   )}
                 </div>
