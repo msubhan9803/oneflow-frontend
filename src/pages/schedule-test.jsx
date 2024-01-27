@@ -938,43 +938,40 @@ function ScheduleTestForm() {
                 )}
               </>
             ))}
-
-            {formik.values.isAlarm === YES_NO_ANSWERS.yes && (
-              <div className="col-12">
-                <div className="form-check mb-3">
-                  <input
-                    type="checkbox"
-                    id="fire_alarm_consent"
-                    className={clsx(
-                      "form-check-input",
-                      formik.errors.fire_alarm_consent &&
-                        formik.touched.fire_alarm_consent &&
-                        "is-invalid"
-                    )}
-                    value={formik.values.fire_alarm_consent}
-                    onChange={(event) =>
-                      formik.setFieldValue(
-                        "fire_alarm_consent",
-                        event.target.checked
-                      )
-                    }
-                  />
-                  <label
-                    className="form-check-label fs-5 fw-light"
-                    htmlFor="fire_alarm_consent"
-                  >
-                    I understand that the fire line needs to be placed in test
-                    mode for a minimum of 4 hours starting at the beginning of
-                    the arrival window. I am responsible for any alarms that are
-                    triggered and I have already called my alarm company to have
-                    them place the fire line in test mode.
-                  </label>
-                  <div className="invalid-feedback">
-                    {formik.errors.fire_alarm_consent}
-                  </div>
+            <div className="col-12">
+              <div className="form-check mb-3">
+                <input
+                  type="checkbox"
+                  id="fire_alarm_consent"
+                  className={clsx(
+                    "form-check-input",
+                    formik.errors.fire_alarm_consent &&
+                      formik.touched.fire_alarm_consent &&
+                      "is-invalid"
+                  )}
+                  value={formik.values.fire_alarm_consent}
+                  onChange={(event) =>
+                    formik.setFieldValue(
+                      "fire_alarm_consent",
+                      event.target.checked
+                    )
+                  }
+                />
+                <label
+                  className="form-check-label fs-5 fw-light"
+                  htmlFor="fire_alarm_consent"
+                >
+                  I understand that if I have a fire line, it needs to be placed
+                  in test mode for a minimum of 4 hours starting at the
+                  beginning of the arrival window. I am responsible for any
+                  alarms that are triggered and I have already called my alarm
+                  company to have them place the fire line in test mode.
+                </label>
+                <div className="invalid-feedback">
+                  {formik.errors.fire_alarm_consent}
                 </div>
               </div>
-            )}
+            </div>
 
             {/* ACCESSIBILITY QUESTIONS */}
             <span className="divider-start text-dark h3 fw-light mb-4 py-3">
