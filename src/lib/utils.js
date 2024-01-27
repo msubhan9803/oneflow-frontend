@@ -279,12 +279,6 @@ export function isWeekend(date) {
   return dayOfWeek === 0 || dayOfWeek === 6; // 0 = Sunday, 6 = Saturday
 }
 
-// Example usage
-console.log(isWeekend("2024-01-20")); // true (Sunday)
-console.log(isWeekend(new Date("2024-01-19"))); // true (Saturday)
-console.log(isWeekend("invalid date string")); // false
-console.log(isWeekend(null)); // false
-
 /**
  * Checks if the given arrival window is within the working hours of 7 AM to 5 PM.
  *
