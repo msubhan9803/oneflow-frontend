@@ -37,4 +37,4 @@ jobs:
           git status
           pnpm install --no-frozen-lockfile
           pnpm run build
-          pm2 restart oneflow-app
+          pm2 restart one-flow
